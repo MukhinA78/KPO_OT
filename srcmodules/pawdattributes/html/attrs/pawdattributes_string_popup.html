@@ -1,0 +1,40 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: webattribute/attrpopup.html -->
+
+	;Integer	i
+	;List		displayValue
+	
+	;if IsDefined( attr.validValues ) && ( Type( attr.validValues ) == LISTTYPE )
+		;displayValue = attr.validValues
+	;end
+	
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`_Name" value="`IsDefined( value )?value:''`">
+	;else
+	;if !( visModeData.available )
+			<select class="selectMenu" id="`fieldname`" title="`attr.DisplayName`" name="`fieldname`">
+				;if IsDefined( value )
+					;for i = 1 to Length( displayValue )
+						;if ( value==displayValue[ i ] )
+							<option value="`Str.String( displayValue[ i ] )`" selected>`Str.String( displayValue[ i ] )`</option>
+						;end
+					;end
+				;else
+					<option value="" selected>`[WebAttribute_HTMLLabel._None_]`</option>
+				;end
+			</select>
+		;else	
+			<select class="selectMenu" id="`fieldname`" name="`fieldname`" onchange="markDirty();">
+				<option value="" `IsUndefined( value )?'selected':''`>`[WebAttribute_HTMLLabel._None_]`</option>
+				;for i = 1 to Length( displayValue )
+					<option value="`Str.String( displayValue[ i ] )`" `value==displayValue[ i ]?'selected':''`>`Str.String( displayValue[ i ] )`</option>
+				;end
+			</select>
+		;end
+	;end
+	<!-- End File: webattribute/attrpopup.html -->
+;;end

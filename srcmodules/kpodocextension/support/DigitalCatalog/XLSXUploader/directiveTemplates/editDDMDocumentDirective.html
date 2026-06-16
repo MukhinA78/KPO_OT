@@ -1,0 +1,100 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalDDMBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%; overflow:hidden;' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<div style="height: 20px; overflow: hidden; position: relative; float: right; width: 430px; text-align: left;">
+							<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+						</div>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalDDMUploadPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<div class="matchinhDdmBlock div-table">
+				<div class="row matchinhDdmRow" ng-repeat="r in editableFields  track by $index">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbsp{{r.def.name}}:
+					</div>
+					<div class="row-cell" ng-if="r.editType == 'inputField'">
+						
+						&nbsp;
+						<input type="text"
+							ng-disabled="r.def.readonly || readonly"
+							ng-change="dataChange()"
+							ng-model="r.valueDef.value"
+							style="width:{{eWidth - 170}}px;">
+					</div>
+					<div class="row-cell" ng-if="r.editType == 'textArea'">
+						
+						&nbsp;
+						<textarea
+							rows="5"
+							ng-disabled="r.def.readonly || readonly"
+							ng-change="dataChange()"
+							ng-model="r.valueDef.value"
+							style="width:{{eWidth - 170}}px;"></textarea>
+					</div>
+					<div class="row-cell" ng-if="r.editType == 'selectField'">
+						
+						&nbsp;
+						<select style="width:{{eWidth - 170}}px;"
+							ng-disabled="r.def.readonly || readonly"
+							ng-model="r.valueDef.value"
+							ng-change="dataChange()"
+							ng-options="option.id as option.value for option in r.valuesData">
+							<option value="">...</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<br/>
+			<br/>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button ng-disabled="!dataChanged" class="button" type="button"
+								ng-click="save()"
+								id='{{id}}_SaveButton' ng-disabled="uploadDisabled"
+								class="button"
+								ng-disabled="uploadDisabled"
+								style="vertical-align: middle; padding-left: 5px; width:80px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/digitalcatalog/img/save.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Save</div>
+						</button>
+					</td>
+					<td>
+						<button class="button" type="button"
+								class="button" id='{{id}}_CancelButton'
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px; width:80px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/icon-close.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

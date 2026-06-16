@@ -1,0 +1,50 @@
+<table>
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="AttrSource_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attrSourse}}</b></label>
+				<select ng-model='c.attrSource'
+						id="AttrSource_{{c.$$hashKey}}"
+						ng-options='t.value as t.name for t in attributesSource'
+						style='width:110px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+		<td>
+			<span style="display:inline-block">
+				<label for="Category_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.category}}</b></label>
+				<select ng-model='c.catID'
+						id="Category_{{c.$$hashKey}}"
+						ng-options='t.DataID as t.Name for t in availableCategories'
+						ng-change="changeCategoryOfType( c.$$hashKey )"
+						style='width:210px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+		<td>
+			<span style="display:inline-block">
+				<label for="Attribute_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attribute}}</b></label>
+				<select ng-model='c.attrID'
+						id="Attribute_{{c.$$hashKey}}"
+						ng-options='t.ID as t.DisplayName + " (" + t.Type + ")"  for t in c.typeAttributes'
+						ng-change="changeAttributeOfType( c.$$hashKey )"
+						style='width:210px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+		<td ng-if="c.attrType==600">
+			<span style="display:inline-block">
+				<label for="DictField_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.dictionaryField}}</b></label>
+				<select ng-model='c.dictField'
+						id="DictField_{{c.$$hashKey}}"
+						ng-options='t.ID as t.DisplayAttrName for t in c.dictFields'
+						style='width:210px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+	</tr>
+</table>

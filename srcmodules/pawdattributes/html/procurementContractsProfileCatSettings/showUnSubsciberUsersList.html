@@ -1,0 +1,113 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdattributes/procurementContractsProfileCatSettings/UnSubsciberUsersList/app.css" />
+<center>
+	<div ng-app="myApp" ng-controller="customersCtrl" style="width:80%;">
+		<form name="settingsForm" ng-submit="submitSettings()">
+			<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" id="mCont" maincontent>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="adminBoxTitleBar">
+							<td align="right" width="20" colspan="2">
+								<input	type="button"
+										class="button"
+										ng-click="addSettingsRow()"
+										value ="Add"/>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</thead>
+					<tbody ng-repeat="user in settings">
+						<tr>
+							<td width="100%">
+								<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+									<tr valign="center">
+										<td style="width:100%;padding-right:3px;">
+											<input type="hidden" ng-model="user.userID" id="User_{{user.$$hashKey}}_ID" >
+											<input type="hidden" id="User_{{user.$$hashKey}}_SavedName">
+											<live-search-request 
+												name-id="User_{{user.$$hashKey}}_Name"
+												record-model="userRecordModel"
+												live-search-query="query"
+											  	live-search-callback="mySearchCallback( user.$$hashKey, query )"
+											  	live-search-select-callback="mySearchSelectCallback( user.$$hashKey, user.userID, user.userName )"
+											  	live-search-item-template="<b><strong>{{result.userName}}</strong></b>"
+											  	blocked="false"
+											  	ng-model="user" >
+											</live-search-request>
+										</td>
+										<td>
+											<img	alt="" 
+													src="`.Img()`guy_select.gif" 
+													style="margin-left:3px;margin-right:3px;" 
+													ng-click="selectUser( 'User', user.$$hashKey )"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td class="label" align="center" style="padding:0px;">
+								<table>
+									<tr>
+										<td align="center" style="padding:12px 0px 0px 0px;">
+											<input	type="button"
+												class="button"
+												ng-click="deleteUserRow( user.$$hashKey )" 
+												value ="Del"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+				</td></tr></table></td></tr></table>
+			</div>
+			</br>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td align="center">
+						<input	type="button"
+								class="button"
+								ng-click="refreshData()" 
+								value ="`[KPODICTIONARIES.UpdateDataXLATEMsg]`"/>
+						<input	type="submit"
+								ng-click="submitSettings()" 
+								value ="`[PAWDATTRIBUTES_HTML_LABEL.SaveXLATEMsg]`"/>
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+			<modal-message directive-scope="modalScope"></modal-message>
+		</form>
+	</div>
+</center>
+<script>
+	var	urlPrefix = "`.Url()`";	
+	var translates = {
+		"SelectUserXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.SelectUserXLATEMsg]`",
+		"message"			:	"`[SSCOMMON.Message]`",
+		"successfullySaved"	:	"`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`pawdattributes\procurementContractsProfileCatSettings\UnSubsciberUsersList\app.js"></script>

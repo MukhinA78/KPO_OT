@@ -1,0 +1,231 @@
+<!-- File: kpohr/MergeEmployees.html  -->
+<html>
+;;oscript{
+String	img = .Img()
+String	urlPrefix = .Url()
+String 	htmlPrefix = $Kernel.ModuleSubsystem.GetItem( "kpohr" ).HTMLPrefix()
+Assoc	data = .fData
+String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+Object	prgCtx = .fPrgCtx
+Dynamic request = .fRequest
+Assoc 	attr = Assoc{	'CurrentPrimaryKey':'Attr_RecordID', \
+						'DictionaryID':47000, \
+						'DictionaryTableName':'KPO_HR_Persons_Main', \
+						'DisplayName':'Person', \
+						'FixedRows':true, \
+						'ID':4, \
+						'MaxRows':1, \
+						'NumRows':1, \
+						'Required':true, \
+						'Search':true, \
+						'Type':600}
+String searchUrl = str.format( "%1?func=ll&objaction=SimpleSearchTargetBrowse", .URL() )
+String nexturl = .URL("?")
+List 	Element 
+For Element in .fRequest.LLPARAMS_LIST
+	if Element[1] == "objid"
+		searchUrl += str.format( "&%1=%2", Element[ 1 ], Element[ 2 ] )
+	end
+	nexturl += str.format( "%1=%2&", Element[ 1 ], Element[ 2 ] )
+
+end
+nexturl = nexturl[ 1:-1]
+
+;;}
+
+<head>
+`%L.Styles()`
+<link rel="stylesheet" type="text/css" href="`.Img()`cmbase/cm.css">
+<style>
+	.processButton{
+		background-color: white; 
+		border: 1px solid #b3cbdc;
+		border-radius: 4px;
+		color: black; 
+		padding: 8px 8px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 24px;
+		margin: 4px 2px;
+		transition-duration: 0.2s;
+		cursor: pointer;
+	}
+	.processButton:hover{
+		background-color: #dfe8f6;
+		border: 1px solid #789bb3;
+		//color: white;
+	}
+	.shadow:hover{
+		box-shadow: 0 0 4px #1396e2;
+	}
+</style>
+
+	
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />
+<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+
+<script type="text/JavaScript">
+
+function NewTargetBrowseSearch( param ) {
+	
+	var h = `$Kernel.SystemPreferences.GetPrefInteger( 'ECMLink', 'SimpleSearchH', 800 )`;
+	var w = `$Kernel.SystemPreferences.GetPrefInteger( 'ECMLink', 'SimpleSearchW', 1280 )`;
+	
+	var left = (screen.width/2)-(w/2);
+	var top = (screen.height/2)-(h/2);
+	
+	var options= "height="+h+",width="+w+",left="+left+",top="+top+",resizable=yes,menubar=no,scrollbars=yes,toolbar=yes";
+	w = window.open( "`%LsearchUrl`&nexturl=`%Lweb.escape( nexturl )`" + encodeURIComponent("&kpohr_param=" + param), "SimpleSearch", options );
+}
+</script>
+
+<script type="text/javascript">
+function reloadAfterMerging(){
+	location.reload();
+}
+
+function StartAssociateNow(){ 
+	var source_bw = document.getElementById( 'bw_id_`data.source_bw.type`');
+	var target_bw = document.getElementById( 'bw_id_`data.target_bw.type`');
+	
+	if (source_bw.value.length <= 2){
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Source employee is not set',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO,
+			animateTarget : 'bw_search_`data.source_bw.type`'
+		});
+		return;
+	}
+	if (target_bw.value.length <= 2){
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Target employee is not set',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO,
+			animateTarget : 'bw_search_`data.target_bw.type`'
+		});
+		return;
+	}
+	if (source_bw.value == target_bw.value){
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Source and target employees are equal',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO
+		});
+		return;
+	}	
+	
+	Ext.MessageBox.confirm('Confirm merge', 'Are you sure you want to merge the profiles? The changes will be irreversible.', function(btn){
+		if( btn === 'yes' ){
+			
+			var box = Ext.MessageBox.show({
+				msg: 'Employees are being merged, please wait...',
+				title: 'Saving...',
+				width:300,
+				wait:true,
+				waitConfig: { interval:200 }
+			} );
+			var formData = new FormData();
+			formData.append("func", "kpohr.MergeEmploeesProcess");
+			formData.append('`data.source_bw.type`_bw_id', source_bw.value);
+			formData.append('`data.target_bw.type`_bw_id', target_bw.value);
+			$.ajax	({
+				type: "POST",
+				url: "`urlPrefix`",
+				data: formData,
+				processData: false,
+				contentType: false,
+				success: function(response, status, xhr){ 
+					var ct = xhr.getResponseHeader("content-type") || "";
+					if (ct.indexOf('html') > -1) {
+						
+						Ext.MessageBox.show({
+							title: 'Error',
+							msg: "Error dispatching request. You maybe need to log in...",
+							buttons: Ext.MessageBox.OK,
+							icon: Ext.MessageBox.ERROR
+						});
+					}
+					if (ct.indexOf('json') > -1) {
+						if(response.ok){
+							
+							Ext.MessageBox.show({
+								title: 'Status',
+								msg: response.value,
+								width:350,
+								buttons: Ext.MessageBox.OK,
+								fn: function(btn){ location.reload(); },
+								icon: Ext.MessageBox.INFO
+							} );
+						} else {
+							Ext.MessageBox.show({
+								title: 'Error',
+								msg: response.errMsg,
+								buttons: Ext.MessageBox.OK,
+								fn: function(btn){location.reload();},
+								icon: Ext.MessageBox.ERROR
+							});
+						}
+					}
+				},
+				error: function (jqXHR, exception) {
+					var msg = '';
+					if (jqXHR.status === 0) {
+						msg = 'Not connect.\n Verify Network.';
+					} else if (jqXHR.status == 404) {
+						msg = 'Requested page not found. [404]';
+					} else if (jqXHR.status == 500) {
+						msg = 'Internal Server Error [500].';
+					} else if (exception === 'parsererror') {
+						msg = 'Requested JSON parse failed.';
+					} else if (exception === 'timeout') {
+						msg = 'Time out error.';
+					} else if (exception === 'abort') {
+						msg = 'Ajax request aborted.';
+					} else {
+						msg = 'Uncaught Error.\n' + jqXHR.responseText;
+					}
+					
+					Ext.MessageBox.show( {
+						title: 'Error',
+						msg: msg,
+						buttons: Ext.MessageBox.OK,
+						fn: function(btn){location.reload();},
+						icon: Ext.MessageBox.ERROR
+					} );
+				}
+			} ); 
+			
+		} else {
+			return;
+		}
+	} );
+}
+
+</script>
+</head>
+<body>
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td width="49%" style="vertical-align: top;">
+				
+				;;call <htmlPrefix + "panel.html">(data.source_bw)
+				
+			</td>
+			<td width="2%" align="center">
+				<input id="StartAssociateNow" class="processButton" type="button" value=">>" onclick="StartAssociateNow()" title="Start process merging">
+				<IMG id="ajaxloader" style="display:none;" src="`.ModStylesPrefix()`big_loader.gif">
+			</td>
+			<td width="49%" style="vertical-align: top;">
+				
+				;;call <htmlPrefix + "panel.html">(data.target_bw)
+				
+			</td>
+		</tr>
+	</table>
+</body>
+<html>

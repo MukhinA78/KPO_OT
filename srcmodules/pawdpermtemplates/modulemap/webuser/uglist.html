@@ -1,0 +1,86 @@
+;;webscript UGList( Record leader, RecArray users, Dynamic context )
+
+	<!-- File: webuser/uglist.html -->
+	<!-- Patched: pawdpermtemplates/uglist.html -->
+
+	//	UGList displays a list of users and group, one per row,
+	//	in a format suitable for a narrow frame.  The leader of
+	//	the group, if present, is listed in a distinguished manner.
+
+	;Record		u
+	;String		isLeader
+	;String		gif
+	;String		nextUrl
+
+	;Boolean	first = TRUE
+	;Integer	leaderID = IsDefined( leader ) ? leader.ID : 0
+	;String		url = .URL()
+
+
+	<TABLE CELLSPACING="1" CELLPADDING="0" BORDER="0" ID="usergrouplist">
+
+		<!-- Display users and groups. -->
+		
+		;String nextLoc
+		;if Str.Locate(.fArgs.NextUrl,"adminfactories")
+			;nextLoc = "adminfactories"
+		;end
+		;if Str.Locate(.fArgs.NextUrl,"adminprivileges")
+		;nextLoc = "adminprivileges"
+		;end
+		;if IsFeature( .fArgs, "NextUrl" ) && Length( .fArgs.NextUrl ) > 0
+			;nextUrl = Str.Format( "&nextUrl=%1", Web.Escape( .fArgs.NextUrl ) +"&redirectobj="+nextLoc )
+		;else
+			;nextUrl = ""
+		;end
+
+		;for u in users
+			
+			;if( !first )
+				<TR>
+					<TD CLASS="valueHorizontalDivider" COLSPAN="2"><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="1"></TD>
+				</TR>
+			;end
+			;first = FALSE
+			<TR>
+				;gif = $WebLL.WebUtils.UserGifTags( u.Type, ( u.ID == leaderID ) )
+
+				;if ( u.ID == leaderID )
+					;isLeader = "&IsLeader=TRUE"
+				;else
+					;isLeader = ""
+				;end
+
+				<TD NOWRAP WIDTH="1%">`%Lgif`</TD>
+
+				;if ( u.Type in { UAPI.GROUP, UAPI.EXTERNALGROUP } )
+
+					<TD>&nbsp;<A HREF="`url`?func=user.fviewgroup&groupID=`u.ID`&contextID=`context``%LisLeader``nextUrl`" TARGET="Info">`u.Name`</A></TD>
+
+				;elseif ( u.Type in { UAPI.USER, UAPI.EXTERNALUSER } )
+
+					<TD>&nbsp;<A HREF="`url`?func=user.fviewuser&userID=`u.ID`&contextID=`context``%LisLeader``nextUrl`" TARGET="Info">`u.DisplayName`</A>
+						<!-- Patch: start -->
+						;if IsFeature(this, "UGActionCB")
+							&nbsp;`%L.UGActionCB( u )`
+						;end
+						<!-- Patch: end -->
+					</TD>
+
+				;elseif ( u.Type == UAPI.DOMAIN )
+
+					<TD>&nbsp;<A HREF="`url`?func=user.fviewgroup&groupID=`u.ID`&contextID=`context``%LisLeader``nextUrl`" TARGET="Info">`u.Name`</A></TD>
+
+				;elseif ( u.Type == UAPI.X_DOMAIN_GROUP )
+
+					<TD>&nbsp;<A HREF="`url`?func=user.fviewgroup&groupID=`u.ID`&contextID=`context``%LisLeader``nextUrl`" TARGET="Info">`u.Name`</A></TD>
+				;end
+			</TR>
+		;end
+
+	</TABLE>
+
+
+	<!-- End File: webuser/uglist.html -->
+;;end
+

@@ -1,0 +1,60 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_string_radio_edit.html -->
+	;Assoc		displayParams
+	;Integer	i
+	;Assoc		myAssoc = data.myAssoc
+	;List		validValues
+	;String		ValueIndicatingExtension, LabelExtension
+	;String		img = .Img()
+	
+	;if IsDefined( myAssoc )
+		;validValues = IsDefined( myAssoc.validValues ) ? myAssoc.validValues : {}
+		;ValueIndicatingExtension = IsDefined( myAssoc.ValueIndicatingExtension ) ? myAssoc.ValueIndicatingExtension : ""
+		;LabelExtension = IsDefined( myAssoc.LabelExtension ) ? myAssoc.LabelExtension : ""
+	;end
+	
+	<tr>
+		<td class="label" valign="TOP" colspan="2" nowrap>
+			<label FOR="validValues">&nbsp;`[WebAttribute_HTMLLabel.ValidValues_]`&nbsp;</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+			<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+		</td>
+		<td>
+			<textarea CLASS="valueEditable" name="validValues" id="validValues" rows="12" cols="38">
+				;for i = 1 to Length( validValues )
+					`validValues[ i ]`
+				;end
+			</textarea>
+		</td>
+	</tr>
+	
+	<tr>
+		<td class="label" valign="TOP" colspan="2" nowrap>
+			<label FOR="ValueIndicatingExtension">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.ValueIndicatingExtension]`&nbsp;</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+			<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+		</td>
+		<td>
+			<input type="text" CLASS="valueEditable" name="ValueIndicatingExtension" id="ValueIndicatingExtension" value="`ValueIndicatingExtension`"/>
+		</td>
+	</tr>
+	<tr>
+		<td class="label" valign="TOP" colspan="2" nowrap>
+			<label FOR="LabelExtension">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.LabelExtension]`&nbsp;</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+			<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+		</td>
+		<td>
+			<input type="text" CLASS="valueEditable" name="LabelExtension" id="LabelExtension" value="`LabelExtension`"/>
+		</td>
+	</tr>
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams ) 
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem( "pawdattributes" ).HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: pawdattributes/pawdattributes_string_radio_edit.html -->
+;;end

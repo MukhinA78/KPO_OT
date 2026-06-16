@@ -1,0 +1,224 @@
+<div ng-app="finApp" ng-controller="FCApprovalSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr valign="center">
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;FC approval WF Map:&nbsp;&nbsp;
+				</td>
+				<td style="padding:0px" align="center">
+					<select style="width:98%;" 
+						name="resolutionMapID"
+						ng-model="settings.FCApproveMapID"
+						ng-options="option.DataID as option.Name for option in gv.existsWFMaps">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Memorandum template folder:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table width="100%" cellspacing="0" cellpadding="0">
+						<tr>
+							<td>
+								<table width="100%">
+									<tr>
+										<td width="100%">
+											<input type="hidden" name="MemoTemplate_ID" ng-model="settings.MemoTemplateID"/>
+											<input type="hidden" name="MemoTemplate_PathSaved"/>
+											<input type="text" 
+													name="MemoTemplate_Path"
+													ng-model="settings.MemoTemplateName"
+													ng-click="selectOtObject('MemoTemplate', 0, null, 'Memorandum template folder')"
+													readonly 
+													style="width:100%;"/>
+										</td>
+										<td>
+											<img 
+												alt=""
+												src="data:image/png;base64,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" style="margin-left:3px;margin-right:3px;" 
+												ng-click="selectOtObject('MemoTemplate', 0, null, 'Memorandum template folder')"
+												width="16"
+												height="16"
+											/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Folder name for FC approval memorandum:&nbsp;
+				</td>
+				<td>
+					<input	type="text" 
+							name="folderNameForDepartmentFCAMemorandum"
+							ng-model="settings.folderNameForDepartmentFCAMemorandum"
+							style="width:100%;"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;{{tr.FinanceInvoicesCategory}}:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+							name="FinanceMemoCategoryID"
+							ng-model="settings.FinanceMemoCategoryID"
+							ng-change="changeFinMemoCategory()"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Doc Type Attribute:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+							name="DocTypeAttributeID"
+							ng-model="settings.DocTypeAttributeID"
+							ng-options="option.ID as option.DisplayName for option in memoCatattrsData">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Category of Memo Attribute:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+							name="DocTypeAttributeID"
+							ng-model="settings.CatTypeAttributeID"
+							ng-options="option.ID as option.DisplayName for option in memoCatattrsData">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;{{tr.FinanceFCClassification}}:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:100%;" 
+						name="FinanceFCMemorandumClassificationID"
+						ng-model="settings.FinanceFCMemorandumClassificationID"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					URL for text print service:
+				</td>
+				<td>
+					<input	type="text" 
+							name="impPrintServiceURL"
+							ng-model="settings.impPrintServiceURL"
+							style="width:100%;"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					URL for image print service:
+				</td>
+				<td>
+					<input	type="text" 
+							name="pngPrintServiceURL"
+							ng-model="settings.pngPrintServiceURL"
+							style="width:100%;"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					URL for Split/Parse pdf service:
+				</td>
+				<td>
+					<input	type="text" 
+							name="pngPrintServiceURL"
+							ng-model="settings.splitParsePdfServiceURL"
+							style="width:100%;"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;FC group:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table style="width:100%;">
+						<tr>
+							<td style="width:45%;">
+								<input	type="text"
+										style="width:100%;"
+										ng-model="settings.fcGroupName"
+										id="newGroup_FC_Name"
+										name="newGroup_FC_Name"
+										ng-click="selectGroup( 'FC', false, 'fcGroup' )"
+										readonly>
+								<input type="text" ng-model="settings.fcGroupID" id="newGroup_FC_ID" name="newGroup_FC_ID" style="display:none;">
+								<input type="text" ng-model="settings.fcGroupName" id="newGroup_FC_SavedName" name="newGroup_FC_SavedName" style="display:none;">
+							</td>
+							<td>
+								<input type="button" class="button" value="Select group" ng-click="selectGroup( 'FC', false, 'fcGroup' )">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" value={{tr.Save}} ng-click="saveSettings()">
+		</td></tr>
+	</table>
+	
+</div>

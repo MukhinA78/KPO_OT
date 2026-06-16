@@ -1,0 +1,1 @@
+var app = angular.module('ddApp', ['MavAngularDirectives', 'Directives', 'DirectivesAttributes', 'DirectivesAttributes2', 'DirectivesAttributes3', 'DirectivesAttributesExt', 'ngSanitize'] );

@@ -1,0 +1,35 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_boolean.html -->
+	;Boolean		displayValue = false
+	
+	;displayValue = ( value ) ? !!true : !!false
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	<table>
+		<tr>
+			<td valign="middle" style="padding-top:3px;">
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`" value="`value`">
+	;else
+		;if ( visModeData.available )
+			;if( displayValue )
+				<input class="valueStatic" type="checkbox" id="`fieldName`" title="`attr.DisplayName`" name="`fieldName`" value="1" checked onclick="markDirty();">
+			;else
+				<input class="valueStatic" type="checkbox" id="`fieldName`" title="`attr.DisplayName`" name="`fieldName`" value="0" onclick="markDirty();">
+			;end
+		;else
+			;if displayValue
+				<input type="hidden" name="`fieldName`" value="`value`">
+			
+				<img src="`.ModImg( 'webattribute' )`16x_checkbox_checked.gif" width="16" height="16" alt="Read Only">
+			;else 
+				<img src="`.ModImg( 'webattribute' )`16x_checkbox_unchecked.gif" width="16" height="16" alt="Read Only">
+			;end
+		;end
+	;end
+			</td>
+		</tr>
+	</table>
+	<!-- End File: pawdattributes/pawdattributes_boolean.html -->
+;;end

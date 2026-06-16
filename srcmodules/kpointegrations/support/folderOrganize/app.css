@@ -1,0 +1,198 @@
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+body{
+	margin: 0;
+	padding: 0;
+}
+select{
+	height:2em;
+}
+.oddRow{
+	background-color: #F3F8FD
+}
+.panel-container {
+	display: flex;
+	display: -ms-flexbox; 
+	overflow-x:auto;
+	flex-direction: row;
+	border: 1px solid silver;
+	/*height:70%;*/
+	/* avoid browser level touch actions */
+	xtouch-action: none;
+}
+.splitter-v {
+	flex: 0 0 auto;	
+	width: 4px;	
+	background: url( "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAhCAQAAABOpSL+AAAAIklEQVR4AWMwbb/PdR+JZDD9f1/oPhI5sgVGBSruc9xHIgGdSQqqQJGkRgAAAABJRU5ErkJggg==" ) center center no-repeat #ffffff;	
+}
+.panel-left {
+	flex: 0 0 auto;
+	/* only manually resize */
+	overflow-y:auto;
+	overflow-x:hidden;
+	border-right:solid 1px lightgray;
+	min-width: 350px;
+	white-space: nowrap;
+	background: #ffffff;
+}
+.panel-right {
+	flex: 1 1 auto;
+	/* resizable */
+	width:100%;
+	min-width:100px;
+	float: left;
+	border-left:solid 1px lightgray;
+	background: #ffffff;
+}
+.panel-bottom {
+	flex: 1 1 auto;
+	width:100%;	
+	min-width: 200px;
+	background: #ffffff;
+	height:9%;
+}
+.panel-condition {
+	flex: 1 1 auto;
+	width:100%;
+	height:29%;	
+	min-width: 200px;
+	background: #ffffff;
+}
+.panel-attributes {
+	flex: 1 1 auto;
+	width:100%;
+	height:29%;	
+	min-width: 200px;
+	background: #ffffff;
+}
+.panel-actions {
+	flex: 1 1 auto;
+	width:100%;
+	height:29%;	
+	min-width: 200px;
+	background: #ffffff;
+}
+.description-header {
+	background:#d9e9fe;
+	
+	height:30px;
+	width:100%;
+}
+.parameters{
+	background:#ffffff;
+	
+	height:60px;
+	width:100%;
+}
+.tools {
+	background:#d9e9fe;
+	height:100%;
+}
+.description-footer {
+	background:#d9e9fe;
+	height:30px;
+	width:100%;
+}
+.hideBlock {
+	display:none;
+}
+/* The container */
+.container {
+	display: block;
+	position: relative;
+	padding-left: 18px;
+	margin-bottom: 12px;
+	cursor: pointer;
+	font-size: 11px;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+/* Hide the browser's default radio button */
+.container input {
+	position: absolute;
+	opacity: 0;
+	cursor: pointer;
+}
+
+/* Create a custom radio button */
+.checkmark {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 16px;
+	width: 16px;
+	background-color: white;
+	border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+	background-color: #CFFFFF;
+}
+
+/* When the radio button is checked, add a blue background */
+.container input:checked ~ .checkmark {
+	background-color: #2196F3;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+	content: "";
+	position: absolute;
+	display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.container input:checked ~ .checkmark:after {
+	display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.container .checkmark:after {
+ 	top: 5px;
+	left: 5px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: white;
+}
+.menuIcon img:active {
+	transform: scale(0.8);
+}
+.menuIcon img:hover {
+	opacity: 0.8;
+}
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+	background: #D6EAF8	 
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+	background: #3498DB; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+	background: #555; 
+}
+/* scroll for ie*/
+HTML,BODY
+{	color:black;
+	scrollbar-face-color:#05B7FF;
+	scrollbar-arrow-color:#05B7FF;
+	scrollbar-track-color:#CBD5D7;
+	scrollbar-shadow-color:#05B7FF;
+	scrollbar-highlight-color:#05B7FF;
+	scrollbar-3dlight-color:#808080;
+	scrollbar-darkshadow-Color:#202020;
+}

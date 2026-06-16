@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<dictionary id="50017" type="0" table="EDPM_SUB_Leads_Engineers">
+
+<name>
+
+<lang code="_en_US" name="EDPM_SUB Leads Engineers" description="">
+
+</lang>
+
+<lang code="_ru_RU" name="EDPM_SUB Leads Engineers" description="">
+
+</lang>
+
+</name>
+
+<attributes>
+
+<attribute name="Attr_RecordID" type="Integer" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="-" ordering="1" pk="1" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="numeric(10, 0)" defaultValue="NULL" isNull="NO" >
+
+<lang code="_en_US" name="ID">
+
+</lang>
+
+<lang code="_ru_RU" name="ID">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_Discipline" type="DictRef" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="-" ordering="0" pk="0" refDict="50008"  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="int" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="Discipline">
+
+</lang>
+
+<lang code="_ru_RU" name="Discipline">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_LeadID" type="UserAndGroups" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="-" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="int" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="Lead">
+
+</lang>
+
+<lang code="_ru_RU" name="Lead">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_Sub_Discipline" type="DictRef" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="-" ordering="0" pk="0" refDict="50009"  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="int" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="Sub Discipline">
+
+</lang>
+
+<lang code="_ru_RU" name="Sub Discipline">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_SubLead" type="UserAndGroups" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="-" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="int" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="Sub Lead">
+
+</lang>
+
+<lang code="_ru_RU" name="Sub Lead">
+
+</lang>
+
+</attribute>
+
+</attributes>
+
+</dictionary>
+

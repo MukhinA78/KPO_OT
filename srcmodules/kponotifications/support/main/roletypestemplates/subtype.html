@@ -1,0 +1,37 @@
+<table>
+	<!-- 
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="SubTypes_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.subtype}}</b></label>
+				<select ng-model='c.subtype'
+						id='SubTypes_{{c.$$hashKey}}'
+						ng-options='t.ID as t.Name for t in availableObjectTypes'
+						style="width:310px;">
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+	</tr>
+	-->
+	
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="SubTypes_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.subtype}}</b></label>
+				<live-search-select 
+					name-id="SubTypes_{{c.$$hashKey}}_Name"
+					record-field-name="Name"
+					record-field-value="ID"
+					record-field-img="Img"
+					data="availableObjectTypes"
+					width="500"
+					item-template=" <img ng-src='{{result.Img}}' widht='16' height='16'>&nbsp;<b><strong>{{result.Name}}</strong></b>"
+					blocked="false"
+					ng-model="c.subtype" >
+				</live-search-select>
+			</span>
+		</td>
+	</tr>
+	
+</table>

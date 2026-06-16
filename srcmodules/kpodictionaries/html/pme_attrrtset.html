@@ -1,0 +1,463 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean setReadOnly )
+
+	<!-- File: kpodictionaries/pme_attrrtset.html -->
+
+	;Assoc		childAttr
+	;Assoc		childValAssoc
+	;Boolean	formChildMultiple
+	;Boolean	readOnly
+	;Integer	i
+	;Integer	j
+	;Integer	k
+	;Integer	myValuesLen
+	;Integer	numColumns
+	;Integer	childValuesLen
+	;Integer	optionVal
+	;Object		llAttr
+	;Object		webAttr
+	;Record		rec
+	;String		childFieldName
+	;String		myFieldName
+	;String		myValueFieldName
+	;String		rowInfo
+	;String		valueFieldName
+	;String		optionName
+	;Boolean	firstRow
+	;Assoc		displayParams
+	
+	;Boolean	lastAttributeWasContainer = true
+	;Assoc		valueAssoc = value
+	;Boolean	multiple = !( attr.FixedRows && ( attr.NumRows == 1 ) )
+	;Integer	rowFactor = 1
+	;Integer	numChildren = Length( attr.Children )
+	;Object		llAttributeSubsystem = $LLIApi.LLAttributeSubsystem
+	;Object		webAttributeSubsystem = $WebAttribute.WebAttributeSubsystem
+	;String		attrIDStr = Str.ValueToString( attr.ID )
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;Boolean	formExport = ( IsFeature( data, "FormExport" ) ? data.FormExport : FALSE )
+	;Boolean	formMultiple = ( formExport && !attr.FixedRows && ( attr.MaxRows > 1 ) && ( attr.NumRows == 1 ) )
+	
+	;firstRow = true
+	
+	;if attr.ID == 1
+		
+		//	The root set.
+		
+		;if Length( attr.Children ) != 0
+			
+			;for childAttr in attr.Children
+				
+				;if ( !setReadOnly )
+					;readOnly = IsFeature( childAttr, 'readOnly' ) ? childAttr.readOnly : setReadOnly
+				;else
+					;readOnly = True
+				;end
+				
+				;formChildMultiple = ( formExport && !childAttr.FixedRows && ( childAttr.MaxRows > 1 ) )
+				;llAttr = llAttributeSubsystem.GetItem( childAttr.Type )
+				;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+				
+				;childValAssoc = valueAssoc.Values[ 1 ].( childAttr.ID )
+				
+				//	Display the child attribute label.
+				
+				;if llAttr.fContainer
+					;if ( !( lastAttributeWasContainer ) )
+								</TABLE>
+							</TD>
+						</TR>
+					;end
+					
+					;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrRunTimeHTML>( prgCtx, request, data, attr, childAttr, childValAssoc, fieldName, readOnly )
+					
+					;lastAttributeWasContainer = true
+				;else
+					;if ( ( lastAttributeWasContainer ) )
+						
+						;if ( !firstRow )
+							
+							<TR>
+								<TD CLASS="tabForeground">
+									<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+										<TR>
+											<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+										</TR>
+									</TABLE>
+								</TD>
+							</TR>
+						;end
+						<TR>
+							<TD CLASS="tblForeground">
+								<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+					;end
+					
+					;lastAttributeWasContainer = false
+					;childFieldName = Str.Format( '%1_%2', fieldName, childAttr.ID )
+					;childValuesLen = Length( childValAssoc.Values )
+					
+					;if ( firstRow )
+						;firstRow = false
+					;else
+						 ;displayParams.colspanLblHorDvdr = '1'
+						 ;displayParams.colspanValHorDvdr = '1'
+						;if IsFeature( data, 'sverka' )
+						;else
+							;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+						;end	
+						</div>
+					;end
+					
+					<TR id='tr_`childAttr.ID`'>
+						;if webAttr.fLabelDisplay
+							<TD CLASS="label" NOWRAP VALIGN="`((childValuesLen > 1) || webAttr.fLabelValignTop)?'TOP':'MIDDLE'`">
+								&nbsp;`childAttr.DisplayName`:
+								;if IsFeature( childAttr, "Required" ) && childAttr.Required
+									<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">
+								;end
+								&nbsp;
+							</TD>
+						;end
+						
+						<TD NOWRAP>
+							;if formChildMultiple
+								`"[LL_LOOP_BEGIN" + childFieldName + " /]"`
+								;childValuesLen = 1
+							;end
+							
+							;for i = 1 to childValuesLen
+								
+								;if formChildMultiple
+								;	valueFieldName = childFieldName
+								;else
+								;	valueFieldName = Str.Format( '%1_%2', childFieldName, i )
+								;end
+								
+								;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrRunTimeHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ i ], valueFieldName, readOnly )
+								
+								;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+									
+									;if ( formChildMultiple )
+										<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0">
+										<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+									;else
+										;if childValuesLen == 1
+											<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+										;elseif childValuesLen >= childAttr.MaxRows
+											<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+										;else
+											<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+										;end
+									;end
+								;end
+								
+								;if i != childValuesLen || formChildMultiple
+									<BR>
+								;end
+								
+								//	To indicate that a root level attribute is painted.
+								
+								;data.AttrPainted = TRUE
+								;data.SetPainted = UNDEFINED
+							;end
+							
+							;if formChildMultiple
+								`"[LL_LOOP_END" + childFieldName + " /]"`
+							;end
+						</TD>
+					</TR>
+				;end
+			;end
+			
+			;if ( !( lastAttributeWasContainer ) )
+					</TABLE>
+				</TD>
+			</TR>
+			;end
+		;end
+	;else
+		//	Honor the readonly flag.
+		
+		;readOnly = setReadOnly
+		
+		//	Non-root set.  Display the set label.
+		
+		;numColumns = numChildren
+		
+		;if !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+			;numColumns += 1
+		;end
+		
+		;data.SetPainted = TRUE
+		
+		<TR >
+			<TD>
+				<TABLE STYLE="background-repeat: repeat-x" BACKGROUND="`img`fon-table-header-yellow.gif" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+					<TR>
+						<TD WIDTH="1%"><IMG SRC="`img`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+						<TD CLASS="browseBoxHeader">
+							&nbsp;`attr.DisplayName`
+						</TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+		
+		<TR>
+			<TD CLASS="tblForeground">
+				<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+					
+					;firstRow = true
+					
+					;myFieldName = Str.Format( '%1_%2', fieldName, attr.ID )
+					;myValuesLen = Length( valueAssoc.Values )
+					
+					;if multiple
+						
+						//	The repeating set child attributes display.
+						
+						;if numChildren > 0
+							
+							//	Display the child attributes labels.
+							
+							<TR CLASS="browseListHeader" >
+								<TD WIDTH="1%" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif"> &nbsp;</TD>
+								
+								;for i = 1 to numChildren
+									;childAttr = attr.Children[ i ]
+									
+									<TD CLASS="browseListHeaderName" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" NOWRAP>
+										&nbsp;`childAttr.DisplayName`
+										;if IsFeature( childAttr, "Required" ) && childAttr.Required
+											<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">
+										;end
+										&nbsp;
+									</TD>
+									
+									<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+								;end
+								
+								;if multiple && !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+									<TD CLASS="browseListHeaderName" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" ALIGN="CENTER" ROWSPAN="1">&nbsp;`[WebAttribute_HTMLLabel.Row]`&nbsp;</TD>
+								;end
+							</TR>
+							
+							;;call <.HTMLPrefix() + "list.html">( "Thin_Line" )
+							
+							//	Display the child attributes values.
+							
+							// Sets must be exported for forms as a looped construct. If we're doing a form export,
+							// issue loop tags.  And because the looping is taken care of by the loop tags (executed
+							// at form-display time), we only want to loop ONCE through myValues, so we set myValuesLen to 1.
+							
+							;if formExport
+								`"[LL_LOOP_BEGIN" + myFieldName + " /]"`
+								;myValuesLen = 1
+							;end
+							
+							;for i = 1 to myValuesLen
+								
+								;if formExport
+									;myValueFieldName = myFieldName
+								;else
+									;myValueFieldName = Str.Format( '%1_%2', myFieldName, i )
+								;end
+								
+								;rowFactor ^= 1
+								
+								<TR CLASS="`Str.Format( 'browseRow%1', rowFactor + 1 )`">
+									
+									<TD WIDTH="1%"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+									
+									;for j = 1 to numChildren
+										
+										;childAttr = attr.Children[ j ]
+										;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+										;childValAssoc = valueAssoc.Values[ i ].( childAttr.ID )
+										;childFieldName = Str.Format( '%1_%2', myValueFieldName, childAttr.ID )
+										;childValuesLen = Length( childValAssoc.Values )
+										;formChildMultiple = ( \
+										;	formExport && \
+										;	!childAttr.FixedRows && \
+										;	( childAttr.MaxRows > 1 ) )
+										
+										<TD CLASS="browseItemName" NOWRAP VALIGN="TOP">
+											
+											;if formChildMultiple
+												`"[LL_LOOP_BEGIN" + childFieldName + " /]"`
+												;childValuesLen = 1
+											;end
+											
+											;for k = 1 to childValuesLen
+												
+												;if ( formChildMultiple )
+													;valueFieldName = childFieldName
+												;else
+													;valueFieldName = Str.Format( '%1_%2', childFieldName, k )
+												;end
+												
+												;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrRunTimeHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ k ], valueFieldName, readOnly )
+												
+												;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+													
+													;if formChildMultiple
+														<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`k+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0">
+														<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+													;else
+														;if childValuesLen == 1
+															<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`k+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+														;elseif childValuesLen >= childAttr.MaxRows
+															<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+														;else
+															<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`k+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+														;end
+													;end
+												;end
+												
+												;if k != childValuesLen || formChildMultiple
+													<BR>
+												;end
+											;end
+											
+											;if formChildMultiple
+												`"[LL_LOOP_END" + childFieldName + " /]"`
+											;end
+										</TD>
+										
+										<TD WIDTH="1%"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+									;end
+									
+									;if !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+										
+										;if formMultiple
+											<TD CLASS="addDeleteBox" VALIGN="MIDDLE" NOWRAP>
+												<A HREF="#" onClick="addRowSubmit( '`myFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddRow]`" TITLE="`[WebAttribute_AltTextLabel.AddRow]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0">
+												<A HREF="#" onClick="delRowSubmit( '`myValueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisRow]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteRow]`" TITLE="`[WebAttribute_AltTextLabel.DeleteRow]`" BORDER="0"></A>
+											</TD>
+										;else
+											;if myValuesLen == 1
+												<TD CLASS="addDeleteBox" VALIGN="MIDDLE" NOWRAP><A HREF="#" onClick="addRowSubmit( '`myFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddRow]`" TITLE="`[WebAttribute_AltTextLabel.AddRow]`" BORDER="0"></A></TD>
+											;elseif myValuesLen >= attr.MaxRows
+												<TD CLASS="addDeleteBox" VALIGN="MIDDLE" NOWRAP><A HREF="#" onClick="delRowSubmit( '`myValueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisRow]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteRow]`" TITLE="`[WebAttribute_AltTextLabel.DeleteRow]`" BORDER="0"></A></TD>
+											;else
+												<TD CLASS="addDeleteBox" VALIGN="MIDDLE" NOWRAP><A HREF="#" onClick="addRowSubmit( '`myFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddRow]`" TITLE="`[WebAttribute_AltTextLabel.AddRow]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`myValueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisRow]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteRow]`" TITLE="`[WebAttribute_AltTextLabel.DeleteRow]`" BORDER="0"></A></TD>
+											;end
+										;end
+									;end
+								</TR>
+								
+								;;call <.HTMLPrefix() + "list.html">( "Thin_Line" )
+							;end
+							
+							;if formExport
+								`"[LL_LOOP_END" + myFieldName + " /]"`
+							;end
+						;end
+					;else
+						
+						//	Single set display.
+						
+						;if formExport
+							`"[LL_LOOP_BEGIN" + myFieldName + " /]"`
+						;end
+						
+						;for i = 1 to numChildren
+							
+							;childAttr = attr.Children[ i ]
+							;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+							;childValAssoc = valueAssoc.Values[ 1 ].( childAttr.ID )
+							;childValuesLen = Length( childValAssoc.Values )
+							
+							;if formExport
+								;childFieldName = Str.Format( '%1_%2', myFieldName, childAttr.ID )
+							;else
+								;childFieldName = Str.Format( '%1_1_%2', myFieldName, childAttr.ID )
+							;end
+							
+							;formChildMultiple = ( \
+							;	formExport && \
+							;	!childAttr.FixedRows && \
+							;	( childAttr.MaxRows > 1 ) )
+							
+							;if ( firstRow )
+								;firstRow = false
+							;else
+								<div id='hr_`childAttr.ID`'>
+								;if IsFeature( data, 'sverka' )
+								;else
+									;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+								;end	
+								</div>
+							;end
+							
+							<TR id='tr_`childAttr.ID`'>
+								
+								//	Display the child attribute labels.
+								
+								<TD CLASS="label" NOWRAP VALIGN="`((childValuesLen > 1) || webAttr.fLabelValignTop)?'TOP':'MIDDLE'`">
+									&nbsp;`childAttr.DisplayName`:
+									;if IsFeature( childAttr, "Required" ) && childAttr.Required
+										<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">
+									;end
+									&nbsp;
+								</TD>
+								
+								//	Display the child attribute values.
+								
+								<TD NOWRAP>
+									
+									;if formChildMultiple
+										`"[LL_LOOP_BEGIN" + childFieldName + " /]"`
+										;childValuesLen = 1
+									;end
+									
+									;for j = 1 to childValuesLen
+										
+										;if formChildMultiple
+											;valueFieldName = childFieldName
+										;else
+											;valueFieldName = Str.Format( '%1_%2', childFieldName, j )
+										;end
+										
+										;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrRunTimeHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ j ], valueFieldName, readOnly )
+										
+										;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+											
+											;if formChildMultiple
+												<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`j+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0">
+												<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+											;else
+												;if childValuesLen == 1
+													<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`j+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+												;elseif childValuesLen >= childAttr.MaxRows
+													<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+												;else
+													<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`j+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+												;end
+											;end
+										;end
+										
+										;if j != childValuesLen || formChildMultiple
+											<BR>
+										;end
+									;end
+									
+									;if formChildMultiple
+										`"[LL_LOOP_END" + childFieldName + " /]"`
+									;end
+								</TD>
+							</TR>
+						;end
+						
+						;if formExport
+							`"[LL_LOOP_END" + myFieldName + " /]"`
+						;end
+					;end
+					
+				</TABLE>
+			</TD>
+		</TR>
+	;end
+	
+	<!-- End File: kpodictionaries/pme_attrrtset.html -->
+;;end

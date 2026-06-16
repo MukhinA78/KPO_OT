@@ -1,0 +1,22 @@
+<div class='{{classPrefix}}__block'>
+	<div 	class='{{classPrefix}}__block_content'
+			id='{{id}}_content'
+			style='height:{{eHeight}}px;width:{{eWidth}}px;margin-top : {{marginTop}}px; margin-left: {{marginLeft}}px;'>
+		<div class='{{classPrefix}}__block_header' id='{{id}}_header'>
+			<table>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<img alt=''  width='16' height='16' ng-src='{{imgPrefix}}pawdattributes/img/icon-close.png' style='margin-right:5px;' ng-click='closeTopWindow()'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='{{classPrefix}}__block_page' ng-include='contentTemplate' style='height:{{eHeight-60}}px;width:{{eWidth}}px;'>
+		</div>
+		<div class='{{classPrefix}}__block_footer' ng-include='footerTemplate' style='height:30px;width:{{eWidth}}px;'>
+		</div>
+	</div>
+</div>

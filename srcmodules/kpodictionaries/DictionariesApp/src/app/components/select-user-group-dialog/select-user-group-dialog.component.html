@@ -1,0 +1,74 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+            
+            <table style="width: 100%;" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td style="width: 100%;">
+                        <mat-form-field style="width:100%;margin:0px;">
+                        <mat-label><img src="/img/kpodictionaries/dictsAppV2/assets/images/search.png" width="20" height="20"/>&nbsp;Search</mat-label>
+                        <input matInput  (keyup)="applyFilter($event)">
+                        </mat-form-field>
+                    </td>
+                    <td> <mat-progress-spinner  [diameter]="30" mode="indeterminate" *ngIf="resourcesLoaded === true"></mat-progress-spinner></td>
+                </tr>
+            </table>
+            
+            <div  [ngStyle]="windowService.baseModalWindowTableContentStyle()">
+                <table mat-table [dataSource]="userDataSource">
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="type" sticky>
+                        <td mat-cell *matCellDef="let element">
+                            <img  *ngIf="element.type==1" src="/img/kpodictionaries/dictsAppV2/assets/images/group.png" width="40" height="40"/>
+                            <img  *ngIf="element.type==0" src="/img/kpodictionaries/dictsAppV2/assets/images/user.png" width="30" height="30" style="margin-left: 7px;"/>
+                        </td>
+                    </ng-container>
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="name_formatted" sticky>
+                        <td mat-cell *matCellDef="let element">{{element.name_formatted}}</td>
+                    </ng-container>
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="name" sticky>
+                        <td mat-cell *matCellDef="let element">{{element.name}}</td>
+                    </ng-container>
+                    
+                    <tr mat-row *matRowDef="let row; columns: usersDisplayedColumns;"
+                        (click)="(!selection.selected[0]
+                        || row != selection.selected[0])?selection.toggle(row):'';"
+                        [ngClass]="{hovered: row.hovered, highlighted: selection.isSelected(row)}"
+                        (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window"(click)="close()" matTooltip="Close window">Close</button>&nbsp;
+                <button mat-raised-button aria-label="Select"(click)="select()" matTooltip="Select User or Group">Select</button>
+                <mat-paginator 
+                    #userGroupPaginator
+                    showFirstLastButtons
+                    [pageSizeOptions]="[5, 10, 20, 50]"
+                    [length]="totalCount"
+                    [pageSize]="limitOnPage"
+                    [pageIndex]="page"
+                    aria-label="Select page of periodic elements"
+                    (page)="handlePageEvent($event)"
+                    style="min-width: 600px;">
+                </mat-paginator>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>

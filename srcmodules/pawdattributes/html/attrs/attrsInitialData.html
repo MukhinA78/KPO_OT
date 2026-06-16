@@ -1,0 +1,39 @@
+;;webscript attrsInitialData( String fieldName, Assoc attr, String img, String url )
+<!-- FILE: pawdattributes/attrs/attrsInitialData.html -->
+<script>
+	if (!javascripts) {
+		var javascripts = [];
+	};
+	if (!includeJS) {
+		var includeJS = function(path) {
+			var i;
+			for (i = 0; i < javascripts.length; i++) {
+				if (path == javascripts[i]) {
+					return false;
+				}
+			}
+			javascripts.push(path);
+			$.ajax({
+				url: path,
+				dataType: "script",
+				async: false
+			});
+		}
+	};
+	if (!includeCSS) {
+		var includeCSS = function (css) {
+			if( !( $("body").is("#css_dynamicalContent") ) ){
+				$("body").append("<div id='css_dynamicalContent'></div>");
+			}
+			for (var i = 0; i < javascripts.length; i++) {
+				if (css == javascripts[i]) {
+					return false;
+				}
+			}
+			javascripts.push(css);
+			$("#css_dynamicalContent").append(css);
+		}
+	};
+</script>
+<!-- END FILE: pawdattributes/attrs/attrsInitialData.html -->
+;;end

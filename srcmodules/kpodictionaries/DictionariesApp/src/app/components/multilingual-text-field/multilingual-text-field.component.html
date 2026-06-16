@@ -1,0 +1,33 @@
+<mat-form-field *ngIf="model" class="full-width"  style="width:100%;margin:0px;">
+    <mat-label>{{label}} <b *ngIf="required" style="color:red;">*</b></mat-label>
+    <table cellspacing="0" cellpaddinf="0">
+        <tr>
+            <td style="width:100%;padding:0px;">
+                <input matInput  (click)="showLocalesData()" [ngModel]="model[locale][key]" (ngModelChange)="model[locale][key] = $event" readonly>
+            </td>
+            <td style="padding:0px;">
+                <img class="hoveredimg" src="/img/kpodictionaries/dictsAppV2/assets/images/colapse.png" matTooltip="Hide variants" width="24" height="24" (click)="colapse()"/>
+            </td>
+            <td style="padding:0px;">
+                <mat-icon *ngIf="model[locale][key]" aria-hidden="false" fontIcon="close" matTooltip="Clear field" (click)="clearValue()"></mat-icon>
+            </td>
+        </tr>
+    </table>
+</mat-form-field>
+<div *ngIf="model" [ngStyle]="showHideLocalesData()">
+    <ng-container *ngFor="let loc of locales;">
+        <mat-form-field class="full-width"  style="width:100%;margin:0px;">
+            <mat-label>{{loc}}</mat-label>
+            <table cellspacing="0" cellpaddinf="0">
+                <tr>
+                    <td style="width:100%;padding:0px;">
+                        <input matInput [ngModel]="model[loc][key]" (ngModelChange)="model[loc][key] = $event">
+                    </td>
+                    <td style="padding:0px;">
+                        <mat-icon  *ngIf="model[loc][key]" aria-hidden="false" fontIcon="close" (click)="null"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </mat-form-field>
+    </ng-container>
+</div>

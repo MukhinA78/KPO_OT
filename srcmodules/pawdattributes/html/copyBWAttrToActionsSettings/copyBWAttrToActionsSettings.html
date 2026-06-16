@@ -1,0 +1,80 @@
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;Dynamic	categoriesList = .fExistsCategories
+;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+
+<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/copyBWAttrToActionsSettings/app.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<center>
+	<div ng-app="copySettings" ng-controller="mainCtrl"  style="width:80%;">
+		<div ng-style="style()" maincontent>
+			<form name="settingsForm">
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr valign="center">
+						<td align="center" class="label">
+							&nbsp;&nbsp;`[PAWD_PATCHES.AttributeBuyerXLATEMsg]`:&nbsp;&nbsp;
+						</td>
+						<td class="padding5" width="100%">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+								<tr valign="center">
+									<td width="50%">
+										<b>`[PAWD_PATCHES.CategoryXLATEMsg]`:</b><br/><br/>
+										<select 
+											name="BuyerCategory" 
+											ng-model="settings.buyerCategory" 
+											ng-options="cat.DataID as cat.Name for cat in categoriesList"
+											ng-change="categoryChange( 'buyerCategory', settings.buyerCategory )"
+											style="width:100%;" required>
+											<option value="">...</option>
+										</select>
+									</td>
+									<td width="50%">
+										<b>`[PAWD_PATCHES.AttributeXLATEMsg]`:</b><br/><br/>
+										<select 
+											ng-model="settings.buyerAttribute" 
+											name="BuyerAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in settings.buyerCategoryAttributeList"
+											style="width:100%;" required>
+											<option value="">...</option>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr class="adminBoxTitleBar">
+						<td colspan="2" align="center">
+							<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings();" style="margin:5px;">
+						</td>
+					</tr>
+				</table>
+				</td></tr></table></td></tr></table>
+				<modal-message directive-scope="modalScope"><modal-message>
+			</form>
+		</div>
+	</div>
+</center>
+<script>
+	var gv = {
+		imgPrefix: "`img`",
+		urlPrefix: "`urlPrefix`",
+		categoriesList: `%LWeb.toJSON( categoriesList )`,
+		initSettings:null
+	};
+	
+	;if ( .fSettings && IsDefined( .fSettings ) )
+		gv.initSettings = `%LWeb.toJSON( .fSettings )`;
+	;end
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pawdattributes/copyBWAttrToActionsSettings/app.js"></script>

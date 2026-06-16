@@ -1,0 +1,93 @@
+;;webscript procurmentContractProfileConstants( string img )
+	<!-- Constants -->
+	<tr valign="center" class="adminBoxTitleBar">
+		<td colspan="2" align="center" width="100%">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.ConstantsXLATEMsg]`&nbsp;&nbsp;
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap width="40%" class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.BWPRClassification]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;"
+				required
+				ng-model="settings.BWPRClassification"
+				ng-options="option.value as option.name for option in existsClassifications">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap width="40%" class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.ContractDistributionAdministrationICPClass]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;" 
+				required
+				ng-model="settings.ContractDistributionAdministrationICPClass"
+				ng-options="option.value as option.name for option in existsClassifications">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.CategoryProcurementContractsProfile]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;"
+				required
+				ng-model="settings.CategoryProcurementContractsProfile"
+				ng-change="changeCategoryProcurementContractsProfile( settings.CategoryProcurementContractsProfile )"
+				ng-options="option.DataID as option.Name for option in existsCategories">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeProcurementContractsProfile]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;" 
+				required
+				ng-model="settings.AttributeProcurementContractsProfile"
+				ng-options="option.ID as option.DisplayName for option in settings.attributesListOfCategoryProcurementContractsProfile">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeDocuments]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;"
+				required
+				ng-model="settings.AttributeDocuments"
+				ng-options="option.ID as option.DisplayName for option in settings.attributesListOfCategoryProcurementContractsProfile">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeDistributionGroups]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select style="width:100%;"
+				required
+				ng-model="settings.AttributeDistributionGroups"
+				ng-options="option.ID as option.DisplayName for option in settings.attributesListOfCategoryProcurementContractsProfile">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+;;end

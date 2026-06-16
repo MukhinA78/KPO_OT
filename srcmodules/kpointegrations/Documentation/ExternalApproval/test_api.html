@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+</head>
+<body>
+    <script>
+        
+        // Get a OTCSTicket
+        function GetOTCSTicket(){
+            var formData = { username: "WF-BATCH", password:"SAPSync162#"};
+            var host = document.getElementById("host").value;
+            var url = host + '/otcs/cs.exe/api/v1/auth';
+            var jqxhr = $.ajax({
+                    url: url,
+                    type: "POST",
+                    contentType: "application/x-www-form-urlencoded",
+                    data: formData,
+            });
+            
+            return jqxhr;
+        }
+
+        function AjaxCall(url, method, headers, formData){
+            return $.ajax({
+                    url: url,
+                    type: method,
+                    headers:headers, // required
+                    contentType: "application/x-www-form-urlencoded", // required
+                    data: formData,
+                }).done(function(data){
+                    console.log(data);
+                })
+                .fail(function(data){
+                    console.log(data.responseJSON.error);
+                });
+        }
+        
+        var fileInBase64 = "";
+
+        function getBase64() {
+            var file = document.getElementById("TheFile").files[0];
+            console.log("Filename: " + file.name);
+            console.log("Type: " + file.type);
+            console.log("Size: " + file.size + " bytes");
+                if (file) {
+                var filereader = new FileReader();
+                filereader.readAsDataURL(file);
+                filereader.onload = function (evt) {
+                    fileInBase64 = evt.target.result;
+                    console.log(fileInBase64.substr(0, 100));
+                    fileInBase64 = fileInBase64.replace('data:', '').replace(/^.+,/, '');
+                    console.log(fileInBase64.substr(0, 100));
+                }
+            }
+        }
+
+        function SendEmail(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var wf_id = 2000048, step_id = 118;
+                var host = document.getElementById("host").value;
+                var url = host + `/otcs/cs.exe/api/v2/externalapproval/SendEmail/${wf_id}/${step_id}`;
+                var htmlbody = `<h1 style="color:red;">Body for external approval email in HTML format Русский текст</h1>
+                    <a class="buttn" href="mailto:el.externalapproval.KT1.2000048.118.1@elinkdev.kpo.kz?subject=Approve%3A%20JOC%20Resolution%20TEST%20TEST%200001%20%28Press%20Send%20to%20confirm%20this%20action%2E%29">Approve</a>
+                    <a class="buttn" href="mailto:el.externalapproval.KT1.2000048.118.2@elinkdev.kpo.kz?subject=Revise%3A%20JOC%20Resolution%20TEST%20TEST%200001%20%28Press%20Send%20to%20confirm%20this%20action%2E%29">Revise</a>
+                    <a class="buttn" href="mailto:el.externalapproval.KT1.2000048.118.3@elinkdev.kpo.kz?subject=Reject%3A%20JOC%20Resolution%20TEST%20TEST%200001%20%28Press%20Send%20to%20confirm%20this%20action%2E%29">Reject</a>`
+                
+                    var bodyData = {sys_id: "KT1",
+                                subject: "Subject for external approval email",
+                                htmlbody: htmlbody,
+                                recipients: '{"voropm@kpo.kz"}',
+                                cc: '{}',
+                                additional_info: 'A<1,?,"step_name"="OpCom Approval","doc_num"=20000123,"year"=2023,"fund"="23-0001">',
+                                //attachments:[5633179, 8633372]}; // ids in ecm
+                                attachments:'{}'}; // ids in ecm
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function GetStatus(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var wf_id = 2000048, step_id = 118, sys_id = "KT1";
+                var host = document.getElementById("host").value;
+                var url = host + `/otcs/cs.exe/api/v2/externalapproval/GetStatus/${wf_id}/${step_id}`;
+                var bodyData = {sys_id: "KT1"};
+                var formData = bodyData; //without body and JSON.stringify for GET requests
+                
+                AjaxCall(url, "GET", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function ParsedPDFInvoices(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var sessionID = "953507dd-ff17-424b-95b1-982b892301de";
+                var host = document.getElementById("host").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/ParsedPDFInvoices/${sessionID}`;
+                               
+                    var bodyData = {ok: true,
+                                errMsg: "test Error",
+                                dataIDs: [1,2,3],
+								testMode: true
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function UploadInvoiceDocument(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/UploadInvoiceDocument/${PostingYear}/${FI}`;
+                var file = document.getElementById("TheFile").files[0];
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                    fileContent: fileInBase64,
+                                    fileName: file.name,
+                                    fileType: file.type
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }   
+        function ChangeInvoiceStatus(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/ChangeInvoiceStatus/${PostingYear}/${FI}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                Status: document.getElementById("Status").value
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+        function UpdateInvoiceOffset(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/UpdateInvoiceOffset/${PostingYear}/${FI}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                isOffset: document.getElementById("IsOffset").checked
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+        function GetSignatureInfo(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var docID = 35371163;
+                var host = document.getElementById("host").value;
+                var url = host + `/otcs/cs.exe/api/v2/kposigning/GetSignatureInfo/${docID}`;
+                var bodyData = {};
+                var formData = bodyData; //without body and JSON.stringify for GET requests
+                
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+    </script>
+    <p><input type="text" id="host" value="https://tstdoc22.kio.kz"></p>
+    <hr>
+    <h3>External Approval</h3>
+    <p><input type="button" value="Send Email" onclick="SendEmail()"></p>
+    <p><input type="button" value="Get status" onclick="GetStatus()"></p> 
+    <hr>
+    <h3>FIN</h3>
+    <p><input type="button" value="ParsedPDFInvoices" onclick="ParsedPDFInvoices()"></p>
+    <hr>
+    <p><input type="text" value="2021" id="PostingYear">&nbsp;<input type="text" value="51000000120" id="FI">&nbsp;<input type="text" value="pogodk" id="userAcc"></p> 
+    <p><input type="button" value="UploadInvoiceDocument" onclick="UploadInvoiceDocument()">&nbsp;<input type="file" id="TheFile" onchange="getBase64()"/></p> 
+    <p><input type="button" value="ChangeInvoiceStatus" onclick="ChangeInvoiceStatus()">&nbsp;<input type="text" value="New Invoice" id="Status"></p> 
+    <p><input type="button" value="UpdateInvoiceOffset" onclick="UpdateInvoiceOffset()">&nbsp;<input type="checkbox" id="IsOffset" checked>&nbsp;<label for="IsOffset">Is Offset</label></p> 
+    <hr>
+    <h3>SIGN</h3>
+    <p><input type="button" value="GetSignatureInfo" onclick="GetSignatureInfo()"></p> 
+</body>
+</html>

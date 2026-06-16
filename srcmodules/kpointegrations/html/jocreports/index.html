@@ -1,0 +1,44 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.silver.min.css" />
+<link rel="stylesheet" href="`img`kpointegrations/jocreports/jocreports.css" />
+<script src="`img`sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="`img`sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="`img`kpointegrations/jocreports/jocreports.js"></script>
+
+<div class="form">
+	<input type="hidden" id="CategoryID" value="`.fArgs.category`">
+	;Assoc attr
+	;Integer i = 0
+	;for attr in .fDictionaryAttrs
+		<div class="label-wrapper">
+			<h4 ><label for="`attr.DictionaryID`">`attr.DisplayName`: </label></h4>
+		    <input id="dict_`attr.ID`" attrid="`attr.ID`" class="combobox_attr" placeholder="Select `attr.DisplayName`..." style="width: 260px;" />
+	    </div>
+	    ;i += 1
+    ;end
+    ;for attr in .fDateAttrs
+    <div class="label-wrapper" style="width: 260px;">
+    	<h4 ><label for="date_`attr.ID`">`attr.DisplayName`: </label></h4>
+    	<div id="date_`attr.ID`" class="date_attr" attrid="`attr.ID`"></div>
+    </div>
+    ;end
+    <button id="run" class="k-primary" style="margin-left: 20px;">RUN</button>
+</div>
+<div id="data" style="margin-top: 20px;"></div>
+<div id="errorMessage"></div>
+<script>
+
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		imgPrefix:"`img`",
+		categoryID:`.fArgs.category`,
+		categoryName:"`.fCategoryName`",
+		attrs:`Web.ToJSON(.fArgs.attrs)`,
+		DictionaryAttrs: `%LWeb.ToJSON(.fDictionaryAttrs)`,
+		DateAttrs: `%LWeb.ToJSON(.fDateAttrs)`
+	};
+	
+</script>

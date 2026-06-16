@@ -1,0 +1,52 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: ssattributes/ssattributes_attreditstring.html -->
+	
+	;Assoc		displayParams
+	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	
+	//	Text maximum length.
+	
+	;Integer	maxLen = 32
+	
+	;if IsDefined( myAssoc )
+		;maxLen = myAssoc.Length
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label FOR="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrLength" ID="AttrLength" value="`Str.ValueToString( maxLen )`" SIZE="8" MAXLENGTH="4"></td>
+	</tr>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	//	Text display length.
+	
+	;Integer	displayLen = 32
+	
+	;if IsDefined( myAssoc )
+		;displayLen = myAssoc.DisplayLen
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</LABEL>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrDisplayLen" ID="AttrDisplayLen" value="`Str.ValueToString( displayLen )`" SIZE="8" MAXLENGTH="4"></td>
+	</tr>	
+	
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: ssattributes/ssattributes_attreditstring.html -->
+;;end
+

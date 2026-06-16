@@ -1,0 +1,50 @@
+.modal
+    {
+        position: fixed;
+        z-index: 999;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+		display: none;
+		background: rgba(0,0,0,.6);
+    }
+.center
+    {
+        z-index: 1000;
+        padding: 10px;
+        width: 85%;
+        background-color: White;
+        opacity: 1;
+		border: 1px solid;
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+    }
+.center img
+    {
+        height: 50px;
+        width: 50px;
+    }
+.pic_button {
+	margin-left: 8px;
+}
+.pic_button:hover {
+	box-shadow: rgba(255, 255, 255, 0.8) 0 0 1px 2px,  rgba(0, 144, 237, 0.4) 0 0 2px 3px ;
+	border-radius: 2px;
+	cursor: pointer;
+}
+.checked {
+	background-color: lightgray;
+	border-radius: 2px;
+	height: 16px;
+	width: 16px;
+	border: 1px solid black;
+}
+.comment_not_accepted {
+	background-color: lightgray;
+}
+.comment_not_accepted [id^="comment"], .comment_not_accepted [id^="ref"] {
+	text-decoration: line-through;
+}

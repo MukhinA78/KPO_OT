@@ -1,0 +1,40 @@
+<form action="`.Url()`">
+	<input type="hidden" name="func" value="kpodocex.UpdateCache"/>
+	<input type="hidden" name="action" value="update"/>
+	<input type="submit" name="btUpadte" value="Update"/>
+</form>
+<table border=1>
+	<tr>
+		<th>
+			DocType(Sub-class)
+		</th>
+		<th>TT</th>
+		<th>TF</th>
+		<th>FT</th>
+		<th>FF</th>
+		<th>Update FF</th>
+	</tr>
+	;dynamic t
+	;for t in .data
+	<tr>
+		<td>
+			`t.subclass`
+		</td>
+		<td>
+			`t.tt`
+		</td>
+		<td>
+			`t.tf`
+		</td>
+		<td>
+			`t.ft`
+		</td>
+		<td>
+			`t.ff`
+		</td>
+		<td>
+			`t.updateFF`
+		</td>
+	</tr>
+	;end
+</table>

@@ -1,0 +1,143 @@
+;;webscript permissions
+<table class="table table-striped" style="width:100%" cellspacing="0">
+	<tr class="gridHeader">
+		<td style="width:100%" align="center">
+			<b>`[PAWDPERMTEMPLATES_HTML_LABEL.PermissionsXLATEMsg]`</b>
+		</td>
+	</tr>
+</table>
+
+<table  cellspacing="0" style="width:100% ">
+	 <tbody align="left">
+		<tr>
+			<td style="border-bottom:1px solid lightgray;">
+				<input	type="checkbox" 
+						id="__clearOwnerPerm"
+						ng-model="perm.clearOwnerRights"
+						ng-change="changePermission('clearOwnerRights')"
+						ng-disabled="disablePermPanel"
+						style="margin-top:8px; margin-bottom:8px;">
+				<label for="__seePerm">
+					`[PAWDPERMTEMPLATES_HTML_LABEL.ClearOwnerRightsXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr class="oddRow">
+			<td style="padding-top:5px;">
+				<input	type="checkbox" 
+						id="__seePerm"
+						ng-model="perm.see"
+						ng-change="changePermission('see')"
+						ng-disabled="disablePermPanel">
+				<label for="__seePerm">
+					`[PAWDPERMTEMPLATES_HTML_LABEL.SeeXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<img src="`.Img()`spacer.gif" width="30" height="1" alt="">
+				<input	type="checkbox" 
+						id="__seecontentserm"
+						ng-model="perm.seecontents"
+						ng-change="changePermission('seecontents')"
+						ng-disabled="disablePermPanel">
+				<label for="__seecontentserm">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.SeeContentsXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr class="oddRow">
+			<td>
+				<img src="`.Img()`spacer.gif" width="30" height="1" alt="">
+				<input	type="checkbox" 
+						id="__modify"
+						ng-model="perm.modify"
+						ng-change="changePermission('modify')"
+						ng-disabled="disablePermPanel">
+				<label for="__modify">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.ModifyXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<img src="`.Img()`spacer.gif" width="60" height="1" alt="">
+				<input	type="checkbox" 
+						id="__editattributes"
+						ng-model="perm.editattributes"
+						ng-change="changePermission('editattributes')"
+						ng-disabled="disablePermPanel">
+				<label for="__editattributes">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.EditAttributesXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr class="oddRow">
+			<td>
+				<img src="`.Img()`spacer.gif" width="60" height="1" alt="">
+				<input	type="checkbox"
+						id="__additems"
+						ng-model="perm.additems"
+						ng-change="changePermission('additems')"
+						ng-disabled="disablePermPanel">
+				<label for="__additems">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.AddItemsXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<img src="`.Img()`spacer.gif" width="60" height="1" alt="">
+				<input	type="checkbox" 
+						id="__reserve"
+						ng-model="perm.reserve"
+						ng-change="changePermission('reserve')"
+						ng-disabled="disablePermPanel">
+				<label for="__reserve">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.ReserveXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr class="oddRow">
+			<td>
+				<img src="`.Img()`spacer.gif" width="60" height="1" alt="">
+				<input	type="checkbox" 
+						id="__delversions"
+						ng-model="perm.delversions"
+						ng-change="changePermission('delversions')"
+						ng-disabled="disablePermPanel">
+				<label for="__delversions">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.DeleteVersionsXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<img src="`.Img()`spacer.gif" width="90" height="1" alt="">
+				<input	type="checkbox"
+						id="__delete" 
+						ng-model="perm.delete"
+						ng-change="changePermission('delete')"
+						ng-disabled="disablePermPanel">
+				<label for="__delete">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.DeleteXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+		<tr class="oddRow">
+			<td>
+				<img src="`.Img()`spacer.gif" width="120" height="1" alt="">
+				<input	type="checkbox" 
+						id="__editpermissions" 
+						ng-model="perm.editpermissions"
+						ng-change="changePermission('editpermissions')"
+						ng-disabled="disablePermPanel">
+				<label for="__editpermissions">
+				`[PAWDPERMTEMPLATES_HTML_LABEL.EditPermissionsXLATEMsg]`
+				</label>
+			</td>
+		</tr>
+	</tbody>
+</table>
+;;end

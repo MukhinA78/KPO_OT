@@ -1,0 +1,117 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattribute/attrs/pawdattributes_user.html -->
+
+	;RecArray	userRecord
+	;String		userName
+
+	;Integer	userID = value
+	;String		img = .Img()
+	;String		formName = data.FormName
+	;String		title = [Web_VisLabel.SelectUser]
+
+	;//scheduler.debugbreak()
+	;if IsDefined( userID )
+		;userRecord = UAPI.GetByID( prgCtx.USession().fSession, userID )
+		;if ! IsError( userRecord )
+			;userName = $LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, userRecord[ 1 ] )
+		;else
+			;userID = UNDEFINED
+		;end
+	;end
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	
+	;Dynamic	usersData
+	;attr.SelectGroup = ( attr.SelectGroup ) ? attr.SelectGroup : -1;
+	;if( attr.SelectGroup )
+	;	usersData = UAPI.ChildrenListByID( prgCtx.USession().fSession, attr.SelectGroup )
+	;end
+	<table>
+		<tr>
+			<td valign="middle" style="padding-top:3px;">
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`_ID" value="`userID`">
+		<input type="hidden" name="`fieldName`_Name" value="`userName`">
+	;else
+		;if ( visModeData.available )
+			<input class="valueEditable" type="hidden" name="`fieldName`_Name" id="`fieldName`_Name" value="`userName`" alt="`[WebAttribute_AltTextLabel.SelectUser]`" title="`[WebAttribute_AltTextLabel.SelectUser]`" size="23" onchange="KeepFieldSet`fieldName`( this, this.form.`fieldName`_SavedName.value )">
+			<input class="valueEditable" type="hidden" name="`fieldName`_ID" id="`fieldName`_ID" value="`userID`" alt="`[WebAttribute_AltTextLabel.SelectUser]`" title="`[WebAttribute_AltTextLabel.SelectUser]`" size="23" onchange="KeepFieldSet`fieldName`( this, this.form.`fieldName`_SavedName.value )" >
+
+			<div id="`fieldName`_attrSearchUserBlock" class="`fieldName`_customcombo" style="width: 330px; height: 26px"></div>
+		;else
+			<input type="hidden" name="`fieldName`_ID" value="`userID`">
+			<input type="hidden" name="`fieldName`_Name" value="`userName`">
+			`userName`
+		;end
+	;end
+			</td>
+		</tr>
+	</table>
+	;if( visModeData.visible )
+		<script>
+			if (!javascripts) {
+				var javascripts = [];
+			}; 
+			if (!includeJS) { 
+				var includeJS = function(path) {
+					var i;
+					for (i = 0; i < javascripts.length; i++) {
+						if (path == javascripts[i]) {
+							return false;
+						}
+					};
+					javascripts.push(path);
+					$.ajax({
+						url: path,
+						dataType: "script",
+						async: false
+					});
+				}
+			};
+			if (!includeCSS) {
+				var includeCSS = function (css) {
+					if( !( $("body").is("#css_dynamicalContent") ) ){
+					   $("body").append("<div id='css_dynamicalContent'></div>");
+					}
+					for (var i = 0; i < javascripts.length; i++) {
+						if (css == javascripts[i]) {
+							return false;
+						}
+					};
+					javascripts.push(css);
+					$("#css_dynamicalContent").append(css);
+				}
+			};
+			;if ( visModeData.visible && visModeData.available )
+			includeCSS ( '<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css">' );
+			includeJS ( "`img`sscommon/js/libs/extjs/js/ext-all.js" );
+			includeJS ( "`img`pawdattributes/attrs/js/pawdattributes_userofgroup.js" );			
+			Ext.onReady(function() {
+				var `fieldName`_userofgroup = new UserOfGroupSelect("`.Url()`", "`fieldName`", `(attr.SelectGroup)?(attr.SelectGroup):0`);
+				;if isDefined(userRecord)
+					var `fieldName`_combo = Ext.getCmp('`fieldName`_searchField');
+					if (`fieldName`_combo) {
+						`fieldName`_combo.setValue("`userName`");
+					}
+				;end
+			});
+			;end
+		</script>
+		<style>
+			.`fieldName`_customcombo .x-form-text {
+				padding: 0 0 0 0
+			}
+			.`fieldName`_customcombo .x-trigger-cell {
+				padding: 0 0 0 0
+			}
+			.`fieldName`_customcombo .x-form-trigger-input-cell {
+				padding: 0 0 0 0
+			}
+			.`fieldName`_customcombo .x-form-item-body {
+				padding: 0 0 0 0
+			}
+		</style>
+	;end
+	<!-- End File: pawdattribute/attrs/pawdattributes_user.html -->
+;;end

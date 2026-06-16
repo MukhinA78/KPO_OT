@@ -1,0 +1,315 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_sap_manual_select_edit.html -->	
+	;Assoc		displayParams	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		url = .Url()
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;String		htmlPrefix = .HTMLPrefix();
+	//	Text maximum length.
+	;//Integer	maxLen = 32
+	
+	;//if IsDefined( myAssoc )
+		;//maxLen = myAssoc.Length
+	;//end
+	
+	;//<tr>
+	;//	<td class="label" colspan="2" nowrap>
+	;//		<label for="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</label>
+	;//	</td>
+	;//	<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+	;//	<td><input class="valueEditable" type="text" name="AttrLength" id="AttrLength" value="`Str.ValueToString( maxLen )`" size="8" maxlength="4"></td>
+	;//</tr>	
+	;displayParams.colspanLblHorDvdr = 2
+	;//;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	//	Text display length.
+	;//Integer	displayLen = 32;
+	;String		SAPSystemID = "", RFCName = "", RFCOutputParam = "", RFCInputParam = "", DataMapping = "[]";
+	;Integer	RFCInputAttributeValue, RFCInputCategoryValue
+	;Assoc		ExistsCat = $SSCOMMON.Utils.GetCategoriesList( prgCtx );
+	;Dynamic	ExistsCatData = {};
+	;Boolean	locationCurrentObj = true, locationCurrentBWS = false;
+	;if( ExistsCat.ok )
+	;	ExistsCatData = ExistsCat.value;
+	;end
+	;if IsDefined( myAssoc )
+		;//displayLen = myAssoc.DisplayLen
+		;SAPSystemID = myAssoc.SAPSystemID;
+		;RFCName = myAssoc.RFCName;
+		;RFCOutputParam = myAssoc.RFCOutputParam;
+		;RFCInputParam = myAssoc.RFCInputParam;
+		;RFCInputAttributeValue = myAssoc.RFCInputAttributeValue;
+		;RFCInputCategoryValue = myAssoc.RFCInputCategoryValue;
+		;locationCurrentObj = myAssoc.locationCurrentObj;
+		;locationCurrentBWS = myAssoc.locationCurrentBWS;
+	;end
+	;DataMapping = ( IsDefined( myAssoc ) && myAssoc.DataMapping)?myAssoc.DataMapping:"[]";	
+	;Assoc	AttrsData = $SSCOMMON.Utils.GetAttrsOfCategory( prgCtx, request.objId )
+	;//<tr>
+	;//	<td class="label" colspan="2" nowrap>
+	;//		<label for="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</label>
+	;//	</td>
+	;//	<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+	;//	<td><input class="valueEditable" type="text" name="AttrDisplayLen" id="AttrDisplayLen" value="`Str.ValueToString( displayLen )`" size="8" maxlength="4"></td>
+	;//</tr>
+	;//;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="SAPSystemID">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SAPSystemIDXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td><input class="valueEditable" type="text" name="SAPSystemID" id="SAPSystemID" value="`SAPSystemID`" maxlength="255"></td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="RFCName">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SAPRFCNameXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td><input class="valueEditable" type="text" name="RFCName" id="RFCName" value="`RFCName`" maxlength="255"></td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="RFCOutputParam">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.RFCOutputParamXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td><input class="valueEditable" type="text" name="RFCOutputParam" id="RFCOutputParam" value="`RFCOutputParam`" maxlength="255"></td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="RFCInputParam">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.RFCInputParamXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td><input class="valueEditable" type="text" name="RFCInputParam" id="RFCInputParam" value="`RFCInputParam`" maxlength="255"></td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td valign="middle" class="label" colspan="2" nowrap style="width:300px;word-wrap:break-word;white-space: normal;">
+				<label>&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.RFCInputAttributeValueXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<table style="width:100%;" align="center" ng-controller="RFCInputAttributeValueCtrl" id="RFCInputAttributeValueContent">
+					<tr>
+						<td style="width:45%;">
+							<label for="RFCInputCategoryValue" style="color:green;"><b>`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`:</b></label>
+							<select	style="width:100%;" 
+								id="RFCInputCategoryValue"
+								name="RFCInputCategoryValue"
+								ng-model="RFCInputCategoryValue"
+								ng-change="changeRFCInputAttributeCat()">
+								<option ng-repeat="x in ExistsCatData" value="{{x.DataID}}" ng-selected="x.DataID==RFCInputCategoryValue">{{x.Name}}</option>
+								<option value="">...</option>
+							</select>
+						</td>
+						<td style="width:45%;">
+							<label for="RFCInputAttributeValueAttr" style="color:green;"><b>`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`:</b></label>
+							<select	style="width:100%;"
+								id="RFCInputAttributeValue"
+								name="RFCInputAttributeValue"
+								ng-model="RFCInputAttributeValue">
+								<option ng-repeat="x in RFCInputAttributes" value="{{x.ID}}" ng-selected="x.ID==RFCInputAttributeValue">{{x.DisplayName}}</option>
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2" align="left"><b>`[PAWDATTRIBUTES_HTML_LABEL.RFCInputAttributeLocationXLATEMsg]`:</b></td>
+					</tr>
+					<tr>
+						<td colspan="2" align="left"> 
+							<table>
+								<tr>
+									<td align="left" style="width:30px;">
+										<input name="locationCurrentObj"
+											type="checkbox" 
+											ng-model="location.obj" 
+											ng-change="changeLocation( 0 )">
+									</td>	
+									<td align="left" style="width:150px;">
+										`[PAWDATTRIBUTES_HTML_LABEL.currentObjectXLATEMsg]`
+									</td>
+								</tr>
+								<tr>
+									<td align="left" style="width:30px;">
+										<input name="locationCurrentBWS" 
+											type="checkbox" 
+											ng-model="location.bws" 
+											ng-change="changeLocation( 1 )">
+									</td>	
+									<td align="left" style="width:300px;">
+										`[PAWDATTRIBUTES_HTML_LABEL.currentObjectBWSXLATEMsg]`
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td valign="middle" class="label" colspan="2" nowrap style="width:300px;word-wrap:break-word;white-space: normal;">
+				<label>&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.OutputValuesTableValueXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+				<img height="1" alt="" src="`img`spacer.gif" width="2" border="0"/>
+			</td>
+			<td ng-controller="RFCOutputMapCtrl" id="RFCOutputMapCtrlContent">
+				<input type="hidden" style="width:100%;" id="DataMapping" name="DataMapping">
+				<div class="scrolContent">
+					<table style="width:100%;" align="center" border="1" cellspacing="1" cellpadding="0" >
+						<thead>
+							<tr>
+								<td align="center" nowrap bgcolor="#666666" style="padding:0px;width:150px;">
+									<table>
+										<tr>
+											<td>
+												<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.SelectedValueValueXLATEMsg]`
+												</font>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" style="padding:0px;width:150px;">
+									<table>
+										<tr>
+											<td>
+												<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.OrderingValueValueXLATEMsg]`
+												</font>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" style="padding:0px;width:50%;">
+									<table>
+										<tr>
+											<td>
+												<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.FieldNameValueXLATEMsg]`
+												</font>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" style="padding:0px;width:50%;">
+									<table>
+										<tr>
+											<td>
+												<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.ViewFieldNameValueXLATEMsg]`
+												</font>
+											</td>
+										</tr>
+									</table>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" width="100%" style="padding:0px;width:20px;">
+									<img 	
+										alt="" 
+										src="`img`add-row.gif"
+										ng-click="addMapRow()"/>
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="rec in ExistsMapData">
+							<tr>
+								<td align="center" style="width:150px;">
+									<input 
+										type="checkbox" 
+										ng-model="rec.selected" 
+										ng-change="changeSelected( rec.$$hashKey )">
+								</td>
+								<td align="center" style="width:150px;">
+									<input 
+										type="checkbox" 
+										ng-model="rec.ordering" 
+										ng-change="changeOrdering( rec.$$hashKey )">
+								</td>
+								<td style="width:50%;" align="center">
+									<input 
+										type="text"
+										style="width:98%;"
+										ng-model="rec.fieldName"
+										ng-change="changeField( rec.$$hashKey )"/>
+								</td>
+								<td style="width:50%;" align="center">
+									<input 
+										type="text" 
+										style="width:98%;" 
+										ng-model="rec.viewFieldName" 
+										ng-change="changeViewField( rec.$$hashKey )">
+								</td>
+								<td>
+									<img 	
+										alt="" 
+										src="`img`delete-row.gif"
+										ng-click="deleteMapRow( rec.$$hashKey )"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr ng-controller="TestCallSAPCtrl">
+			<td class="label" colspan="2" nowrap>
+				<label for="testCallSAP">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.testCallSAPXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<input type="button" class="button" value="`[PAWDATTRIBUTES_HTML_LABEL.CallSAPXLATEMsg]`" ng-click="callSAP('testSAPCallWindow')">
+				<mav-modal-dialog 
+					id="testSAPCallWindow"
+					header-text		=	"`[PAWDATTRIBUTES_HTML_LABEL.testCallSAPXLATEMsg]`"
+					class-prefix	=	"modal"
+					e-height		=	"615"
+					e-width			=	"600"
+					content-template=	"`img`pawdattributes/attrs/js/Templates/testSapContent.html"
+					footer-template	=	""
+					img-prefix		=	"`.Img()`">
+				</mav-modal-dialog>
+			</td>
+		</tr>		
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	
+	<script>
+		var testInitData = {
+				tr:{
+					SAPSystemIDXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.SAPSystemIDXLATEMsg]`",
+					SAPRFCNameXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.SAPRFCNameXLATEMsg]`",
+					RFCOutputParamXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.RFCOutputParamXLATEMsg]`",
+					RFCInputParamXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.RFCInputParamXLATEMsg]`",
+					RFCInputParamValueXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.RFCInputParamValueXLATEMsg]`",
+					CallSAPXLATEMsg:"`[PAWDATTRIBUTES_HTML_LABEL.CallSAPXLATEMsg]`"
+				},
+				testSAPSystemID:( "`SAPSystemID`" ) ? "`SAPSystemID`" : null,
+				testRFCName: ( "`RFCName`" ) ? "`RFCName`" : null,
+				testRFCOutputParam:( "`RFCOutputParam`" ) ? "`RFCOutputParam`" : null,
+				testRFCInputParam:( "`RFCInputParam`" ) ? "`RFCInputParam`" : null,
+				testRFCInputParamValue: null,
+		};
+		var	initRFCInput = {
+			;if ( locationCurrentObj )
+				"location": { "obj": true, "bws":false },
+			;else
+				"location": { "obj": false, "bws":true },
+			;end
+			"DataMapping": JSON.parse( `%LWeb.ToJSON(DataMapping)` ),
+			"ExistsCatData": `%LWeb.ToJSON(ExistsCatData)`,
+			"RFCInputCategoryValue": `( RFCInputCategoryValue )?RFCInputCategoryValue:0`,
+			"RFCInputAttributeValue": `( RFCInputAttributeValue )?RFCInputAttributeValue:0`
+		}
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_sap_manual_select_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_sap_manual_select_edit.html -->
+;;end

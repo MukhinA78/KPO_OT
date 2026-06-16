@@ -1,0 +1,54 @@
+<table class="table table-striped" style="width:100%;overflow-y: auto;" cellspacing="0">
+	<thead>
+		<tr class="gridHeader">
+			<th ng-repeat="col in columns" ng-if="col.show==true">
+				<table>
+					<tr>
+						<td>
+							<img ng-if="col.showHeaderIcon"  ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}">
+						</td>
+						<td>
+							<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}">
+								{{col.name}}
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr class="mavGridFilter" style="border-bottom: 1px solid lightgray;">
+			<td colspan="3" style="padding:5px;" align="center">
+				<input type="text" style="width:90%" ng-model="filteredValue" placeholder="value for filter" ng-change="changeFilteredValue()"/>
+			</td>
+		</tr>
+		<tr class="mavGridRow"
+			ng-repeat="(rowindex, row) in rows"
+			ng-click="rowClick(row)"
+			ng-class="{selectedGridRow: (row.$$hashKey==selectedRowKey), oddGridRow:checkOddRow( rowindex, (row.$$hashKey==selectedRowKey) )}">
+			<td ng-repeat="col in columns" ng-if="col.show==true">
+				<label style="margin:0px;padding:0px;">
+					<table>
+						<tr>
+							<td>
+								<div class="noSelectable" ng-if="col.renderType != 'boolean'">
+									&nbsp;&nbsp;{{row[col.id]}}
+								</div>
+								<div class="noSelectable" ng-if="col.renderType == 'boolean'" title="{{col.name}}">
+									<div ng-if="row[col.id] == 1" style="color:green; font-weight:900;">v</div>
+									<div ng-if="row[col.id] != 1" style="color:red; font-weight:900;">x</div>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</label>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<div><modal-message directive-scope="modalScope"></modal-message></div>
+			</td>
+		</tr>
+	</tbody>
+</table>

@@ -1,0 +1,50 @@
+;;webscript void report( Assoc data ) 
+
+	;;oscript{
+		assoc	requestData = data.requestData
+		string url = $Kernel.SystemPreferences.GetPref( 'kponotifications', 'frontURL', undefined )
+	;;}
+
+<!DOCTYPE html>
+
+<html>
+
+<!-- File: workflowuserstep-email.html -->
+
+<head>
+	// Add the css section.
+	;;call <$Kernel.ModuleSubsystem.GetItem("kpofin").HTMLPrefix() + 'emailTemplates\\' + "css.html">( Undefined )
+</head>
+
+<body style="scrollbar-width:inherit !important;">
+	
+	Dear Colleagues,
+	Please find attached the list of invoices sent to TREASURY on `Date.DateToString( Date.Now(), '%Y-%m-%d' )`
+	
+	<p>
+	<hr size="1" color="silver">
+	<p>
+	
+	<p>
+	<br><br>
+	
+	<table class="audittable" cellspacing="0" cellpadding="3">
+		
+		;Record	r
+		
+		;for r in data.documents
+			<tr>
+				<td class="td3">
+					
+					<a href="`url`/OTCS/livelink.exe?func=ll&objId=`Str.String( Math.Abs( r.id ) )`&objAction=browse" >`r.name`</a>
+				</td>
+			</tr>
+		;end
+	</table>
+	<br><br>
+	Regards,
+	AP
+	
+</body>
+</html>
+;;end

@@ -1,0 +1,36 @@
+
+	
+;Assoc	sections = this.sections
+;Dynamic	key
+;Assoc		section
+;Dynamic	subKey
+;Assoc		subSection
+;String 	copyRightStr
+
+<table>
+	;for key in  Assoc.Keys( sections )
+		;section = sections.( key )
+		;for subKey in  Assoc.Keys( section.sections )
+			;subSection = section.sections.( subKey )
+		<tr>
+			<td>&nbsp;</td>
+			<td nowrap><font color="#555555" face="`[WebDsp_Font.SansSerif]`"><b>
+			;if ( IsDefined( subSection.anchorHREF ) )
+				<a href="`%LsubSection.anchorHREF`">`%LsubSection.heading`</a>
+			;else
+				`%LsubSection.heading`
+			;end
+			</b></font></td>
+		</tr>
+		<tr>
+			<td></td>
+			<td>
+			;if ( IsDefined( subSection.text ) )
+				`%LsubSection.text`
+			;end
+				<br><br>
+			</td>
+		</tr>
+		;end
+	;end
+</table>

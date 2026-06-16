@@ -1,0 +1,141 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='16' height='16' src='{{headerSrc}}'/>&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<img alt='' id='{{id}}_close' width='16' height='16' src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<table style='width:100%;'>
+				<tr>
+					<td>
+						<input type='checkbox' ng-model='model.agentEnabled' ng-checked='model.agentEnabled'>
+					</td>
+					<td align='left'>
+						<b>IsActive</b> 
+					</td>
+				<tr>
+				<tr valign='top'>
+					<td align='center' nowrap bgcolor='#d9e9fe'>
+						<font size='2' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+							{{$parent.gv.translates.Days}}
+						</font>
+					</td>
+					<td>
+						<input type='checkbox' ng-model='model.DMask[0]'>{{$parent.gv.translates.Sun}}
+						<input type='checkbox' ng-model='model.DMask[1]'>{{$parent.gv.translates.Mon}}
+						<input type='checkbox' ng-model='model.DMask[2]'>{{$parent.gv.translates.Tues}}
+						<input type='checkbox' ng-model='model.DMask[3]'>{{$parent.gv.translates.Wed}}
+						<input type='checkbox' ng-model='model.DMask[4]'>{{$parent.gv.translates.Thurs}}
+						<input type='checkbox' ng-model='model.DMask[5]'>{{$parent.gv.translates.Fri}}
+						<input type='checkbox' ng-model='model.DMask[6]'>{{$parent.gv.translates.Sat}}
+					</td>
+				</tr>
+				<tr>
+					<td rowspan='2'align='center' nowrap bgcolor='#d9e9fe'>
+						<font size='2' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+							{{$parent.gv.translates.Hours}}
+						</font>
+					</td>
+					<td nowrap>
+						<input type='checkbox' ng-model='model.HMask[0]'>00
+						<input type='checkbox' ng-model='model.HMask[1]'>01
+						<input type='checkbox' ng-model='model.HMask[2]'>02
+						<input type='checkbox' ng-model='model.HMask[3]'>03
+						<input type='checkbox' ng-model='model.HMask[4]'>04
+						<input type='checkbox' ng-model='model.HMask[5]'>05
+						<input type='checkbox' ng-model='model.HMask[6]'>06
+						<input type='checkbox' ng-model='model.HMask[7]'>07
+						<input type='checkbox' ng-model='model.HMask[8]'>08
+						<input type='checkbox' ng-model='model.HMask[9]'>09
+						<input type='checkbox' ng-model='model.HMask[10]'>10
+						<input type='checkbox' ng-model='model.HMask[11]'>11
+					</td>
+				</tr>
+				<tr>
+					<td nowrap>
+						<input type='checkbox' ng-model='model.HMask[12]'>12
+						<input type='checkbox' ng-model='model.HMask[13]'>13
+						<input type='checkbox' ng-model='model.HMask[14]'>14
+						<input type='checkbox' ng-model='model.HMask[15]'>15
+						<input type='checkbox' ng-model='model.HMask[16]'>16
+						<input type='checkbox' ng-model='model.HMask[17]'>17
+						<input type='checkbox' ng-model='model.HMask[18]'>18
+						<input type='checkbox' ng-model='model.HMask[19]'>19
+						<input type='checkbox' ng-model='model.HMask[20]'>20
+						<input type='checkbox' ng-model='model.HMask[21]'>21
+						<input type='checkbox' ng-model='model.HMask[22]'>22
+						<input type='checkbox' ng-model='model.HMask[23]'>23
+					</td>
+				</tr>
+				<tr valign='top'>
+					<td align='center' nowrap bgcolor='#d9e9fe'>
+						<font size='2' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+							{{$parent.gv.translates.Minutes}}
+						</font>
+					</td>
+					<td>
+						<input type='checkbox' ng-model='model.MMask[0]'>00
+						<input type='checkbox' ng-model='model.MMask[1]'>05
+						<input type='checkbox' ng-model='model.MMask[2]'>10
+						<input type='checkbox' ng-model='model.MMask[3]'>15
+						<input type='checkbox' ng-model='model.MMask[4]'>20
+						<input type='checkbox' ng-model='model.MMask[5]'>25
+						<input type='checkbox' ng-model='model.MMask[6]'>30
+						<input type='checkbox' ng-model='model.MMask[7]'>35
+						<input type='checkbox' ng-model='model.MMask[8]'>40
+						<input type='checkbox' ng-model='model.MMask[9]'>45
+						<input type='checkbox' ng-model='model.MMask[10]'>50
+						<input type='checkbox' ng-model='model.MMask[11]'>55
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<div class='menuIcon'><img 	width='20'
+								height='20'
+								title={{$parent.gv.translates.startSelectedNow}}
+								id='{{id}}_startSelected' 
+								src='{{$parent.model.icons.startSelectedIcon}}'
+								ng-click='startSelectedFunc()'
+						/></div>
+					</td>
+					<td>
+						<div class='menuIcon'><img 	width='20'
+								height='20'
+								title={{$parent.gv.translates.startNow}}
+								id='{{id}}_start' 
+								src='{{$parent.model.icons.startIcon}}'
+								ng-click='startFunc()'
+						/></div>
+					</td>
+					<td align='right' style='padding-right:5px;'>
+						<div class='menuIcon'><img 	width='20'
+								height='20'
+								title={{$parent.gv.translates.save}}
+								id='{{id}}_save'
+								src='{{saveSrc}}'
+								ng-click='saveFunc()'
+						/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

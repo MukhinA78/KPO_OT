@@ -1,0 +1,120 @@
+<!-- File: kpodictionaries/UserAccessRightsGonfigure/index.html -->
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+;string locale = .fActualLolcale
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/UserAccessRightsGonfigure/app.css" />
+<form name="SettingsForm">
+<center>
+	<div ng-app="myApp" ng-controller="rightsCtrl">
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		
+		<div	class="panelContainer"
+							style="overflow-x:hidden;overflow-y:auto;width:100%;"
+							ng-style="style()"
+							maincontent>
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tbody ng-repeat="row in settings.rows">
+					<tr>
+						<td>
+							<b><label for="dict_{{row.$$hashKey}}" style="display:block;">Dictionary:</label></b>
+							<select style="width:300px;"
+								id="dict_{{row.$$hashKey}}"
+								name="dict_{{row.$$hashKey}}"
+								ng-change="changeDictionary( row.dictID, row.$$hashKey )"
+								ng-model="row.dictID"
+								ng-options="option.ID as option['DisplayName_`.fActualLolcale`'] for option in dictionaries">
+								<option value="">...</option>
+							</select>
+						</td>
+						<td>
+							<table width="100%" border="0" cellspacing="0" cellpadding="0">
+								<thead>
+									<tr>
+										<td>
+											<input type="button" class="button" value="Add Permissions" ng-click="addPerms( row.$$hashKey )"/>
+											<input type="button" class="button" value="Delete Rule" ng-click="deleteRule( row.$$hashKey )"/>
+										</td>
+									</tr>
+								</thead>
+								<tbody ng-repeat="p in row.perms">
+									<tr>
+										<td>
+											<b><label for=""newGroup_{{p.$$hashKey}}_Name"">Group:</label></b>
+											<input	type="text"
+													style="width:100%;"
+													ng-model="p.groupName"
+													id="newGroup_{{p.$$hashKey}}_Name"
+													name="newGroup_{{p.$$hashKey}}_Name"
+													ng-click="selectGroup( row.$$hashKey, p.$$hashKey )"
+													readonly>
+											<input type="text" ng-model="p.groupID" id="newGroup_{{p.$$hashKey}}_ID" name="newGroup_{{p.$$hashKey}}_ID" style="display:none;">
+											<input type="text" ng-model="p.groupName" id="newGroup_{{p.$$hashKey}}_SavedName" name="newGroup_{{p.$$hashKey}}_SavedName" style="display:none;">
+										</td>
+										<td>
+											<b><label for="See_{{p.$$hashKey}}">See:</label></b>
+											<input	type="checkBox" id="See_{{p.$$hashKey}}"
+													name="See_{{p.$$hashKey}}"
+													ng-model="p.permMask['1']" ng-click="clickPerm( row.$$hashKey, p.$$hashKey, 1 )">
+										</td>
+										<td>
+											<b><label for="ModifyRec_{{p.$$hashKey}}">Modify record:</label></b>
+											<input	type="checkBox" id="ModifyRec_{{p.$$hashKey}}"
+													name="ModifyRec_{{p.$$hashKey}}"
+													ng-model="p.permMask['2']" ng-click="clickPerm( row.$$hashKey, p.$$hashKey, 2 )">
+										</td>
+										<td>
+											<b><label for="AddDelRec_{{p.$$hashKey}}">Add/Del record:</label></b>
+											<input	type="checkBox" id="AddDelRec_{{p.$$hashKey}}"
+													name="AddDelRec_{{p.$$hashKey}}"
+													ng-model="p.permMask['3']" ng-click="clickPerm( row.$$hashKey, p.$$hashKey, 3 )">
+										</td>
+										<td>
+											<input type="button" class="button" value="Delete" ng-click="delPerm( row.$$hashKey, p.$$hashKey )"/>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				</tbody>
+			</table>
+		</div>
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr class="adminBoxTitleBar">
+				<td colspan="4">
+					<input type="button" class="button" value="Add Rule" ng-click="addRule()"/>
+					<input type="button" class="button" value="Save Settings" ng-click="saveSettings()"/>
+				</td>
+			</tr> 
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>
+</center>
+</form>
+<script> 
+	var gv = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"currentLocale" : "`.fActualLolcale`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpodictionaries/UserAccessRightsGonfigure/app.js"></script>
+<!-- End File: kpodictionaries/UserAccessRightsGonfigure/index.html -->

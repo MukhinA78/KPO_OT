@@ -1,0 +1,70 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' src='{{headerSrc}}'/>&nbsp;&nbsp;<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+					</td>
+					<td>
+						<img	alt='' 
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' ng-style='modalPageContent(eHeight-60, eWidth)' style="padding-left:0px;padding-top:0px;">
+			<div id="filesList" style="height: 100%;">
+				<div style="height: 100%; padding:0px; overflow-y: scroll; overflow-y: auto;">
+					<div class="table table-striped files custom-fi-preview">
+						<div ng-repeat="x in historyList" class="file-row" >
+							<div class="row-cell" style="width:30px;">
+								<p class="_name"><b>{{x.num}}</b></p>
+							</div>
+							<div class="row-cell" style="vertical-align: middle;">
+								<img	alt='' 
+									width='16' height='16'
+									ng-src='{{imgPrefix}}kpopostpreaward/img/comment.png' style='margin-right:5px;'/>
+							</div>
+							<div class="row-cell" style="width:20%;">
+								<p class="_name">{{x.User}}</p>
+							</div>
+							<div class="row-cell" style="width:50%;cursor: pointer;" ng-click="showComment( x.rawData )">
+								<p class="_name"><span  style="color:blue;">{{x.Data}}</span></p>
+							</div>
+							<div class="row-cell" style="vertical-align: middle;">
+								<img	alt='' 
+									width='16' height='16'
+									ng-src='{{imgPrefix}}kpopostpreaward/img/watch.png' style='margin-right:5px;'/>
+							</div>
+							<div class="row-cell" style="width:50%;">
+								<p class="_name"><b>{{x.EditDate}}</b></p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button class="bbtn" value="Close"
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px; width:80px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/icon-close.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

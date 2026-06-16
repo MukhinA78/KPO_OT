@@ -1,0 +1,60 @@
+<!-- File: kpofin/MergeInvoices/index.html -->
+
+;;oscript{
+	String	img = .Img()
+	String	urlPrefix = .Url()
+	String 	htmlPrefix = $Kernel.ModuleSubsystem.GetItem( "kpofin" ).HTMLPrefix()
+	Assoc	data = .fData
+	String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	Object	prgCtx = .fPrgCtx
+	Dynamic request = .fRequest
+	String searchUrl = str.format( "%1?func=ll&objaction=SimpleSearchTargetBrowse", urlPrefix )
+	String nexturl = .URL("?")
+	List 	Element
+	For Element in .fRequest.LLPARAMS_LIST
+		if Element[1] == "objid"
+			searchUrl += str.format( "&%1=%2", Element[ 1 ], Element[ 2 ] )
+		end
+		nexturl += str.format( "%1=%2&", Element[ 1 ], Element[ 2 ] )
+	
+	end
+	nexturl = nexturl[ 1:-1]
+;;}
+
+<link rel="stylesheet" type="text/css" href="`img`cmbase/cm.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpofin/MergeInvoices/app.css" />
+<div ng-app="finApp" ng-controller="mainCtrl as mainCtrl">
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td width="49%" style="vertical-align: top;">
+				;;call <htmlPrefix + "MergeInvoices/panel.html">( data.source_compaund )
+			</td>
+			<td width="2%" align="center">
+				<input id="StartAssociateNow" class="processButton" type="button" value=">>" ng-click="startAssociateNow()" title="Start process merging">
+				<IMG id="ajaxloader" style="display:none;" src="`.ModStylesPrefix()`big_loader.gif">
+			</td>
+			<td width="49%" style="vertical-align: top;">
+				;;call <htmlPrefix + "MergeInvoices/panel.html">( data.target_compaund )
+			</td>
+		</tr>
+	</table>
+	<modal-message directive-scope="modalScope"><modal-message>
+</div>
+<script>
+	var gvars = {
+		url : "`urlPrefix`",
+		h : `$Kernel.SystemPreferences.GetPrefInteger( 'ECMLink', 'SimpleSearchH', 800 )`,
+		w : `$Kernel.SystemPreferences.GetPrefInteger( 'ECMLink', 'SimpleSearchW', 1280 )`,
+		nexturl:"`%Lweb.escape( nexturl )`",
+		searchUrl:"`%LsearchUrl`",
+		data : `%Lweb.toJSON( data )`
+	};
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpofin/MergeInvoices/app.js"></script>
+
+<!-- End File: kpofin/MergeInvoices/index.html  -->

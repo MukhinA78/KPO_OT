@@ -1,0 +1,30 @@
+package KPOPOSTPREAWARD::WebNoneCmds
+
+public Object Provenance inherits KPOPOSTPREAWARD::WebNoneCmds::WebNoneCmds
+	override	Boolean	fEnabled = true
+	override	String	fName = "Provenance"
+	//override	Boolean	fDataOnlyCommand = true
+	override	Integer	fMenuSectionID = 4
+	override	String	fQueryString = 'func=ll&objID=%1&objAction=Provenance'
+	override	Boolean	fIncludeNextURL = TRUE
+	
+	override function List _Nodetypes()
+		
+		return	{ $TypePostAwardFeedBack }
+	end
+	
+	override function List _CmdTypes()
+		
+		return	{ \
+					'Info' \
+				}
+	end
+	
+	override function Boolean _SubclassIsEnabled(\
+			Object	prgCtx,\
+			Dynamic	node,\
+			Dynamic	parent = Undefined )
+		
+		return false
+	end
+end

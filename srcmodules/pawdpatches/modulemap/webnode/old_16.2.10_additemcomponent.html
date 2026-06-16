@@ -1,0 +1,297 @@
+;;webscript AddItemComponent( Assoc guiComponents )
+	<!-- File: pawdpaches/additemcomponent.html -->
+	;Assoc 		menuItem
+	;Dynamic 	data
+	;Dynamic 	item
+	;Integer	colspan
+	;Integer	size
+	;Integer 	i
+	;List		dragAllowedContainers
+	;List 		itemList
+	;List  		menuItems
+	;Record 	rec
+	;String		fieldName
+	;String		id
+	;String 	imgStr
+	;String 	nextUrl
+
+	;Boolean	MSIE = $WebLL.WebUtils.MSIEclient( .fArgs )
+	;String 	img = .Img()
+	;String 	menuID = "addItemMenu"
+	;String		style = ""
+		
+	;if MSIE
+		;style = "width: 110px"
+	;end
+	
+	;if ( IsFeature( this, 'fResponse' ) && IsDefined( .fResponse ) && IsFeature( .fResponse, "data" ) )
+		;data = .fResponse.data
+		;size = IsFeature( data, "CreateObjectIcons" ) ? Length( data.createObjectIcons ) : 0
+		;colspan = size * 2 + 3
+	;end
+	;//scheduler.debugbreak()
+	;if ( IsFeature( data, "CreateObjects" ) && Length( data.CreateObjects ) > 0 )
+		;if ( IsDefined( data.nextUrl ) && 0 != Length( data.nextUrl ) )
+			;nextUrl = data.nextUrl
+		;end
+		<SCRIPT type="text/javascript">
+			nm_setColSpan( "`colspan`" );
+			nm_setSupportPath( "`img`" );
+			nm_menuStart();
+			nm_setStyle( "`style`" );
+			;if ( 0 != length( nextUrl ) )
+
+				;if ( IsFeature(.fRequest, "node") && IsDefined( .fRequest.node ) && IsFeature( .fRequest.node, "pId" ) && IsDefined( .fRequest.node.pId ) )
+
+					nm_setParentID( "`.fRequest.node.pId`" );
+
+				;end
+
+				nm_setLocation( "`.fRequest.SCRIPT_NAME`" )
+				nm_setNextUrl( "`nextUrl`" );
+			;end
+			
+			document.write("<div class=\"toolbar-background\">");
+			;//scheduler.debugbreak()
+			;// OVERRIDE  --<<
+			;//Dynamic _request = .fRequest
+			;Dynamic	cEl, cC, ContractAwardClassification, IsADocumentClassification, IsMainActivityFolderClassification, IsPurchaseRequisitionClassification, IsClassificationTypeActivitiesPreAward, IsClassificationCallOffNotice, srcNode = ( isDefined( .fRequest ) && isFeature( .fRequest, 'node' ) ) ? .fRequest.node : undefined
+			;Object	prgCtx = ( isDefined( .fRequest ) ) ? .fRequest.prgCtx : $sscommon.Utils.GetAdminPrgCtx()
+			;Boolean 	IsIsContractAwardClassification = false,  
+			;			IsIsADocumentClassification = false, 
+			;			IsIsMainActivityFolderClassification = false, 
+			;			IsIsPurchaseRequisitionClassification = false,
+			;			IsIsClassificationTypeActivitiesPreAward = false,
+			;			IsIsClassificationCallOffNotice = false,
+			;			isAdmin = true;
+			;Dynamic pawdConstants
+			;Dynamic nodeClassifications
+			;if( $PAWDPatches && $RECMANSECURITY && $Doctemplates && IsNotError( srcNode ) && srcNode )			
+			;	pawdConstants = $PAWDPatches.Utils.getSettings( prgCtx ).Constants
+			;	nodeClassifications = $Doctemplates.Util.GetClassifications( prgCtx, srcNode, true )
+			;	if( nodeClassifications.ok )
+			;		if( isFeature( pawdConstants, 'ContractAwardClassification' ) )
+			;			ContractAwardClassification = pawdConstants.ContractAwardClassification.value
+			;			isAdmin = $RECMANSECURITY.Utils.IsAdminUser( prgCtx )
+			;		end
+			;		if( isFeature( pawdConstants, 'IsADocument' ) )
+			;			IsADocumentClassification = pawdConstants.IsADocument.value
+			;		end			
+			;		if( isFeature( pawdConstants, 'IsMainActivityFolderClassification' ) )
+			;			IsMainActivityFolderClassification = pawdConstants.IsMainActivityFolderClassification.value
+			;		end
+			;		if( isFeature( pawdConstants, 'IsPurchaseRequisition' ) )
+			;			IsPurchaseRequisitionClassification = pawdConstants.IsPurchaseRequisition.value
+			;		end
+			;		if( isFeature( pawdConstants, 'IsClassificationTypeActivitiesPreAward' ) )
+			;			IsClassificationTypeActivitiesPreAward = pawdConstants.IsClassificationTypeActivitiesPreAward.value
+			;		end
+			;		if( isFeature( pawdConstants, 'IsClassificationCallOffNotice' ) )
+			;			IsClassificationCallOffNotice = pawdConstants.IsClassificationCallOffNotice.value
+			;		end
+			;		for cEl in nodeClassifications.data			
+			;			if( cEl.pID == ContractAwardClassification )
+			;				IsIsContractAwardClassification = true
+			;			end
+			;			if( cEl.pID == IsADocumentClassification )
+			;				IsIsADocumentClassification = true
+			;			end
+			;			if( cEl.pID == IsMainActivityFolderClassification )
+			;				IsIsMainActivityFolderClassification = true
+			;			end
+			;			if( cEl.pID == IsPurchaseRequisitionClassification )
+			;				IsIsPurchaseRequisitionClassification = true
+			;			end
+			;			if( cEl.pID == IsClassificationCallOffNotice )
+			;				IsIsClassificationCallOffNotice = true
+			;			end
+			;			if( !IsIsClassificationTypeActivitiesPreAward && IsClassificationTypeActivitiesPreAward )
+			;				IsIsClassificationTypeActivitiesPreAward = $PAWDPatches.Utils.checkContainClassificationInBranch( prgCtx, IsClassificationTypeActivitiesPreAward, cEl.pID )
+			;			end
+			;		end
+			;	end
+			;end
+			;// OVERRIDE  -->>
+			//;scheduler.debugbreak();
+			;Boolean GO = false;
+			;if( !isAdmin && IsIsContractAwardClassification && IsIsMainActivityFolderClassification && IsIsADocumentClassification )
+			;else
+			;	if( !isAdmin && IsIsContractAwardClassification && !IsIsMainActivityFolderClassification && !IsIsADocumentClassification  )
+			;	else
+			;		if( !isAdmin && IsIsContractAwardClassification && IsIsMainActivityFolderClassification )
+			;		else
+			;			GO = true
+			;		end
+			;	end
+			;end	
+			;if( !IsIsContractAwardClassification )
+			;	GO = true
+			;end			
+			;if( IsIsContractAwardClassification && IsIsPurchaseRequisitionClassification && IsIsClassificationTypeActivitiesPreAward )
+			;	GO = true
+			;end
+			;if( !isAdmin && IsIsClassificationCallOffNotice )
+			;	GO = true
+			;end
+			;// Add Drag and Drop icon notification
+			;if ( IsFeature(.fRequest, "node") && IsDefined( .fRequest.node ) && IsFeature( .fRequest.node, "pSUBTYPE" ) && IsDefined( .fRequest.node.pSUBTYPE ) )
+
+				;if ( IsDefined( .fPrgCtx ) && ( .fPrgCtx.IniGet( "NavConfigSettings", "dragEnable", TRUE ) ) )
+
+					;if ( $LLIAPI.FactoryUtil.IsCreatable( .fPrgCtx, $TypeDocument ) )
+
+						;if ( IsFeature(.fRequest, "webNode") && IsDefined( .fRequest.webNode ) && ( .fRequest.webNode.fDragAndDropAllowed == TRUE ) )
+
+							if ( window.File && window.FileList ) {
+								// OVERRIDE --<< Part3
+								;if( GO )
+									nm_dndSupport(); // --<< Part2
+								
+									// OVERRIDE -->>
+									// nm_dndSupport();
+									$(function() {
+										$( "#dndsupportenabled" ).tooltip({
+											position: {
+												my: "center bottom-20",
+												at: "center top",
+												using: function( position, feedback )
+													{
+														$( this ).css( position );
+														$( "<div>" )
+														.addClass( "arrow" )
+														.addClass( feedback.vertical )
+														.addClass( feedback.horizontal )
+														.appendTo( this );
+													}
+											} 
+										});
+									});
+								;end
+							}
+						;end
+					;end
+				;end
+			;end
+			
+			// OVERRIDE --<<
+			;if( !isAdmin && IsIsContractAwardClassification && IsIsMainActivityFolderClassification && !IsIsADocumentClassification  && srcNode.pSUBTYPE in { 136, 848, 0 } )
+				
+				nm_createObjectItemWithUrl ( "`[PAWD_PATCHES.AddComoundDocXLATEMsg]`", "`img`" + "webdoc/cd.gif", "`.Url()`" +"?func=ll&objType=136&objAction=create&parentId=`.fRequest.node.pId`&nextURL=" + encodeURIComponent( window.location.href ) );
+			;end
+			// OVERRIDE -->>	
+					
+			;if ( IsFeature( data, "CreateObjectIcons" ) )
+				;for item in data.CreateObjectIcons
+					;if ( 0 != length( nextUrl ) && IsFeature( item, "subtype" ) && IsDefined( item.subtype ) )
+						// OVERRIDE --<<
+						;if( GO || ( IsIsContractAwardClassification && srcNode.pSUBTYPE == 136 || IsIsADocumentClassification) )
+							;if( IsIsContractAwardClassification && IsIsMainActivityFolderClassification && IsIsADocumentClassification )
+								;if( item.subtype == 144 )
+									nm_createObjectItem ( "`item.alt`", "`item.img`", "`item.subtype`" );
+								;end
+							;else
+								nm_createObjectItem ( "`item.alt`", "`item.img`", "`item.subtype`" );
+							;end	
+						;end
+						// OVERRIDE -->>
+						// nm_createObjectItem ( "`item.alt`", "`item.img`", "`item.subtype`" );
+					;else
+						// OVERRIDE --<< 
+						;if( GO || ( IsIsContractAwardClassification && srcNode.pSUBTYPE == 136 || IsIsADocumentClassification) )
+							;if( IsIsContractAwardClassification && IsIsMainActivityFolderClassification && IsIsADocumentClassification )
+								;if( item.subtype == 144 )
+									nm_createObjectItemWithUrl ( "`item.alt`", "`item.img`", "`%Litem.url`" );
+								;end
+							;else
+								nm_createObjectItemWithUrl ( "`item.alt`", "`item.img`", "`%Litem.url`" );
+							;end
+						;end
+						// OVERRIDE -->>
+						// nm_createObjectItemWithUrl ( "`item.alt`", "`item.img`", "`%Litem.url`" );
+					;end
+				;end
+			;end
+			document.write("</div>");
+
+			// Creating a unique id for the add item menu in case there are multiple add item menus on the same page
+			//var menuID = "`menuID`" + $('#tAddItemPane').find('.add-item-select').size().toString();
+			var menuID = "`menuID`"+'76895360';
+
+			// OVERRIDE --<< 
+			// OVERRIDE --<< Part3
+			;//scheduler.debugbreak()
+			
+			;if( !isAdmin && IsIsContractAwardClassification && IsIsMainActivityFolderClassification && IsIsADocumentClassification )
+			;	GO = true
+			;else
+			;	if( !isAdmin && IsIsContractAwardClassification )
+			;		GO = true
+			;	end
+			;end
+			;if( !isAdmin && IsIsContractAwardClassification && !IsIsMainActivityFolderClassification && !IsIsADocumentClassification )
+			;	GO = false
+			;end
+			;if( !IsIsContractAwardClassification )
+			;	GO = true
+			;end
+			;if( IsIsContractAwardClassification && srcNode.pSUBTYPE == 136)
+			;	GO = true
+			;end
+			
+			;if( IsIsContractAwardClassification && IsIsPurchaseRequisitionClassification && IsIsClassificationTypeActivitiesPreAward )
+			;	GO = true
+			;end
+			;if( !isAdmin && IsIsClassificationCallOffNotice )
+			;	GO = true
+			;end
+			;// GO= false
+			;if( GO )
+				// OVERRIDE -->> 
+				nm_AddNewMenuHead( "`fieldname`", menuID, "`Str.Format( [WEBNODE_HTMLLABEL.SelectToAccess1Menu], [WebDoc_HTMLLabel.AddNewItem_] )`", "`[WebDoc_HTMLLabel.AddNewItem_]`" );
+				
+				// Massage the create objects into a list that is proper for the select menu script.
+				;i = 0
+				;item = Assoc.CreateAssoc()
+				;for rec in data.createObjects
+	
+					;itemList = RecArray.GetRecord( rec )
+	
+					;item.Name = itemList[ 1 ]
+					;item.subtype = itemList[ 4 ]
+					;item.url = itemList[ 2 ]
+					;item.ID = itemList[ 1 ]
+					;item.IMG = itemList[ 3 ]
+					;item.imgMapDivTagClassFirst = itemList[ 5 ]
+					;item.imgMapDivTagClassSecond = itemList[ 6 ]
+	
+					;id = "ai_" + Str.String( i+=1 )
+	
+					;if ( IsDefined( item.IMG ) )
+						;imgStr = item.IMG
+					;else
+						;imgStr = img + "spacer.gif"
+					;end
+					;if ( 0 != length( nextUrl ) && IsFeature( item, "subtype" ) && IsDefined( item.subtype ) )
+						nm_AddNewMenuItem( '`id`', '`imgStr`', '`%Sitem.Name`', '`item.subtype`', '`item.imgMapDivTagClassFirst`', '`item.imgMapDivTagClassSecond`' );
+					;else
+						nm_AddNewMenuItemWithUrl( '`id`', '`imgStr`', '`%Sitem.Name`', '`%Litem.url`' );
+					;end
+				;end
+				nm_AddNewMenuEnd(  );
+				// OVERRIDE --<< 
+			;end
+			// OVERRIDE -->>
+			
+
+			// mouseover/mouseout for toolbar add item buttons
+			$('#tAddItemPane').find('.toolbar-additem-button').mouseover(function(){
+				$(this).addClass("toolbar-additem-button-mo");
+			}).mouseout(function(){
+				$(this).removeClass("toolbar-additem-button-mo");
+			});
+
+
+		</SCRIPT>
+	;end
+	<!-- End File: pawdpaches/additemcomponent.html -->
+;;end

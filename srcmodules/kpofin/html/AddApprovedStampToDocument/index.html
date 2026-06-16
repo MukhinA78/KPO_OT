@@ -1,0 +1,125 @@
+<!-- kpofin/AddApprovedStampToDocument/index.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+;Assoc		response		= .fResponse
+;Assoc		data			= response.data
+;Record		nodeRec			= data.nodeRec
+
+<link rel="stylesheet" href="`img`kpofin\AddApprovedStampToDocument\app.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+;//scheduler.debugbreak();
+<br>
+<center>
+	<div ng-app="App" ng-controller="mainCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr valign="center">
+						<td class="label" style="text-align: center;">
+							Stamp
+						</td>
+						<td class="label" style="text-align: center;">
+							
+						</td>
+						<td class="label" style="text-align: center;">
+							Preview
+						</td>
+					</tr>
+					<tr>
+						
+						<td class="vertical-align-center" align="center">
+							<img src="`data.signatureImg`" width="150"/>
+						</td>
+						<td align="center">
+							`[KPOFIN.YouCanSetThePositionOfTheStamp]` <b>&#10132;</b>
+						</td>
+						<td class="vertical-align-center">
+							;String thumbnailImg = Str.Format('/otcs/cs.exe?func=thumbnail.fetchthumbnail&nodeid=%1&verType=otthumb&pageNum=1',nodeRec.DataID)
+							<input ng-model="position" type="hidden" min="1" max="35" ng-change="setPositionI()" ng-init="setPositionI()">
+							<div class="container vertical" id="container" >
+								
+								<div class="thumbnail" id="thumbnail">
+									<img src="`thumbnailImg`" class="img-thumbnail" id="img-thumbnail" imageonload>
+								</div>
+								<div class="grid" id="grid">
+									;integer i, j
+									
+									;for( j = 35; j >= 1 ; j -= 1 )
+										<div id="stamp_`j`" class="stamp" ng-click="setPosition(`j`)">
+											
+										</div>
+									;end
+								</div>
+								
+							</div>
+							
+							
+						</td>
+					</tr>
+				</table>
+				<div id="result" hidden>
+					<table class="tightTableBackground">
+						<tr>
+							<TD ALIGN="CENTER">
+								<div id="message">
+									Unknown error
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td></tr></table></td></tr></table>
+
+			</br>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+					<tr class="adminBoxTitleBar">
+						<td colspan="2" align="center">
+							Status: &nbsp;
+							<select style="width:200px;" 
+								name="StatusesID"
+								ng-model="status"
+								ng-options="option.id as option.name for option in statuses">
+								<option value="">...</option>
+							</select>
+							<input type="button" id="setStamp" class="button" value="Change status and set stamp" ng-click="setStamp()">
+							<input type="button" class="button" value="back" ng-click="back()">
+						</td>
+					</tr>
+				</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		
+		<modal-message directive-scope="modalScope"></modal-message> 
+	</div>
+</center>
+
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`kpofin\AddApprovedStampToDocument\app.js"></script>
+<script>
+	
+	var g_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img : "`img`",
+		nextUrl : "`%LnextUrl`",
+		nodeID : `nodeRec.DataID`,
+		statuses: `%LWeb.toJSON( response.statuses )`,
+		tr : {
+			
+		}
+	}
+</script>
+<!-- End: kpofin/AddApprovedStampToDocument/index.html -->

@@ -1,0 +1,32 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;Dynamic act
+
+
+<form name="CreateActivity" method="post" action="">
+	<input type="hidden" name="func" value="pawdlinks.CreateActivityObject">
+	<input type="hidden" name="retID" value="`.fReturn.retID`">
+	<table>
+		;for act in .fReturn.data
+		<tr>
+			<td width="20px">
+				<input type="radio" name="destid" value="`act.DATAID`"> <br>
+			</td>
+			<td>
+				`act.NAME` <br>
+			</td>
+		</tr>
+		;end
+		<tr>
+			<td width="20px">
+				
+			</td>
+			<td>
+				<br>
+			</td>
+		</tr>
+	</table>
+	<input type="submit" value="`[PAWDLINKS.CreateActivity]`">
+</form>
+

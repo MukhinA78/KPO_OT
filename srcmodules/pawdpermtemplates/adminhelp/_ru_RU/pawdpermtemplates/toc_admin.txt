@@ -1,0 +1,3 @@
+Post-Award: Permission templates module
+	Exclusion users setup				|pawdpermtemplates-ExclusionUsersSetup.html
+	Exclusion users report				|pawdpermtemplates-exclusionusers.html

@@ -1,0 +1,117 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_doclink_integer.html -->
+
+	;String		displayValue
+	;//scheduler.debugbreak()
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;List		dValues
+	;if IsDefined( value )	
+	;	DAPINODE	node = DAPI.GetNodeByID( prgCtx.fDSession.fSession, value )
+	;	if IsNotError( node )
+	;		string  displayData = $PAWDATTRIBUTES.Utils.getDisplayDataForDocLinkAttr( prgCtx, attr, node )
+	;		String	act = ( node.pSubType == 144 )?"overview":"browse";
+	;		String	link = .Url() + "?func=ll&objaction=" + act + "&objid=" + Str.String( value ) + "&nextUrl=" + request.nextUrl
+	;		link = "<a href=" + link + ">" + displayData + "</a>"
+	;		displayValue = link
+	;	end
+	;end
+	;Integer objID = 0, parentID = 0
+	;if( isFeature( request, "objID" ) )
+	;	objID = request.objID
+	;end
+	;if( isFeature( request, "parentID" ) )
+	;	parentID = request.parentID
+	;end
+	;//scheduler.debugbreak()
+	;Dynamic	attrsForSearch, withVersions = false, parentClassifications = -1, defaultParentID = -1
+	;if( IsFeature( attr, 'attrsForSearch' ) )
+	;	attrsForSearch = Web.FromJSON( attr.attrsForSearch )
+	;end
+	;if( IsFeature( attr, 'withVersions' ) )
+	;	withVersions = attr.withVersions 
+	;end
+	;if( IsFeature( attr, 'defaultParentID' ) )
+	;	defaultParentID = attr.defaultParentID 
+	;end
+	;if( IsFeature( attr, 'parentClassifications' ) && attr.parentClassifications )
+	;	parentClassifications = attr.parentClassifications 
+	;end
+	;String 	dValuesStr, thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;;call <thisModulePrefix + 'gv.html'>()
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`" value="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			;;call <thisModulePrefix + 'attrs/templates/doclinkinteger_main.html'>( thisModulePrefix, fieldName, .Img(), data.nodeRec, ( isFeature( data, 'AttrSet') )?data.AttrSet[1]:data.nodeRec.DataID, attr.ID  )
+			<input  type="hidden" name="`fieldName`" id="`fieldName`" value="`value`">
+			<table style="">
+				<tr>
+					<td>
+						<div id="`fieldName`_valueContent" style="min-height:15px;margin-right:5px; border: 1px solid lightgray;padding:3px;width:350px;word-wrap:break-word;white-space: normal;">
+							`%LdisplayValue`
+						</div>
+					</td>
+					<td>
+						<table>
+							<tr>
+								<td>
+									<img	alt=""	id="`fieldName`_searchRelatedObjects" src="`.Img()`search_btn17.gif" />
+								</td>
+								;	if( request.objAction != "wizard" )
+								<td>&nbsp;</td>
+								<td>
+									<img	alt=""	id="`fieldName`_clearRelatedObject" src="`.Img()`delete2.gif" width="18" height="16" style="" />
+								</td>
+								;end
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		;else
+			<input type="hidden" name="`fieldName`" value="`displayValue`">`%LdisplayValue`
+		;end
+		;;call <thisModulePrefix + 'attrs/templates/doclinkinteger_modal.html'>( prgCtx, fieldName, .Img(), attrsForSearch, data.nodeRec )
+		<script>
+			/*InfoAttrsForm CreateForm*/
+			var `fieldName`_formName = "InfoAttrsForm";
+			;if( request.objaction == "wizard" ) 
+				`fieldName`_formName = "CreateForm";
+			;end
+			var `fieldName`_settingsData = {
+				"defaultParentID":`defaultParentID`,
+				"parentID":`parentID`,
+				"objID":`objID`,
+				"withVersions":`withVersions`,
+				"parentClassifications":`parentClassifications`,
+				"objectAction":"`request.objaction`",
+				"urlPrefix":"`.Url()`",
+				"imgPrefix":"`.Img()`",
+				"formName":`fieldName`_formName,
+				"nextUrl":"`request.nextUrl`",
+				"monthNamesShort":[ '`[WebDsp_HTMLLabel.Jan]`', '`[WebDsp_HTMLLabel.Feb]`', '`[WebDsp_HTMLLabel.Mar]`', '`[WebDsp_HTMLLabel.Apr]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.Jun]`', '`[WebDsp_HTMLLabel.Jul]`', '`[WebDsp_HTMLLabel.Aug]`', '`[WebDsp_HTMLLabel.Sep]`', '`[WebDsp_HTMLLabel.Oct]`', '`[WebDsp_HTMLLabel.Nov]`', '`[WebDsp_HTMLLabel.Dec]`' ],
+				"monthNames":[ '`[WebDsp_HTMLLabel.January]`', '`[WebDsp_HTMLLabel.February]`', '`[WebDsp_HTMLLabel.March]`', '`[WebDsp_HTMLLabel.April]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.June]`', '`[WebDsp_HTMLLabel.July]`', '`[WebDsp_HTMLLabel.August]`', '`[WebDsp_HTMLLabel.September]`', '`[WebDsp_HTMLLabel.October]`', '`[WebDsp_HTMLLabel.November]`', '`[WebDsp_HTMLLabel.December]`' ],
+				"dayNamesMin":[ '`[WebDsp_HTMLLabel.Su]`', '`[WebDsp_HTMLLabel.Mo]`', '`[WebDsp_HTMLLabel.Tu]`', '`[WebDsp_HTMLLabel.We]`', '`[WebDsp_HTMLLabel.Th]`', '`[WebDsp_HTMLLabel.Fr]`', '`[WebDsp_HTMLLabel.Sa]`' ],
+				"dayNamesShort":[ '`[WebDsp_HTMLLabel.Sun]`', '`[WebDsp_HTMLLabel.Mon]`', '`[WebDsp_HTMLLabel.Tue]`', '`[WebDsp_HTMLLabel.Wed]`', '`[WebDsp_HTMLLabel.Thu]`', '`[WebDsp_HTMLLabel.Fri]`', '`[WebDsp_HTMLLabel.Sat]`' ],
+				"dayNames":[ '`[WebDsp_HTMLLabel.Sunday]`', '`[WebDsp_HTMLLabel.Monday]`', '`[WebDsp_HTMLLabel.Tuesday]`', '`[WebDsp_HTMLLabel.Wednesday]`', '`[WebDsp_HTMLLabel.Thursday]`', '`[WebDsp_HTMLLabel.Friday]`', '`[WebDsp_HTMLLabel.Saturday]`' ],
+				"prevText": "`[WEBNODE_HTMLLABEL.Previous]`",
+				"nextText": "`[WEBNODE_HTMLLABEL.Next]`"
+			};
+			var `fieldName`_messagesData = {
+					selectUserXLATEMsg: "`[PAWDATTRIBUTES_HTML_LABEL.SelectUserXLATEMsg]`",
+					noFillAllFields: "`[PAWDATTRIBUTES_HTML_LABEL.noFillAllFields]`",
+					DocumentsAreNotFound: "`[PAWDATTRIBUTES_HTML_LABEL.DocumentsAreNotFound]`",
+					excedHundred: "`[PAWDATTRIBUTES_HTML_LABEL.excedHundred]`"
+			};
+			includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/editcommoncontent.css">' );
+			includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/pawdattributes_doclink_integer.css">' );
+			includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/handlebars-v3.0.3.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+			includeJS ( "`.Img()`pawdattributes/attrs/js/pawdattributes_doclink_integer.js" );
+			var `fieldName`_docNum = new DocLinkAttr("`fieldName`", `fieldName`_settingsData, `fieldName`_messagesData, "`.Url()`");
+		</script>
+	;end
+
+	<!-- End File: pawdattributes/pawdattributes_doclink_integer.html -->
+;;end

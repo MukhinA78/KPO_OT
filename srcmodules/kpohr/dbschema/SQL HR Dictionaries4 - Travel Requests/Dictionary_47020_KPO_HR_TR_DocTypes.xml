@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<dictionary id="47020" type="0" table="KPO_HR_TR_DocTypes">
+
+<name>
+
+<lang code="_en_US" name="HR TR Doc types" description="HR Tavel Requests Document types">
+
+</lang>
+
+<lang code="_ru_RU" name="HR TR Doc types" description="HR Tavel Requests Document types">
+
+</lang>
+
+</name>
+
+<attributes>
+
+<attribute name="BLART" type="String" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="470200" dateFormat="" rootRef="" dbDataType="nvarchar(4)" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="BLART">
+
+</lang>
+
+<lang code="_ru_RU" name="BLART">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_RecordID" type="Integer" displayOrder="0" required="0" filtering="0" showInTable="1" showInChoice="1" showInAttribute="0" displayType="0" divider="" ordering="1" pk="1" refDict=""  refSubType="" showInFacet="0" sortOrder="10000" dateFormat="" rootRef="" dbDataType="numeric(10, 0)" defaultValue="NULL" isNull="NO" >
+
+<lang code="_en_US" name="ID">
+
+</lang>
+
+<lang code="_ru_RU" name="ID">
+
+</lang>
+
+</attribute>
+
+<attribute name="Description" type="String" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="470200" dateFormat="" rootRef="" dbDataType="nvarchar(256)" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="Description">
+
+</lang>
+
+<lang code="_ru_RU" name="Описание">
+
+</lang>
+
+</attribute>
+
+<attribute name="MANDT" type="String" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="470200" dateFormat="" rootRef="" dbDataType="nvarchar(4)" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="MANDT">
+
+</lang>
+
+<lang code="_ru_RU" name="MANDT">
+
+</lang>
+
+</attribute>
+
+<attribute name="NUMKR" type="String" displayOrder="0" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="470200" dateFormat="" rootRef="" dbDataType="nvarchar(4)" defaultValue="NULL" isNull="YES" >
+
+<lang code="_en_US" name="NUMKR">
+
+</lang>
+
+<lang code="_ru_RU" name="NUMKR">
+
+</lang>
+
+</attribute>
+
+</attributes>
+
+</dictionary>

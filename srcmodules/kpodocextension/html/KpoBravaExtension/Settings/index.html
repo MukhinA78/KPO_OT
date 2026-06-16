@@ -1,0 +1,99 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpodocextension" )
+;//scheduler.debugbreak();
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/datetimepicker-master/jquery.datetimepicker.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid-theme.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/KpoBravaExtension/Settings/app.css" />
+
+<center>
+	<form name="SettingsForm" action="">
+		<div ng-app="bravaExApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;">
+			<div class="tabbedPanels">
+				<ul class="tabs">
+					<li><a	class="active"
+							id="ReasignLicence"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'ReasignLicence' )">
+						Reasign licenses
+					</a></li>
+					<li><a	id="DBSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DBSettings' )">
+						DB Settings
+					</a></li>
+				</ul>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">
+									<tr><td class="tblForeground">
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+					<div	id="c_ReasignLicence"
+							ng-include
+							src="'`img`kpodocextension/KpoBravaExtension/Settings/PartialViews/ReasignLicence.html'"
+							class="panel">
+					</div>
+					<div	id="c_DBSettings"
+							ng-include
+							src="'`img`kpodocextension/KpoBravaExtension/Settings/PartialViews/DBSettings.html'"
+							class="panel hidden">
+					</div>
+				</div>
+				</td></tr></table></td></tr></table>
+			</div>
+			<modal-message directive-scope="modalScope"></modal-message>
+			<modal-message-html directive-scope="modalScopeHtml"></modal-message-html>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gv = {
+		"urlPrefix" : "`.Url()`",
+		"imgPrefix" : "`img`",
+		"controllerInstances" : {},
+		"tr": {
+			AgentSchedule:'`[KPOFIN.AgentSchedule]`',
+			Days				: "`[SSCOMMON.Days]`",
+			Sun					: "`[WebNotify_HTMLLabel.Sun]`",
+			Mon					: "`[WebNotify_HTMLLabel.Mon]`",
+			Tues				: "`[WebNotify_HTMLLabel.Tues]`",
+			Wed					: "`[WebNotify_HTMLLabel.Wed]`", 
+			Thurs				: "`[WebNotify_HTMLLabel.Thurs]`",
+			Fri					: "`[WebNotify_HTMLLabel.Fri]`",
+			Sat					: "`[WebNotify_HTMLLabel.Sat]`",
+			Hours				: "`[SSCOMMON.Hours]`",
+			Minutes				: "`[SSCOMMON.Minutes]`"
+		}
+	};
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/moment.js"></script>
+<script src="`img`sscommon/js/libs/datetimepicker-master/build/jquery.datetimepicker.full.js"></script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/colResizable.js"></script>
+<script>
+	var $x = jQuery.noConflict();
+</script>
+<script src="`img`sscommon/js/libs/jquery-3.1.1.min.js"></script>
+<script src="`img`sscommon/js/libs/jquery.resizable.min.js"></script>
+<script>
+	var jQ = jQuery.noConflict();
+	$ = $x;
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/initApp.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/model.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/directives.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/app.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/PartialCtrls/ReasignLicenceCTRL.js"></script>
+<script src="`img`kpodocextension/KpoBravaExtension/Settings/PartialCtrls/DBSettingsCTRL.js"></script>

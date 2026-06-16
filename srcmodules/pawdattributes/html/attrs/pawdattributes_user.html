@@ -1,0 +1,99 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattribute/attrs/pawdattributes_user.html -->
+	
+	;RecArray	userRecord, currentUserRecord
+	;String		userName
+	
+	;Integer	currentUserID = prgCtx.USession().fUserId, userID = value
+	;String		img = .Img()
+	;String		formName = data.FormName
+	;String		title = [Web_VisLabel.SelectUser]
+	;String		currentUserName = prgCtx.USession().fUserName
+	
+	;if IsDefined( userID )
+		;userRecord = UAPI.GetByID( prgCtx.USession().fSession, userID )
+		;if ! IsError( userRecord )
+			;userName = $LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, userRecord[ 1 ] )
+		;else
+			;userID = UNDEFINED
+		;end
+	;end
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	;if !readOnly
+			<script>
+			function chooseUser`fieldName`(){
+				var		url,w;
+				
+				url = '`.URL()`?func=user.SelectUserDlg&formname=`formName`&fieldprefix=`fieldName`&title=`%Utitle`&DisplayUserName&NoGroups=FALSE';
+				;if !attr.selectGroup
+					url = url + '&NoGroupsSelectable=TRUE'
+				;end
+				w = window.open(url,"","height=340,width=680,scrollbars=yes,resizable=yes,menubar=no,toolbar=yes,status=yes");
+				if ( w.focus ){
+					w.focus();
+				}
+			}
+			function chooseCurrentUser`fieldName`(){
+				$("#`fieldName`_SavedName").val("`currentUserName`")
+				$("#`fieldName`_Name").val("`currentUserName`")
+				$("#`fieldName`_ID").val("`currentUserID`")
+			}
+
+			function KeepFieldSet`fieldName`( nameField, savedValue ) {
+				if ( nameField.value != '' ) {
+					alert( `%LStr.CString( [WebAttribute_JavaErrMsg.CannotEnterTextByHandUseLinkToTheRight] )` );
+					nameField.value = savedValue;
+				}
+				else {
+					if ( markDirty != null ) {
+						markDirty();
+					}
+				}
+				if ( nameField.value == savedValue.value ) {
+					savedValue.value = nameField.value;
+				}
+			}
+		</script>
+	;end
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	
+	<input type="hidden" id="`fieldName`_ID" name="`fieldName`_ID" value="`userID`">
+	<input type="hidden" id="`fieldName`_SavedName" name="`fieldName`_SavedName" value="`userName`">
+
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`_Name" value="`userName`">
+	;else
+		;if ( visModeData.available )
+			<table>
+				<tr>
+					<td valign="middle">
+					    <input class="valueEditable" type="text" name="`fieldName`_Name" id="`fieldName`_Name" value="`userName`" alt="`[WebAttribute_AltTextLabel.SelectUser]`" title="`[WebAttribute_AltTextLabel.SelectUser]`" size="23" onchange="KeepFieldSet`fieldName`( this, this.form.`fieldName`_SavedName.value )">
+						<a href="#" onClick="chooseUser`fieldName`()">
+							<img src="`.IMG()`guy_select.gif" alt="`[WebAttribute_AltTextLabel.SelectUser]`" title="`[WebAttribute_AltTextLabel.SelectUser]`" border="0">
+						</a>
+					</td>
+					<td  valign="middle">
+						<a href="#" onClick="chooseCurrentUser`fieldName`()">
+							<img 
+								src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACfUlEQVQ4jY2Ty2sTURSHf3NnJpOZyeTVpkklqEHBPlCbNjt1IVR8lFYRF1q1iFAXbvwHFARX7qr/gUVrNSIu6otKKIpYaXFhEUGpbQhRS9o82iTtzL0z14W01JpC7/Lc73xn8TtHwCZP11RBlqQoAM6YnS1Xq7wWJ9QqhuqCMdUlPReAZgDgEL6YlHXNzS+kN7JSLUG8bf8Nh9Fml0sB5xyEkFaLseujqbH+LQnOnutNHD12HMnHwwAHurp78CSZTIymxv5jawra4u2GPxBA36XLME0TpmliZyzmqcWSWkVN14u2bYMxBmpZWF5ehiRJ+S0L0un0u1WBRSnMlRXkcrm3WxY8GHp4xzTNMiEEIiGglJbepFJ3V/8jjdvkhnBEAABxY3Mk0RkQmw5ePNLRlPBqbp0DyOTypbFFb4E6fEoHtXef6LvfsKe9W1icG/lnD3aevNq540DXkL+uPnShLYyo20alUkGWKhjNyaiW8tOlyZfj5X095yHK8Ew+Sq4JQofOtLSeujJhS25NkmUYmoKg7oLATCxJXlicQF6YQVFvBJdVCNUCrSRvnV6LMRQ/fJOJLq3KHHhkAZYDLPz4CiarUAM2ZLMM2wjDo3kgOtTJvxjoH3/1bEQCAH17s0uLxLoLKwxElGE5gJrPoij5oXiDMFgFsi8IwfBD4A7I3Gxp4vu3wXUpcJQrlXnTBij/O33JG4UuWPASBtEfhuYLQhMFKMUsqDc8nfn8ka+lQEvzNiv8GpRkKUdEAkKI6tIMnfhCgtsswqdIUD0eLH16/SHz8/ftqeGBa8XMNAU2uUYACOzaqyi+Or9ICInVGx3Rlnjv+6f3+jKzM2w99weeHf0dtGh3LQAAAABJRU5ErkJggg==" 
+								alt="`[PAWDATTRIBUTES_HTML_LABEL.SelectCurrentUserXLATEMsg]`"
+								title="`[PAWDATTRIBUTES_HTML_LABEL.SelectCurrentUserXLATEMsg]`"
+								border="0">
+						</a>
+					</td>
+				</tr>
+			</table>
+		;else
+			<input type="hidden" name="`fieldName`_Name" value="`userName`">
+			
+			;if Length( userName ) < 1
+				<img src="`img`spacer.gif" alt="" height="16" width="1">
+			;else
+				`userName`<img src="`img`spacer.gif" alt="" height="16" width="1">
+			;end
+		;end
+	;end
+
+	<!-- End File: pawdattribute/attrs/pawdattributes_user.html -->
+;;end

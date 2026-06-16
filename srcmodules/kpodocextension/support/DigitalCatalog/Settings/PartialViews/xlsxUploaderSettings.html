@@ -1,0 +1,416 @@
+<div ng-app="dcApp" ng-controller="XLSXUploaderCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()" 
+			maincontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			
+			<tr valign="center">
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;DDM Filling WF Map:&nbsp;&nbsp;
+				</td>
+				<td style="padding:0px" align="center">
+					<select style="width:98%;" 
+						name="DDMFillingWFMapID"
+						ng-model="settings.DDMFillingWFMapID"
+						ng-options="option.DataID as option.Name for option in gv.existsWFMaps">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr valign="center">
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;DDM Filling Controller WF Map:&nbsp;&nbsp;
+				</td>
+				<td style="padding:0px" align="center">
+					<select style="width:98%;" 
+						name="DDMFillingControllerWFMapID"
+						ng-model="settings.DDMFillingControllerWFMapID"
+						ng-options="option.DataID as option.Name for option in gv.existsWFMaps">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label" style="vertical-align:middle;">
+					&nbsp;&nbsp;Reviewers Group:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table style="width:100%;">
+						<tr>
+							<td style="width:45%;">
+								<input	type="text"
+										style="width:100%;"
+										ng-model="settings.reviewersGroupName"
+										id="newGroup_reviewersGroup_Name"
+										name="newGroup_reviewersGroup_Name"
+										ng-click="selectGroup( 'reviewersGroup', false, 'reviewersGroup' )"
+										readonly>
+								<input type="text" ng-model="settings.reviewersGroupID" id="newGroup_reviewersGroup_ID" name="newGroup_reviewersGroup_ID" style="display:none;">
+								<input type="text" ng-model="settings.reviewersGroupName" id="newGroup_reviewersGroup_SavedName" name="newGroup_reviewersGroup_SavedName" style="display:none;">
+							</td>
+							<td>
+								<input type="button" class="button" value="Select group" ng-click="selectGroup( 'reviewersGroup', false, 'reviewersGroup' )">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label" style="vertical-align:middle;">
+					&nbsp;&nbsp;Approvers Group:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table style="width:100%;">
+						<tr>
+							<td style="width:45%;">
+								<input	type="text"
+										style="width:100%;"
+										ng-model="settings.approversGroupName"
+										id="newGroup_approversGroup_Name"
+										name="newGroup_approversGroup_Name"
+										ng-click="selectGroup( 'approversGroup', false, 'approversGroup' )"
+										readonly>
+								<input type="text" ng-model="settings.approversGroupID" id="newGroup_approversGroup_ID" name="newGroup_approversGroup_ID" style="display:none;">
+								<input type="text" ng-model="settings.approversGroupName" id="newGroup_approversGroup_SavedName" name="newGroup_approversGroup_SavedName" style="display:none;">
+							</td>
+							<td>
+								<input type="button" class="button" value="Select group" ng-click="selectGroup( 'approversGroup', false, 'approversGroup' )">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr valign="center">
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Header Row index in XLSX file:&nbsp;&nbsp;
+				</td>
+				<td style="padding:0px">
+					<input style="width:300px;"
+							name="headerRowIndex"
+							ng-model="settings.headerRowIndex"
+							type="text">
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Contactors Dictionary:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+						name="contractorsDictionaryID"
+						ng-change="changeDictionaryValue( settings.contractors, settings.contractors.DictionaryID )"
+						ng-model="settings.contractors.DictionaryID"
+						ng-options="option.ID as option.Name for option in existsDictionaries">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Contacts Dictionary:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+						name="contractsDictionaryID"
+						ng-change="changeDictionaryValue( settings.contracts, settings.contracts.DictionaryID )"
+						ng-model="settings.contracts.DictionaryID"
+						ng-options="option.ID as option.Name for option in existsDictionaries">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Projects Dictionary:&nbsp;&nbsp;
+				</td>
+				<td>
+					<select style="width:300px;" 
+						name="projectsDictionaryID"
+						ng-change="changeDictionaryValue( settings.projects, settings.projects.DictionaryID )"
+						ng-model="settings.projects.DictionaryID"
+						ng-options="option.ID as option.Name for option in existsDictionaries">
+					</select>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Project Dependency Dictionary:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td>
+								<select style="width:300px;" 
+									name="dependencyDictionaryID"
+									ng-change="changeDictionaryValue( settings.dependency, settings.dependency.DictionaryID )"
+									ng-model="settings.dependency.DictionaryID"
+									ng-options="option.ID as option.Name for option in existsDictionaries">
+								</select>
+							</td>
+							<td style="min-width:140px;">
+								&nbsp;&nbsp;PO Numbers Field:&nbsp;&nbsp;
+							</td>
+							<td>
+								<select style="width:300px;" 
+									name="dependencyDictionaryPONumField"
+									ng-model="settings.dependency.PONumField"
+									ng-options="option.InternalAttrName as option.AttrName__en_US for option in projectDepDictFields">
+								</select>
+							</td>
+							<td style="min-width:140px;">
+								&nbsp;&nbsp;Project Name Field:&nbsp;&nbsp;
+							</td>
+							<td>
+								<select style="width:300px;" 
+									name="dependencyDictionaryProjectNameField"
+									ng-model="settings.dependency.ProjectNameField"
+									ng-options="option.InternalAttrName as option.AttrName__en_US for option in projectDepDictFields">
+								</select>
+							</td>
+							<td style="width:100%;">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" colspan="2" nowrap class="label">
+					<table border="0" cellspacing="0" cellpadding="0"  style="margin:0px;">
+						<tr>
+							<td style="padding:0px;">
+								&nbsp;&nbsp;Data Compliances Adjustment:&nbsp;&nbsp;
+							</td>
+							<td style="padding:0px;">
+								<button class="button" style="width:80px;" type="button"
+										ng-click="addCompliance()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;&nbsp;Add</div>
+								</button>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Compliances:&nbsp;&nbsp;
+				</td>
+				<td  style="padding:0px;">
+					<table border="0" cellspacing="0" cellpadding="0" style="margin:0px;padding:0px;width:100%;">
+						<tbody ng-repeat="x in settings.compliances">
+							<tr>
+								<td style="padding:8px;height:18px;" class="label">
+									&nbsp;&nbsp;Name:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="text" ng-model="x.name">
+								</td>
+								<td style="padding:8px;"  class="label">
+									&nbsp;&nbsp;Table Column:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="text" ng-model="x.column">
+								</td>
+								<td style="padding:8px;"  class="label">
+									&nbsp;&nbsp;Is Required:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="checkbox" ng-model="x.isRequired">
+								</td>
+								<td style="padding:8px;"  class="label">
+									&nbsp;&nbsp;Is Editable:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="checkbox" ng-model="x.isEditable">
+								</td>
+								<td style="padding:8px;"  class="label">
+									&nbsp;&nbsp;Initial Width:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="number" ng-model="x.initialWidth">
+								</td>
+								<td style="padding:0px;width:50%;">
+									
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="7"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+						<tbody>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" colspan="2" nowrap class="label">
+					<table border="0" cellspacing="0" cellpadding="0"  style="margin:0px;">
+						<tr>
+							<td style="padding:0px;">
+								&nbsp;&nbsp;Disciplines Letters Adjustment:&nbsp;&nbsp;
+							</td>
+							<td style="padding:0px;">
+								<button class="button" style="width:80px;" type="button"
+										ng-click="addDisciplineLetter()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;&nbsp;Add</div>
+								</button>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Letters:&nbsp;&nbsp;
+				</td>
+				<td  style="padding:0px;">
+					<table border="0" cellspacing="0" cellpadding="0" style="margin:0px;padding:0px;width:100%;">
+						<tbody ng-repeat="x in settings.disciplineLetters">
+							<tr>
+								<td style="padding:8px;height:18px;" class="label">
+									&nbsp;&nbsp;ID:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="number" ng-model="x.id">
+								</td>
+								<td style="padding:8px;"  class="label">
+									&nbsp;&nbsp;Letter:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="text" ng-model="x.value">
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="7"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+						<tbody>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" colspan="2" nowrap class="label">
+					<table border="0" cellspacing="0" cellpadding="0"  style="margin:0px;">
+						<tr>
+							<td style="padding:0px;">
+								&nbsp;&nbsp;Documents lightings Adjustment:&nbsp;&nbsp;
+							</td>
+							<td style="padding:0px;">
+								<button class="button" style="width:80px;" type="button"
+										ng-click="addLightingRule()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;&nbsp;Add</div>
+								</button>
+							</td>
+							<td style="padding:0px;">
+								&nbsp;&nbsp;Example: ( item.count4 > 1 ? '#0055ff' : null )&nbsp;&nbsp;
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Lightings:&nbsp;&nbsp;
+				</td>
+				<td  style="padding:0px;">
+					<table border="0" cellspacing="0" cellpadding="0" style="margin:0px;padding:0px;width:100%;">
+						<tbody ng-repeat="x in settings.lightingsRules">
+							<tr>
+								<td style="padding:8px;height:18px;" class="label">
+									&nbsp;&nbsp;Order:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="number" ng-model="x.order" style="width:50%;">
+								</td>
+								<td style="padding:8px;height:18px;" class="label">
+									&nbsp;&nbsp;Rule:&nbsp;&nbsp;
+								</td>
+								<td style="padding:8px;">
+									<input type="text" ng-model="x.rule" style="width:50%;">
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="7"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+						<tbody>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<button class="button" style="width:80px;" type="button"
+						ng-click="saveSettings()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+				</button>
+			</td>
+			<td>
+				<button class="button" style="width:140px;" type="button"
+						ng-click="openUploader()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/play.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Upload XLSX</div>
+				</button>
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,154 @@
+;;webscript propertiesgeneralpane( Assoc data )
+	<!-- File: kpowfextention/t_wflinks_map.html -->
+
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--
+
+		function markDirty()
+		{
+			// markTaskEditDirty();
+
+		}
+
+		// ***** MAP-LEVEL *****
+	%// -->
+	</SCRIPT>
+
+	;Assoc		roleInfo
+	;Assoc		tmp
+	;Assoc		wfType
+	;Boolean	modifyMap
+	;Integer	i
+	;Integer	which
+	;String		checked
+	;String		checkedFile
+	;String		checkedLink
+	;String		packageEditURL
+	;String		thisWFType
+
+	;Dynamic	linkData = data.Links
+	;List		flagLabels = { [WebWFP_HTMLLabel.None], [WebWFP_HTMLLabel.ArchiveOnCompletion], [WebWFP_HTMLLabel.DeleteOnCompletion] }
+	;List		flags = { 0, WAPI.MAP_FLAG_ARCHIVEONCOMPLETE, WAPI.MAP_FLAG_DELETEONCOMPLETE }
+	;Object		wfMapPkg = $WFMain.WFMapPkg
+	;String		thisURL = $WebDSP.HTMLPkg.ArgsToURL( .fArgs )
+	;String		title = '' //mapInfo.TITLE
+	;String		img = .Img()
+
+
+	;modifyMap = TRUE //RecArray.IsColumn( data.MapRec.TASKS, 'ACTIVE' )
+	
+
+				<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+					<TR>
+						<TD CLASS="tblForeground">
+							<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+								// activate
+								;checked = (linkData.LinkActive)?'checked':''
+								<TR>
+									<TD CLASS="label" NOWRAP>
+										<LABEL FOR="Title">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsActive]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkActive" NAME="LinkActive" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// link name
+								<TR>
+									<TD CLASS="label" NOWRAP valign="TOP">
+										<LABEL FOR="Description">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkName]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkName" NAME="LinkName" SIZE="35" VALUE="`linkData.linkName`" MAXLENGTH="235" ONCHANGE="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// URL link
+								<TR>
+      								<TD CLASS="label" NOWRAP >
+										<LABEL FOR="RoleType">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkURL]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkURL" NAME="LinkURL" SIZE="254" VALUE="`linkData.linkURL`" MAXLENGTH="254" ONCHANGE="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// block accessibility
+								;checked = (linkData.LinkLockBtn)?'checked':''
+								<TR>
+      								<TD CLASS="label" NOWRAP >
+										<LABEL FOR="MapFlags">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLockTaskButtons]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkLockBtn" NAME="LinkLockBtn" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// block visibility
+								;checked = (linkData.LinkInviseBtn)?'checked':''
+								<TR>
+      								<TD CLASS="label" NOWRAP>
+										<LABEL FOR="WorkflowType">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsInviseTaskButtons]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkInviseBtn" NAME="LinkInviseBtn" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+							</TABLE>
+							// End content of table
+						</TD>
+					</TR>
+					<TR>
+						<TD>
+							<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`img`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+								<TR>
+									<TD><IMG SRC="`img`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+									<TD ALIGN="CENTER">
+										<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.NextURL.value='`thisURL`'; document.myForm.submit();">
+										<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="markClean()">
+									</TD>
+								</TR>
+							</TABLE>
+						</TD>
+					</TR>
+				</TABLE>
+				//End foreground and spacing table
+
+
+	<!-- End File: kpowfextention/t_wflinks_map.html -->
+;;end

@@ -1,0 +1,248 @@
+;;webscript ssattributes_editcommoncontent( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_editcommoncontent.html -->
+	;String		img = .Img(), \
+	;			url = .Url(), \
+	;			formName = data.FormName,
+	;			htmlPrefix = .HTMLPrefix(),
+	;			calPAWDAttrHTML = $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix(), \
+	;			roleSettings = "[]", classSettings = "[]"
+	;Assoc		displayParams, myAssoc = data.myAssoc
+	;displayParams.colspanLblHorDvdr = 2
+	;Boolean	settingsRoleIsActive = false, settingsClassIsActive = false
+	;if IsDefined( myAssoc )
+	;	if IsDefined( myAssoc.settingsRoleIsActive )
+	;		settingsRoleIsActive = myAssoc.settingsRoleIsActive
+	;	end
+	;	if IsDefined( myAssoc.settingsClassIsActive )
+	;		settingsClassIsActive = myAssoc.settingsClassIsActive
+	;	end
+	;	if IsDefined( myAssoc.settingsForRoles )
+	;		roleSettings = myAssoc.settingsForRoles
+	;	end
+	;	if IsDefined( myAssoc.settingsForClass )
+	;		classSettings = myAssoc.settingsForClass
+	;	end
+	;end
+	<link rel="stylesheet" type="text/css" href="`img`pawdattributes/attrs/css/editcommoncontent.css" />
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			`[PAWDATTRIBUTES_HTML_LABEL.VisAccDepRolesXLATEMsg]`:
+			<!-- Loading -->
+			<!--  
+			<div id="fade_load">
+				<div class="popup_block_load">
+					<img src="`img`pawdattributes/img/loading-img.gif">
+				</div>
+			</div>
+			-->
+			<!-- Loading -->
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+			<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+		</td>
+		<td>
+			<div class="scrolContent">
+				<input type="hidden" name="settingsForRoles" id="settingsForRoles" style="width:100%" value="[]">
+				<table class="Content"  border="1" cellspacing="1" cellpadding="0" width="100%">
+					<thead align="center" style="background: #999999">
+						<tr>
+							<td align="center" nowrap bgcolor="#666666" width="100%" style="padding:0px;">
+								<table class="innerTable">
+									<tr>
+										<td>
+											<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												<label for="settingsRoleIsActive">
+													`[PAWDATTRIBUTES_HTML_LABEL.ActiveXLATEMsg]`
+												</label>
+											</font>
+										</td>
+										<td>
+											<input	type="checkbox" 
+													name="settingsRoleIsActive" 
+													id="settingsRoleIsActive"
+													ng-model="data.settingsRoleIsActive">
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td align="center" nowrap bgcolor="#666666"><font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">`[PAWDATTRIBUTES_HTML_LABEL.isInvisibleXLATEMsg]`</font></td>
+							<td align="center" nowrap bgcolor="#666666"><font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">`[PAWDATTRIBUTES_HTML_LABEL.isInavailableXLATEMsg]`</font></td>					
+							<td align="center" nowrap bgcolor="#666666" width="15">
+								<img 	alt="" 
+										src="`img`add-row.gif"
+										ng-click="!data.settingsRoleIsActive || addRole()" 
+										ng-disabled="!data.settingsRoleIsActive"/>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="roleSet in data.roleSettings">
+						<tr>
+							<td>
+								<table class="innerTable" width="100%">
+									<tr>
+										<td width="100%" style="padding-right:10px;">
+											<input type="text" 
+													ng-model="roleSet.roleName" 
+													name="role_{{roleSet.$$hashKey}}_Name" 
+													id="role_{{roleSet.$$hashKey}}_Name" 
+													ng-disabled="!data.settingsRoleIsActive"
+													ng-click="!data.settingsRoleIsActive || selectRole( roleSet.$$hashKey, '`formName`', '`url`', '`[PAWDATTRIBUTES_HTML_LABEL.SelectGroupXLATEMsg]`', roleSet.$$hashKey )" readonly placeholder="`[PAWDATTRIBUTES_HTML_LABEL.RoleNameXLATEMsg]`" style="width:100%"/>
+											<input type="hidden" ng-model="roleSet.roleId" name="role_{{roleSet.$$hashKey}}_ID" id="role_{{roleSet.$$hashKey}}_ID"/>
+											<input type="hidden" name="role_{{roleSet.$$hashKey}}_SavedName"/>
+										</td>
+										<td>
+											<img	alt="" 
+													src="`img`selectarrow.png" 
+													ng-disabled="!data.settingsRoleIsActive"
+													ng-click="!data.settingsRoleIsActive || selectRole( roleSet.$$hashKey, '`formName`', '`url`', '`[PAWDATTRIBUTES_HTML_LABEL.SelectGroupXLATEMsg]`', roleSet.$$hashKey )"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td align="center">
+								<input	type="checkbox" 
+										ng-model="roleSet.isInvisible" 
+										ng-change="settingsRoleChange()" 
+										ng-disabled="!data.settingsRoleIsActive"/>
+							</td>
+							<td align="center">
+								<input	type="checkbox" 
+										ng-model="roleSet.isInavailable"
+										ng-change="settingsRoleChange()"  
+										ng-disabled="!data.settingsRoleIsActive"/>
+							</td>
+							<td>
+								<img alt="" src="`img`delete-row.gif" ng-click="!data.settingsRoleIsActive || deleteRole( roleSet.$$hashKey )" ng-disabled="!data.settingsRoleIsActive"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</td>
+	</tr>
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrVisAccDepRoles">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.VisAccDepClassXLATEMsg]`:</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+			<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+		</td>
+		<td>
+			<div class="scrolContent">
+				<input type="hidden" name="settingsForClass" id="settingsForClass" style="width:100%" value="[]">
+				<table class="Content"  border="1" cellspacing="1" cellpadding="0" width="100%">
+					<thead align="center" style="background: #999999">
+						<tr>
+							<td align="center" nowrap bgcolor="#666666" width="100%" style="padding:0px;">
+								<table class="innerTable">
+									<tr>
+										<td>
+											<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												<label for="settingsClassIsActive">
+													`[PAWDATTRIBUTES_HTML_LABEL.ActiveXLATEMsg]`
+												</label>
+											</font>
+										</td>
+										<td>
+											<input	type="checkbox" 
+													name="settingsClassIsActive" 
+													id="settingsClassIsActive"
+													ng-model="data.settingsClassIsActive">
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td align="center" nowrap bgcolor="#666666">
+								<table  class="innerTable"  border="0" cellspacing="0" cellpadding="0" width="100%">
+									<tr>
+										<td>
+											<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.isInvisibleXLATEMsg]`
+											</font>
+										</td>
+										<td>
+											<input	type="checkbox" 
+													ng-model="changeAllInvClass"
+													ng-disabled="!data.settingsClassIsActive"
+													ng-change="changeAllInvisibleClass();">
+										</td>
+									</tr>
+								</table>
+							</td>
+							<td align="center" nowrap bgcolor="#666666">
+								<table  class="innerTable"  border="0" cellspacing="0" cellpadding="0" width="100%">
+									<tr>
+										<td>
+											<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+												`[PAWDATTRIBUTES_HTML_LABEL.isInavailableXLATEMsg]`
+											</font>
+										</td>
+										<td>
+											<input	type="checkbox" 
+													ng-model="changeAllInaClass"
+													ng-disabled="!data.settingsClassIsActive"
+													ng-change="changeAllInavailableClass();">
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="classSet in data.existClass">
+						<tr>
+							<td>
+								<input	type="text" 
+										readonly
+										ng-model="classSet.className" 
+										ng-disabled="!data.settingsClassIsActive"
+										style="width:100%;">
+								<input type="hidden" ng-model="classSet.classId"/>
+							</td>
+							<td align="center">
+								<input	type="checkbox" 
+										ng-model="classSet.isInvisible" 
+										ng-change="settingsClassChange()" 
+										ng-disabled="!data.settingsClassIsActive"/>
+							</td>
+							<td align="center">
+								<input	type="checkbox" 
+										ng-model="classSet.isInavailable"
+										ng-change="settingsClassChange()"  
+										ng-disabled="!data.settingsClassIsActive"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</td>
+	</tr>
+	<tr colspan="3">
+		<td>
+			<modal-message directive-scope="modalScope"><modal-message>
+		</td>
+	</tr>
+	<script>
+		var urlPrefix = "`url`";
+		var initData = {
+			settingsRoleIsActive: `settingsRoleIsActive`, 
+			settingsClassIsActive: `settingsClassIsActive`,
+			roleSettings: `%LroleSettings`,
+			classSettings: `%LclassSettings`
+		};
+		var OLD_JQUERY = jQuery.noConflict();
+	</script>
+	<script src="`img`sscommon/js/libs/jquery-3.1.1.min.js"></script>
+	<script>	
+		var NEW_JQUERY = jQuery.noConflict();
+		$ = OLD_JQUERY;
+	</script>
+	<script src="`img`sscommon/js/libs/angular.min.js"></script>
+	<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+	<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+	<script src="`img`sscommon/js/libs/bluebird.js"></script>
+	<script src="`img`pawdattributes/attrs/js/editcommoncontent_app.js"></script>
+	
+	<!-- End File: pawdattributes/pawdattributes_editcommoncontent.html -->
+;;end

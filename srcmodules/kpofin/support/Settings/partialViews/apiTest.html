@@ -1,0 +1,88 @@
+<div ng-app="finApp" ng-controller="APITestCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			id="DataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;ChangeInvoiceStatus:&nbsp;&nbsp;
+					</td>
+					<td>
+						&nbsp;&nbsp;Request Body:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="bodyes.changeInvoiceStatus"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						&nbsp;&nbsp;Response:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="responses.changeInvoiceStatus"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						<input class="button" type="button" value="Call" ng-click="callChangeInvoiceStatus()">
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;SetInvoiceFI:&nbsp;&nbsp;
+					</td>
+					<td>
+						&nbsp;&nbsp;Request Body:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="bodyes.setInvoiceFI"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						&nbsp;&nbsp;Response:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="responses.setInvoiceFI"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						<input class="button" type="button" value="Call" ng-click="callSetInvoiceFI()">
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;UploadInvoiceDocumentByReference:&nbsp;&nbsp;
+					</td>
+					<td>
+						&nbsp;&nbsp;Request Body:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="bodyes.uploadInvoiceDocumentByReferenceBody"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						&nbsp;&nbsp;Response:&nbsp;&nbsp;
+						<textarea	style="width:300px;height:200px;"
+								ng-model="responses.uploadInvoiceDocumentByReferenceBody"
+								type="text"/>
+						</textarea>
+					</td>
+					<td>
+						<input class="button" type="button" value="Call" ng-click="callUploadInvoiceDocumentByReferenceBody()">
+					</td>
+				</tr>
+			</table>
+			
+		</td></tr></table></td></tr></table>
+	</div>
+</div>

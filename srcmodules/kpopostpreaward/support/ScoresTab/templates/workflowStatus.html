@@ -1,0 +1,85 @@
+<div ng-class="ngModel.contentIsDisabled?'disabled':''" class="scoreTable" maincontent ng-style="stylefull()">
+	<div class="div-table">
+		<div class="div-table-row">
+			<div class="div-table-col" >
+				<div class="scoreRowHeader" maincontent ng-style="stylefull()">
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td  style="padding:4px;" ng-if="negative">
+								&nbsp;&nbsp;<img width='20' height='20' ng-src='{{imgPrefix}}kpopostpreaward/img/red-flag.png'/>&nbsp;&nbsp;
+							</td>
+							<td  style="padding:4px;">
+								&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>&nbsp;&nbsp;
+							</td>
+							<td  style="padding:4px;">
+								<b ng-bind-html="ngModel.title" class="scoreRowHeaderTxt" 
+									maincontent ng-style="stylefull()" style="margin: 0px;height: 25px;vertical-align: middle;">
+								</b>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class="div-table-row">
+			<div class="div-table-col">
+				<div style="width:100%;height:100px;padding-top:10px;">
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td>
+								<table border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td class="infoLabel">
+											&nbsp;&nbsp;WF Status:&nbsp;&nbsp;
+										</td>
+										<td>
+											<b style="color:blue;">&nbsp;&nbsp;{{ngModel.WorkStatusName}}</b>
+										</td>
+										<td ></td>
+									</tr>
+									<tr>
+										<td class="infoLabel">
+											&nbsp;&nbsp;Task performer:&nbsp;&nbsp;
+										</td>
+										<td class="infoLabel2">
+											&nbsp;&nbsp;{{ngModel.performer}}
+										</td>
+										<td ></td>
+									</tr>
+									<tr>
+										<td class="infoLabel">
+											&nbsp;&nbsp;Task:&nbsp;&nbsp;
+										</td>
+										<td>
+											&nbsp;&nbsp;{{ngModel.taskTitle}}
+										</td>
+										<td ></td>
+									</tr>
+									<tr>
+										<td class="infoLabel">
+											&nbsp;&nbsp;Task initiation date:&nbsp;&nbsp;
+										</td>
+										<td>
+											<b style="color:blue;">&nbsp;&nbsp;{{ngModel.dateInitiated}}</b>
+										</td>
+										<td ></td>
+									</tr>
+								</table>
+							</td>
+							<td style="vertical-align:bottom;">
+								<button class="bbtn" ng-if="isWFAdmin"
+										ng-click="takeAssignment()"
+										style="vertical-align: middle; padding-left: 5px;margin-left:50px;">
+									<img	ng-src="{{imgPrefix}}kpopostpreaward/img/fProceed.png"
+											width="16" height="16" style="float: left;">
+									<div style="padding-top:1px;padding-left:5px;float: right;">Take assignment</div>
+								</button>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</div>

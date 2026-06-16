@@ -1,0 +1,108 @@
+;string		img = .Img()
+;String		thisModulePrefix		= .ModHTMLPrefix( "sscommon" )
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/ExportUesersToGroups/app.css" />
+<center>
+	<div ng-app="ugExpApp" ng-controller="mainCtrl" style="width:90%">
+		<form name="expForm">
+			<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<thead>
+							<tr class="label">
+								<td align="center">
+									<b>Name</b>
+								</td>
+								<td align="center">
+									<b>Type</b>
+								</td>
+								<td align="center">
+									<b>ID</b>
+								</td>
+								<td align="center">
+									<b>Status</b>
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="row in result">
+							<tr ng-if="row.isError == 1") bgcolor="#FF8787">
+								<td align="center">
+									{{row.Name}}
+								</td>
+								<td align="center">
+									{{row.Type}}
+								</td>
+								<td align="center">
+									{{row.ID}}
+								</td>
+								<td align="center">
+									{{row.Status}}
+								</td>
+							</tr>
+							<tr ng-if="row.isError != 1") bgcolor="#E6FFF1">
+								<td align="center">
+									{{row.Name}}
+								</td>
+								<td align="center">
+									{{row.Type}}
+								</td>
+								<td align="center">
+									{{row.ID}}
+								</td>
+								<td align="center">
+									{{row.Status}}
+								</td>
+							</tr>
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+						</tbody>
+					</table>
+				</td></tr></table></td></tr></table>
+			</div>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+				
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center">
+						<input class="button" type="button" value="Upload import xml file" ng-click="uploadFile()">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</form>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<upload-file
+			id="uploadExpDialog"
+			header-text		=	""
+			img-prefix		=	"`img`"
+			extension		=	".xml"
+			name-validator	=	''
+			server-func		=	"sscommon.uploadExportXml"
+			ng-model		=	"expFile"
+			message-scope	=	"modalScope"
+			directive-scope	=	"uploadExpScope">
+		</upload-file>
+	</div>
+</center>
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"tr": {
+			
+		}
+	};
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/ExportUesersToGroups/directives.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`sscommon/ExportUesersToGroups/app.js"></script>

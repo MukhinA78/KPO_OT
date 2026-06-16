@@ -1,0 +1,14 @@
+#1=PMEDOCSNOTIFICATIONS::PmedocsnotificationsRoot
+#10c=PMEDOCSNOTIFICATIONS::AdminRequestHandlers::SendNotificationsNow
+#10b=PMEDOCSNOTIFICATIONS::pmedocsnotificationsRequestHandlerGroup
+#10a=PMEDOCSNOTIFICATIONS::AdminRequestHandlers::AgentSettingsUpdate
+#109=PMEDOCSNOTIFICATIONS::Configure
+#10e=PMEDOCSNOTIFICATIONS::PmeDocsNotifications AdminSettings
+#10d=PMEDOCSNOTIFICATIONS::Utils
+#104=PMEDOCSNOTIFICATIONS::PmeDocNotifications AdminIndexCallback
+#103=PMEDOCSNOTIFICATIONS::PMEDocumentAgent
+#102=PMEDOCSNOTIFICATIONS::PmedocsNotifications Agents
+#108=PMEDOCSNOTIFICATIONS::pmedocsnotificationsWebModule
+#107=PMEDOCSNOTIFICATIONS::AdminRequestHandlers::AgentSettings
+#106=PMEDOCSNOTIFICATIONS::PMEDocsNotifications ADminRequestHandlers
+#105=PMEDOCSNOTIFICATIONS::PmedocsnotificationsGlobals

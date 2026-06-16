@@ -1,0 +1,196 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String		htmlPrefix			= .HTMLPrefix()
+;boolean	serverSide			= .fServerSide
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.silver.min.css" />
+<link rel="stylesheet" href="`img`kpointegrations/reports/report.css" />
+
+<div class="form"> 
+	<input type="hidden" id="CategoryID" value="`.fArgs.category`">
+	<button id="clearAllFilters" class="k-button">Clear all filters</button>
+	<button id="run" class="k-primary">RUN</button><br>
+	;dynamic attr
+	;Integer i = 0, j = 0
+	;//scheduler.debugbreak()
+	;for attr in .fAllAttrs
+		;if( attr == -1 )
+			<br>
+			;continue
+		;end
+		;switch attr.Type
+			;case 600, 620	//Dictionary
+				<div class="label-wrapper">
+					<h4><label for="">`attr.DisplayName`: </label></h4>
+					;if( attr.Type == 620 )
+						<div 	id="dictContainer_`attr.categoryID`_`attr.ID`"
+								class="m_combobox_attr_container" style="width: 260px;">
+							<div style="display:inlineblock;">
+								<input 	id = "dict_`attr.categoryID`_`attr.ID`_0" 
+										attrid = "`attr.ID`" catid = "`attr.categoryID`" 
+										dicttablename ="`attr.dictionaryTableName`"
+										currentprimarykey = "`attr.CurrentPrimaryKey`"
+										dictid = "`attr.DictionaryID`"
+										catid = "`.fArgs.category`"
+										class = "m_combobox_attr" 
+										placeholder = "Select `attr.DisplayName`..."
+										style = "width: 230px;" />
+								<button id="addButton_`attr.categoryID`_`attr.ID`_0" 
+								attrid = "`attr.ID`" catid = "`attr.categoryID`" 
+								dictid = "`attr.DictionaryID`"
+								dicttablename ="`attr.dictionaryTableName`"
+								currentprimarykey = "`attr.CurrentPrimaryKey`"
+								containerid = "dictContainer_`attr.categoryID`_`attr.ID`" 
+								attrdisplayname = "`attr.DisplayName`"
+								class = "k-button mdictAddButton"
+								title="Add filter value">+</button>
+							</div>
+						</div>
+						
+					;else
+
+						<div	id="dictContainer_`attr.categoryID`_`attr.ID`"
+								class="m_combobox_attr_container" style="width: 260px;">
+							<div style="display:inlineblock;">
+								<input	id = "dict_`attr.categoryID`_`attr.ID`" 
+									attrid = "`attr.ID`" catid = "`attr.categoryID`" 
+									class = "combobox_attr" 
+									placeholder = "Select `attr.DisplayName`..." 
+									style = "width: 230px;" />
+								<button id="addButton_`attr.categoryID`_`attr.ID`_0" 
+								attrid = "`attr.ID`" catid = "`attr.categoryID`" 
+								dictid = "`attr.DictionaryID`"
+								dicttablename ="`attr.dictionaryTableName`"
+								currentprimarykey = "`attr.CurrentPrimaryKey`"
+								containerid = "dictContainer_`attr.categoryID`_`attr.ID`" 
+								attrdisplayname = "`attr.DisplayName`"
+								class = "k-button mdictAddButton"
+								title="Add filter value">+</button>
+							</div>
+						</div>
+						
+					;end
+					
+				</div>
+				;i += 1
+			;end
+			;case 614	//Integer popup
+				<div class="label-wrapper">
+					<h4 ><label for="intpopup_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+					<div	id="userOfGroupContainer_`attr.categoryID`_`attr.ID`"
+							class = "m_combobox_attr_container" style="width: 260px;">
+						<div style="display:inlineblock;">
+							
+							<input	id = "userOfGroup_`attr.categoryID`_`attr.ID`" 
+										attrid = "`attr.ID`" catid = "`attr.categoryID`" 
+										class = "ug_combobox_attr" 
+										placeholder = "Select `attr.DisplayName`..."
+										style = "width: 230px;" />
+							<button id="addButton_`attr.categoryID`_`attr.ID`_0" 
+								attrid = "`attr.ID`" catid = "`attr.categoryID`"
+								selectGroup = "`attr.SelectGroup`"
+								containerid = "userOfGroupContainer_`attr.categoryID`_`attr.ID`" 
+								attrdisplayname = "`attr.DisplayName`"
+								class = "k-button mdictAddButton"
+								title="Add filter value">+</button>
+						</div>
+					</div>
+					
+				</div>
+			;end
+			;case 10058, 630, 13, -7, -100, -200	//Date
+				<div class="label-wrapper" style="width: 260px;">
+					<h4 ><label for="date_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+					<input id="date_from_`attr.categoryID`_`attr.ID`" class="date_attr" attrid = "`attr.ID`" catid = "`attr.categoryID`"/>
+					<input id="date_to_`attr.categoryID`_`attr.ID`" class="date_attr" attrid = "`attr.ID`" catid = "`attr.categoryID`"/>
+				</div>
+			;end
+			;case 10, -1, 11, 650, 651, 616, 691, 10888, 631
+				<div class="label-wrapper" style="width: 260px;">
+					<h4 ><label for="date_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+					<div	id="textBoxContainer_`attr.categoryID`_`attr.ID`"
+							class = "m_combobox_attr_container" style="width: 260px;">
+						<div style="display:inlineblock;">
+							<input 	id = "text_`attr.categoryID`_`attr.ID`" 
+												attrid = "`attr.ID`" catid = "`attr.categoryID`_0"
+												placeholder = "`attr.DisplayName`..." 
+												class="k-textbox text_attr"
+												style = "width: 230px;" />
+							<button id="addButton_`attr.categoryID`_`attr.ID`_0" 
+										attrid = "`attr.ID`" catid = "`attr.categoryID`"
+										containerid = "textBoxContainer_`attr.categoryID`_`attr.ID`" 
+										attrdisplayname = "`attr.DisplayName`"
+										class = "k-button mdictAddButton"
+										title="Add filter value">+</button>
+						</div>
+					</div>
+				</div>
+			;end
+			;case 12	//Integer popup
+				<div class="label-wrapper" style="width: 260px;">
+					<h4 ><label for="intpopup_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+					<input id="intpopup_`attr.categoryID`_`attr.ID`" class="intpopup_attr" attrid = "`attr.ID`" catid = "`attr.categoryID`"/>
+				</div>
+			;end
+			;case "additional"
+				;switch attr.DataType
+					;case "text"
+						<div class="label-wrapper" style="width: 260px;">
+							<h4 ><label for="date_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+							<input 	id = "text_`attr.categoryID`_`attr.ID`" 
+												attrid = "`attr.ID`" catid = "`attr.categoryID`"
+												placeholder = "`attr.DisplayName`..." 
+												class="k-textbox text_attr"
+												style = "width: 260px;" />
+						</div>
+					;end
+					;case "date"
+						<div class="label-wrapper" style="width: 260px;">
+							<h4 ><label for="date_`attr.categoryID`_`attr.ID`">`attr.DisplayName`: </label></h4>
+							<input id="date_from_`attr.categoryID`_`attr.ID`" class="date_attr" attrid = "`attr.ID`" catid = "`attr.categoryID`"/>
+							<input id="date_to_`attr.categoryID`_`attr.ID`" class="date_attr" attrid = "`attr.ID`" catid = "`attr.categoryID`"/>
+						</div>
+					;end
+				;end
+			;end
+		;end
+	;end
+</div>
+<div id="data" style="margin-top: 20px;"></div>
+<div id="messageDialog"></div>
+
+<script>
+	var gVars = {
+		serverSide: `serverSide`,
+		url: '`urlPrefix`'
+	};
+	$(document).ready(function() {
+		var reportApp = new ReportApp( {
+			urlPrefix:"`urlPrefix`",
+			imgPrefix:"`img`",
+			categoryID:`(.fArgs.category)?.fArgs.category:'null'`,
+			categories:`(.fArgs.categories)?''''+str.string(.fArgs.categories)+'''':'null'`,
+			categoryName:"`.fCategoryName`",
+			additionalParams:`%LWeb.ToJSON(.fAdditionalParam)`,
+			additionalParamsKey: `( .fArgs.additionalParam ) ? '''' + .fArgs.additionalParam + '''' : 'null'`,
+			attrs:`%LWeb.ToJSON(.fArgs.attrs)`,
+			attrs_set:`%LWeb.ToJSON(.fArgs.attrs_set)`,
+			DictionaryAttrs: `%LWeb.ToJSON(.fDictionaryAttrs)`,
+			DateAttrs: `%LWeb.ToJSON(.fDateAttrs)`,
+			TextAttrs: `%LWeb.ToJSON(.fTextAttrs)`,
+			IntPopupAttrs: `%LWeb.ToJSON(.fIntPopupAttrs)`,
+			UserOfGroupAttrs: `%LWeb.ToJSON(.fUserOfGroupAttrs)`,
+			nodeLocation: `(.fNodeLocation)?.fNodeLocation:0`,
+			TextAttrValues: `%LWeb.ToJSON(.fTextAttrValues)`,
+			IntAttrValues: `%LWeb.ToJSON(.fIntAttrValues)`,
+			SortAttrs: `%LWeb.ToJSON(.fSortAttrs)`,
+			subtypes: `%LWeb.ToJSON(.fSubTypes)`
+		});
+	} );
+</script>
+
+<script src="`img`sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="`img`sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="`img`sscommon/js/libs/moment.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`kpointegrations/reports/report.js"></script>

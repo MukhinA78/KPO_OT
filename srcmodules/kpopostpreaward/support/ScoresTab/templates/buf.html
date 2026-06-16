@@ -1,0 +1,82 @@
+<div ng-class="ngModel.contentIsDisabled?'disabled':''">
+	<table class="scoreTable" style="width:100%;">
+		<tr>
+			<td colspan="3" align="center" class="scoreRowHeader">
+				<b><p ng-bind-html="title" class="scoreRowHeaderTxt"></p></b>
+			</td>
+		</tr>
+		<tr>
+			<td class="scoreRowDescription">
+				<b>User Actions:</b>
+			</td>
+			<td class="MIVQ_checkTD">
+				<input type="checkBox" class="MIVQ_checkBox" ng-model="scoreMask['0']" ng-click="clickScore()"/>
+			</td>
+			<td rowspan="5">
+				<table style="width:100%;">
+					<tr>
+						<td align="center" style="padding:5px;">
+							
+							<div ng-if="!ngModel.file.fileID">
+								<input	type="button" class="button" value="Actions"
+											ng-click="addFile()"/>
+							</div>
+							<div ng-if="!!ngModel.file.fileID">
+								<img width='16' height='16' ng-src='{{imgPrefix}}kpopostpreaward/img/isUploaded.png'/>&nbsp;&nbsp;<b>Uploaded</b>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td align="left">
+							<div style="margin-left:10px;">Comments:</div>
+						</td>
+					</tr>
+					<tr>
+						<td align="center">
+							<textarea rows="5" cols="36" placeholder="Comments" ng-model="ngModel.comments" title="{{ngModel.comments}}">
+							</textarea>
+						</td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:5px;">
+							<input	type="button" class="button" value="Print to PDF"
+											ng-click="printToPDF()"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td class="scoreRowDescription">
+				<b>Expeditor Action:</b>
+			</td>
+			<td>
+				<input type="checkBox" class="MIVQ_checkBox" ng-model="scoreMask['1']" ng-click="clickScore()"/>
+			</td>
+		</tr>
+		<tr>
+			<td class="scoreRowDescription">
+				<b>Vendor Action:</b>
+			</td>
+			<td>
+				<input type="checkBox" class="MIVQ_checkBox" ng-model="scoreMask['2']" ng-click="clickScore()"/>
+			</td>
+		</tr>
+		<tr>
+			<td class="scoreRowDescription">
+				<b>MIVQ Action:</b>
+			</td>
+			<td>
+				<input type="checkBox" class="MIVQ_checkBox" ng-model="scoreMask['3']" ng-click="clickScore()"/>
+			</td>
+		</tr>
+		<tr>
+			<td class="scoreRowBottomDescription">
+				<b>Final (No action):</b>
+			</td>
+			<td>
+				<input type="checkBox" class="MIVQ_checkBox" ng-model="scoreMask['4']" ng-click="clickScore()"/>
+			</td>
+		</tr>
+	</table>
+</div>

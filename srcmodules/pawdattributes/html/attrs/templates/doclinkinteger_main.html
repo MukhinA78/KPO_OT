@@ -1,0 +1,119 @@
+;;webscript doclinkinteger_main( String thisModulePrefix, String fieldName, String img, Dynamic nodeRec, integer catid, integer attrid )
+	<script id="`fieldName`_dataLiveSearchTemplate" type="text/x-handlebars-template">
+		<table style="width:100%" align="center" id="`fieldName`_table_{{category}}_{{attribute}}">
+			{{#each data}}
+				<tr class="`fieldName`_row popupListRow"
+					data-name="{{name}}" data-id="{{id}}"
+					data-category="{{category}}"
+					data-attribute="{{attribute}}"
+					data-selected="0">
+					<td  class="`fieldName`_innerSearchPopUp">
+						{{name}}
+					</td>
+				</tr>
+			{{/each}}
+		</table>
+	</script>
+	<script id="`fieldName`_searchAttrTemplate" type="text/x-handlebars-template">
+		{{#switch attr.searchtype}}
+			{{#case "docname"}}
+				<div style="float:left; overflow:hidden;width:100%;">
+					<input	type="text"
+							style="width:100%;"
+							id="`fieldName`_searchAttrDocumentName"
+							name="`fieldName`_searchAttrDocumentName"
+							class="`fieldName`_searchAttr `fieldName`_searchField">
+				</div>
+			{{/case}}
+			{{#case "nick"}}
+				<div style="float:left; overflow:hidden;width:100%;">
+					<input	type="text"
+							style="width:100%;"
+							id="`fieldName`_searchAttrNickName"
+							name="`fieldName`_searchAttrNickName"
+							class="`fieldName`_searchAttr `fieldName`_searchField">
+				</div>
+			{{/case}}
+			<div style="float:left; overflow:hidden; width:100%;">
+				{{#case "searchattr"}}
+					{{#switch attr.type}}
+						{{#case 600}}
+							;;call <thisModulePrefix + 'attrs/templates/dictionary.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 630}} <!-- $PAWDATTRIBUTES_Date_Attr = 630 -->
+							;;call <thisModulePrefix + 'attrs/templates/date.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case -7}} <!-- Date -->
+							;;call <thisModulePrefix + 'attrs/templates/date.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 640}} <!-- $PAWDATTRIBUTES_Integer_Attr = 640 -->
+							;;call <thisModulePrefix + 'attrs/templates/integer.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 2}} <!-- Integer -->
+							;;call <thisModulePrefix + 'attrs/templates/integer.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 641}} <!-- $PAWDATTRIBUTES_DocumentLink_Integer_Attr = 641 -->
+							
+						{{/case}}
+						{{#case -1}} <!-- String-->
+							;;call <thisModulePrefix + 'attrs/templates/string.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 650}} <!-- $PAWDATTRIBUTES_String_Attr = 650 -->
+							;;call <thisModulePrefix + 'attrs/templates/string.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 651}} <!-- $PAWDATTRIBUTES_StringMultilineAttrAttr = 651 -->
+							
+						{{/case}}
+						{{#case 660}} <!-- $PAWDATTRIBUTES_String_SAP_Request_Attr = 660 -->
+							
+						{{/case}}
+						{{#case 670}} <!-- $PAWDATTRIBUTES_Boolean_Attr = 670 -->
+							
+						{{/case}}
+						{{#case 680}} <!-- $PAWDATTRIBUTES_String_SAP_Manual_Select_Attr = 680 -->
+							
+						{{/case}}
+						{{#case 690}} <!-- $PAWDATTRIBUTES_String_Document_Number_Attr = 690 -->
+							
+						{{/case}}
+						{{#case 605}} <!-- $PAWDATTRIBUTES_Set_Attr = 605 -->
+							
+						{{/case}}
+						{{#case 14}} <!-- User -->
+							;;call <thisModulePrefix + 'attrs/templates/user.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 615}} <!-- $PAWDATTRIBUTES_User_Attr = 615 -->
+							;;call <thisModulePrefix + 'attrs/templates/user.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 616}} <!-- $PAWDATTRIBUTES_String_PopUp_Attr = 616 -->
+							;;call <thisModulePrefix + 'attrs/templates/string_popup.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 10}} <!-- String_PopUp -->
+							;;call <thisModulePrefix + 'attrs/templates/string_popup.html'>( fieldName, .Img() )
+						{{/case}}
+						{{#case 10888}} <!-- Text: Complete Number = 10888 -->
+							;;call <thisModulePrefix + 'attrs/templates/string.html'>( fieldName, .Img() )
+						{{/case}}
+					{{/switch}}
+				{{/case}}
+			</div>
+		{{/switch}}
+	</script>
+	<script id="`fieldName`_dataTemplate" type="text/x-handlebars-template">
+		<table style="width:100%" align="center" id="`fieldName`_tableData_{{category}}_{{attribute}}">
+			{{#each data}}
+			<tr		class="`fieldName`_dataRow popupListRow"
+					data-dataid="{{DataID}}"
+					data-name="{{Name}}"
+					data-subtype="{{SubType}}"
+					data-sourcenodeid="`(IsDefined(nodeRec) && IsFeature( nodeRec, 'DataID' ) ) ? nodeRec.DataID : -1 `"
+					data-categoryid="`catid`"
+					data-attributeid="`attrid`">
+				<td>
+					<a href="javascript:void(0)" data-dataid="{{DataID}}">{{Name}}</a>
+				</td>
+			</tr>
+			{{/each}}
+		</table>
+	</script>
+;;end

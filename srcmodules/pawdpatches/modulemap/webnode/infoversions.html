@@ -1,0 +1,268 @@
+	<!-- File: webnode/infoversions.html + overriden in pawdpatches (added description field)-->
+	<!-- RequestHandler: ll -->
+	
+	;Assoc			displayParams
+	;Assoc			providerInfo
+	;DAPIVERSION	version
+	;Dynamic		component
+	;Dynamic		key
+	;Integer		i
+	;String			func
+	;String			nextUrl
+	;String			purgeNextUrl
+	;String			providerValue
+	;Record			nodeVersionRec
+
+	;Assoc			response = .fResponse
+	;Dynamic		request	= .fRequest
+	;Object			prgCtx = .PrgSession()
+
+	;Assoc			a = Assoc.FromRecord( request )
+	;Assoc			data = response.data
+	;Assoc			generations = data.Generations
+	;Assoc			guiComponents = data.GUIComponents
+	;Assoc			providerData = data.providerData
+	;Assoc			styles = $WebLL.WebUtils.DisplayStylesGet( prgCtx )
+	;Boolean		noFunctionPopup = $WebLL.WebUtils.NoFunctionPopup( request )
+	;Integer 		rowfactor = 1
+	;Integer		pageNumber = data.pageNumber
+	;Integer		numRowsDisplayed = data.pageSize
+	;Integer		totalNoPages = data.pageCount
+	;List			guiKeys = Assoc.Keys( guiComponents )
+	;List			versions = data.Versions
+	;Object			htmlPkg = $WebDsp.HTMLPkg
+	;Object			formatPkg = $LLIAPI.FormatPkg
+	;Object			infoCmd = request.webNode.Cmd( "properties" )
+	;Object			nodeUtils = $WebNode.WebNodeUtils
+	;Object			open = request.webNode.Cmd( "open", "version" )
+	;Object			view = request.webNode.Cmd( "fetchversion", "version" )
+	;Object			versionInfoCmd = request.webNode.VersionInfoCmd( "VersionProperties" )
+	;Object			webNode = request.webNode
+	;Object			webUtils = $WebLL.WebUtils
+	;Record			nodeRec = data.nodeRec
+	;String			htmlPrefix = .HTMLPrefix()
+	;String			img = .Img()
+	;String			superHTMLPrefix = .Module().HTMLPrefix()
+	;String			url = .URL()
+
+
+	<SCRIPT>
+
+		function doSubmit()
+		{
+			var	retval = false;
+
+
+			//	Confirm the purge action.
+
+			if ( confirm( '`%SStr.Format( [WebDoc_HTMLLabel.PurgeThis1SVersions], webNode.Name() )`' ) )
+			{
+				retval = true;
+			}
+
+			return retval
+		}
+
+		</SCRIPT>
+	
+    ;;call <.HTMLPrefix() + 'menubridgeframe.html'>
+
+	<FORM NAME="InfoVersionsFrm" METHOD="POST" ACTION="`url`" ONSUBMIT="return doSubmit()">
+		;if( IsDefined( request ) )
+			;purgeNextUrl =  Str.Format( "%1?func=ll&objId=%2&objAction=%3", url,request.objId, request.objAction )
+		;end
+
+		;if data.DeleteVersionsPermission
+			<INPUT TYPE="hidden" NAME="func" VALUE="ll">
+			<INPUT TYPE="hidden" NAME="objId" VALUE="`nodeRec.dataId`">
+			<INPUT TYPE="hidden" NAME="objAction" VALUE="PurgeVersions">
+			<INPUT TYPE="hidden" NAME="nextURL" VALUE="`purgeNextUrl`">
+			<INPUT TYPE="hidden" NAME="pageNumber" VALUE="`pageNumber`">
+			<INPUT TYPE="hidden" NAME="numRowsDisplayed" VALUE="`numRowsDisplayed`">
+			;;call <htmlPrefix + "createsecurerequesttoken.html">( prgCtx )
+		;end
+
+		;nextUrl = Web.Escape( htmlPkg.ArgsToURL( request ) )
+
+		//	If a version open command isn't defined, use the node's open command.
+		;if ( $WebNode.WebNodeCmds.GetItem() == open )
+
+			;open = webNode.Cmd( "open" )
+		;end
+
+		<TABLE CLASS="tightTable">
+			<TR>
+				<TD>
+					;;call <superHTMLPrefix + 'infotabs.html'>( 'Versions', webNode.InfoCmds( prgCtx, nodeRec ), request, nodeRec )
+				</TD>
+			</TR>
+
+			;;call <htmlPrefix + "box.html">( "BEGIN_TAB" )
+				;displayParams.class = 'tabForeground'
+				;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+
+					<TABLE CLASS="tightTable">
+
+						;if Length( versions ) > 0
+
+							<TR CLASS="browseListHeader">
+								<TD CLASS="browseListHeaderNumber nowrap" SCOPE="colgroup">&nbsp;&nbsp;`[WebDoc_HTMLLabel.Version]``%LStr.Format( '&nbsp;<IMG SRC="%1%2" ALT="%3" WIDTH="9" HEIGHT="5" BORDER="0">', htmlPkg.ImagePrefix(), 'sort-down.gif', [WebLL_HTMLLabel.DescendingSort] )`&nbsp;</TD>
+								<TD STYLE="width: 2px;"></TD>
+
+								<TD CLASS="browseListHeaderName nowrap" SCOPE="colgroup">&nbsp;`[WebDoc_HTMLLabel.FileName]`</TD>
+								<TD STYLE="width: 2px;"></TD>
+								
+								<TD CLASS="browseListHeaderName" SCOPE="colgroup" NOWRAP>&nbsp;`[WEBNODE_HTMLLABEL.Description]`</TD>
+								<TD WIDTH="2"></TD>
+
+								<TD CLASS="browseListHeaderSize nowrap" SCOPE="colgroup">`[WebDoc_HTMLLabel.Size]`&nbsp;</TD>
+								<TD STYLE="width: 2px;"></TD>
+
+								<TD CLASS="browseListHeaderDate nowrap" SCOPE="colgroup" ALIGN="CENTER">&nbsp;`[WebDoc_HTMLLabel.Created]`&nbsp;</TD>
+								<TD STYLE="width: 2px;"></TD>
+
+								<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup" ALIGN="LEFT">&nbsp;`[WebDoc_HTMLLabel.CreatedBy]`</TD>
+								<TD STYLE="width: 2px;"></TD>
+
+								<TD CLASS="browseListHeaderDate nowrap" SCOPE="colgroup" ALIGN="LEFT">&nbsp;`[WebDoc_HTMLLabel.StorageProvider]`</TD>
+							</TR>
+							;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+							;a.verNum = Undefined
+							;request = Assoc.ToRecord( a )
+
+							;for i = Length( versions ) downto 1
+
+								;version = versions[ i ]
+								;request.verNum = version.pNumber
+								;nodeVersionRec = nodeUtils.NodeToWebNode( request.node, version )
+								;rowfactor ^= 1
+
+			    	 			<TR CLASS="`Str.Format('browseRow%1', rowfactor + 1 )`" data-rowNumber="`i`" data-tNode="`version.pFilename`">
+									<TD CLASS="browseItemNumber nowrap" SCOPE="rowgroup">
+										&nbsp;
+										;if version.pLocked
+											<IMG SRC="`img`tinylock.gif" WIDTH="8" HEIGHT="8" BORDER="0" ALT="`[WebDoc_Label.Lock]`" TITLE="`[WebDoc_Label.Lock]`">
+										;elseif generations.( version.pNumber )
+											<IMG SRC="`img`tinygen.gif" WIDTH="8" HEIGHT="8" BORDER="0" ALT="`[WebDoc_HTMLLabel.Generation]`" TITLE="`[WebDoc_HTMLLabel.Generation]`">
+										;else
+											<IMG SRC="`img`8space.gif" WIDTH="8" HEIGHT="8" BORDER="0" ALT="">
+										;end
+
+										;if ( IsDefined( data.IsMajorMinor ) && data.IsMajorMinor )
+
+											;if ( version.pVerMinor == 0 )
+												<B>`%Lopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", version.pVerMajor, version.pVerMinor ), version )`</B>
+												<IMG SRC="`img`8space.gif" WIDTH="20" HEIGHT="8" BORDER="0" ALT="">
+											;else
+												`%Lopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", version.pVerMajor, version.pVerMinor ), version )`
+											;end
+										;else
+											`%Lopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.String( version.pNumber ), version )`
+										;end
+										&nbsp;
+									</TD>
+									<TD STYLE="width: 2px;"></TD>
+									<TD CLASS="browseItemName nowrap" ALIGN="LEFT">
+										&nbsp;`%Lopen.DisabledLink( prgCtx, request, nodeVersionRec, version.pFilename, version )`
+										;func = Str.Format( "?func=ll&objAction=VersionFunctionsMenu&objId=%1&vernum=%2&nexturl=%3", nodeVersionRec.dataID, nodeVersionRec.version, nextURL )
+										;;call <htmlPrefix + "functionmenusnip.html">( version.pId, '', func, 'version' )
+									</TD>
+									<TD STYLE="width: 2px;"></TD>
+									<TD CLASS="browseItemName" NOWRAP ALIGN="LEFT">
+										<div style="width:250px; overflow-x:auto; overflow-y:hidden;">`version.pCOMMENT`</div>
+									</TD>
+									<TD WIDTH="2"></TD>
+									<TD CLASS="browseItemSize nowrap">`formatPkg.ToByteString( version.pFileDataSize + version.pFileResSize )`&nbsp;</TD>
+									<TD STYLE="width: 2px;"></TD>
+									<TD CLASS="browseItemDate nowrap">&nbsp;`.FmtDate( version.pCreateDate, TRUE )`&nbsp;</TD>
+									<TD STYLE="width: 2px;"></TD>
+									<TD CLASS="browseItemUser nowrap">&nbsp;
+										;;call <htmlPrefix + 'douserdialog.html'>( version.pOwner )
+									</TD>
+
+									;if IsDefined( $StorageProvider )
+									;
+									;	providerInfo = $StorageProvider.StorageProviderSubsystem.GetLogicalProviderFromNode( request.prgCtx, request.node, version )
+									;
+									;	if providerInfo.ok && \
+									;		IsDefined( providerInfo.LogicalProvider ) && \
+									;		IsDefined( providerData.( providerInfo.LogicalProvider.Name ) )
+									;
+									;		providerValue = providerData.( providerInfo.LogicalProvider.Name )
+									;	else
+									;		providerValue = '&nbsp;'
+									;	end
+									;else
+									;	providerValue = '&nbsp;'
+									;end
+									<TD STYLE="width: 2px;"></TD>
+									<TD CLASS="browseItemDate nowrap">`%LproviderValue`</TD>
+								</TR>
+								;if ( i != 1 )
+									;;call <htmlPrefix + "list.html">( "Thin_Line" )
+								;end
+							;end
+
+						</TABLE>
+						;;call <htmlPrefix + "box.html">( "END_SECTION" )
+						
+						;if ( totalNoPages > 1 )
+						
+							;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+
+							;if ( pageNumber == 1 )
+								<IMG SRC="`img`arrowleftdisable.gif" style="vertical-align: middle;" BORDER="0" WIDTH="18" HEIGHT="18" ALT="`[WebNode_HTMLLabel.Previous]`" TITLE="`[WebNode_HTMLLabel.Previous]`">
+							;else
+								<A HREF="`.URL()`?func=ll&objId=`nodeRec.dataID`&objAction=versions&nextURL=`%Urequest.nextURL`&pageNumber=`pageNumber-1`&numRowsDisplayed=`numRowsDisplayed`"><IMG SRC="`img`arrowleft.gif" style="vertical-align: middle;" BORDER="0" WIDTH="18" HEIGHT="18" ALT="`[WebNode_HTMLLabel.Previous]`" TITLE="`[WebNode_HTMLLabel.Previous]`"></A>
+							;end
+
+							<span style="font-weight: bold; padding: 0 1em; vertical-align: middle;">`Str.Format( [WebAdmin_HTMLLabel2.Page1Of2], pageNumber, totalNoPages )`</span>
+
+							;if ( pageNumber == totalNoPages )
+								<IMG SRC="`img`arrowrightdisable.gif" style="vertical-align: middle;" BORDER="0" WIDTH="18" HEIGHT="18" ALT="`[WebNode_HTMLLabel.Next]`" TITLE="`[WebNode_HTMLLabel.Next]`">
+							;else
+								<A HREF="`.URL()`?func=ll&objId=`nodeRec.dataID`&objAction=versions&nextURL=`%Urequest.nextURL`&pageNumber=`pageNumber+1`&numRowsDisplayed=`numRowsDisplayed`"><IMG SRC="`img`arrowright.gif" style="vertical-align: middle;" BORDER="0" WIDTH="18" HEIGHT="18" ALT="`[WebNode_HTMLLabel.Next]`" TITLE="`[WebNode_HTMLLabel.Next]`"></A>
+							;end
+
+							;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+					
+						;end
+						
+						;;call <htmlPrefix + "box.html">( "END_SECTION" )
+						
+						;if data.Modifyable && data.DeleteVersionsPermission
+							;displayParams.class = 'tblForeground'
+							;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+									<TABLE CLASS="tightTable">
+										<TR>
+											;if ( data.IsMajorMinor )
+												<TD CLASS="label"><LABEL FOR="numVersions">&nbsp;`[WEBDOC_HTMLLABEL.PurgeAllMinorVersionsExceptTheMostRecent_]`&nbsp;</LABEL></TD>
+											;else
+												<TD CLASS="label"><LABEL FOR="numVersions">&nbsp;`[WebDoc_HTMLLabel.PurgeAllVersionsExceptTheLast_]`&nbsp;</LABEL></TD>
+											;end
+											<TD CLASS="labelVerticalDividerRight" STYLE="width: 2px;"><IMG SRC="`img`spacer.gif" WIDTH="2" HEIGHT="1" BORDER="0" ALT=""></TD>
+											<TD>
+												<INPUT CLASS="valueEditable" TYPE="TEXT" ID="numVersions" NAME="numVersions" VALUE="1" SIZE="5">
+												<INPUT CLASS="saveButton" TYPE="SUBMIT" ID="purgeVersionsBtn" VALUE="`[WebDoc_HTMLLabel.PurgeVersionsButtonLabel]`">
+											</TD>
+										</TR>
+									</TABLE>
+							;;call <htmlPrefix + "box.html">( "END_SECTION" )
+						;end
+					;else
+
+						;displayParams.class = ''
+						;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+								&nbsp;`Str.Format( [WebDoc_HTMLLabel.NoVersionsForThis1], webNode.Name() )`
+						;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+						</TABLE>
+						;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+					;end
+				;;call <htmlPrefix + "box.html">( "END_TAB" )
+		</TABLE>
+
+	</FORM>
+	<!-- End File: webnode/infoversions.html + overriden in pawdpatches (added description field) -->

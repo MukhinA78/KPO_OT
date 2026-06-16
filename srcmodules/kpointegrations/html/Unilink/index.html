@@ -1,0 +1,171 @@
+<!-- Start file: pmeunilink/unilink.html  -->
+
+<meta name="http-equiv" content="Content-type: text/html; charset=UTF-8">
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+
+;Assoc 		guiComponents = .fGUIComponents
+;Object		llmastheadComponent = guiComponents.llmasthead
+;String		modImg = .ModImg()
+;Integer	lastVer = .fLastVersion
+;Integer	lastMinorVer = .fLastMinorVer
+;Integer	lastMajorVer = .fLastMajorVer
+;Dynamic	item, lastIsMajorMinor = .fLastIsMajorMinor
+;Boolean	isPublish	=	false
+
+<center>
+	
+	<table style="width:80%;">
+		;if( .fIsEditAttr )
+		<tr>
+			<td>
+				<br/>
+				<b>&nbsp;`[PMEUNILINK_LABELS.PublishVersion]`</b>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground" >
+				<table width="100%"  cellspacing="0" cellpadding="0" border="0">  
+					<tr>
+						<td width="100%"  style="padding:0px;">
+							<table width="100%"  cellspacing="0" cellpadding="0" border="0">  
+								<tr>
+									<td align="right"  nowrap  class="label">
+										`[PMEUNILINK_LABELS.SelectVersion]`
+									</td>
+									<td colspan="1" nowrap  width="100%" align="center">
+										<font size="2" color="#000000" face="`[WebDsp_font.SansSerif]`" align="center">
+											&nbsp;&nbsp;<select id="Publish" name="Publish" style="width:90%;">
+		;end
+												;for item in .fdata.VersionList
+													;if ( item.VersionID == .fdata.curVersionID )
+		;if( .fIsEditAttr )
+														<option	value="`item.VersionID`" 
+																data-major="`item.VersionMajor`" 
+																data-minor="`item.VersionMinor`"
+																data-isminormajor="`( item.IsMajorMinor ) ? 1 : 0`"
+																selected>`item.Name`</option>
+		;end
+														;if( item.VersionID != -1 )
+														;	isPublish = true
+														;end
+													;else
+		;if( .fIsEditAttr )
+														<option	value="`item.VersionID`"
+																data-major="`item.VersionMajor`" 
+																data-minor="`item.VersionMinor`"
+																data-isminormajor="`( item.IsMajorMinor ) ? 1 : 0`">`item.Name`</option>
+		;end
+													;end
+												;end
+		;if( .fIsEditAttr )
+											</select>
+										</font>
+									</td>
+									<td valign="middle">
+										<input class="button" type="button"  value="`[PMEUNILINK_LABELS.Publish]`" id="SaveUnilinkRef"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+				</td></tr></table></td></tr></table>
+			</td>
+		</tr>
+		;end
+		<tr>
+			<td>
+				;if( .fIsEditAttr )
+				
+				</br>
+				;end
+				<b>`[PMEUNILINK_LABELS.GetUniLink]`:</b>
+				
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground" >
+				<table width="100%"  cellspacing="0" cellpadding="0" border="0"> 
+					<tr>
+						<td width="100%" style="padding:0px;">	
+							<table width="100%"  cellspacing="0" cellpadding="0" border="0"> 
+								<!-- *** -->
+								<tr>
+									<td align="right"  colspan="1" nowrap class="label">
+										&nbsp;`[PMEUNILINK_LABELS.SelectVersion]`
+									</td>
+									<td align="center"  colspan="1" nowrap  width="100%" >
+									
+										<font size="2" color="#000000" face="`[WebDsp_font.SansSerif]`">
+											&nbsp;&nbsp;<select id="SelectVersion" name="SelectVersion" style="width:90%">	
+												<!-- <option value="" selected>...</option>  -->
+												<option value="`lastVer`"
+														data-major="`lastMajorVer`" 
+														data-minor="`lastMinorVer`"
+														data-last="1"
+														data-isminormajor="`( lastIsMajorMinor ) ? 1 : 0`">`[PMEUNILINK_LABELS.LastVersion]`</option>
+												
+												;if ( `.fdata.UnilinkRef` && isPublish )
+												<option value="`lastVer`"
+														data-major="`lastMajorVer`" 
+														data-minor="`lastMinorVer`"
+														data-last="2"
+														data-isminormajor="`( lastIsMajorMinor ) ? 1 : 0`">`[PMEUNILINK_LABELS.Published]`</option>
+												;end
+												;for item in .fdata.VersionList1
+													<option value="`item.VersionID`"
+															data-major="`item.VersionMajor`" 
+															data-minor="`item.VersionMinor`"
+															data-last="0"
+															data-isminormajor="`( item.IsMajorMinor ) ? 1 : 0`">`item.Name`</option>
+												;end
+											</select>
+											<!-- &nbsp;<input type="button"  value="`[SSCOMMON.Save]`" id="SaveUnilinkRef"/> -->
+										</font>
+									</td>
+									<td align="right"  colspan="1" nowrap class="label">
+										&nbsp;&nbsp;&nbsp;`[PMEUNILINK_LABELS.UnilinkLabel]`
+									</td>
+									<td align="left"  colspan="1" nowrap  width="20%" >
+										<font size="2" color="#000000" face="`[WebDsp_font.SansSerif]`">
+											<input  id="UnilinkSelectRef" name="UnilinSelectkRef"  value="`.fdata.UnilinkRef`" size="40">
+											&nbsp;<input class="button" type="button"  value="`[PMEUNILINK_LABELS.CopyLink]`" id="CopyUnilinkRef"/> 
+										</font>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>	
+				</table>
+				</td></tr></table></td></tr></table>
+			</td>
+		</tr>
+	</table>
+	<br/>
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td align="center"  colspan="6" nowrap width="100%" >
+				<input class="button" type="button" value="`[PMEUNILINK_LABELS.BackLink]`" id="BackToHref"/>
+			</td>
+		</tr>
+	</table>
+</center>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`kpointegrations/Unilink/app.js"></script>
+<script>
+	var	gv = {
+		urlPref:	"`.Url()`",
+		nextUrl:	"`%L.fdata.nextUrl`", 
+		nodeid:		"`.fdata.nodeid`",
+		error_1:	"`[PMEUNILINK_LABELS.SavePublishError]`",
+		majorVer:	( "`lastMajorVer`" )?"`lastMajorVer`":null,
+		minorVer:	( "`lastMinorVer`" )?"`lastMinorVer`":null,
+		lastIsMajorMinor:	( "`lastIsMajorMinor`" )? 1 : 0,
+		lastVersion: `lastVer`
+	}
+	var app = new UniApp();
+</script>
+<!-- End file: pmeunilink/unilink.html  -->

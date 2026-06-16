@@ -1,0 +1,305 @@
+﻿<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<title>How to create online help</title>
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:8.0pt;
+	margin-left:0cm;
+	line-height:107%;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+h1
+	{mso-style-link:"Heading 1 Char";
+	margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:3.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:"Cambria",serif;}
+a:link, span.MsoHyperlink
+	{color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:#954F72;
+	text-decoration:underline;}
+span.MsoIntenseEmphasis
+	{color:#5B9BD5;
+	font-style:italic;}
+span.Heading1Char
+	{mso-style-name:"Heading 1 Char";
+	mso-style-link:"Heading 1";
+	font-family:"Cambria",serif;
+	font-weight:bold;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-GB link="#0563C1" vlink="#954F72">
+
+<div class=WordSection1>
+
+<h1><span lang=RU>Как создать справочную страницу для реквест хендлера</span></h1>
+
+<p class=MsoNormal><span lang=RU>Все мы видели в главном меню пункт справки «</span><span
+lang=EN-US>For</span><span lang=EN-US> </span><span lang=EN-US>This</span><span
+lang=EN-US> </span><span lang=EN-US>Page</span><span lang=RU>»</span></p>
+
+<p class=MsoNormal><img width=515 height=149 id="Picture 1"
+src="how-to-create-online-help_files/image001.png"></p>
+
+<p class=MsoNormal><span lang=RU>Он прекрасно работает для стандартного
+функционала, открывая в новом окне подробную справку, в том числе ту, которую
+вы сейчас читаете.</span></p>
+
+<p class=MsoNormal><span lang=RU>Я решил написать данную заметку, чтобы
+рассказать, как можно создать аналогичную справку для кастомного функционала.</span></p>
+
+<p class=MsoNormal><span lang=RU>Изначально информацию я почерпнул из
+старой-доброй методички от </span><span lang=EN-US>OpenText</span><span
+lang=EN-US> </span><a
+href="how-to-create-online-help_files/Livelink_Module_Development_Guide.pdf"><span
+lang=RU>Livelink_Module_Development_Guide</span></a><span lang=RU>, рекомендую
+освежить в памяти начиная со страницы 68 по страницу 73.</span></p>
+
+<p class=MsoNormal><span lang=RU>Краткий пересказ своими словами:</span></p>
+
+<p class=MsoNormal><span lang=RU>На примере модуля </span><span lang=RU
+style='font-family:"Courier New"'>pawdpermtemplates</span></p>
+
+<p class=MsoNormal><span lang=RU>В девеве проекта создаём структуру папок соответственно
+для английского и русского языков:</span></p>
+
+<p class=MsoNormal>\srcmodules\pawdpermtemplates\adminhelp\_en_US\pawdpermtemplates\</p>
+
+<p class=MsoNormal>\srcmodules\pawdpermtemplates\adminhelp\_ru_RU\pawdpermtemplates\</p>
+
+<p class=MsoNormal><span lang=RU>Также</span><span lang=RU> </span><span
+lang=RU>можно</span><span lang=RU> </span><span lang=RU>создать</span><span
+lang=RU> </span><span lang=RU>структуру</span><span lang=RU> </span></p>
+
+<p class=MsoNormal>\srcmodules\pawdpermtemplates\help\_en_US\pawdpermtemplates\</p>
+
+<p class=MsoNormal>\srcmodules\pawdpermtemplates\help\_ru_RU\pawdpermtemplates\</p>
+
+<p class=MsoNormal><span lang=RU>Разница между </span><span lang=EN-US>help</span><span
+lang=EN-US> </span><span lang=RU>и </span><span lang=EN-US>adminhelp</span><span
+lang=EN-US> </span><span lang=RU>думаю понятна – одну могут видеть все
+пользователи, другую – только администраторы. Это две отдельные иерархические
+справки, которые по сути не пересекаются.</span></p>
+
+<p class=MsoNormal><img border=0 width=401 height=362 id="Picture 3"
+src="how-to-create-online-help_files/image002.png"></p>
+
+<p class=MsoNormal><span lang=RU>Собственно, в эти папки мы складываем </span><span
+lang=EN-US>html</span><span lang=EN-US> </span><span lang=RU>файлы. Ограничений
+по форматированию как таковых нет, к примеру этот файл я делал в </span><span
+lang=EN-US>MS</span><span lang=EN-US> </span><span lang=EN-US>Word</span><span
+lang=EN-US> </span><span lang=RU>с последующим сохранением в </span><span
+lang=EN-US>html</span><span lang=EN-US> </span><span lang=RU>страницу. Но для
+того, чтобы работала навигация во фрейме слева (то есть раскрывалось дерево), необходимо,
+чтобы в коде присутствовала пара выражений:</span></p>
+
+<p class=MsoNormal><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New";color:teal;background:#E8F2FE'>&lt;script</span><span
+style='font-size:10.0pt;line-height:107%;font-family:"Courier New";background:
+#E8F2FE'> <span style='color:#7F007F'>type</span><span style='color:black'>=</span><i><span
+style='color:#2A00FF'>&quot;text/javascript&quot;</span></i> <span
+style='color:#7F007F'>src</span><span style='color:black'>=</span><i><span
+style='color:#2A00FF'>&quot;../../llhelp.js&quot;</span></i><span
+style='color:teal'>&gt;&lt;/script&gt;</span></span></p>
+
+<p class=MsoNormal><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New";color:teal;background:#E8F2FE'>&lt;body</span><span
+style='font-size:10.0pt;line-height:107%;font-family:"Courier New";background:
+#E8F2FE'> <span style='color:#7F007F'>ONLOAD</span><span style='color:black'>=</span><span
+style='color:#2A00FF'>&quot;checkFrame( 'pawdpermtemplates-ExclusionUsersSetup.html'
+)&quot;</span><span style='color:teal'>&gt;</span></span></p>
+
+<p class=MsoNormal><span lang=RU>Как вы могли заметить, в папках также
+присутствует обязательный файл </span><span lang=EN-US>toc</span><span lang=RU>_</span><span
+lang=EN-US>admin</span><span lang=RU>.</span><span lang=EN-US>txt</span><span
+lang=RU> (для справки пользователей просто </span><span lang=EN-US>toc</span><span
+lang=RU>.</span><span lang=EN-US>txt</span><span lang=RU>), который отвечает за
+иерархическую отрисовку меню слева. Формат файла следующий</span><span
+lang=EN-US>:</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New"'>Post-Award:
+Permission templates module</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New"'>      Exclusion
+Users Setup                     |<span style='color:black'>pawdpermtemplates-</span>ExclusionUsersSetup.html</span></p>
+
+<p class=MsoNormal><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New"'>      Exclusion users report                    |<span
+style='color:black'>pawdpermtemplates</span>-exclusionusers.html</span></p>
+
+<p class=MsoNormal><span lang=RU>В зависимости от сдвига по табуляции, меню можно
+сделать сколь угодно сложное иерархическое. Названия </span><span lang=EN-US>html</span><span
+lang=EN-US> </span><span lang=RU>файлов отделяются также табуляцией и вертикальной
+чертой-разделителем.</span></p>
+
+<p class=MsoNormal><span lang=RU>При сборке проекта все папки и файлы
+копируются в </span></p>
+
+<p class=MsoNormal>c:\OPENTEXT\support\adminhelp\</p>
+
+<p class=MsoNormal>c:\OPENTEXT\support\help\</p>
+
+<p class=MsoNormal><span class=MsoIntenseEmphasis><span style='color:#C00000'>Важный</span></span><span
+class=MsoIntenseEmphasis><span style='color:#C00000'> </span></span><span
+class=MsoIntenseEmphasis><span style='color:#C00000'>момент, который не описан
+в документации OpenText</span></span><i><span lang=RU>: Чтобы корневой пункт
+нашего меню, и соответственно само меню появилось в дереве слева, необходимо
+добавить имя нашего модуля в opentext.ini в переменные TOCOrder и TOCOrderAdmin.</span></i></p>
+
+<p class=MsoNormal><span lang=RU>После билда и перезагрузки мы сможем наблюдать
+наши пункты меню и страницы в справке, но они не будут открываться автоматически.
+Для этого необходимо настроить меппинг ключевых слов и </span><span lang=EN-US>html</span><span
+lang=EN-US> </span><span lang=RU>файлов в объекте </span><span lang=EN-US>WebModule</span><span
+lang=RU>.</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><b><span style='font-size:10.0pt;font-family:"Courier New";
+color:#7F0055'>override</span></b><span lang=RU style='font-size:10.0pt;
+font-family:"Courier New";color:black'>    </span><span style='font-size:10.0pt;
+font-family:"Courier New";color:#0000C8'>List</span><span lang=RU
+style='font-size:10.0pt;font-family:"Courier New";color:black'>  </span><span
+style='font-size:10.0pt;font-family:"Courier New";color:black'>fHelpMappings</span><span
+lang=RU style='font-size:10.0pt;font-family:"Courier New";color:black'> = {} //в
+данном случае я не добавлял справку для пользователей</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span lang=RU style='font-size:10.0pt;font-family:
+"Courier New"'>&nbsp;</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><b><span style='font-size:10.0pt;font-family:"Courier New";
+color:#7F0055'>override</span></b><span style='font-size:10.0pt;font-family:
+"Courier New";color:black'>    </span><span style='font-size:10.0pt;font-family:
+"Courier New";color:#0000C8'>List</span><span style='font-size:10.0pt;
+font-family:"Courier New";color:black'>  fAdminHelpMappings = {</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New";
+color:black'>                  {</span><span style='font-size:10.0pt;
+font-family:"Courier New";color:#2A00FF'>'pawdpermtemplates.exclusionusers'</span><span
+style='font-size:10.0pt;font-family:"Courier New";color:black'>, </span><span
+style='font-size:10.0pt;font-family:"Courier New";color:#2A00FF'>'pawdpermtemplates-exclusionusers.html'</span><span
+style='font-size:10.0pt;font-family:"Courier New";color:black'>},</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New";
+color:black'>                  {</span><span style='font-size:10.0pt;
+font-family:"Courier New";color:#2A00FF'>'pawdpermtemplates.ExclusionUsersSetup'</span><span
+style='font-size:10.0pt;font-family:"Courier New";color:black'>, </span><span
+style='font-size:10.0pt;font-family:"Courier New";color:#2A00FF'>'pawdpermtemplates-ExclusionUsersSetup.html'</span><span
+style='font-size:10.0pt;font-family:"Courier New";color:black'>}</span></p>
+
+<p class=MsoNormal><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New";color:black'>                  }</span></p>
+
+<p class=MsoNormal><span lang=RU>Для того, чтобы меппинг прописался в файл конфигурации
+модуля необходимо запустить скрипт 0 </span>DumpModuleConfigToFile<span
+lang=RU>().</span></p>
+
+<p class=MsoNormal><span lang=RU>Мы увидим изменения в файле c:\OPENTEXT\module\pawdpermtemplates_16_2_0\pawdpermtemplates.ini</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><b><span style='font-size:10.0pt;font-family:"Courier New";
+color:#7F0055'>[AdminHelpMap]</span></b></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New";
+color:black'>mapping_2={'pawdpermtemplates.ExclusionUsersSetup','pawdpermtemplates-ExclusionUsersSetup.html'}</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New";
+color:black'>mapping_1={'pawdpermtemplates.exclusionusers','pawdpermtemplates-exclusionusers.html'}</span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;text-autospace:none'><span style='font-size:10.0pt;font-family:"Courier New";
+color:black'>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=RU>Однако в исходниках проекта этот файл не
+перезаписывается. Я пока не понял, как это сделать автоматически, поэтому просто
+копировал его вручную.</span></p>
+
+<p class=MsoNormal><span lang=RU>Как вы поняли, </span><span lang=RU
+style='font-size:10.0pt;line-height:107%;font-family:"Courier New";color:black'>'</span><span
+style='font-size:10.0pt;line-height:107%;font-family:"Courier New";color:black'>pawdpermtemplates</span><span
+lang=RU style='font-size:10.0pt;line-height:107%;font-family:"Courier New";
+color:black'>.</span><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New";color:black'>ExclusionUsersSetup</span><span lang=RU
+style='font-size:10.0pt;line-height:107%;font-family:"Courier New";color:black'>'
+</span><span lang=RU>– это название реквест хендлера, которое передаётся в
+качестве ключевого слова при открытии справки. То есть если на странице настройки
+агента открыть справу по пункту меню «For This Page», откроется окно с URL вида:</span></p>
+
+<p class=MsoNormal><span lang=EN-US><a
+href="http://kpcapp24.kio.kz/otcs/livelink.exe?func=help.index&amp;keyword=PAWDPERMTEMPLATES.ExclusionUsersSetup&amp;adminHelp">http<span
+lang=RU>://</span>kpcapp<span lang=RU>24.</span>kio<span lang=RU>.</span>kz<span
+lang=RU>/</span>otcs<span lang=RU>/</span>livelink<span lang=RU>.</span>exe<span
+lang=RU>?</span>func<span lang=RU>=</span>help<span lang=RU>.</span>index<span
+lang=RU>&amp;</span>keyword<span lang=RU>=</span>PAWDPERMTEMPLATES<span
+lang=RU>.</span>ExclusionUsersSetup<span lang=RU>&amp;</span>adminHelp</a></span></p>
+
+<p class=MsoNormal><span lang=RU>По значению keyword будет открыта именно та
+страница, которая указана в меппинге и нам необходима.</span></p>
+
+<p class=MsoNormal><span lang=RU>Параметр &amp;adminHelp указывает на то, что
+мы смотрим именно справку администратора, он добавляется автоматически во всех </span><span
+lang=EN-US>Admin</span><span lang=EN-US> </span><span lang=RU>реквест
+хендлерах. </span></p>
+
+<p class=MsoNormal><span lang=RU style='color:#C00000'>Примечание:</span><span
+lang=RU> Один раз мне пришлось настроить админ справку для не-админ хендлера
+(так нужно было для </span><span lang=EN-US>RH</span><span lang=EN-US> </span><span
+lang=RU>pawdpermtemplates.exclusionusers), </span></p>
+
+<p class=MsoNormal><span lang=RU>в</span><span lang=RU> </span><span lang=RU>функции</span><span
+lang=RU> </span><span style='font-size:10.0pt;line-height:107%;font-family:
+"Courier New";color:black;background:#E8F2FE'>SubclassExecuteComponents() </span><span
+lang=RU>я</span><span lang=RU> </span><span lang=RU>дописал</span><span
+lang=RU style='font-size:10.0pt;line-height:107%;font-family:"Courier New";
+color:black;background:#E8F2FE'> </span><span style='font-size:10.0pt;
+line-height:107%;font-family:"Courier New";color:black;background:#E8F2FE'>.fGUIComponents.title.fHelpParams
+= </span><span style='font-size:10.0pt;line-height:107%;font-family:"Courier New";
+color:#2A00FF;background:#E8F2FE'>'&amp;AdminHelp'</span></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+</body>
+
+</html>

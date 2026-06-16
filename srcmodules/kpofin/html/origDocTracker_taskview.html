@@ -1,0 +1,341 @@
+;;webscript View( String what, String area = '', String areas = '', Dynamic nodeRec = undefined )
+	
+	<!-- File: kpofin/origDocTracker_taskview.html -->
+	
+	;Dynamic	info, now, open, x, webnode, webRoot, openRoot
+	;Boolean	pageHandling = ( Str.Upper( .fArgs.Mode ) == 'SHOW' ) && IsDefined( .fPageInfo )
+	;Integer	tab = .fArgs.Tab
+	;String		mode = .fArgs.Mode, sort = .fArgs.Sort, img = .IMG(), htmlPrefix = .HTMLPrefix()
+	
+	// variables for the color settings
+	
+	;Object		webUtils = $WebLL.WebUtils
+	;Assoc		styles = webUtils.DisplayStylesGet( .fPrgCtx )
+	;Integer	rowfactor = 1
+	<style>
+		.fancybox-inner{
+			height:50px!important;
+		}
+	</style>
+	<script>
+		var selectedCount = 0;
+		function doSubmit( whatSort, whatPage)
+		{	
+			
+				if ( whatSort != '' )
+				{
+					document.CommonForm.sort.value = whatSort;
+				}
+				if ( typeof( whatPage ) != "undefined" )
+				{
+					document.CommonForm.EditPage.value = whatPage;
+				}
+
+				jQuery(document.CommonForm).find(':input').each(function() {
+			        this.disabled = !($(this).val());
+			    });
+
+
+				document.CommonForm.submit();
+			
+		}
+
+		jQuery(document).ready(function(){
+			jQuery(document.CommonForm).find(':input.filterInput').each(function() {
+			        this.onkeydown = function(e){
+					   if(e.keyCode == 13){
+					     doSubmit( "`sort`");
+					   }
+					}
+			});
+			
+		});
+
+
+
+		function selectAll(source) {
+			var checkboxes = $('.rowCheckbox');
+			for(var i=0, n=checkboxes.length;i<n;i++) {
+				checkboxes[i].checked = source.checked;
+				if (source.checked){
+					selectedCount = i+1;
+				} else {
+					selectedCount = 0;
+				}
+				$('#selectedCount').html(selectedCount);
+			}
+		}
+
+		function updateCounter(source){
+			if (source.checked){
+				selectedCount += 1;
+			} else {
+				selectedCount -= 1;
+			}
+			$('#selectedCount').html(selectedCount);
+			if (selectedCount == 0){
+				$('#masterCheckbox')[0].checked = false;
+			} else if (selectedCount == $('.rowCheckbox').length) {
+				$('#masterCheckbox')[0].checked = true;
+			}
+		}
+		function approveSelected(){
+			if ($('.rowCheckbox:checked').length == 0){
+				alert("Please select at least one task");
+				return;
+			}
+			jQuery.fancybox( {
+				'modal' : true,
+				'titleShow': true,
+				'transitionIn': 'elastic',
+				'transitionOut': 'elastic',
+				'hideOnContentClick' : false,
+				'scrolling'   : 'no',
+				'content' : "<div style='margin:5px;width:400px;height:200px;'>"+
+								"<b id='dialogTitle'>Are you sure? Complete all marked tasks?</b>"+
+								"<div id='dialogContent' style='text-align:center;'>" + 
+									"<input class=\"button\" id=\"fancyConfirm_cancel\" type=\"button\" value=\"Cancel\">" + 
+									"<input class=\"button\" id=\"fancyConfirm_ok\" type=\"button\" value=\"Ok\">" + 
+								"</div>" +
+							"</div>",
+				helpers:
+			 	{
+				       overlay:
+				       {
+				              css: { 'background': 'rgba(0, 0, 0, 0.2)' }
+				       }
+				 },
+				afterShow : function() {
+					jQuery( "#fancyConfirm_cancel" ).click( function() {
+						jQuery.fancybox.close();
+					} )
+ 					jQuery( "#fancyConfirm_ok" ).click(function() {
+						;//jQuery.fancybox.close();
+						$("#dialogTitle").html("Processing...");
+						$("#dialogContent").html("<IMG src='`.ModStylesPrefix()`img/big_loader.gif'><br>");
+
+						var checkedValues = [];
+						$('.rowCheckbox:checked').each(function(){
+							checkedValues.push($(this).val());
+						});
+						
+						Promise.resolve( $.ajax( {
+							type: "POST",
+							url: "`.url()`",
+							data: {
+								"func"	:	"kpofin.approveTasks",
+								"tasks":	JSON.stringify(checkedValues)
+							}
+						} ) )
+						.then( function( res ){
+							jQuery.fancybox.close();
+							if( res.ok ) {
+								location.reload();
+							} else {
+								alert(res.errMsg);
+							}
+						} );
+					} )
+				},
+				onClosed : function() {
+					
+				}
+			});
+			
+		}
+	</script>
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/fancybox/jquery.fancybox.css" />
+	<input type="button" class="button" value="Approve selected" onclick="approveSelected()">&nbsp;
+	Selected: <span id="selectedCount">0</span> &nbsp;&nbsp;&nbsp; Filtered: `.fFilteredAss` &nbsp;&nbsp;&nbsp; Total: `.fTotalAss`
+	
+	<FORM NAME="CommonForm" METHOD="GET" ACTION="`.Url()`">
+	<INPUT TYPE="hidden" NAME="func" VALUE="`.OSParent.Func()`">
+	<INPUT TYPE="hidden" NAME="sort" VALUE="`.fArgs.Sort`">
+	
+		<table class="tightTable tblBackground" style="border-collapse:separate;border-spacing:1px;">
+		<TR>
+		<TD>
+		
+		<TABLE CLASS="tightTable">
+			
+			<TR CLASS="browseListHeader">
+				<TD STYLE="width: 1%;"> &nbsp;</TD>
+				
+				<TD CLASS="browseListHeaderType nowrap" SCOPE="colgroup">
+					&nbsp;<input type="checkbox" id="masterCheckbox" onclick="selectAll(this)"/>&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderType nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#" onClick="doSubmit('`sort=='type'?'-':''`type')">`[Home_HTMLLabel.Type]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'type' )`&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderName nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#" onClick="doSubmit('`sort=='name'?'-':''`name')">`[Home_HTMLLabel.Name]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'name' )`&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderDate nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#" onClick="doSubmit('`sort=='assigned'?'-':''`assigned')">Assignment date</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'assigned' )`&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#" onClick="doSubmit('`sort=='from'?'-':''`from')">`[Home_HTMLLabel.From]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'from' )`&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#">Documents</A>&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+				<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#">Dept Code</A>&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+				<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#">Dept Name</A>&nbsp;
+				</TD>
+				<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				
+				<TD CLASS="browseListHeaderLocation nowrap" SCOPE="colgroup">
+					&nbsp;<A HREF="#" onClick="doSubmit('`sort=='location'?'-':''`location')">`[Home_HTMLLabel.Location]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'location' )`&nbsp;
+				</TD>
+			</TR>
+			
+			;;call <htmlPrefix + "list.html">( "Thick_Line" )
+			<!-- filters -->	
+				<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+						<TD><IMG HEIGHT="24" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemType nowrap"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemType nowrap"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemName" SCOPE="rowgroup"><input type="text" name="FilterName" style="width:100%" value="`.fArgs.FilterName ? .fArgs.FilterName:''`" class="filterInput"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemDate nowrap"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemUser nowrap"><input type="text" name="FilterUser" style="width:100%" value="`.fArgs.FilterUser ? .fArgs.FilterUser:''`" class="filterInput"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemName nowrap"><input type="text" name="FilterDocuments" style="width:100%" value="`.fArgs.FilterDocuments ? .fArgs.FilterDocuments:''`" class="filterInput"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemDeptCode"><input type="text" name="FilterDeptCode" style="width:98%" value="`.fArgs.FilterDeptCode ? .fArgs.FilterDeptCode:''`" class="filterInput"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemDeptName"><input type="text" name="FilterDeptName" style="width:98%" value="`.fArgs.FilterDeptName ? .fArgs.FilterDeptName :''`" class="filterInput"></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemLocation"><input type="text" name="FilterLocation" style="width:98%" value="`.fArgs.FilterLocation ? .fArgs.FilterLocation:''`" class="filterInput"></TD>						
+				</TR>
+				;;call <htmlPrefix + "list.html">( "Thin_Line" )
+			
+			;if Length( .fContents ) > 0
+				
+				;Object	webNodes = $WebNode.WebNodes
+				
+				;now = CAPI.Now( .fPrgCtx.fDBConnect.fConnection )
+			
+				;for nodeRec in .fContents
+					
+					;rowfactor ^= 1
+					
+					<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+						<TD><IMG HEIGHT="24" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						;webnode = webNodes.GetItem( nodeRec.SubType )
+						
+						;open = webnode.Cmd( 'open' )
+						<TD CLASS="browseItemType nowrap"><input type="checkbox" class="rowCheckbox" value="`Str.Join(nodeRec.KEYSIG, '_')`" onclick="updateCounter(this)"/></TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemType nowrap">`%Lopen.DisabledUnescapedLink( .fPrgCtx, .fArgs, nodeRec, webNode.IMG( nodeRec ) )`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemName" SCOPE="rowgroup">`%Lopen.DisabledLink( .fPrgCtx, .fArgs, nodeRec, nodeRec.Name )`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemDate nowrap"><FONT COLOR="`nodeRec.DateDue_Color`">`.FmtDate( nodeRec.DateAssigned, TRUE )`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemUser nowrap">
+							;if IsDefined( nodeRec.CreatedBy )
+								;;call <.HTMLPrefix() + 'douserdialog.html'>( nodeRec.CreatedBy, nodeRec._CreatedBy_Name )
+							;end
+						</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						
+						<TD CLASS="browseItemName nowrap">`nodeRec.Documents`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+						<TD CLASS="browseItemName nowrap">`nodeRec.DeptCode`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+						<TD CLASS="browseItemName nowrap">`nodeRec.DeptName`</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						
+						;if( ( nodeRec.subType == $TypePersonalStagingFolder ) &&  ( Math.Abs( nodeRec.OwnerID ) == nodeRec.parentID ) )
+							<TD CLASS="browseItemLocation">&nbsp;</TD>
+						;else
+ 							;if ( ( IsFeature( nodeRec, 'initDoc' ) ) && (  IsDefined( nodeRec.initDoc ) ) && ( IsFeature( nodeRec.initDoc, 'SubType' ) ) && ( IsDefined( nodeRec.initDoc.SubType ) ) )
+ 								;webRoot = $WebNode.WebNodes.GetItem( nodeRec.initDoc.SubType )
+ 								;openRoot = webRoot.Cmd( 'open' )
+ 								<TD CLASS="browseItemLocation">`%LwebRoot.IMG( nodeRec.initDoc )`&nbsp;`%LopenRoot.Link( .fArgs, nodeRec.initDoc, nodeRec.initDoc.Name )`</TD>
+ 							;else
+								<TD CLASS="browseItemLocation" style="color:red;">&nbsp; - Invalid node item - </TD>
+							;end
+						;end
+					</TR>
+					;;call <htmlPrefix + "list.html">( "Thin_Line" )
+				;end
+				
+			;else
+				;rowfactor ^= 1
+				<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+					<TD STYLE="height: 24px;" CLASS="explanatoryText nowrap" COLSPAN="100">
+						&nbsp;&nbsp;`Str.Format( [Home_HTMLLabel.No1_], areas )`
+					</TD>
+				</TR>
+				;;call <htmlPrefix + "list.html">( "Thin_Line" )
+			;end
+			
+		</TABLE>
+		
+		</TD>
+		</TR>
+		// End table creates outer line
+		</TABLE>
+		// End table creates outer line
+		
+		
+		;if pageHandling
+			<TABLE CLASS="tightTable">
+				<TR ALIGN="CENTER">
+					<TD STYLE="width: 100%;" CLASS="heavyHorizontalDivider"><IMG SRC="`.Img()`spacer.gif" ALT="" WIDTH="1" HEIGHT="1" BORDER="0"></TD>
+				</TR>
+			</TABLE>
+			
+			<table style="width:100%;">
+				<TR>
+					<TD CLASS="label">
+						
+						;Integer	j
+						;Integer	numPages = .fPageInfo[ 2 ]
+						;Integer	currPage = .fPageInfo[ 1 ]
+						
+						<INPUT TYPE="hidden" NAME="EditPage" VALUE="`currPage`">
+						
+						&nbsp;`[Home_HTMLLabel.Page_]`
+						
+						<LABEL FOR="EditPagePopup"></LABEL>
+						<SELECT ID="EditPagePopup" NAME="EditPagePopup" ONCHANGE="doSubmit('`%S.fArgs.Sort`', this.options[ this.selectedIndex ].value)">
+							
+							;for j = 1 to numPages
+								<OPTION VALUE="`j`" `(currPage==j)?'SELECTED':''`>`j` of `numPages`
+							;end
+							
+						</SELECT>
+						&nbsp;&nbsp;&nbsp; Items: `length(.fContents)` of `.fTotalAss`
+					</TD>
+				</TR>
+			</TABLE>
+		;end
+	</FORM>
+	<script src="`img`sscommon/js/libs/fancybox/jquery.fancybox.js"></script>
+	<!-- End File: kpofin/origDocTracker_taskview.html -->
+;;end

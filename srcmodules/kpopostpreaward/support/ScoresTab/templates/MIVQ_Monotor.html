@@ -1,0 +1,202 @@
+<div ng-class="ngModel.contentIsDisabled?'disabled':''" class="scoreTable" maincontent ng-style="stylew( null )">
+	<div class="div-table">
+		<div class="div-table" >
+			<div class="div-table-row">
+				<div class="div-table-col">
+					<div class="scoreRowHeader" maincontent ng-style="stylew( null )" align="center">
+						<!--<b><p ng-bind-html="title" class="scoreRowHeaderTxt" maincontent ng-style="stylew( null )" style="padding-top: 5px; margin: 0px;height: 25px;vertical-align: middle;"></p></b>-->
+						<table border="0" cellspacing="0" cellpadding="0">
+							<tr>
+								<td  style="padding:4px;">
+									&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>&nbsp;&nbsp;
+								</td>
+								<td  style="padding:4px;">
+									<b ng-bind-html="ngModel.title" class="scoreRowHeaderTxt" 
+										maincontent ng-style="stylefull()" style="margin: 0px;height: 25px;vertical-align: middle;">
+									</b>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="div-table" style="float:left;">
+			<div class="div-table-row">
+				<div class="div-table-col" style="width:200px;height:38px;">
+					<div class="scoreRowDescription">
+						<div style="padding-top:15px;"><b>User Actions:</b></div>
+					</div>
+				</div>
+				<div class="div-table-col" style="width:40px;height:45px;">
+					<div style="padding-top:17px" ng-class="( readOnly )?'disabled':''">
+						<input type="checkBox" ng-model="scoreMask['0']" ng-click="clickScore()"/>
+					</div>
+				</div>
+			</div>
+			<div class="div-table-row">
+				<div class="div-table-col" style="width:200px;height:38px;">
+					<div class="scoreRowDescription">
+						<div style="padding-top:15px;"><b>Expeditor Action:</b></div>
+					</div>
+				</div>
+				<div class="div-table-col" style="width:40px;height:45px;">
+					<div style="padding-top:17px" ng-class="( readOnly )?'disabled':''">
+						<input type="checkBox" ng-model="scoreMask['1']" ng-click="clickScore()"/>
+					</div>
+				</div>
+			</div>
+			<div class="div-table-row">
+				<div class="div-table-col" style="width:200px;height:38px;">
+					<div class="scoreRowDescription">
+						<div style="padding-top:15px;"><b>Vendor Action:</b></div>
+					</div>
+				</div>
+				<div class="div-table-col" style="width:40px;height:45px;">
+					<div style="padding-top:17px" ng-class="( readOnly )?'disabled':''">
+						<input type="checkBox" ng-model="scoreMask['2']" ng-click="clickScore()"/>
+					</div>
+				</div>
+			</div>
+			<div class="div-table-row">
+				<div class="div-table-col" style="width:200px;height:38px;">
+					<div class="scoreRowDescription">
+						<div style="padding-top:15px;"><b>MIVQ Action:</b></div>
+					</div>
+				</div>
+				<div class="div-table-col" style="width:40px;height:45px;">
+					<div style="padding-top:17px" ng-class="( readOnly )?'disabled':''">
+						<input type="checkBox" ng-model="scoreMask['3']" ng-click="clickScore()"/>
+					</div>
+				</div>
+			</div>
+			<div class="div-table-row">
+				<div class="div-table-col" style="width:200px;height:38px;">
+					<div class="scoreRowDescriptionBottom">
+						<div style="padding-top:15px;"><b>Final (No action):</b></div>
+					</div>
+				</div>
+				<div class="div-table-col" style="width:40px;height:45px;">
+					<div style="padding-top:17px" ng-class="( readOnly )?'disabled':''">
+						<input type="checkBox" ng-model="scoreMask['4']" ng-click="clickScore()"/>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="div-table">
+			<div class="div-table-row">
+				<div class="div-table-col" ng-class="( readOnly )?'disabled':''">
+					<textarea maincontent ng-style="stylewh( 250, 200 )" ng-model="ngModel.comments"  ng-change="changeComment()" title="{{ngModel.comments}}" style="margin-top:10px;" placeholder="Comments"></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="div-table">
+			<div class="div-table-row">
+				<div class="div-table-col scoreRowFooter" maincontent ng-style="stylewh( 10, 45 )">
+					<!--
+					<div style="float: right;padding-top:5px;">
+						<button class="bbtn"
+							ng-click="editComment()"
+							style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/edit.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Edit</div>
+						</button>
+					</div>
+					<div style="float: right;padding-top:5px;" ng-class="( readOnly )?'disabled':''">
+						<button class="bbtn"
+							ng-click="addFiles()"
+							style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/add.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Add files</div>
+						</button>
+					</div>
+					
+					<div ng-if="ngModel.file.fileID" style="float: right;padding-top:5px;">
+						<button class="bbtn"
+							ng-click="showFiles()"
+							style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Files list</div>
+						</button>
+					</div>
+					<div style="float: right;padding-top:5px;">
+						<button class="bbtn"
+							ng-click="printToPDF()"
+							style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/print.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">To PDF</div>
+						</button>
+					</div>
+					<div style="float: right;padding-top:5px;">
+						<button class="bbtn"
+							ng-click="showCommentsHisory()"
+							style="vertical-align: middle;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Comments</div>
+						</button>
+					</div>
+					<div style="float: right;padding-top:5px;">
+						<button class="bbtn"
+							ng-click="showReportsHisory()"
+							style="vertical-align: middle;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/F.png"
+									width="16" height="16" style="float: left;" >
+							<div style="padding-top:1px;padding-left:5px;float: right;">Reports</div>
+						</button>
+					</div>
+					-->
+					<div class="dropup" style="float: right;">
+						<button class="bbtn" style="float: right;margin-top:2px; pointer-events: all;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/Admin1.png"
+								width="20" height="20" style="float: left;">
+							&nbsp;&nbsp;Actions
+						</button>
+						<div class="dropup-content" style="pointer-events: all;">
+							<a href="#" ng-click="editComment()" ng-if="!( readOnly || ngModel.contentIsDisabled)">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/edit.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Edit Comments
+							</a>
+							<a href="#" ng-click="addFiles()" class="odd" ng-if="!( readOnly || ngModel.contentIsDisabled)">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/add.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Add Files
+							</a>
+							<a ng-if="ngModel.file.fileID" href="#" ng-click="showFiles()">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Files List
+							</a>
+							<a href="#" ng-click="printToPDF()" class="odd" ng-if="!( readOnly || ngModel.contentIsDisabled)">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/print.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Generate PDF Report
+							</a>
+							<a href="#" ng-click="showCommentsHisory()">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Comments History
+							</a>
+							<a href="#" ng-click="showReportsHisory()" class="odd">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/F.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Reports History
+							</a>
+							<a href="#" ng-click="uploadMoM()" ng-if="!( readOnly || ngModel.contentIsDisabled)">
+								<img	ng-src="{{imgPrefix}}kpopostpreaward/img/add.png"
+									width="16" height="16" style="float: left;">
+								&nbsp;&nbsp;Add MoM File
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+

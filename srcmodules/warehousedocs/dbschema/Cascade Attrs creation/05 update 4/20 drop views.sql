@@ -1,0 +1,3 @@
+drop view KPO_V_Warehouse_BATCH_RAW
+drop view KPO_V_Warehouse_Contracts
+drop view KPO_V_Warehouse_PO_LINES_Cascade

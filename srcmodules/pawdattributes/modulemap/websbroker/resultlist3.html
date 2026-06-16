@@ -1,0 +1,1352 @@
+;;webscript Resultlist
+	<!-- File: websbroker/resultlist3.html --->
+
+	// aka: simple (columnar/tabular) result list
+
+	// To do: cleanup cellDividerSR usage so it uses CSS better and doesn't require a spacer gif
+
+	;Dynamic 	tickNowFile
+
+	;Assoc 		checkVal
+	;Assoc		hit
+	;Assoc 		registry
+
+	;Object 	webnode
+	;Object 	prgCtx = .fPrgCtx
+	;Object		cmd
+	;Object 	webNodeSubsystem = $WebNode.WebNodes
+
+	;Dynamic	key
+	;Dynamic	request 		= .fRequest
+	;Dynamic	responseData 	= .fResponse.Data
+	;Dynamic	searchResults 	= responseData.SearchResults
+	;Dynamic	groupAssoc 		= responseData.groupAssoc
+
+	;Record 	rec
+
+	;List		catIDs
+	;List 		bestBetsResults = Undefined
+	;List		enabledCmds = {}
+	;List		enterpriseOnlyCmds = {}
+	;List		leftJustifiedRegions = { 'OTName', 'OTLocation' }
+	;List		underRowColumns = { 'OTSummary', 'OTDComment', 'OTHotWords' }
+
+	;Integer 	colSpan
+	;Integer 	hitCount = 0
+	;Integer	nGroups
+	;Integer	nSearchResults	= Length( searchResults )
+	;Integer	searchCacheID = responseData.cacheID
+	;Integer 	truncation
+	;Integer 	i
+	;Integer	j
+	;Integer	catID
+	;Integer	nFixedFields
+	;Integer	nBestBets		= 0
+
+	;String		alignStr
+	;String 	header
+	;String		cmdKey
+	;String		value
+	;String		url = responseData.url
+	;String		img = .Img()
+	;String		nextURL = Str.Format( '%1?func=srch.SearchCache&cacheId=%2', url, responseData.cacheId ) // URL to cached search results
+	;String		resultSelectStr = Str.Format( "ResultSelect_%1", searchCacheID )
+	;String		webNodeImgPrefix = $Kernel.ModuleSubsystem.GetItem( "webnode" ).SupportPrefix()
+	;String		metaDataImgPrefix = $Kernel.ModuleSubsystem.GetItem( "metadata" ).SupportPrefix()
+	;String		thisServer = $WebDsp.RequestHandlerUtils.ServiceString( .fArgs ) + "://" + .fArgs.SERVER_NAME
+
+	;Boolean 	sortRegion
+	;Boolean	disableBulkActions = FALSE
+	;Boolean	isSearchSnapShot = FALSE
+	;Boolean 	noJava = responseData.noJava
+	;Boolean 	hasEnterpriseResults = FALSE
+	;Boolean	onlyRemoteSearchResults	= TRUE
+	
+	;if ( $ConfigOptions.wantDebugSearch )
+
+		;echo ( "resultlist3.html start" )
+		;tickNowFile = AdminService.GetCurrentTimeInMilliSecs()
+	;end
+
+	;if ( IsFeature( responseData, 'searchResultSettings' ) && IsDefined( responseData.searchResultSettings.truncation ) )
+
+		;truncation = responseData.searchResultSettings.truncation
+	;else
+		;truncation = 40
+	;end
+
+	;if isFeature( request, 'webNode' )
+		;isSearchSnapShot = ( request.webNode.fSubtype == $TypeSearchReport )
+	;end
+
+	// disable bulk actions if using no result page branding
+	;if ( isFeature( responseData, "noBrand" ) && responseData.noBrand )
+		;disableBulkActions = TRUE
+	;end
+
+	;if IsFeature( responseData, 'extraData' )
+		;bestBetsResults = responseData.extraData.BestBets
+	;end
+
+	;if ( IsFeature( responseData.extraData, 'BestBetsLength' ) && IsDefined( responseData.extraData.BestBetsLength ) )
+		;nBestBets = responseData.extraData.BestBetsLength
+	;end
+
+	;if ( nSearchResults <= 0 || IsUndefined( searchResults ) )
+
+		// Do not draw results container if there was an error
+		;if ( IsDefined( responseData.Error ) )
+
+			;return
+		;end
+
+		;onlyRemoteSearchResults = FALSE
+	;end
+
+	;if ( .fArgs.SERVER_PORT != "80" )
+		;thisserver += ":" + .fArgs.SERVER_PORT
+	;end
+
+	// truncate results
+	;if ( nSearchResults >= responseData.dspOptsForm.howmany )
+		;searchResults = searchResults[ : responseData.dspOptsForm.howmany ]
+		;nSearchResults = responseData.dspOptsForm.howmany
+	;end
+
+	// Get dspOptsForm from args or from quickrun
+	;Assoc dspOptsForm = responseData.DspOptsForm
+
+	;if IsUndefined( dspOptsForm ) && IsFeature( request, 'dspOptsForm' )
+		;dspOptsForm = Str.StringToValue( request.dspOptsForm )
+	;end
+
+	<INPUT TYPE="HIDDEN" NAME="extResultsAction" VALUE="null">
+	<INPUT TYPE="HIDDEN" NAME="objects" VALUE="">
+	<INPUT TYPE="HIDDEN" NAME="commandargs" VALUE="">
+
+	;registry = $SBroker.SearchResultsCmdSubsystem.fRegistry
+
+	<TD class="browseview-wrapper" VALIGN="TOP" style="z-index:2;">
+		<DIV ID="MainTableAndPaging" style="float:none;width:100%;">
+		<DIV ID="MainOperationTable">
+		<TABLE ALIGN="CENTER" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0" ID="resultlist3">
+			<TR VALIGN="top">
+				<TD CLASS="tblBackground-BrowseView" WIDTH="100%">
+					<TABLE CLASS="searchResults" WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+						<TR>
+							<TD>
+							;if ( !isSearchSnapShot )
+								<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="3" BORDER="0">
+									<TR CLASS="browseMultiSelectColor">
+										;if ( !disableBulkActions && nSearchResults > 0 )
+											<TD ID="allbox_td" CLASS="searchResultHeader" ALIGN="center" WIDTH="1%" VALIGN="TOP" STYLE="padding: 3px;"><INPUT TYPE="CHECKBOX" ID="allbox" NAME="allbox" TITLE="`[WebSBroker_HTMLLabel.SelectDeselectAll]`" ONCLICK="CA( this.form, '`resultSelectStr`' );"></TD>
+
+											<TD ID="ExtResultsCmdSelect1_td" CLASS="searchResultHeader" ALIGN="LEFT" WIDTH="99%">
+												;if ( noJava ) // explicitly for Section 508
+													<SELECT ID="ExtResultsCmdSelect1" NAME="ExtResultsCmdSelect1" TITLE="`[WEBSBROKER_HTMLLABEL.ChooseASearchResultAction]`" ONCHANGE="doCommandSelectChange( this.form, 1 );" ONBLUR="doCommandSubmit( this, 'ExtResultsCmdSelect1', '`resultSelectStr`', '`[WebDsp_HTMLLabel.PleaseSelectAtLeastOneItem]`', '`url`', '`searchCacheID`' );">
+												;else
+													<SELECT ID="ExtResultsCmdSelect1" NAME="ExtResultsCmdSelect1" TITLE="`[WEBSBROKER_HTMLLABEL.ChooseASearchResultAction]`" ONCHANGE="doCommandSelectChange( this.form, 1 );doCommandSubmit( this, 'ExtResultsCmdSelect1', '`resultSelectStr`', '`[WebDsp_HTMLLabel.PleaseSelectAtLeastOneItem]`', '`url`', '`searchCacheID`' );">
+												;end
+												<OPTION VALUE="">`[WebSBroker_HTMLLabel.SelectOperation_]`</OPTION>
+													;for cmdkey in Assoc.Keys(registry)
+														;cmd = registry.(cmdkey)
+														;if cmd.IsEnabled( prgCtx )
+															<OPTION ID="`cmd.fFriendlyOSName`" VALUE="`cmd.Name()`">`cmd.fName`</OPTION>
+															;enabledCmds = { @enabledCmds, cmd }
+
+															;if cmd.EnterpriseOnly()
+																;enterpriseOnlyCmds = { @enterpriseOnlyCmds, cmd }
+															;end
+														;end
+													;end
+												</SELECT>
+											</TD>
+										;end
+										;;call <responseData.sbrokerHTMLPrefix + "sortcomponentsnip.html">( responseData, "document.SearchForm" )
+									</TR>
+								</TABLE>
+							;end
+
+							// Set up an optionsAssoc that contains static data.  This data is needed by all of the results
+							// and should be calculated once, not on every occurance.
+
+							;Assoc 	optionsAssoc
+							;Assoc 	regionAssoc
+							;Assoc 	regionsNameAssoc				= responseData.regionsNameAssoc
+
+							// Populate the optionsAssoc with settings constant across all results
+							;optionsAssoc.dspRegionsAssoc			= responseData.dspRegionsAssoc		// Just the displayed regions in dspOptsForm
+							;optionsAssoc.regionsNameAssoc			= regionsNameAssoc					// All regions in dspOptsForm
+							;optionsAssoc.currentrankby 			= Undefined
+							;optionsAssoc.websbrokerHtmlPrefix 		= responseData.sbrokerHTMLPrefix
+							;optionsAssoc.startAt					= responseData.startAt
+							;optionsAssoc.leftJustifiedRegions 		= leftJustifiedRegions
+
+							;if ( IsFeature( responseData, 'context' ) && IsDefined( responseData.context.fixedFields ) )
+								;optionsAssoc.fixedDisplayRegions = responseData.context.fixedFields
+							;else
+								;optionsAssoc.fixedDisplayRegions = {}
+							;end
+
+							;if IsFeature( responseData.dspOptsForm, "rankby" ) && IsDefined( responseData.dspOptsForm.rankby ) && Length( responseData.dspOptsForm.rankby  )
+								;optionsAssoc.currentrankby = responseData.dspOptsForm.rankby
+							;end
+
+							;RecArray regionArray = responseData.regionArray
+
+							// Note: the Score field contains the value of the rankby field.  So if we're not ranking by score, don't display the Score field.
+							// Remove it from the Assoc and RecArray
+							;if ( IsDefined( optionsAssoc.currentrankby ) && Assoc.IsKey( optionsAssoc.dspRegionsAssoc, "Score" ) )
+
+								;Assoc.Delete( optionsAssoc.dspRegionsAssoc, 'Score' )
+
+								;for i = 1 to Length( regionArray )
+
+									;if ( regionArray[i].name == 'Score' )
+
+										;RecArray.DropRecord( regionArray, i )
+
+										;break
+									;end
+								;end
+							;end
+
+							;nFixedFields = Length( optionsAssoc.fixedDisplayRegions )
+
+							// Prepend fixed fields (right to left) to regionArray, preserving its order
+							;for i = 1 to nFixedFields
+
+								;regionAssoc = Assoc.CreateAssoc()
+
+								;regionAssoc.Name = optionsAssoc.fixedDisplayRegions[ ( nFixedFields - i ) + 1 ]
+
+								// The Score field contains the value of the rankby field.  So if we're not ranking by score, don't display the Score field.
+								;continueIf ( regionAssoc.Name == 'Score' && IsDefined( optionsAssoc.currentRankBy ) )
+
+								;if ( IsUndefined( regionAssoc.DisplayName = regionsNameAssoc.( regionAssoc.Name ) ) )
+
+									;regionAssoc.DisplayName = regionAssoc.Name
+								;end
+
+								;RecArray.InsertRecordAt( regionArray, { regionAssoc.Name, regionAssoc.DisplayName }, 1 )
+
+							;end // for
+
+							;String summ = dspOptsForm.ShowSummary
+							;optionsAssoc.showSummary = TRUE
+
+							;if ( IsError( summ ) || summ != 'on' )
+								;optionsAssoc.showSummary = FALSE
+							;end
+
+							;String skw = dspOptsForm.ShowKeyWords
+
+							;optionsAssoc.showKeyWords = TRUE
+
+							;if ( IsError( skw ) || skw != 'on' )
+								;optionsAssoc.showKeyWords = FALSE
+							;end
+
+							;optionsAssoc.searchCacheID 	= searchCacheID
+							;optionsAssoc.htmlPrefix 		= .HTMLPrefix()
+							;optionsAssoc.metaDataImgPrefix = metaDataImgPrefix
+							;optionsAssoc.img 				= img
+							;optionsAssoc.isSearchSnapShot 	= isSearchSnapshot
+							;optionsAssoc.underRowColumns 	= underRowColumns
+							;optionsAssoc.thisserver 		= thisserver
+							;optionsAssoc.disableBulkActions = disableBulkActions
+
+							;colSpan = ( Length( regionArray ) * 2 ) + 1
+
+							<TABLE CLASS="simpleResultTable" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+								// display column headers
+								<TR CLASS="browselistHeader">
+									;if ( !isSearchSnapShot && !disableBulkActions )
+										<TD>&nbsp;</TD>
+									;end
+
+									;for i = 1 to Length( regionArray )
+
+										// Don't write column headers for underrow columns
+										;continueif( regionArray[i].name in underRowColumns )
+
+										;alignStr = 'CLASS="browseListHeaderLeftText"'
+
+										;if ! ( regionArray[i].name in leftJustifiedRegions )
+											;alignStr = 'CLASS="browseListHeaderCenterText"'
+										;end
+
+										;header = Str.ReplaceAll( Web.EscapeHTML( regionArray[i].displayName ), ':', "<BR>" )
+
+										<TD `%LalignStr` NOWRAP>
+
+										;sortRegion = FALSE
+
+										;if ( Str.CmpI( regionArray[i].name, 'Score' ) == 0 )
+
+											&nbsp;`%Lheader`&nbsp;<IMG SRC="`img`sort-down.gif" ALT="`[WEBSBROKER_HTMLLABEL.DescendingSort]`">&nbsp;
+										;else
+
+											;if ( ! isSearchSnapShot )
+
+												;for regionAssoc in responseData.sortableRegions
+
+													;if ( regionArray[i].Name == regionAssoc.Name )
+
+														;sortRegion = TRUE
+														&nbsp;
+
+														;List elements = $pawdattributes.utils.BetterStrElements( header, '<BR>' )
+														;
+														// check if we're dealing with a category field name (i.e. "Category: age")
+														;if Length( elements ) > 1
+															// output top row, followed by the arrow image
+															<A HREF="JavaScript:void(0);" ONCLICK="changeSimpleSort( '`regionAssoc.Name`' );return false;">`%Lelements[1]`</A>&nbsp;
+
+															<SCRIPT TYPE="text/javascript">
+																if ( document.SearchForm.rankby.value == '`regionAssoc.Name`' && ( document.SearchForm.resultsSortOrder.value == 'descending' ) )
+																{
+																	document.write( '<IMG ALIGN="middle" SRC="`img`sort-down.gif" ALT="`[WEBSBROKER_HTMLLABEL.DescendingSort]`">&nbsp;' )
+																}
+																else if ( document.SearchForm.rankby.value == '`regionAssoc.Name`' && ( document.SearchForm.resultsSortOrder.value == 'ascending' ||  document.SearchForm.resultsSortOrder.value == '' ) )
+																{
+																	document.write( '<IMG ALIGN="middle" SRC="`img`sort-up.gif" ALT="`[WEBSBROKER_HTMLLABEL.AscendingSort]`">&nbsp;')
+																}
+															</SCRIPT>
+
+															// output the rest of category text (there may be more than one <BR>)
+															<A HREF="JavaScript:void(0);" ONCLICK="changeSimpleSort( '`regionAssoc.Name`' );return false;">
+															;for j = 2 to Length( elements )
+																<BR>`%Lelements[j]`
+															;end
+															</A>
+														;else
+															<A HREF="JavaScript:void(0);" ONCLICK="changeSimpleSort( '`regionAssoc.Name`' );return false;">`%Lheader`</A>&nbsp;
+														<SCRIPT TYPE="text/javascript">
+															if ( document.SearchForm.rankby.value == '`regionAssoc.Name`' && ( document.SearchForm.resultsSortOrder.value == 'descending' ) )
+															{
+																document.write( '<IMG SRC="`img`sort-down.gif" ALT="`[WEBSBROKER_HTMLLABEL.DescendingSort]`">&nbsp;' )
+															}
+															else if ( document.SearchForm.rankby.value == '`regionAssoc.Name`' && ( document.SearchForm.resultsSortOrder.value == 'ascending' ||  document.SearchForm.resultsSortOrder.value == '' ) )
+															{
+																document.write( '<IMG SRC="`img`sort-up.gif" ALT="`[WEBSBROKER_HTMLLABEL.AscendingSort]`">&nbsp;')
+															}
+														</SCRIPT>
+														;end
+
+														;break
+													;end
+												;end // for
+											;end // if
+
+											;if ( ! sortRegion )
+												&nbsp;`%Lheader`&nbsp;
+											;end
+										;end
+										</TD>
+									;end
+								</TR>
+
+								;optionsAssoc.hitStyle = TRUE
+
+								;if ( isSearchSnapshot )
+									// Reset the nextURL so search result functions menus return to this location
+									;optionsAssoc.nextUrl = ''
+									;optionsAssoc.nextUrlEscaped = ''
+								;else
+									;optionsAssoc.nextUrl = nextURL
+									;optionsAssoc.nextUrlEscaped = Str.Format( 'nextURL=%1', Web.Escape( nextURL ) )	// functionmenu.js nextURL check is case sensitive
+
+									// Output any Best Bets items
+									;if IsDefined( bestBetsResults ) && IsNotError( bestBetsResults )
+
+										;optionsAssoc.bestBet = TRUE
+
+										;hitCount = 0
+
+										;for hit in bestBetsResults
+
+											;hitCount += 1
+
+											;webnode = webNodeSubsystem.GetItem( hit.SubType )
+											;optionsAssoc.hitStyle = !optionsAssoc.hitStyle
+
+											;;call narrative( prgCtx, request, dspOptsForm, webnode, hit, hitCount, truncation, optionsAssoc, regionArray )
+										;end
+
+										;Assoc.delete( optionsAssoc, "bestBet" )
+									;end
+
+									;//if ( $SBroker.fWantEnhancedGroupingOptions )
+
+										<TR>
+											<TD COLSPAN="`colSpan`">
+												;;call <optionsAssoc.websbrokerHtmlPrefix + 'searchresultsgrouping.html'>( prgCtx, request, dspOptsForm, groupAssoc, truncation, optionsAssoc )
+											</TD>
+										</TR>
+									;//end
+								;end
+
+								;if IsDefined( groupAssoc ) && ( nGroups = Length( Assoc.Keys( groupAssoc ) ) )
+
+									;List 		groupResults
+
+									;Integer		nGroups
+									;Integer		nThisGroup
+									;Integer		groupCount = 0
+
+									// Iterate over the groups
+									;for key in Assoc.Keys( groupAssoc )
+										;groupCount += 1
+										;groupResults = groupAssoc.( key )
+
+										;nThisGroup = Length( groupResults )
+
+										;if ( nThisGroup < 1 )
+											;continue
+										;end
+
+										;Integer cnt = 2
+
+										// if the number of groups == 1 then show the top 10 results iff there are more than 10 results
+										;if ( nGroups == 1 )
+											;if ( nSearchResults != 10 && nThisGroup >= 10 )
+												;cnt = 10
+											;else
+												;cnt = Undefined
+											;end
+										;end
+
+										<TR>
+											<TD COLSPAN="`colSpan`">
+
+										<TABLE CLASS="groupOpsHeader" WIDTH="100%" CELLSPACING="0" CELLPADDING="3" BORDER="0">
+											;if ( groupCount > 1 )
+												<TR CLASS="topBorder">
+											;else
+												<TR>
+											;end
+
+											;if IsUndefined( cnt )
+												<TD ALIGN="LEFT">
+													<SPAN CLASS="important">`key`</SPAN>
+												</TD>
+											;elseif ( nThisGroup < 5 )
+												;cnt = nSearchResults + 1
+												<TD ALIGN="LEFT">
+													<SPAN CLASS="important">`key`</SPAN>
+												</TD>
+											;else
+												<TD ALIGN="LEFT" NOWRAP>
+													<SPAN CLASS="important">`key`</SPAN>&nbsp;&nbsp;
+													<A HREF="javascript:group2DetailsColumnar( '`responseData.sbrokerSupportPrefix`', '`groupCount`' )"><IMG BORDER="0" ID="SearchGroup`groupCount`Button" ALT="`[WEBSBROKER_HTMLLABEL.OpenResults]`" SRC="`responseData.sbrokerSupportPrefix`triangle-right.gif" ALIGN="ABSBOTTOM" TITLE="`[WEBSBROKER_HTMLLABEL.OpenResults]`"></A>
+													<DIV ID="SearchGroup`groupCount`Text" STYLE="display: inline">&nbsp;`Str.Format( [WEBSBROKER_HTMLLABEL._Top1Of2Results_], cnt, nThisGroup )`</DIV>
+												</TD>
+											;end
+											</TR>
+										</TABLE>
+
+											</TD>
+										</TR>
+
+										// Iterate over the set of results and present them - hide any more than cnt results
+										;for hitCount in groupResults
+
+											;hit = searchResults[ hitCount ]
+
+											// check if any of the results are Enterprise results
+											;if ( hit.SubType == $TypeLibraryResultNode )
+
+												;hasEnterpriseResults = TRUE
+												;onlyRemoteSearchResults = FALSE
+
+											;elseif ( hit.SubType != $TypeRemoteLLSearchResultWebNode )
+
+												// Module is not installed or local result
+												;onlyRemoteSearchResults = FALSE
+											;end
+
+											;if IsDefined( cnt ) && cnt <= 0
+												// Hide row
+												;optionsAssoc.trAttributeTemplate = Str.Format( 'ID="SearchGroup%1_%2_%%1" STYLE="display: none"', groupCount, ( cnt * -1 ) )
+											;else
+												;optionsAssoc.trAttributeTemplate = Undefined
+											;end
+
+											;hit.__HitCacheID = hitCount
+
+											;webnode = webNodeSubsystem.GetItem( hit.SubType )
+											;optionsAssoc.hitStyle = !optionsAssoc.hitStyle
+
+											;;call narrative( prgCtx, request, dspOptsForm, webnode, hit, hitCount, truncation, optionsAssoc, regionArray )
+
+											;cnt -= 1
+										;end // for
+									;end
+
+								;else
+									;hitCount = 0
+
+									// Iterate over the set of result and present them
+									;for hit in searchResults
+										// check if any of the results are Enterprise results
+										;if ( hit.SubType == $TypeLibraryResultNode )
+
+											;hasEnterpriseResults = TRUE
+											;onlyRemoteSearchResults = FALSE
+
+										;elseif ( hit.SubType != $TypeRemoteLLSearchResultWebNode )
+
+											// Module is not installed or local result
+											;onlyRemoteSearchResults = FALSE
+										;end
+
+										;hitCount += 1
+										;hit.__HitCacheID = hitCount
+
+										;webnode = webNodeSubsystem.GetItem( hit.SubType )
+										;optionsAssoc.hitStyle = !optionsAssoc.hitStyle
+
+										;;call narrative( prgCtx, request, dspOptsForm, webnode, hit, hitCount, truncation, optionsAssoc, regionArray )
+									;end
+								;end
+							</TABLE>
+						</TD>
+					</TR>
+					// No results/suggestion row
+					;if( ( nSearchResults <= 0 || IsUndefined( searchResults ) ) && nBestBets <= 0 )
+						<TR>
+							<TD>
+								<TABLE CLASS="searchResultsListTemplate" CELLSPACING="0" WIDTH="100%">
+									<TR CLASS="browseRow1" ALIGN="LEFT">
+										<TD BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+											;;call <optionsAssoc.websbrokerHtmlPrefix + 'noresultsuggestions.html'>()
+										</TD>
+									</TR>
+								</TABLE>
+							</TD>
+						</TR>
+					;end
+					;if ( !isSearchSnapShot )
+						;String  	s
+						;String		tmpStr
+
+						;List 		l = $WebSBroker.BrokerUtil.fSearchResultPageSizes
+
+						;if ( !disableBulkActions && nSearchResults > 0 )
+
+							;if ( onlyRemoteSearchResults )
+
+								// Hide the bulk operation controls but don't completely remove them to preserve shading CSS
+								<SCRIPT TYPE="text/javascript">
+									var allbox_element = document.getElementById( "allbox" );
+									var extResultsCmdSelect1_element = document.getElementById( "ExtResultsCmdSelect1" );
+
+									allbox_element.style.visibility = 'hidden';
+									extResultsCmdSelect1_element.style.visibility = 'hidden';
+								</SCRIPT>
+							;elseif ( ! hasEnterpriseResults )
+
+								<SCRIPT TYPE="text/javascript">
+									var select_element = document.getElementById( "ExtResultsCmdSelect1" );
+									var option_element;
+
+									;for cmd in enterpriseOnlyCmds
+										option_element = document.getElementById( "`cmd.fFriendlyOSName`" );
+
+										select_element.removeChild( option_element );
+									;end
+								</SCRIPT>
+							;end
+						;end
+
+						<TR>
+							<TD>
+								<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="3" BORDER="0">
+									<TR CLASS="browseMultiSelectColor">
+										;if ( !onlyRemoteSearchResults && !disableBulkActions && nSearchResults > 0 )
+											<TD WIDTH="1%" ALIGN="CENTER" NOWRAP>&nbsp;<IMG HEIGHT="9" ALT="`[WEBSBROKER_HTMLLABEL.DownArrow]`" HSPACE="3" SRC="`img`ico-arrow-pnt-up.gif" WIDTH="11" BORDER="0"></TD>
+
+											<TD ALIGN="LEFT">
+												;if ( noJava ) // explicitly for Section 508
+													<SELECT NAME="ExtResultsCmdSelect2" TITLE="`[WEBSBROKER_HTMLLABEL.ChooseASearchResultAction]`" ONCHANGE="doCommandSelectChange( this.form, 2 );" ONBLUR="doCommandSubmit( this, 'ExtResultsCmdSelect2', '`resultSelectStr`', '`[WebDsp_HTMLLabel.PleaseSelectAtLeastOneItem]`', '`url`', '`searchCacheID`' );">
+												;else
+													<SELECT NAME="ExtResultsCmdSelect2" TITLE="`[WEBSBROKER_HTMLLABEL.ChooseASearchResultAction]`" ONCHANGE="doCommandSelectChange( this.form, 2 );doCommandSubmit( this, 'ExtResultsCmdSelect2', '`resultSelectStr`', '`[WebDsp_HTMLLabel.PleaseSelectAtLeastOneItem]`', '`url`', '`searchCacheID`' );">
+												;end
+												<OPTION VALUE="">`[WebSBroker_HTMLLabel.SelectOperation_]`</OPTION>
+												// Iterate over just the enabled search result commands
+												;for cmd in enabledCmds
+													;if ( ! hasEnterpriseResults  && cmd in enterpriseOnlyCmds )
+														;continue
+													;end
+
+													<OPTION VALUE="`cmd.Name()`">`cmd.fName`</OPTION>
+												;end
+												</SELECT>
+											</TD>
+										;end
+
+										<TD WIDTH="100%">&nbsp;</TD>
+
+									</TR>
+								</TABLE>
+							</TD>
+						</TR>
+					;end;
+
+				</TABLE>
+				//End foreground and spacing table
+			</TD>
+			<TD STYLE="BACKGROUND-REPEAT: repeat-y" WIDTH="2" BACKGROUND="`img`form-shadow-right.gif"><IMG HEIGHT="2" ALT="" SRC="`img`form-shadow-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+			<TR>
+				<TD WIDTH="100%" BACKGROUND="`img`form-shadow-bottom.gif"><IMG HEIGHT="2" ALT="" SRC="`img`block-shadow-bottom-left.gif" WIDTH="2" BORDER="0"></TD>
+				<TD VALIGN="TOP" WIDTH="2"><IMG HEIGHT="2" ALT="" SRC="`img`block-shadow-bottom-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+		</TABLE>
+
+		// When there only Best Bets results (no true search results), the clicker area to show the facet panel must not be rendered.
+		;if ( IsDefined( searchResults ) && nSearchResults > 0 )
+
+			<DIV id="clicker" class="sidebarSeparator" tabindex="0">
+				<DIV id="clickerArrow" class="sidebarSeparatorArrow"></DIV>
+			</DIV>
+		;end
+
+		</DIV>
+
+		;if ( ! isSearchSnapShot )
+
+			// Display the bottom bar
+			;;call <optionsAssoc.websbrokerHtmlPrefix + 'resultbar.html'>
+		;end
+		</DIV>
+	</TD>
+
+	<!-- End File: websbroker/resultlist3.html --->
+
+	;if ( $ConfigOptions.wantDebugSearch )
+
+		;echo( "resultlist3.html: ", AdminService.GetCurrentTimeInMilliSecs() - tickNowFile )
+	;end
+;;end
+
+//
+// Note: This routine is duplicated in deletedresultlist.html for the display of results deleted from a search snapshot.
+//       For search result performance reasons, we no longer call a commmon narrative.html in 9.5
+//		 Any changes to this routine should also be reflected in deletedresultlist.html
+//
+;;webscript Narrative( Object prgCtx, Dynamic request, Assoc dspOptsForm, Object webnode, Assoc hit, Integer hitCount, Integer truncation, Assoc optionsAssoc, RecArray regions )
+
+	;;oscript{
+		Record 		rec
+
+		Object 		open = webNode.Cmd( "open" )
+		Object		parentOpen = webNode.Cmd( "parentopen" )
+
+		Assoc 		regionsNameAssoc = optionsAssoc.regionsNameAssoc		// All displayable/facet regions
+		Assoc		dspRegionsAssoc = optionsAssoc.dspRegionsAssoc			// Just the displayed regions in dspOptsForm
+		Dynamic		locationInstanceAssoc
+
+		Integer		Version = hit.Version
+		Integer		DataID = hit.DataId
+		Integer		SubType = hit.SubType
+		Integer 	colSpan = ( Length( regions ) * 2 ) + 1
+		Integer 	colSpan2
+		Integer		i = 1
+		Integer		searchCacheID = optionsAssoc.searchCacheID
+		Integer		trSubCount = -1
+
+		String		alignStr
+		String		hitStyle
+		String 		urlFunc
+		String		ProviderID = ( IsDefined( hit.ProviderID ) ) ? hit.ProviderID : Undefined
+		String		htmlPrefix = optionsAssoc.htmlPrefix
+		String		img = optionsAssoc.img
+		String		nextUrl = optionsAssoc.nextUrl
+		String		nextUrlEscaped = optionsAssoc.nextUrlEscaped
+		String		thisserver = optionsAssoc.thisserver
+		String		metaDataImgPrefix = optionsAssoc.metaDataImgPrefix
+		String		tempStr
+		String		checkBoxNameStr
+		String		fieldName
+		String		variantName
+		String		bbText
+
+		List		leftJustifiedRegions = optionsAssoc.leftJustifiedRegions
+		List		underRowColumns = optionsAssoc.underRowColumns
+
+		Boolean 	indexObject = FALSE
+		Boolean		disableBulkActions = optionsAssoc.disableBulkActions
+		Boolean		isSearchSnapShot = optionsAssoc.isSearchSnapShot
+		Boolean		showSummary = optionsAssoc.showSummary
+		Boolean		showKeyWords = optionsAssoc.ShowKeyWords
+		Boolean		HH = FALSE
+		Boolean		hasDesc = FALSE
+		Boolean		hasNN = FALSE
+		Boolean		isEmpty=TRUE
+		// OVERRIDEN Begin
+		;String 	pawdAttrsModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+		// OVERRIDEN End
+		if ( IsDefined( ProviderID ) )
+			HH = TRUE
+		end
+
+		if IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet
+			hitStyle 	= 'bestBetRow1'
+			tempStr 	= [BESTBETS_HTMLLABEL.BestBetForSummaryTag]
+		else
+			// Test for switch to alternate hit style
+			if ( optionsAssoc.hitStyle )
+				hitStyle = 'browseRow2'
+			else
+				hitStyle = 'browseRow1'
+			end
+
+			tempStr 	= [WebSBroker_HTMLLabel.SearchResultForSummaryTag]
+		end
+
+		//
+		// Note: hit.subtype has 3 possible values:
+		//
+		//		$TypeLibraryResultNode				- Enterprise result
+		//		$TypeOTCIndexResultNode				- non-Enterprise result
+		//		$TypeRemoteLLSearchResultWebNode	- remote result
+		//
+	;;}
+
+	// Output of search result row
+	<TR CLASS="`hitStyle`" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''` TITLE="`Str.Format( [WebSBroker_HTMLLabel.ValueOneValueTwoForSummaryTag], tempStr, hitCount )`">
+
+		;if ( !isSearchSnapShot && !disableBulkActions )
+			;if ( IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet ) || \
+			;   ( $TypeRemoteLLSearchResultWebNode == hit.Subtype )
+				<TD ALIGN="CENTER" WIDTH="1%" VALIGN="TOP" STYLE="padding: 3px" NOWRAP>&nbsp;<IMG HEIGHT="9" ALT="" HSPACE="3" SRC="`img`spacer.gif" WIDTH="11" BORDER="0"></TD>
+			;else
+				;checkBoxNameStr = Str.Format( "ResultSelect_%1&%2", searchCacheID, hit.__HitCacheID )
+	 			<TD ALIGN="center" WIDTH="1%" VALIGN="TOP" STYLE="padding: 3px"><INPUT TYPE="CHECKBOX" TITLE="`Str.Format( [WEBSBROKER_HTMLLABEL.SelectDeselect1], hit.name )`" NAME="`%LcheckBoxNameStr`" ONCLICK="CCA( this.form )"></TD>
+	 		;end
+	 	;end
+
+		// Display the regions for the row
+		;for rec in regions
+			// Skip underrow fields
+			;continueif ( rec.name in underRowColumns )
+
+			;alignStr = ''
+			;if ! ( rec.name in leftJustifiedRegions )
+				;alignStr = 'ALIGN="CENTER"'
+			;end
+
+				;String title = rec.displayname
+
+				;if ( ( rec.name == "Position" ) && IsDefined( optionsAssoc.startAt ) )
+
+					// Position
+					;title += ": " + Str.String( hitCount + optionsAssoc.startAt )
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+					`hitCount + optionsAssoc.startAt`
+
+				;elseif ( ( rec.name == "Score" ) && \
+				;         IsUndefined( optionsAssoc.currentrankby ) && \
+				;         IsFeature( hit, 'Score' ) && \
+				;         IsDefined( hit.Score ) && \
+				;         ( IsUndefined( optionsAssoc.bestBet ) || ! optionsAssoc.bestBet ) )
+
+					// Score (sorting on relevance)
+					;title += ": " + Str.Format( "%1%%", hit.Score )
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+					`Str.Format( "%1%%", hit.Score )`
+
+				;elseif ( rec.name == "OTMIMEType" )
+
+					// MIMEType
+					;if ( IsFeature( hit, "OTMIMEType" ) && Length( hit.OTMIMEType ) > 0 )
+						;title += ": " + hit.OTMIMEType
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					//
+					// The .IMG icon with status enabled displays a spacer gif for the default
+					// status.  We don'e want this extra space, so check to see if the status
+					// gif is real.
+					// See WebNode:Root:WebNode.LocationDisplay()
+					//
+					;if ( webNode.StatusGIF( hit ) == img + webNode.fGIFStatusDefault )
+						;if ( IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet )
+							`%Lopen.DisabledUnescapedLink( prgCtx, request, hit.record, webNode.IMG( hit.record, FALSE ), Undefined, nextUrl )`
+						;else
+							`%Lopen.DisabledUnescapedLink( prgCtx, request, hit, webNode.IMG( hit, FALSE ), Undefined, nextUrl )`
+						;end
+					;else
+						;if ( IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet )
+							`%Lopen.DisabledUnescapedLink( prgCtx, request, hit.record, webNode.IMG( hit.record ), Undefined, nextUrl )`
+						;else
+							`%Lopen.DisabledUnescapedLink( prgCtx, request, hit, webNode.IMG( hit ), Undefined, nextUrl )`
+						;end
+					;end
+
+				;elseif ( rec.name == "OTName" )
+
+					// Name
+					;title += ": " + hit.Name
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					// Show the canonical name wrt. user's preferred metadata language
+					;if IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet
+						<SPAN CLASS="important">`%Lopen.DisabledLink( prgCtx, request, hit.record, $WebSBroker.BrokerUtil.Truncation( hit.Name, truncation ), Undefined, nextUrl )`</SPAN>
+						;;call <htmlPrefix + "functionmenusnip.html">( hit.DataID, nextUrlEscaped )
+
+						;if ( IsFeature( hit, 'nnValue' ) && IsDefined( hit.nnValue ) && Length( hit.nnValue ) > 0 )
+
+							;hasNN = TRUE
+
+							;bbText = '&nbsp;<SPAN CLASS="bestBetLabel">-&nbsp;' + [BESTBETS_HTMLLABEL.Nickname] + '&nbsp;(' + Str.Catenate( hit.nnValue, ', ' )[ : -3 ] + ')'
+
+						;end
+
+						;if ( IsFeature( hit, 'bbValue' ) && IsDefined( hit.bbValue ) && Length( hit.bbValue ) > 0 )
+
+							;if ( hasNN )
+
+								;bbText += ',&nbsp;' + [BESTBETS_HTMLLABEL.BestBet] + '&nbsp;(' + Str.Catenate( hit.bbValue, ', ' )[ : -3 ] + ')</SPAN>'
+
+							;else
+
+								;bbText = '&nbsp;<SPAN CLASS="bestBetLabel">-&nbsp;' + [BESTBETS_HTMLLABEL.BestBet] + '&nbsp;(' + Str.Catenate( hit.bbValue, ', ' )[ : -3 ] + ')</SPAN>'
+
+							;end
+
+						;else
+
+							;bbText += '</SPAN>'
+
+						;end
+
+						`%LbbText`
+
+					;else
+						<SPAN CLASS="important">`%Lopen.DisabledLink( prgCtx, request, hit, $WebSBroker.BrokerUtil.Truncation( hit.Name, truncation ), Undefined, nextUrl )`</SPAN>
+					;end
+
+					;if ( IsDefined( hit.functionMenuUrl ) && IsNotError( hit.functionMenuUrl ) && Length( hit.functionMenuUrl ) > 0  )
+						;if hit.DoesntSupportExtendedFunctionMenu
+							// Workflow
+							;urlFunc = str.Format( "%1&hitID=%2&searchCacheID=%3&version=%4&dataID=%5&providerID=%6&subtype=%7", hit.functionMenuUrl, hitCount, searchCacheID, Version, DataID, Web.Escape(ProviderID), SubType )
+						;else
+							;if ( hit.SubType == $TypeLibraryResultNode )
+							;	urlFunc = Str.Format( "%1&hitID=%2&searchCacheID=%3&version=%4&dataID=%5&HH=%6&subtype=%7", hit.functionMenuUrl, hitCount, searchCacheID, Version, DataID, HH, SubType )
+							;else
+							;	urlFunc = Str.Format( "%1&hitID=%2&searchCacheID=%3&HH=%4&subtype=%5&searchEngine=%6", hit.functionMenuUrl, hitCount, searchCacheID, HH, SubType, hit.searchEngine )
+							;end
+						;end
+
+						;if ( $TypeRemoteLLSearchResultWebNode == hit.Subtype )
+							;if IsDefined( hit.Name )
+
+								;urlFunc = "?func=otcindex.getfuncmenus"
+								;nextUrl         = thisserver + nextUrl
+								;nextUrlEscaped  = Str.Format( 'nextURL=%1', Web.Escape( nextUrl ) )
+
+								;String addParams = Str.Format( 'seqNo=%1&localCacheID=%2&localHitID=%3&destll=%4&rlsdataid=%5&userLogin=%6&funcMenuUrl=%7', \
+								;							hitCount, \
+								;							searchCacheID, \
+								;							hit.__HitCacheID, \
+								;							Web.Escape( hit.destLL ), \
+								;							hit.rlsDataID, \
+								;							Web.EncodeForURL( hit.userLogin ), \
+								;							Web.Escape( hit.functionMenuUrl ) )
+								;addParams += '&' + nextUrlEscaped
+
+								;;call <htmlPrefix + "functionmenusnip.html">( hitcount, addParams, urlFunc )
+							;end
+						;else
+							;;call <htmlPrefix + "functionmenusnip.html">( hitcount, nextUrlEscaped, urlFunc )
+						;end
+					;end
+
+					;if ( IsDefined( hit.OTAttrLocations ) && ( IsFeature( hit.OTAttrLocations, 'OTName' ) ) )
+
+						;if ( IsUndefined( hit.OTAttrLocations.OTName.prefLangHit ) && IsDefined( hit.OTAttrLocations.OTName.coreValIndex ) )
+
+							// The preferred language value was not hit, output the first of the MLM variant hits with language code
+							;for locationInstanceAssoc in Assoc.Items( hit.OTAttrLocations.OTName )
+
+								// Skip the region value indexes, if present
+								;continueIf ( Type( locationInstanceAssoc ) != Assoc.AssocType )
+
+								// Don't display additional hits in the user's prefered language, since the canonical name is derived from it
+								;continueIf ( IsDefined( locationInstanceAssoc.prefLang ) && locationInstanceAssoc.prefLang )
+
+								// Skip values that were not hits
+								;continueIf ( IsUndefined( locationInstanceAssoc.hitVectors ) )
+
+								;variantName = locationInstanceAssoc.value
+
+								;if ( IsDefined( locationInstanceAssoc.attributeMap ) )
+									;variantName += Str.Format( ' [%1]', locationInstanceAssoc.attributeMap.( $IndexLibrary.fMLMAttrLanguage ) )
+								;end
+
+								&nbsp;&nbsp;`%Lopen.DisabledLink( prgCtx, request, hit, $WebSBroker.BrokerUtil.Truncation( variantName, truncation ), Undefined, nextUrl )`
+								<IMG WIDTH="16" ALT="`[WEBSBROKER_HTMLLABEL.LanguageVariantHit]`" TITLE="`[WEBSBROKER_HTMLLABEL.LanguageVariantHit]`" SRC="`metaDataImgPrefix`multilingual18_dis.gif" BORDER="0"/>
+
+								;break
+							;end
+						;end
+					;end
+
+				;elseif ( rec.name == "OTLocation" )
+
+					// OTLocation
+					;if ( IsFeature( hit, "locationPathString" ) && Length( hit.locationPathString ) > 0 )
+						;title += ": " + hit.locationPathString
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					;if ( IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet )
+
+						;if ( hit.ParentID != -1 )
+
+							;;call <optionsAssoc.websbrokerHtmlPrefix + 'searchresultslocation.html'>( prgCtx, request, webnode, hit, truncation, optionsAssoc )
+
+						;end
+
+					;else
+						;if ( $TypeRemoteLLSearchResultWebNode == hit.Subtype )
+							;if ( TRUE == hit.bNonEnterprise )
+								;indexObject = TRUE
+							;end
+						;elseif ( IsFeature( hit, '__IndexObject' ) && IsDefined( hit.__IndexObject ) && hit.__IndexObject )
+							;indexObject = TRUE
+							;if !$SupSearch.SearchUtils.IsValidURL( hit.__Location )
+								;indexObject = undefined
+							;end
+						;else
+							// Enterprise item - parentRecord is fetched only if the user has $PSeeContents wrt. it
+							;if Length( hit.OTLocation ) <= 1 || IsUndefined( hit.ParentRecord )
+								;indexObject = undefined
+							;end
+						;end
+
+						;if IsDefined( indexObject )
+							;if indexObject
+								;if ( $TypeRemoteLLSearchResultWebNode == hit.Subtype )
+
+									<span title="`hit.OTLocation`">
+									`%LparentOpen.DisabledLink( prgCtx, request, hit, $WebSBroker.BrokerUtil.Truncation( hit.OTLocation, truncation ), Undefined, nextUrl )`
+
+								;else
+
+									<span title="`hit.__Location`">
+									`%LparentOpen.DisabledLink( prgCtx, request, hit, $WebSBroker.BrokerUtil.Truncation( hit.__Location, truncation ), Undefined, nextUrl )`
+
+								;end
+
+								</span>
+
+							;else
+								// Enterprise item
+								;;call <optionsAssoc.websbrokerHtmlPrefix + 'searchresultslocation.html'>( prgCtx, request, webnode, hit, truncation, optionsAssoc )
+							;end
+						;else
+							&nbsp;
+						;end
+					;end
+
+				;elseif ( rec.name == "OTObjectDate" )
+
+					// Date
+					;title += ": " + webNode.ModifiedDate( hit )
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+					`webNode.ModifiedDate( hit )`
+
+				;elseif ( rec.name == "OTObjectSize" )
+
+					;if ( IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet )
+						;tempStr = webNode.Size( hit.record )
+					;else
+						;tempStr = webNode.Size( hit )
+					;end
+
+					;title += ": " + tempStr
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					;if ( Length( tempStr ) > 0 )
+						`tempStr`
+					;else
+						&nbsp;
+					;end
+
+				;elseif ( rec.name == "OTDocumentRating" )
+
+					// Document Rating
+					;if ( IsFeature( hit, rec.name ) &&  Length( hit.( rec.name ) ) > 0 )
+							;title += ": " + Str.String( hit.( rec.name ) )
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+					;if isFeature( hit, "OTDocumentRating" ) && Length( hit.OTDocumentRating )
+						;if ( IsUndefined( optionsAssoc.recommenderHtmlPrefix ) )
+							;optionsAssoc.recommenderHtmlPrefix = .ModHTMLPrefix( "Recommender" )
+						;end
+						;;call <optionsAssoc.recommenderHtmlPrefix + 'searchresultsrating.html'>( prgCtx, request, hit, FALSE )
+					;else
+						&nbsp;
+					;end
+
+				;elseif ( rec.name == "OTProjectStatus" )
+
+					// Project Status
+					;if ( IsFeature( hit, rec.name ) &&  Length( hit.( rec.name ) ) > 0 )
+							;title += ": " + Str.String( hit.( rec.name ) )
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					;if isFeature( hit, "OTProjectStatus" ) && Length( hit.OTProjectStatus )
+						;;call <.ModHTMLPrefix( "websbroker" ) + 'searchresultsprojectstatus.html'>( prgCtx, request, hit )
+					;else
+						&nbsp;
+					;end
+
+				;elseif ( rec.name == 'OTCreatedBy' )
+
+					// Creator
+					;if ( IsFeature( hit, rec.name ) &&  Length( hit.( rec.name ) ) > 0 )
+							;title += ": " + Str.String( hit.( rec.name ) )
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+
+					;if ( $TypeRemoteLLSearchResultWebNode == hit.Subtype )
+
+						;if ( IsUndefined( optionsAssoc.llremotesearchHtmlPrefix ) )
+
+							;optionsAssoc.llremotesearchHtmlPrefix = .ModHTMLPrefix( "webotcindex" )
+						;end
+
+						;;call <optionsAssoc.llremotesearchHtmlPrefix + 'doremoteuserdialog.html'>( hit )
+
+					;elseif IsDefined( optionsAssoc.bestBet ) && optionsAssoc.bestBet
+
+						;;call <htmlPrefix + 'douserdialog.html'>( hit.UserID )
+					;else
+
+						;Dynamic temp = Str.StringToValue( hit.OTCreatedBy )
+
+						;if ( Type( temp ) != IntegerType )
+
+							;if ( IsDefined( hit.OTCreatedBy ) && Length( hit.OTCreatedBy ) > 0 )
+
+								`hit.OTCreatedBy`
+							;else
+
+								`[WebDsp_HTMLLabel._None_]`
+							;end
+						;else
+
+							;;call <htmlPrefix + 'douserdialog.html'>( temp )
+						;end
+					;end
+				;else
+
+					// Generic Region
+					;if ( IsFeature( hit, rec.name ) &&  Length( hit.( rec.name ) ) > 0 )
+						;if ( rec.name == 'OTDCategory' )
+
+							;if ( !IsFeature( optionsAssoc, 'catsAssoc' ) )
+								;Assoc checkVal = $WebSBroker.BrokerUtil.GetCategories( prgCtx )
+								;if ( checkVal.ok )
+									;optionsAssoc.catsAssoc = checkVal.catsAssoc
+								;else
+									;echo( Str.Format( 'resultlist3.html: Failed on demand load of category info' ) )
+								;end
+							;end
+
+							// the list of categories is in the format <>ID1</><>ID2</>...<>IDn</>
+							;string value = Str.String( hit.( rec.name ) )
+							;value = Str.ReplaceAll( value, "</><>", "," )
+							;value = Str.ReplaceAll( value, "<>", "" )
+							;value = Str.ReplaceAll( value, "</>", "" )
+							;List catIDs = Str.Elements( value, "," )
+
+							;if ( Length( catIDs ) == 1 )
+								;title += ": " + optionsAssoc.catsAssoc.( catIDs[1] )
+							;elseif ( Length( catIDs ) > 1 )
+								;title += ": "
+								;integer catID
+								;for catID in catIDs
+									;title += ( catID != catIDs[1] ) ? ", " : ""
+									;title += optionsAssoc.catsAssoc.( catID )
+								;end
+							;end
+						;else
+							;title += ": " + Str.String( hit.( rec.name ) )
+						;end
+					;end
+					<TD NOWRAP `%LalignStr` TITLE="`title`">
+					;//scheduler.debugbreak()
+					;if ( IsFeature( hit, rec.name ) && \
+					;     Length( hit.( rec.name ) ) > 0 && \
+					;     ( rec.name != "Score" ) )
+						;if ( IsFeature( webNode, "GetEscapedMetaValue" ) )
+
+							;String regionName = rec.name
+							;String value = Str.Trim( webNode.GetEscapedMetaValue( prgCtx, request, hit, regionName ) )
+
+							<DIV CLASS="simpleResultTabColumn">
+							;if ( Length( value ) > 0 )
+								;Dynamic rType = webNode.GetMetaValueType( prgCtx, regionName )
+								;if rType == 'user'
+									;Dynamic temp = Str.StringToValue( hit.( regionName ) )
+									;if ( Type( temp ) != IntegerType )
+										;if ( IsDefined( hit.( regionName ) ) && Length( hit.( regionName ) ) > 0 )
+											`hit.( regionName )`
+										;else
+											`[WebDsp_HTMLLabel._None_]`
+										;end
+									;else
+										;;call <htmlPrefix + 'douserdialog.html'>( temp )
+									;end
+								;elseif rType == 'dictionary'									
+									;;call <pawdAttrsModulePrefix + 'attrs/search/dictionary_result.html'>( prgCtx, request, optionsAssoc, hit, value )
+								;elseif regionName == 'OTDCategory'
+									;;call <optionsAssoc.websbrokerHtmlPrefix + 'searchresultscategory.html'>( prgCtx, request, optionsAssoc, hit )								
+								;else
+									`%Lvalue`
+									;isEmpty = FALSE
+								;end
+							;end
+							</DIV>
+						;end
+					;else
+
+						;if ( isEmpty == TRUE )
+							&nbsp;
+						;end
+					;end
+
+					;isEmpty = TRUE
+				;end // if..else
+			</TD>
+
+			;i += 1
+
+		;end // for
+	</TR>
+
+	;colSpan2 = colSpan
+
+	;if ( ! isSearchSnapShot )
+		;colSpan2 = colSpan - 2
+	;end
+
+	// Output the Best Bet description if defined and requested in dspOpts or displayable regions
+	;if ( IsDefined( optionsAssoc.bestBet ) && \
+			;optionsAssoc.bestBet && \
+			;IsDefined( hit.DComment ) && \
+			;Length( hit.DComment ) && \
+			;( ( showSummary && dspOptsForm.NarrativeType in { 'SD', 'DO', 'DP', 'SP' } ) || \
+			;  Assoc.IsKey( dspRegionsAssoc, 'OTDComment' ) ) )
+
+		<TR CLASS="`hitStyle`" ALIGN="LEFT" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''` TITLE="`Str.Format( [WebSBroker_HTMLLabel.ValueOneValueTwoForSummaryTag], tempStr, hitCount )`">
+			;if ( !isSearchSnapShot )
+				<TD ALIGN="center" STYLE="padding: 3px">&nbsp;</TD>
+			;end
+			<TD COLSPAN="`colSpan2`" STYLE="padding: 3px;" TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+				`hit.DComment`
+			</TD>
+		</TR>
+
+	;else
+
+		// To do: handle { 'OTSummary', 'OTDComment', 'OTHotWords' } fields, not template settings
+
+		;if ( showKeyWords && IsFeature( hit, 'OTHotWords' ) && IsDefined( hit.OTHotWords ) && Length( hit.OTHotWords ) )
+			<TR CLASS="`hitStyle`" ALIGN="LEFT" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''` TITLE="`Str.Format( [WebSBroker_HTMLLabel.ValueOneValueTwoForSummaryTag], tempStr, hitCount )`">
+				;if ( !isSearchSnapShot )
+					<TD ALIGN="center" STYLE="padding: 3px">&nbsp;</TD>
+				;end
+				<TD COLSPAN="`colSpan2`" STYLE="padding: 3px;" TITLE="`( IsDefined( regionsNameAssoc.OTHotWords ) ) ? regionsNameAssoc.OTHotWords : [WEBSBROKER_HTMLLABEL.KeyPhrases]`">
+					`hit.OTHotWords`
+				</TD>
+			</TR>
+		;end
+
+		// display summary and/or description
+		;if ( showSummary && IsFeature( webNode, "GetMetaValue" ) )
+
+			;String strSummary 	= webNode.GetMetaValue( hit, "Summary" )
+			;String	strDes 		= webNode.GetMetaValue( hit, "OTDComment" )
+
+			;if IsDefined( hit.__LocatorComment ) && Length( Str.Trim( hit.__LocatorComment ) )
+				;strSummary = hit.__LocatorComment
+			;end
+
+			// Note: __LocatorDescription is the "core" description.  It is output literally, as it may be HH'd.
+			//		 strDes is the raw OTDComment value (multi or single valued), it must not be output literally
+			;if ( Length( strDes ) )
+				;hasDesc = TRUE
+			;end
+
+			;if ( IsDefined( hit.__LocatorDescription ) && Length( Str.Trim( hit.__LocatorDescription ) ) )
+				;hasDesc = TRUE
+
+				// Reset strDes so it is not rendered
+				;strDes = ''
+			;end
+
+
+			;if ( Length( strSummary ) && dspOptsForm.NarrativeType in { 'SO', 'SD', 'DP', 'SP' } ) || \
+			;   ( hasDesc && dspOptsForm.NarrativeType in { 'SD', 'DO', 'DP', 'SP' } )
+
+				<TR CLASS="`hitStyle`" ALIGN="LEFT" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''` TITLE="`Str.Format( [WebSBroker_HTMLLabel.ValueOneValueTwoForSummaryTag], tempStr, hitCount )`">
+
+					;if ( !isSearchSnapShot )
+						<TD ALIGN="CENTER" STYLE="padding: 3px">&nbsp;</TD>
+					;end
+
+					<TD COLSPAN="`colSpan2`" STYLE="padding: 3px;">
+
+					;switch( dspOptsForm.NarrativeType )
+
+						;case 'SO' // Summary only
+							;if strSummary != ''
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Summary]`">`%LstrSummary`</SPAN>
+							;end
+						;end
+
+						;case 'SD' // Summaries and Descriptions
+							;if strSummary != ''
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Summary]`">`%LstrSummary`</SPAN>
+
+								;if hasDesc
+									</TD></TR>
+									<TR CLASS="`hitStyle`" ALIGN="LEFT" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''`>
+									;if ( !isSearchSnapShot )
+										<TD ALIGN="CENTER" WIDTH="1%" STYLE="padding: 3px;">&nbsp;</TD>
+									;end
+									<TD COLSPAN="`colSpan2`" STYLE="padding: 3px;" TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+									;if Length( strDes )
+										`%HstrDes`
+									;end
+									;;call writeDescriptionVariants( hit, optionsAssoc )
+								;end
+							;elseif hasDesc
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+								;if Length( strDes )
+									`%HstrDes`
+								;end
+								;;call writeDescriptionVariants( hit, optionsAssoc )
+								</SPAN>
+							;end
+						;end
+
+						;case 'DO' // Descriptions Only
+							;if hasDesc
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+								;if Length( strDes )
+									`%HstrDes`
+								;end
+								;;call writeDescriptionVariants( hit, optionsAssoc )
+								</SPAN>
+							;end
+						;end
+
+						;case 'DP' // Descriptions Preferred
+							;if hasDesc
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+								;if Length( strDes )
+									`%HstrDes`
+								;end
+								;;call writeDescriptionVariants( hit, optionsAssoc )
+								</SPAN>
+							;elseif strSummary != ''
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Summary]`">`%LstrSummary`</SPAN>
+							;end
+						;end
+
+						;case 'SP' // Summaries Preferred
+							;if strSummary != ''
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Summary]`">`%LstrSummary`</SPAN>
+							;elseif hasDesc
+								<SPAN TITLE="`[WEBSBROKER_HTMLLABEL.Description]`">
+								;if Length( strDes )
+									`%HstrDes`
+								;end
+								;;call writeDescriptionVariants( hit, optionsAssoc )
+								</SPAN>
+							;end
+						;end
+					;end
+					</TD>
+				</TR>
+			;end
+
+		;end
+
+		// Handle the generic underRowColumn fields here..
+
+		;for fieldName in underRowColumns
+
+			;if ( ( Assoc.IsKey( dspRegionsAssoc, 'fieldName' ) ) && \
+					;IsFeature( hit, fieldName ) && \
+					;Length( hit.( fieldName ) ) )
+
+				<TR CLASS="`hitStyle`" ALIGN="LEFT" `%L( IsDefined( optionsAssoc.trAttributeTemplate ) ) ? Str.Format( optionsAssoc.trAttributeTemplate, trSubCount+=1 ) : ''` TITLE="`Str.Format( [WebSBroker_HTMLLabel.ValueOneValueTwoForSummaryTag], tempStr, hitCount )`">
+					;if ( !isSearchSnapShot )
+						<TD ALIGN="center" STYLE="padding: 3px">&nbsp;</TD>
+					;end
+					<TD COLSPAN="`colSpan2`" STYLE="padding: 3px;" TITLE="`dspRegionsAssoc.( fieldName )`">
+						`hit.( fieldName )`
+					</TD>
+				</TR>
+			;end
+
+		;end // for
+
+	;end
+
+;;end
+
+// Output canonical description and/or language variants hits occured in
+;;webscript writeDescriptionVariants( Assoc hit, Assoc optionsAssoc )
+
+	;Dynamic	locationInstanceAssoc
+	;String		variantLang
+
+	;String		metaDataImgPrefix = optionsAssoc.metaDataImgPrefix
+
+	// Output the canonical description.  It may be HH'd, so it must by output literally
+	;if ( IsDefined( hit.__LocatorDescription ) && Length( hit.__LocatorDescription ) )
+
+		`%Lhit.__LocatorDescription`
+	;end
+
+	// Output the MLM variants of OTDComment that hits occured in iff the preferred language was not hit
+	;if ( IsDefined( hit.OTAttrLocations ) && ( IsFeature( hit.OTAttrLocations, 'OTDComment' ) ) )
+
+		;if ( IsUndefined( hit.OTAttrLocations.OTDComment.prefLangHit ) )
+
+			;for locationInstanceAssoc in Assoc.Items( hit.OTAttrLocations.OTDComment )
+
+				// Skip the region value indexes, if present
+				;continueIf ( Type( locationInstanceAssoc ) != Assoc.AssocType )
+
+				// Skip descriptions in user's prefered language, since it is always contained in hit.__LocatorDescription (HH'd or not)
+				;continueIf ( IsDefined( locationInstanceAssoc.prefLang ) && locationInstanceAssoc.prefLang )
+
+				// Skip values that were not hits
+				;continueIf ( IsUndefined( locationInstanceAssoc.hitVectors ) )
+
+				;if ( IsDefined( locationInstanceAssoc.attributeMap ) )
+					;variantLang = Str.Format( ' [%1] ', locationInstanceAssoc.attributeMap.( $IndexLibrary.fMLMAttrLanguage ) )
+				;end
+
+				<BR/>`%LlocationInstanceAssoc.value``variantLang`
+				<IMG WIDTH="16" ALT="`[WEBSBROKER_HTMLLABEL.LanguageVariantHit]`" TITLE="`[WEBSBROKER_HTMLLABEL.LanguageVariantHit]`" SRC="`metaDataImgPrefix`multilingual18_dis.gif" BORDER="0"/>
+
+				// Only show the first non-preferred language variant hit
+				;break
+			;end
+		;end
+	;end
+
+;;end

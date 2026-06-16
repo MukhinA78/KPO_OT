@@ -1,0 +1,167 @@
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;Dynamic	categoriesList = .fCategoriesList
+;Dynamic	classificationsList = .fExistsClassifications
+;String 	thisModulePrefix = .ModHTMLPrefix( "pawdpatches" )
+
+<link rel="stylesheet" type="text/css" href="`img`pawdnotifications/notificationsettings/css/app.css" />
+<center>
+	<div ng-app="permApp" ng-controller="mainCtrl"  style="width:90%;">
+		<div  ng-style="style()" maincontent>
+			<form name="settingsForm">
+				<table border="0" cellspacing="0" cellpadding="0" width="80%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+					<tr valign="center">
+						<td align="center" class="label">
+							&nbsp;&nbsp;`[PAWD_PATCHES.ClassificationPAAKS_PRC]`&nbsp;&nbsp;
+						</td>
+						<td width="100%" style="padding:5px;">
+							<select 
+								ng-model="settings.ClassificationPAAKS_PRC"
+								name="ClassificationPAAKS_PRC" 
+								ng-options="cl.value as cl.name for cl in classificationsList" 
+								style="width:100%;" required>
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr valign="center">
+						<td align="center" class="label">
+							&nbsp;&nbsp;`[PAWD_PATCHES.Group_PRC_TASK_FORCE_TEAM]`&nbsp;&nbsp;
+						</td>
+						<td width="100%" style="padding:5px;">
+							<table syle="width:100%;">
+								<tr>
+									<td style="width:100%;padding-right:3px;">	
+										<input type="hidden" id="rtftGroup_ID" ng-model="settings.PRC_TASK_FORCE_TEAM_GroupID">
+										<input type="hidden" id="rtftGroup_Name">
+										<input type="hidden" id="rtftGroup_SavedName">
+										<input type="text" ng-model="settings.PRC_TASK_FORCE_TEAM_GroupName" style="width:100%;margin-right:10px;" readonly>
+									</td>
+									<td>
+										<img alt="" src="`.Img()`guy_select.gif" style="margin-left:3px;margin-right:3px;" ng-click="selectRtftGroup()"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr valign="center">
+						<td align="center" class="label">
+							&nbsp;&nbsp;`[PAWD_PATCHES.AttributeBuyerXLATEMsg]`&nbsp;&nbsp;
+						</td>
+						<td class="padding5" width="100%">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+								<tr valign="center">
+									<td width="50%">
+										`[PAWD_PATCHES.CategoryXLATEMsg]`
+										<select 
+											name="BuyerCategory" 
+											ng-model="settings.buyerCategory" 
+											ng-options="cat.DataID as cat.Name for cat in categoriesList"
+											ng-change="categoryChange( 'buyerCategory', settings.buyerCategory )"  
+											style="width:100%;" required>
+											<option value="">...</option>
+										</select>
+									</td>
+									<td width="50%">
+										`[PAWD_PATCHES.AttributeXLATEMsg]`
+										<select 
+											ng-model="settings.buyerAttribute" 
+											name="BuyerAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in settings.buyerCategoryAttributeList" 
+											style="width:100%;" required>
+											<option value="">...</option>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr>
+						<td align="center" class="label">
+							&nbsp;&nbsp;Integration test&nbsp;&nbsp;
+						</td>
+						<td class="padding5" width="100%">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+								<tr valign="center">
+									<td width="33%">
+										NodeID:
+										<input
+											type="number"
+											ng-model="settings.testNodeID"
+											style="width:100%;"/>
+									</td>
+									<td width="33%">
+										RequisitionNumber:
+										<input
+											type="text"
+											ng-model="settings.testRequisitionNumber"
+											style="width:100%;"/>
+									</td>
+									<td width="34%">
+										List of logins:
+										<input
+											type="text"
+											placeholder="{'MukhiAl', 'VoropM'}"
+											ng-model="settings.testLogins"
+											style="width:100%;"/>
+									</td>
+								</tr>
+								
+								<tr valign="center">
+									<td width="100%" colspan="3">
+										<input class="button" type="button" value="Test Call" ng-click="testCall();" style="margin:5px;">
+										<div id="testCallRes"></>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr class="adminBoxTitleBar">
+						<td colspan="2">
+							<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings();" style="margin:5px;">
+						</td>
+					</tr>
+				</table>
+				</td></tr></table></td></tr></table>
+			</form>
+		</div>
+	</div>
+</center>
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`img`pawdnotifications/notificationsettings/img/loading-img.gif">
+	</div>
+</div>
+<script>
+	var gv = {
+		imgPrefix: "`img`",
+		urlPrefix: "`urlPrefix`",
+		categoriesList: `%LWeb.toJSON( categoriesList )`,
+		classificationsList: `%LWeb.toJSON( classificationsList )`,
+		initSettings:null,
+		selectGroup:"`[PAWD_PATCHES.SelectGroup]`"
+	};
+	;if (.fSettings && IsDefined(.fSettings))
+		gv.initSettings = `%LWeb.toJSON( .fSettings )`;
+	;end
+	var jQ = $;
+</script>
+
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`kpointegrations/PSR/SetPermBuerAndPRCTASKFORTEAM/app.js"></script>

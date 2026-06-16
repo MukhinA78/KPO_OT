@@ -1,0 +1,86 @@
+<!-- File: kpodictionaries/MapDictionariesFieldForLiveSearchSetup.html -->
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;String 	thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+;String		currentLocale = .fCurrentLocale
+;Dynamic	dictionariesData = .fDictionariesData
+<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/LiveSearchSetup/app.css" />
+<center>
+<div ng-app="mapApp" ng-controller="mapCtrl"  style="width:90%;height:100%;">
+	<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+		<tr>
+			<td>
+				<b><label for="dictionarySelect"> `[KPODICTIONARIES.SelectDictionaryXLATEMsg]`: </label></b> 
+				</br></br>
+				<select name="dictionarySelect" id="dictionarySelect" ng-model="currentDictionaryId" ng-change="changeDictionary();" style="width:100%;">
+					<option ng-repeat="dict in dictionariesData" value="{{dict.ID}}">{{dict.DisplayName_`currentLocale`}}</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				</br>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<thead nowrap>
+							<tr class="adminBoxTitleBar">
+								<td align="center">
+									`[KPODICTIONARIES.NameNewAttributeXLATEMsg]`
+								</td>
+								<td align="center">
+									`[KPODICTIONARIES.ConsiderFindingXLATEMsg]`
+								</td>
+								<td align="center">
+									`[KPODICTIONARIES.SearchInsideXLATEMsg]`
+								</td>
+							</tr>
+						</thead>
+						<tr ng-repeat="attr in currentAttrs">
+							<td>
+								&nbsp;&nbsp;&nbsp;{{ attr.DisplayAttrName }}
+							</td>
+							<td align="center">
+								<input type="checkbox" ng-model="attr.isSearch">
+							</td>
+							<td align="center">
+								<input type="checkbox" ng-model="attr.searchContain">
+							</td>
+						</tr>
+					</table>
+				</td></tr></table></td></tr></table>
+			</td>
+		</tr>
+	</table>
+	</br>
+	<table width="100%">
+		<tr>
+			<td colspan="2" align="center">
+				<input type="button" class="button" value="`[KPODICTIONARIES.SaveDataXLATEMsg]`" ng-click="saveSettings()">
+				<input type="button" class="button" value="`[KPODICTIONARIES.ClearXLATEMsg]`" ng-click="clearSettings()">
+			</td>
+		</tr>
+	</table>
+</div>
+</center>
+<!-- Loading -->
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`img`kpodictionaries/img/loading-img.gif">
+	</div>
+</div>
+<script>
+	var imgPrefix = "`img`";
+	var urlPrefix = "`urlPrefix`";
+	var	currentLocale = "`currentLocale`";
+	var dictionariesData = `%LWeb.ToJSON( dictionariesData )`;
+	var jQ = $;
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`kpodictionaries/LiveSearchSetup/app.js"></script>
+<!-- End File: kpodictionaries/MapDictionariesFieldForLiveSearchSetup.html -->

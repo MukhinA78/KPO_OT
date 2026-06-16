@@ -1,0 +1,2 @@
+create view [dbo].[KPO_EDPM_SUB_DisciplineEngineers] as
+select Attr_RecordID, Attr_Discipline as Attr_Sub_Discipline, Attr_SharedMail, showInAttr, showInSearch, Attr_Engineers from KPO_EDPM_DisciplineEngineers

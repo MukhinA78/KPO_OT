@@ -1,0 +1,11 @@
+﻿INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47008, N'HR Jobs', N'HR Jobs', N'_en_US')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47008, N'HR Профессии', N'HR Профессии', N'_ru_RU')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47009, N'HR Departments', N'HR Departments', N'_en_US')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47009, N'HR Департаменты', N'HR Департаменты', N'_ru_RU')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47010, N'HR Divisions', N'HR Divisions', N'_en_US')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47010, N'HR Дивизионы', N'HR Дивизионы', N'_ru_RU')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47011, N'HR Contract Types', N'HR Contract Types', N'_en_US')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47011, N'HR Типы контрактов', N'HR Типы контрактов', N'_ru_RU')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47012, N'HR Companies', N'HR Companies', N'_en_US')
+INSERT PMEDocs_DictNames(ID, DictName, DictDescr, languageCode) VALUES (47012, N'HR Компании', N'HR Компании', N'_ru_RU')
+GO

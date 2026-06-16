@@ -1,0 +1,97 @@
+;string img = .Img() 
+;String thisModulePrefix = .ModHTMLPrefix() 
+;String supportPrefix = .ModStylesPrefix() 
+;String urlPrefix = .Url()
+;String nextUrl = Web.EncodeForURL(urlPrefix + '?func=pawdpermtemplates.exclusionusers')
+;Dynamic data = .fData
+
+<link rel="stylesheet" type="text/css" href="`supportPrefix`ExclusionUsers/app.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`admin.css" />
+
+<script>
+	var urlPrefix = '`urlPrefix`';
+	var jQ = $;
+	var dataRecords = `%LWeb.ToJSON(data)`;
+	Date.prototype.toJSON = function(){ return moment(this).format(); }
+</script>
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/angular-animate-1.2.4.js"></script>
+<script src="`.Img()`sscommon/js/libs/moment.js"></script>	
+<script src="`supportPrefix`ExclusionUsers/app.js"></script>
+
+<div ng-app="exclusionApp" ng-controller="exclusionController"
+	ng-style="style()">
+	
+//for pretty view
+<CENTER>
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+	<TR><TD class="tblBackground">	
+		<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+			<TR><TD class="tblForeground">	
+			
+	<table WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+		<thead align="center">
+			<tr>
+				<td class="adminBoxTitleBar borders" ng-click="orderByField='GName'; reverseSort = !reverseSort" width="40%" nowrap>
+				Group
+					<div ng-show="orderByField == 'GName'" style="display:inline-block;">
+						<img ng-show="!reverseSort" src="/img/sort-up.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+						<img ng-show="reverseSort" src="/img/sort-down.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+					</div>
+				</td>
+				<td class="adminBoxTitleBar borders" ng-click="orderByField='UDisplayName'; reverseSort = !reverseSort" class="adminBoxTitleBar" width="30%" nowrap>
+				User
+					<div ng-show="orderByField == 'UDisplayName'" style="display:inline-block;">
+						<img ng-show="!reverseSort" src="/img/sort-up.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+						<img ng-show="reverseSort" src="/img/sort-down.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+					</div>
+				</td>
+				<td class="adminBoxTitleBar borders" ng-click="orderByField='ToDate'; reverseSort = !reverseSort" width="15%" nowrap>
+				Date
+					<div ng-show="orderByField == 'ToDate'" style="display:inline-block;">
+						<img ng-show="!reverseSort" src="/img/sort-up.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+						<img ng-show="reverseSort" src="/img/sort-down.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0">
+					</div>
+				</td>
+				<td class="adminBoxTitleBar borders" width="15%" nowrap>Action</td>
+			</tr>
+		</thead>
+		<tbody>
+			<tr ng-repeat="x in dataRecords | orderBy:orderByField:reverseSort" class="animation">
+				<td class="borders" nowrap>
+				<a href="`urlPrefix`?func=user.header&groupID={{x.ID}}&nextURL=`nextUrl`">{{x.GName}}</a>
+				</td>
+				<td class="borders" nowrap>
+					<a href="`urlPrefix`?func=user.edituser&userID={{x.ChildID}}&ntab=LivelinkUsersAndGroupsGeneral&nextURL=`nextUrl`">
+					{{x.UDisplayName}}</a>
+					<span style="float:right;">
+						<a href="`urlPrefix`?func=user.groupsfor&userID={{x.ChildID}}">Groups</a>
+					</span>
+				</td>
+				<td class="borders" style="text-align: center;" nowrap>
+				<span class="date-anim" ng-show="!x.showDatePicker" data-ng-class="{'red-date': convertToDate(x.ToDate) < today}">{{x.ToDate | date: 'dd.MM.yyyy'}}</span>
+				<input class="date-anim" style="text-align: center; font-size: 11px;" ng-show="x.showDatePicker" type="text" id="datepicker_{{x.ID}}_{{x.ChildID}}">
+				</td>
+				<td class="borders" nowrap>
+				<a href="#" ng-show="!x.showDatePicker" ng-click="editDate(x)" style="float:left;">Edit</a>
+				<a href="#" ng-show="x.showDatePicker" ng-click="setNewDate(x)" style="float:left; color:green;">Save</a>
+				<a href="#" ng-click="excludeUser(x)" style="float:right;">Exclude</a>
+				</td>
+			</tr>
+			<tr ng-show="dataRecords.length == 0">
+				<td class="borders" style="text-align: center;" colspan="4" nowrap>There are no rows to display...</td>
+			</tr>
+		</tbody>
+	</table>
+	
+</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+</div>
+<div id="notification-saved" style="display: none;">
+  Saved
+</div>
+<div id="notification-excluded" style="display: none;">
+</div>
+<div id="notification-error" style="display: none;">
+	<span id="errorMsg"></span>
+ 	<span id="dismiss"><a title="dismiss this notification">X</a></span>
+</div>

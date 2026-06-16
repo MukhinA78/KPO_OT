@@ -1,0 +1,308 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpofin" )
+;Dynamic	existsCategories		= .fExistsCategories
+;Dynamic	existsDictionaries		= .fExistsDictionaries
+;Dynamic	existsInvoiceTypes		= .fExistsInvoiceTypes
+;Dynamic	existsClassifications	= .fExistsClassifications
+;dynamic	allInvoiceStatuses		= .fAllInvoiceStatuses
+;dynamic	allAstInvoiceStatuses	= .fAllAstInvoiceStatuses
+;dynamic	logicalParents			= .fLogicalParents
+;dynamic	SAPSystemList			= .fSAPSystemList
+;dynamic	SAPSettings				= .fSAPSettings
+;dynamic	astanaInvoicesSettings	= .fAstanaInvoicesSettings
+;dynamic	FCApprovalSettings		= .fFCApprovalSettings
+;dynamic	FCOrigDocTrackSettings	= .fFCOrigDocTrackSettings
+;dynamic	BTPIntegrationSettings	= .fBTPIntegrationSettings
+;dynamic	UploadExternalInvoicesForUserSettings	= .fUploadExternalInvoicesForUserSettings
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpofin/Settings/app.css" />
+<center>
+	<form name="SettingsForm">
+		<div ng-app="finApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;">
+			<div class="tabbedPanels" style="width:100%;">
+				<ul class="tabs">
+					<li><a	class="active"
+							id="FINCommonSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'FINCommonSettings' )">
+						Common settings
+					</a></li>
+					<li><a	id="FCApprovalSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'FCApprovalSettings' )">
+						FC Approval
+					</a></li>
+					<li><a	id="PermissionsMap"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'PermissionsMap' )">
+						Permissions map
+					</a></li>
+					<li><a	id="SAPSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'SAPSettings' )">
+						SAP settings
+					</a></li>
+					<li><a	id="Agents"
+							href="javascript:void(0)" 
+							ng-click="tabClick( 'Agents' )">
+						Agents
+					</a></li>
+					<li><a	id="AstanaInvoices"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'AstanaInvoices' )">
+						Astana invoices
+					</a></li>
+					<li><a	id="Signature"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'Signature' )">
+						Signature settings
+					</a></li>
+					<li><a	id="OrigDocTrack"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'OrigDocTrack' )">
+						Orign docs tracker settings
+					</a></li>
+					<li><a	id="FinMN"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'FinMN' )">
+						MN Settings
+					</a></li>
+					<li><a	id="DownloadService"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DownloadService' )">
+						DownloadService Settings
+					</a></li>
+					<li><a	id="TravelRequest"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'TravelRequest' )">
+						Travel Request Settings
+					</a></li>
+					<li><a	id="APITest"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'APITest' )">
+						API test
+					</a></li>
+					<li><a	id="BTPIntegration"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'BTPIntegration' )">
+						BTP Integration
+					</a></li>
+					<li><a	id="UploadExternalInvoicesForUser"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'UploadExternalInvoicesForUser' )">
+						Upload External Invoices for User
+					</a></li>
+				</ul>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">
+									<tr><td class="tblForeground">
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+						
+					<div	id="c_FINCommonSettings"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/common.html'"
+							class="panel">
+					</div>
+					
+					<div	id="c_FCApprovalSettings"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/fcapproval.html'"
+							class="panel hidden">
+					</div>
+					
+					<div	id="c_PermissionsMap"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/permissionsMap.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_SAPSettings"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/SAPSettings.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_Agents"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/Agents.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_AstanaInvoices"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/AstanaInvoices.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_Signature"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/Signature.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_OrigDocTrack"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/OrigDocTrack.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_FinMN"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/finMN.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_DownloadService"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/DownloadService.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_TravelRequest"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/tr.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_APITest"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/apiTest.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_BTPIntegration"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/btpIntegration.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_UploadExternalInvoicesForUser"
+							ng-include
+							src="'`img`kpofin/settings/partialViews/UploadExternalInvoicesForUser.html'"
+							class="panel hidden">
+					</div>
+				</div>
+				</td></tr></table></td></tr></table>
+			</div>
+			<modal-message directive-scope="modalScope"><modal-message>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"controllerInstances" : {},
+		"existsWFMaps" : `%LWeb.ToJSON( .fExistsWFMaps )`,
+		"existsCategories" : `%LWeb.toJSON( existsCategories )`,
+		"existsDictionaries" : `%LWeb.toJSON( existsDictionaries )`,
+		"existsInvoiceTypes" : `%LWeb.toJSON( existsInvoiceTypes )`,
+		"existsClassifications" : `%LWeb.ToJSON( existsClassifications )`,
+		"existsEmailTemplates" : `%LWeb.ToJSON( .fExistsEmailTemplates )`,
+		"allInvoiceStatuses" : `%LWeb.ToJSON( allInvoiceStatuses )`,
+		"allAstInvoiceStatuses" : `%LWeb.ToJSON( allAstInvoiceStatuses )`,
+		"settings" : `%Lweb.toJSON( .fSettings )`,
+		"astanaInvoicesSettings" : `%Lweb.toJSON( astanaInvoicesSettings )`,
+		"permMapSettings" : `%Lweb.toJSON( .fInvPermMapSettings )`,
+		"logicalParents": `%Lweb.toJSON( logicalParents )`,
+		"SAPSystemList": `%Lweb.toJSON( SAPSystemList )`,
+		"SAPSettings": `%Lweb.toJSON( SAPSettings )`,
+		"FCApprovalSettings": `%Lweb.toJSON( FCApprovalSettings )`,
+		"FCOrigDocTrackSettings": `%Lweb.toJSON( FCOrigDocTrackSettings )`,
+		"BTPIntegrationSettings": `%Lweb.toJSON( BTPIntegrationSettings )`,
+		"UploadExternalInvoicesForUserSettings": `%Lweb.toJSON( UploadExternalInvoicesForUserSettings )`,
+		"tr": {
+			"pdfParsingTempFolder" : "`[KPOFIN.pdfParsingTempFolder]`",
+			"XMLTemplatesFolder" : "`[KPOFIN.XMLTemplatesFolder]`",
+			"InvoicesTemplateFolder" : "`[KPOFIN.InvoicesTemplateFolder]`",
+			"InvoicesAccountantsFolder" : "`[KPOFIN.InvoicesAccountantsFolder]`",
+			"InvoicesGeneralAccountantsFolder" : "`[KPOFIN.InvoicesGeneralAccountantsFolder]`",
+			"MRRCompoundTemplate" : "`[KPOFIN.MRRCompoundTemplate]`",
+			"InvoicesDepartmentsFolder" : "`[KPOFIN.InvoicesDepartmentsFolder]`",
+			"InvoicesRegistratorsFolder" : "`[KPOFIN.InvoicesRegistratorsFolder]`",
+			"InvoicesAPMFolder" : "`[KPOFIN.InvoicesAPMFolder]`",
+			"FinanceInvoicesClassification" : "`[KPOFIN.FinanceInvoicesClassification]`",
+			"FinanceFCClassification":"Finance FC Classification",
+			"FinanceCompoundInvoicesClassification" : "`[KPOFIN.FinanceCompoundInvoicesClassification]`",
+			"FinanceInvoicesCategory" : "`[KPOFIN.FinanceInvoicesCategory]`",
+			"AccountantAttribute" : "`[KPOFIN.AccountantAttribute]`",
+			"SeniorAccountantAttribute" : "`[KPOFIN.SeniorAccountantAttribute]`",
+			"SectionHeadAttribute" : "`[KPOFIN.SectionHeadAttribute]`",
+			"VendorCodeAttribute" : "`[KPOFIN.VendorCodeAttribute]`",
+			"FIAttribute" : "`[KPOFIN.FIAttribute]`",
+			"ReferenceAttribute" : "`[KPOFIN.ReferenceAttribute]`",
+			"DueDateAttribute" : "`[KPOFIN.DueDateAttribute]`",
+			"CurrencyAttribute" : "`[KPOFIN.CurrencyAttribute]`",
+			"StatusAttribute" : "`[KPOFIN.StatusAttribute]`",
+			"PostingYearAttribute" : "`[KPOFIN.PostingYearAttribute]`",
+			"DepartmentCodeAttribute" : "`[KPOFIN.DepartmentCodeAttribute]`",
+			"CompanyNameAttribute" : "`[KPOFIN.CompanyNameAttribute]`",
+			"AOADNNumberAttribute" : "`[KPOFIN.AOADNNumberAttribute]`",
+			"CommentAttribute" : "`[KPOFIN.CommentAttribute]`",
+			"FinanceInvoicesTypeAttribute" : "`[KPOFIN.FinanceInvoicesTypeAttribute]`",
+			"FinanceInvoiceTypeAttribute" : "Invoice type attribute",
+			"AssignmentAttribute" : "`[KPOFIN.AssignmentAttribute]`",
+			"ESFRegNumAttribute" : "`[KPOFIN.ESFRegNumAttribute]`",
+			"AccountantGroup" : "`[KPOFIN.AccountantGroup]`",
+			"BusIdNumberFieldID" : "`[KPOFIN.BusIdNumberFieldID]`",
+			"XMLAttributeMapping" : "`[KPOFIN.XMLAttributeMapping]`",
+			"XMLAttributeMapping" : "`[SSCOMMON.XMLAttributeMapping]`",
+			"FinInvoiceVendorDictionary" : "`[KPOFIN.FinInvoiceVendorDictionary]`",
+			"Save" : "`[SSCOMMON.Save]`",
+			"XMLAttributeMapping" : "`[KPOFIN.XMLAttributeMapping]`",
+			"AoAXMLAttributeMapping" : "`[KPOFIN.AoAXMLAttributeMapping]`",
+			"successfullySaved" : "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+			"InvoicesSHFolder" : "`[KPOFIN.InvoicesSHFolder]`",
+			"InvoicesTreasureFolder" : "`[KPOFIN.InvoicesTreasureFolder]`",
+			"InvoicesArchiveFolder" : "`[KPOFIN.InvoicesArchiveFolder]`",
+			"StatusesValues" : "`[KPOFIN.StatusesValues]`",
+			"IsInvoiceAttribute" : "`[KPOFIN.IsInvoiceAttribute]`",
+			"addNewRule" : "`[KPOFIN.AddNewRule]`",
+			"MergeServiceUrl" : "`[KPOFIN.MergeServiceUrl]`",
+			"IsOffsetAttribute" : "`[KPOFIN.IsOffsetAttribute]`",
+			"RegistratorsGroup" : "`[KPOFIN.RegistratorsGroup]`",
+			"InvoicesArchiveReceivedFolder" : "`[KPOFIN.InvoicesArchiveReceivedFolder]`",
+			"TreasuryGroup" : "`[KPOFIN.TreasuryGroup]`",
+			"FinanceGroup" : "`[KPOFIN.FinanceGroup]`",
+			"ArchiveGroup" : "`[KPOFIN.ArchiveGroup]`",
+			sendUsersOfDepartments : "`[KPOFIN.sendUsersOfDepartments]`",
+			SuccessfullySaved	: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+			RequireCSrestart:'`[PAWDATTRIBUTES_HTML_LABEL.RequireCSrestart]`',
+			ActiveXLATEMsg:'`[PAWDATTRIBUTES_HTML_LABEL.ActiveXLATEMsg]`',
+			RunAgentNow:'`[PAWDATTRIBUTES_HTML_LABEL.RunAgentNow]`',
+			ScheduleXLATEMsg:'`[PAWDATTRIBUTES_HTML_LABEL.ScheduleXLATEMsg]`',
+			AgentSchedule:'`[KPOFIN.AgentSchedule]`',
+			Days				: "`[SSCOMMON.Days]`",
+			Sun					: "`[WebNotify_HTMLLabel.Sun]`",
+			Mon					: "`[WebNotify_HTMLLabel.Mon]`",
+			Tues				: "`[WebNotify_HTMLLabel.Tues]`",
+			Wed					: "`[WebNotify_HTMLLabel.Wed]`", 
+			Thurs				: "`[WebNotify_HTMLLabel.Thurs]`",
+			Fri					: "`[WebNotify_HTMLLabel.Fri]`",
+			Sat					: "`[WebNotify_HTMLLabel.Sat]`",
+			Hours				: "`[SSCOMMON.Hours]`",
+			Minutes				: "`[SSCOMMON.Minutes]`"
+		}
+	};
+	//gvars.SAPSystemList.push( { SAPSYSTEMID: "KP1_RFC"} );
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpofin/settings/directives.js"></script>
+<script src="`img`kpofin/settings/app.js"></script>
+<script src="`img`kpofin/settings/partialCtrls/FINCommonSettingsCtrl.js"></script>
+<script src="`img`kpofin/settings/partialCtrls/FINPermissionsMapCtrl.js"></script>
+<script src="`img`kpofin/settings/partialCtrls/SAPSettingsCtrl.js"></script>
+<script src="`img`kpofin/Settings/agentsCtrls/a9031.js"></script>
+<script src="`img`kpofin/Settings/agentsCtrls/a9032.js"></script>
+<script src="`img`kpofin/Settings/agentsCtrls/a9037.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/agentsCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/FINAstanaInvoicesSettingsCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/FCApprovalSettingsCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/APITestCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/SignatureCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/OrigDocTrackCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/finMN.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/DownloadService.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/tr.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/BTPIntegrationCtrl.js"></script>
+<script src="`img`kpofin/Settings/partialCtrls/UploadExternalInvoicesForUserCtrl.js"></script>

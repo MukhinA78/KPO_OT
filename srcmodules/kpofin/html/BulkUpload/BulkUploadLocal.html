@@ -1,0 +1,168 @@
+<!-- File: kpofin/bulkupload.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+
+<link rel="stylesheet" href="`.ModStylesPrefix()`Libs\dropzone.css">
+<link rel="stylesheet" href="`.ModStylesPrefix()`BulkUpload\app.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+
+<br>
+<center>
+	<div ng-app="bulkApp" ng-controller="mainCtrl" style="width:95%;">
+		<table width="100%" height="100%">
+		<tr>
+		<td width="40%">
+		<span>Uploaded invoices: {{uploadedInvoices}} of {{allInvoices}}</span>
+		</td>
+		<td width="40%">
+		<span>Uploaded xml: {{uploadedXML}} of {{allXML}}</span>
+		</td>
+		<td width="20%">
+		<span></span>
+		</td>
+		</tr>
+		</table>
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<table width="100%" height="100%">
+				<tr>
+					<td width="40%">
+						// upload invoices dropfiles
+						<div id="uploadInvoices" style="height: 100%;">
+							<div id="uploadInvoicesForm" class="dropzone dz-clickable" style="height: 100%; padding:0px; overflow-y: scroll; overflow-y: auto;">
+								
+								<!-- HTML heavily inspired by https://blueimp.github.io/jQuery-File-Upload/ -->
+								<div class="table table-striped files custom-fi-preview" id="invoices_preview">
+									
+									<div id="invoice_template" class="file-row dz-image-preview custom-fi-row dz-preview" >
+										
+										<div class="row-cell">
+											<div class="dz-ok" style="display:none;">
+												<img src="`img`kpofin/img/ok.png" width="20" height="20">
+											</div>
+										</div>
+										<div class="row-cell">
+											<p class="name" data-dz-name></p>
+											<div class="error-message" style="color:red;">
+												<span data-dz-errormessage="">
+												</span>
+											</div>
+										</div>
+										<div class="dz-size row-cell">
+											<span class="dz-size" data-dz-size></span>
+										</div>
+										<div class="row-cell">
+											<div class="dz-progress" style="position:initial;margin-top:8px;margin-left:0px;">
+												<span class="dz-upload" data-dz-uploadprogress></span>
+											</div>
+											<div class="dz-success-mark"><span></span></div>
+										</div>
+										<div class="row-cell">
+											<button data-dz-remove class="button cancel">
+												<i class="glyphicon glyphicon-ban-circle"></i>
+												<span>Delete</span>
+											</button>
+										</div>
+									</div>
+								</div>
+								<div id="invoice-mwssage" class="dz-default dz-message">
+									`[KPOFIN.UploadInvoicesHere]`
+								</div>
+							</div>
+						</div>
+					</td>
+					<td width="40%">
+						// upload invoices dropfiles
+						<div id="uploadXML" style="height: 100%;">
+							
+							<div id="uploadXMLForm" class="dropzone dz-clickable" style="height: 100%; padding:0px; overflow-y: scroll; overflow-y: auto;">
+								
+								<!-- HTML heavily inspired by https://blueimp.github.io/jQuery-File-Upload/ -->
+								<div class="table table-striped files custom-fi-preview" id="xml_preview">
+									
+									<div id="xml_template" class="file-row dz-image-preview custom-fi-row dz-preview" >
+										<div class="row-cell">
+											<div class="dz-ok" style="display:none;">
+												<img src="`img`kpofin/img/ok.png" width="20" height="20">
+											</div>
+										</div>
+										<div class="row-cell">
+											<p class="name" data-dz-name></p>
+											<div class="error-message" style="color:red;"><span data-dz-errormessage=""></span></div>
+										</div>
+										<div class="dz-size row-cell">
+											<span class="dz-size" data-dz-size></span>
+										</div>
+										<div class="row-cell">
+											<div class="dz-progress" style="position:initial;margin-top:8px;margin-left:0px;">
+												<span class="dz-upload" data-dz-uploadprogress></span>
+											</div>
+										</div>
+										<div class="row-cell">
+											<button data-dz-remove class="button cancel">
+												<i class="glyphicon glyphicon-ban-circle"></i>
+												<span>Delete</span>
+											</button>
+										</div>
+									</div>
+								</div>
+								<div id="invoice-mwssage" class="dz-default dz-message">
+									`[KPOFIN.UploadXMLFileHere]`
+								</div>
+							</div>
+						</div>
+					</td>
+					<td >
+						<div style="text-align: center;">
+							<input 
+								class="button" type="button" value="Upload all" id="Upload_all_btn" 
+								style="height:50px;; width:50%;" ng-click="uploadAll()"
+								ng-disabled="disabledUploadAll" 
+								title="Please add at least one XML file" disabled>
+						</div>
+						<br>
+						<div style="text-align: center;">
+							<input 
+								class="button" type="button" value="Next >>"
+								ng-disabled="!(uploadedInvoices > 0 && uploadedXML > 0)" 
+								style="height:50px;; width:50%;" ng-click="next()">
+						</div>
+						<br>
+						<div style="text-align: center;">
+							<input 
+								class="button" type="button" value="Back"
+								style="height:50px;; width:50%;" ng-click="back()">
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</div>
+</center>
+<script src="`.ModStylesPrefix()`\Libs\dropzone.js"></script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`.ModStylesPrefix()`\BulkUpload\localApp.js"></script>
+<script>
+	Dropzone.autoDiscover = false;
+	var gv_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		nextUrl : "`%LnextUrl`",
+		img: "`img`",
+		tr:{
+			
+			UploadXMLFileHere: '`[KPOFIN.UploadXMLFileHere]`',
+			UploadInvoicesHere: '`[KPOFIN.UploadInvoicesHere]`',
+			TheFileNameDoesNotMatchTheTemplate: '`[KPOFIN_ERRORS.TheFileNameDoesNotMatchTheTemplate]`'
+			
+		}
+	}
+
+</script>
+<!-- End: kpofin/bulkupload.html -->

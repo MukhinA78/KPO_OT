@@ -1,0 +1,404 @@
+<!-- File: kpodictionaries/DictionaryGlobalFuncSetupDescr.html  -->
+<html>
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic	DictionariesList = .fDictionariesList;
+;Dynamic	CurrentLocale = .fCurrentLocale;
+;Dynamic	SavedGlobalFuncsStructure = .fSavedGlobalFuncsStructure;
+
+<head>
+<script>
+	var	countRow = 0;
+	var	DictionariesList = `%LDictionariesList`;
+	var urlPrefix = '`urlPrefix`';
+	function proverkaEN(input) {
+		ch = input.value.replace(/[^A-Za-z0-9_]/g, '');
+		input.value = ch;
+	};
+	function IsJsonString(str){
+		
+		try {
+				JSON.parse(str);
+			} catch (e) {
+			
+				return false;
+			}
+		return true;
+	}
+	function addParamsRow( Postfix, methodId, paramName, fieldName ){
+		
+		var tbodyID = "globalFuncParamsTable_" + Postfix;
+		var tbody = document.getElementById(tbodyID); 
+		
+		tbody.setAttribute("border", "0px" );
+		bgcolor = "#DFECFA";
+		
+		row = tbody.insertRow(tbody.rows.length);
+		
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+			inp = document.createElement("input");
+			inp.setAttribute("name", "parameterName");
+			inp.setAttribute("style", "width:200px" );
+			if( paramName != undefined && paramName != '' && paramName != "" )
+				inp.value = paramName;
+			else
+				inp.value = '';
+			inp.setAttribute("onkeyUp","return proverkaEN(this)");
+			cell.appendChild(inp);
+			
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+			inp = document.createElement("input");
+			inp.setAttribute("name", "fieldName");
+			inp.setAttribute("style", "width:200px" );
+			if( fieldName != undefined && fieldName != '' && fieldName != "" )
+				inp.value = fieldName;
+			else
+				inp.value = '';
+			inp.setAttribute("onkeyUp","return proverkaEN(this)");
+			cell.appendChild(inp);
+			
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+			
+			inp = document.createElement("img");
+			inp.src = "`.img()`delete-row.gif"
+			inp.onclick= function(){ delRow(tbodyID,this) };
+			cell.appendChild(inp);
+	}
+	//
+	function addRow( tbodyID, methodName, methodDescription, DictId, parameters ){
+		
+		countRow += 1;
+		var cell, inp, item, i;
+		var tbody = document.getElementById(tbodyID);
+		
+		tbody.setAttribute("border", "1px" );
+		bgcolor = "#DFECFA";
+		
+		row = tbody.insertRow(tbody.rows.length);
+			
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+		inp = document.createElement("input");
+		inp.setAttribute("name", "globalFuncName");
+		inp.setAttribute("style", "width:100%" );
+		inp.setAttribute("onkeyUp","return proverkaEN(this)");
+		if( methodName != undefined && methodName != '' && methodName != "" ){
+			inp.value = methodName;
+		} else {
+			inp.value = '';
+		}
+		cell.appendChild(inp);
+		
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+		inp = document.createElement("select");
+		inp.setAttribute("name", "globalFuncDictionary");
+		inp.setAttribute("style", "width:100%;height:22px;" );
+		inp.value = '';
+		cell.appendChild(inp);
+		if( DictionariesList.OK ){
+			
+			var DL = DictionariesList.value
+			for ( i = 0; i<DL.length; i++ ){
+				
+				var option = document.createElement('option');
+				option.value = DL[i].ID;
+				option.appendChild( eval( "document.createTextNode( DL[i].DisplayName_" + "`CurrentLocale`" + ")" ) );
+				if ( DictId != undefined && DictId != '' && DictId != "" && DictId == option.value )
+					option.selected = true
+				inp.appendChild(option);
+			}
+		}
+		
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+		inp = document.createElement("table");
+		inp.setAttribute("id", "globalFuncParamsTable_"+ countRow );
+		inp.setAttribute("name", "globalFuncParams");
+		inp.setAttribute("style", "width:100%;" );
+		inp.setAttribute("border", "0px" );
+		inp.setAttribute("CELLSPACING", "1" );
+		inp.setAttribute("CELLPADDING", "2" );
+		var innerHTMLstring = "<tbody > " +
+			" <tr> " +
+				" <td align=\"CENTER\"  colspan=\"1\" nowrap bgcolor=\"#99BCE8\" color=\"#000070\" width=\"50%\"> " +
+					" <font SIZE=\"2\" FACE=\"`[WebDsp_Font.SansSerif]`\"> " +
+						" &nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodParamName]`</b> " +
+					" </font> " +
+				" </td> " +
+				" <td align=\"CENTER\"  colspan=\"1\" nowrap bgcolor=\"#99BCE8\" color=\"#000070\" width=\"50%\"> " +
+					" <font SIZE=\"2\" FACE=\"`[WebDsp_Font.SansSerif]`\"> " +
+						" &nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodFieldName]`</b> " +
+					" </font> " +
+				" </td> " +
+				" <td  align=\"CENTER\" bgcolor=\"#99BCE8\" color=\"#000070\"> " +
+					" <img id=\"" + countRow + "\" src=\"`.img()`/add-row.gif\" onclick='addParamsRow( this.id )'/> " +
+				" </td> " +
+			" </tr> " +
+		" </tbody>";
+		$(inp).html(innerHTMLstring); 
+		cell.appendChild(inp);
+			
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+		inp = document.createElement("textarea");
+		inp.setAttribute("name", "globalFuncDescription");
+		inp.setAttribute("style", "width:400px;height:70px;" );
+		if( methodDescription != undefined && methodDescription != '' && methodDescription != "" )
+			inp.value = methodDescription;
+		else
+			inp.value = '';
+		cell.appendChild(inp);
+			
+		cell = row.insertCell(row.cells.length);
+		cell.setAttribute("align", "center");
+		cell.setAttribute("bgColor", bgcolor);
+		
+		inp = document.createElement("img");
+		inp.src = "`.img()`delete-row.gif"
+		inp.onclick= function(){ delRow(tbodyID,this) };
+		cell.appendChild(inp);
+		if ( parameters != undefined && parameters.length > 0 ){
+			
+			for ( i = 0; i < parameters.length; i++ ){
+				
+				addParamsRow( countRow, parameters[i].methodId, parameters[i].paramName, parameters[i].fieldName );
+			}
+		}
+	}
+	function delRow(tbodyID,el){
+		
+		var tbody = document.getElementById(tbodyID); 
+		for(i=0;i<tbody.rows.length;i++) {
+			if (tbody.rows[i] == el.parentElement.parentElement){
+				tbody.deleteRow (i)
+			}
+		}
+	}
+
+	function getParamsTableStr( id ){
+		
+		var returnStr = "";
+		var tbody = document.getElementById( id ), i, j, k, m, l, RowStr1, elStr;
+		for( i = 0; i < tbody.rows.length; i++ ) {
+			
+			var len = tbody.rows[i].childNodes.length;
+			
+			RowStr1 = "";
+			for( j = 0; j < len; j++ ) {
+				
+				if ( tbody.rows[i].childNodes[j].childNodes.length > 0 ){
+					
+					for( k = 0; k < tbody.rows[i].childNodes[j].childNodes.length; k++ ) {
+						
+						try{
+							var eL = tbody.rows[i].childNodes[j].childNodes[ k ];
+							var eLvalue = eL.value;
+							
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "INPUT" && tbody.rows[i].childNodes[j].childNodes[ k ].name == "parameterName"  ) {
+								
+								if( RowStr1 != "" ){
+									RowStr1 += ",";
+								}
+								RowStr1 += "\"parameterName\":\"" + encodeURIComponent( eLvalue.toString() ) + "\"";
+							}
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "INPUT" && tbody.rows[i].childNodes[j].childNodes[ k ].name == "fieldName" ) {
+								
+								if( RowStr1 != "" ){
+									RowStr1 += ",";
+								}
+								RowStr1 += "\"fieldName\":\"" + encodeURIComponent( eLvalue.toString() ) + "\"";
+							}
+						}catch(e){
+						
+						}
+					}
+				}
+			}
+			if( RowStr1 != "" ){
+			
+				RowStr1 = "{" + RowStr1+ "}";
+				if ( returnStr != "" ) returnStr += ",";
+				returnStr += RowStr1
+			}
+		}
+		returnStr = "[" + returnStr + "]";
+		return returnStr;
+	}
+	function doSubmit( tbodyID ){
+		
+		var returnStr = "";
+		var tbody = document.getElementById(tbodyID), i, j, k, m, l, RowStr, elStr;	
+		var strData = "", sumData = ""
+		for( i = 0; i < tbody.rows.length; i++ ) {
+			var len = tbody.rows[i].childNodes.length;
+			RowStr = "";
+			for( j = 0; j < len; j++ ) {
+				
+				if ( tbody.rows[i].childNodes[j].childNodes.length > 0 ){
+					
+					for( k = 0; k < tbody.rows[i].childNodes[j].childNodes.length; k++ ) {
+						
+						try{
+							var eL = tbody.rows[i].childNodes[j].childNodes[ k ];
+							var eLvalue = eL.value;
+							
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "INPUT" ) {
+								
+								if( RowStr != "" ){
+									RowStr += ",";
+								}
+								RowStr += "\"globalFuncName\":\"" + encodeURIComponent( eLvalue.toString() ) + "\""
+							}
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "SELECT" ) {
+								if( RowStr != "" ){
+									RowStr += ",";
+								}
+								RowStr += "\"globalFuncDict\":\"" + encodeURIComponent( eLvalue.toString() ) + "\""
+							}
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "TEXTAREA" ) {
+								if( RowStr != "" ){
+									RowStr += ",";
+								}
+								RowStr += "\"globalFuncDescription\":\"" + encodeURIComponent( eLvalue.toString() ) + "\""
+							}
+							if ( tbody.rows[i].childNodes[j].childNodes[ k ].tagName == "TABLE" ) {							
+								if( RowStr != "" ){
+									RowStr += ",";
+								}
+								RowStr += "\"parameters\":" + getParamsTableStr( tbody.rows[i].childNodes[j].childNodes[ k ].id );//"{'globalFuncDescription','" + encodeURIComponent( eLvalue.toString() ) + "'}"
+							}
+						}catch(e){
+						
+						}
+					}
+				}
+			}
+			if( RowStr != "" ){
+			
+				RowStr = "{" + RowStr + "}";
+				if ( returnStr != "" ) returnStr += ",";
+				returnStr += RowStr
+			}
+		}
+		returnStr = "[" + returnStr + "]";
+		
+		if( returnStr != "[]" ){
+			
+			$.ajax({
+					type: "POST",
+					url: urlPrefix,
+					async: false,
+					data: { func		: "kpodictionaries.SaveGlobalFuncsStructure",
+							StructureData: returnStr 
+					},
+					success: function(data) {
+						
+						if( IsJsonString( data ) ){
+						
+							var response = JSON.parse(data);
+							if( response.OK ){
+								
+								alert( "`[KPODICTIONARIES.StructureGFSuccessfuly]`" )
+							} else{
+								
+								alert( response.errMsg );
+							}
+						} else {
+						
+							alert( "Error. Response is not JSON format." );
+						}
+					}
+			});
+		}
+	}
+</script>  
+
+`%L.Styles()`
+<title>`[KPODICTIONARIES.DictionaryGlobalFuncSetup]`</title>
+</head>
+
+
+<body>
+	;;call <webAdminPrefix + 'masthead.html'>( [KPODICTIONARIES.DictionaryGlobalFuncSetupDescr] )
+	<BR>
+	<BR>
+	<table width="100%" border="0" cellspacing="1" cellpadding="2" >
+		<tbody>
+			<tr>
+				<td colspan="5" align="left">
+					<input type="hidden" id="AddingDataID" value="[]">
+					<input class="button" type="button" onclick="doSubmit('tbody_GlobalMethods')" value="`[KPODICTIONARIES.SaveDataXLATEMsg]`">
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<table width="100%" border="0" cellspacing="1" cellpadding="2" >
+		<tbody id="tbody_GlobalMethods">
+			<tr >
+				<td align="center"  colspan="1" nowrap bgcolor="#99BCE8" color="#000070" width="50%">
+					<font size="2" face="`[WebDsp_Font.SansSerif]`">
+						&nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodName]`</b>
+					</font>
+				</td>
+				<td align="center"  colspan="1" nowrap bgcolor="#99BCE8" color="#000070" width="50%">
+					<font size="2" face="`[WebDsp_Font.SansSerif]`">
+						&nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodDictionary]`</b>
+					</font>
+				</td>
+				<td align="center"  colspan="1" nowrap bgcolor="#99BCE8" color="#000070" width="50%">
+					<font size="2" face="`[WebDsp_Font.SansSerif]`">
+						&nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodParams]`</b>
+					</font>
+				</td>
+				<td align="center"  colspan="1" nowrap bgcolor="#99BCE8" color="#000070" width="50%">
+					<font size="2" face="`[WebDsp_Font.SansSerif]`">
+						&nbsp;<b>`[KPODICTIONARIES.DictionaryGlobalMethodDescription]`</b>
+					</font>
+				</td>
+				<td  align="center" bgcolor="#99BCE8" color="#000070">
+					<img src="`.img()`/add-row.gif" onclick='addRow("tbody_GlobalMethods")'/>
+				</td>
+			</tr>
+		</tbody>
+		
+	</table>
+	<table width="100%" border="0" cellspacing="1" cellpadding="2" >
+		<tbody>
+			<tr>
+				<td colspan="5" align="left">
+					<input class="button" type="button" onclick="doSubmit('tbody_GlobalMethods')" value="`[KPODICTIONARIES.SaveDataXLATEMsg]`">
+				</td>
+			</tr>
+		</tbody>
+	</table>
+	<script type="text/javascript">
+	;Dynamic item
+	;if( SavedGlobalFuncsStructure.OK )
+	;	for item in SavedGlobalFuncsStructure.value
+			addRow("tbody_GlobalMethods", "`item.methodName`",  "`item.methodDescription`", "`item.DictId`", `%LWeb.ToJSON( item.parameters )` );
+	;	end
+	;end
+	</script>
+	;;call <webAdminPrefix + "adminfoot.html">
+</body>
+</html><!-- End File: kpodictionaries/DictionaryGlobalFuncSetupDescr.html  -->

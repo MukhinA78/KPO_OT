@@ -1,0 +1,12 @@
+http://tstdoc21.kio.kz/otcs/cs.exe?func=ll&objid=4127401&objaction=runreport&csparentid=764848&&transid=5639229&transname=%27XXXXX%27&docfolderid=5639231&attfolderid=5639233&headfolderid=5639230&recipfolderid=5639232&NextUrl=
+http://tstdoc21.kio.kz/otcs/cs.exe?func=ll&objid=4127401&objaction=runreport&csparentid=764848&&transid=5639229&transname=%27XXXXX%27&NextUrl=
+http://tstdoc21.kio.kz/otcs/cs.exe?func=ll&objid=4127401&objaction=runreport&csparentid=764848&transname=%27XXXXX%27&NextUrl=
+http://tstdoc21.kio.kz/otcs/cs.exe?func=ll&objid=4127401&objaction=runreport&csparentid=764848&NextUrl=
+
+Where:
+	objid=4127401 WebReport_ID
+	csparentid=764848 Container ID where will be saved completed report
+	NextUrl - is required
+	...
+	other parameters is optional
+	

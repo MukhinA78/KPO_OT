@@ -1,0 +1,17 @@
+<div ng-controller="AgentsCtrl as agentsCtrl">
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<select style="width:100%;" 
+				name="agentID"
+				ng-model="agentID"
+				ng-change="changeAgent()"
+				ng-options="option.id as option.name for option in agents">
+			</select>
+		</td></tr>
+	</table> 
+	
+	<div 	id="agentContent" 
+			ng-include="agentContentSrc" 
+			class="panel">
+	</div>
+</div>

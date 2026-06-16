@@ -1,0 +1,12 @@
+#16d=SAPDMCFMANAGER::ServiceDataObject
+#107=SAPDMCFMANAGER::SAPDM cfmanager RequestHandlerGroup
+#16e=SAPDMCFMANAGER::ServiceDataObject::CFNode
+#16f=SAPDMCFMANAGER::ServiceDataObject::CFMultilingual
+#106=SAPDMCFMANAGER::Configure
+#105=SAPDMCFMANAGER::SAPDM cfmanager WebModule
+#170=SAPDMCFMANAGER::ServiceDataObject::CFNode::CFRMNode
+#1=SAPDMCFMANAGER::SAPDMcfmanagerRoot
+#101=SAPDMCFMANAGER::SAPDMcfmanagerGlobals
+#10e=SAPDMCFMANAGER::Service::ClassificationManager
+#10d=SAPDMCFMANAGER::Service
+#173=SAPDMCFMANAGER::Utils

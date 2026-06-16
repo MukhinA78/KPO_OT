@@ -1,0 +1,58 @@
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+body{
+	margin: 0;
+	padding: 0;
+}
+.tblForeground TD, .tblForeground TH{
+	padding:0px;
+}
+
+.x-anchor-form-item{
+	margin-left:auto; 
+	margin-right:auto;
+	text-align:center;
+}
+.my-boundlist-item-menu {
+	padding: 0 6px;
+	line-height: 22px;
+	cursor: pointer;
+	cursor: hand;
+	position: relative;
+	zoom: 1;
+	border-width: 1px;
+	border-style: dotted;
+	border-color: white;
+}
+
+.my-boundlist-item-menu:hover {
+	background: #D6E8F6;
+	border-color: #D6E8F6;
+}
+.actionIcon {
+	background-image: url(../img/config.png) !important;
+	background-size: 16px 16px;
+	width:16px!important;
+	height:16px!important;
+	margin-right: auto !important;
+	margin-left: auto !important;
+}
+
+.exportIcon {
+	background-image: url(../img/download.png) !important;
+	background-size: 16px 16px;
+	width:16px!important;
+	height:16px!important;
+	margin-right: auto !important;
+	margin-left: auto !important;
+}
+.importIcon {
+	background-image: url(../img/upload.png) !important;
+	background-size: 16px 16px;
+	width:16px!important;
+	height:16px!important;
+	margin-right: auto !important;
+	margin-left: auto !important;
+}

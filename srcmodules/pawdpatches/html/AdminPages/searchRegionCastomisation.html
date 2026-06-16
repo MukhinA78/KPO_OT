@@ -1,0 +1,90 @@
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;Dynamic	categoriesList = .fCategoriesList
+;String 	thisModulePrefix = .ModHTMLPrefix( "pawdpatches" )
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdpatches/searchRegionCastomisation/app.css" />
+<center>
+	<div ng-app="searchRegionCastomisationApp" ng-controller="mainCtrl"  style="width:80%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td colspan="2" width="100%" align="left">
+							`[PAWD_PATCHES.AttrListForCustomSearchXLATEMsg]`
+						</td>
+						<td align="right">
+							<input type="button" class="button" value="Add" ng-click="addSettingsRow()"/>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</thead>
+				<tbody ng-repeat="setting in settings">
+					<tr valign="center">
+						<td width="50%" style="padding-left:3px;padding-right:3px;">
+							`[PAWD_PATCHES.CategoryXLATEMsg]`
+							<select 
+								ng-model="setting.category" 
+								ng-options="cat.DataID as cat.Name for cat in categoriesList"
+								ng-change="categoryChange( setting.$$hashKey )"  
+								style="width:100%;" required>
+								<option value="">...</option>
+							</select>
+						</td>
+						<td width="50%" style="padding-left:3px;padding-right:3px;">
+							`[PAWD_PATCHES.AttributeXLATEMsg]`
+							<select 
+								ng-model="setting.attribute"
+								ng-options="attr.ID as attr.DisplayName for attr in setting.attributeList" 
+								style="width:100%;" required>
+								<option value="">...</option>
+							</select>
+						</td>
+						<td align="right">
+							<input type="button" class="button" value="Del" ng-click="delSettingsRow( setting.$$hashKey )"/>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</tbody>
+			</table>
+			</td></tr></table></td></tr></table>
+			
+			<modal-message directive-scope="modalScope"></modal-message>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr class="adminBoxTitleBar">
+				<td>
+					<input class="button" type="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings();" style="margin:5px;">				
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+</center>
+<script>
+	var imgPrefix = "`img`";
+	var urlPrefix = "`urlPrefix`";
+	var categoriesList = `%LWeb.toJSON( categoriesList )`;
+	var initSettings = null;
+	;if ( .fSettings && IsDefined( .fSettings ) )
+		initSettings = `%LWeb.toJSON( .fSettings )`;
+	;end
+	var jQ = $;
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pawdpatches/searchRegionCastomisation/app.js"></script>

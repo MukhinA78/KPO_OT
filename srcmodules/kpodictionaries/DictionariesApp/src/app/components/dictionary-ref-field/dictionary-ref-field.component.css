@@ -1,0 +1,39 @@
+.mat-mdc-row.hovered {
+    background: #d7ddf7;
+}
+
+.mat-mdc-row.highlighted {
+  background: #4c5da9;
+}
+img.hoveredimg {
+	opacity: 0.5;
+}
+img.hoveredimg:hover{
+	opacity: 1;
+}
+
+.mat-mdc-header-cell {
+    padding: 1px;
+}
+.mat-mdc-row {
+    height: 45px !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    border-bottom: 1px solid green;
+
+    .box-30 {
+      display: flex;
+      align-items: center;
+      
+      height: 45px;
+    }
+  }
+
+.mat-mdc-cell {
+  justify-content: left;
+  font-size: 1.2em;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  padding: 0px 0px 0px 4px;
+  text-align: left;
+  align-items: flex-start;
+}

@@ -1,0 +1,227 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		calHTML				= $Kernel.ModuleSubsystem.GetItem("pawdpermtemplates").HTMLPrefix()
+
+<link rel="stylesheet" type="text/css" href="`img`pawdpermtemplates/UGAdmin/app.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<center>
+<div ng-app="App" ng-controller="mainCtrl"  id="mCont"  style="width:90%;">	
+	<div maincontent>
+	<form name="UGAdmin">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr valign="center">
+				<td style="padding-right:10px;">
+					<b>
+					<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+						`[PAWDPERMTEMPLATES_HTML_LABEL.UserXLATEMsg]`:
+					</font></b>
+				</td>
+				<td style="width:100%;padding-right:3px;">
+					<input type="hidden" ng-model="userID" id="User_ID" >
+					<input type="hidden" id="User_SavedName">
+					<live-search-request
+						name-id="User_Name"
+						record-model="userRecordModel"
+						live-search-query="query"
+						container-id = "mCont"
+						live-search-callback="mySearchUCallback( query, 0 )"
+						live-search-select-callback="mySearchSelectUCallback( userID, userName )"
+						live-search-item-template="<b><strong>{{result.oName}}</strong></b>"
+						blocked="false"
+						ng-change="changeUser()"
+						ng-model="userData" >
+					</live-search-request>
+				</td>
+				<td>
+					<img	alt=""
+							src="`.Img()`guy_select.gif"
+							style="margin-left:3px;margin-right:3px;"
+							ng-click="selectUG( 'User', '', 0 )"/>
+				</td>
+				<td style="padding-left:30px;">
+					<table border="0" cellspacing="0" cellpadding="0" width="100%">
+						<tr>
+							<td align="right" style="width:100%">
+								
+							</td>
+							<td align="right">
+								<img 	class="buttons"
+										width="16"
+										height="16"
+										style="margin-left:10px; margin-right:10px"
+										ng-click="help()"
+										src="`img`pawdpermtemplates/img/help.png"
+										title="`[PAWDPERMTEMPLATES_HTML_LABEL.HelpXLATEMsg]`" />
+							</td>
+							<td align="right">
+								<img 	class="buttons"
+										width="16" 
+										height="16" 
+										style="margin-left:10px; margin-right:10px"
+										ng-click="refresh()"
+										src="`img`pawdpermtemplates/img/refresh.png"
+										title="`[PAWDPERMTEMPLATES_HTML_LABEL.Refresh]`" />
+							</td>
+							<td align="right">
+								<img 	class="buttons"
+										width="32" 
+										height="32" 
+										style="margin-left:10px; margin-right:10px"
+										ng-click="addToGroups()"
+										src="`img`pawdpermtemplates/img/group_add.png"
+										title="`[PAWDPERMTEMPLATES_HTML_LABEL.addToGroupsXLATEMsg]`" />
+							</td>
+							<td align="right">
+								<img	class="buttons"
+										ng-if="1==2"
+										width="32" 
+										height="32" 
+										ng-click="delOfGroups()"
+										style="margin-left:10px;"
+										src="`img`pawdpermtemplates/img/user-delete.png"
+										title="`[PAWDPERMTEMPLATES_HTML_LABEL.delOfGroupsXLATEMsg]`" />
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" align="center">
+					<div style="color:red;" ng-bind-html="warning"></div>
+					<upload-file
+						id="uploadFileDialog"
+						header-text		=	""
+						img-prefix		=	"`img`"
+						extension		=	".xlsx"
+						header-src		=	"`img`pawdpermtemplates/img/add.png"
+						name-validator	=	''
+						server-func		=	"pawdpermtemplates.uploadConfigXLSXFile"
+						ng-model		=	"fileData"
+						message-scope	=	"modalScope"
+						directive-scope	=	"uploadFileDialog">
+					</upload-file>
+					<input class="button" type="button" ng-click="loadFromFile()" value="Load from file"/>
+				</td>
+			</tr>
+		</table>
+		
+		<br/>
+		<div style="overeflow-x:hidden;overflow-y:auto;" id="mCont1" ng-style="style()">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" class="ng-cloak">
+			<thead>
+				<tr class="adminBoxTitleBar">
+					<td style="width:100px;padding:0px;" align="center">
+						`[PAWDPERMTEMPLATES_HTML_LABEL.GroupListXLATEMsg]` ({{groups.length}})
+					</td>
+					<td align="right" style="padding:0px;width:calc(100%-100px); text-align:left;">
+						<div ng-if="updated" style="color:green;"><b>Data successfully saved.</b></div>
+						<!--
+						<img	class="buttons"
+							width="16" 
+							height="16"
+							ng-if="updated"
+							style="margin:5px;" 
+							src="`img`pawdpermtemplates/img/save.png"
+							title="Data Saved" />
+						-->
+					</td>
+					<td align="right"width=" 20">
+						<input ng-if="1==2" class="button" type="button" ng-click="claearGroupList()" value="Just Clear List"/>
+					</td>
+					<td></td><td></td>
+					<td align="center" width="20">
+						<input class="button" type="button" ng-click="addSettingsRow()" value="Add"/>
+					</td>
+				</tr>
+			</thead>
+			<tbody ng-repeat="group in groups">	
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="6"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td style="width:100px;padding:0px;" align="center" class="label">
+						<input	type="checkbox" ng-model="group.alreadyAdded" disabled 
+								style="margin: 14px 10px 4px 10px;" />
+					</td>
+					<td style="width:100px;padding:0px;" align="center" class="label">
+						{{group.type}}
+					</td>
+					<td style="padding:0px;width:calc(100%-100px);" colspan="2">
+						<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">
+							<tr valign="center">
+								<td style="padding:0px;">
+									<img 	class="buttons"
+											width="16" 
+											height="16"
+											ng-click="delUserOfGroup( group.$$hashKey )"
+											style="margin:5px;" 
+											src="`img`pawdpermtemplates/img/user-delete_small.png"
+											title="`[PAWDPERMTEMPLATES_HTML_LABEL.delOfGroupXLATEMsg]`" />
+								</td>
+								<td style="width:100%;" style="padding:0px;">
+									<input type="hidden" ng-model="group.groupID" id="Group_{{group.$$hashKey}}_ID" >
+									<input type="hidden" id="Group_{{group.$$hashKey}}_SavedName">
+									<live-search-request
+										name-id="Group_{{group.$$hashKey}}_Name"
+										record-model="groupRecordModel"
+										live-search-query="query"
+										container-id = "mCont1"
+										live-search-callback="mySearchCallback( group.$$hashKey, query, 1 )"
+										live-search-select-callback="mySearchSelectCallback( group.$$hashKey, group.groupID, group.oName )"
+										live-search-item-template="<b><strong>{{result.oName}}</strong></b>"
+										blocked="false"
+										ng-model="group" >
+									</live-search-request>
+								</td>
+								<td style="padding:0px;">
+									<img	alt="" 
+											src="`.Img()`guy_select.gif" 
+											style="margin-left:0px;margin-right:3px;" 
+											ng-click="selectUG( 'Group', group.$$hashKey, 1 )"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td style="width:200px;padding:0px;" align="center">
+						<div ng-if="!group.alreadyAdded"><input type="date" ng-model="group.exDate"></div>
+						<div ng-if="group.alreadyAdded">{{group.exDate}}</div>
+					</td>
+					<td  style="padding-left:6px;">
+						<input class="button" type="button" ng-click="deleteGroupRow( group.$$hashKey )" value="Del"/>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		</td></tr></table></td></tr></table>
+		</div>
+	</form>
+	<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</div>
+</center>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`pawdpermtemplates\UGAdmin\directives.js"></script>
+<script src="`img`pawdpermtemplates\UGAdmin\app.js"></script>
+<script>
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		translates: {
+			selectGroupXLATEMsg: "`[PAWDPERMTEMPLATES_HTML_LABEL.SelectGroupXLATEMsg]`",
+			selectUserXLATEMsg: "`[PAWDPERMTEMPLATES_HTML_LABEL.SelectUserXLATEMsg]`",
+			message:"",
+			help:"`[PAWDPERMTEMPLATES_HTML_LABEL.HelpXLATEMsg]`",
+			help1: "`[PAWDPERMTEMPLATES_HTML_LABEL.Help1XLATEMsg]`",
+			userOrGroupsNotAssogned: "`[PAWDPERMTEMPLATES_HTML_LABEL.UserOrGroupsNotAssogned]`",
+			addUserToGroups: "`[PAWDPERMTEMPLATES_HTML_LABEL.AddUserToGroups]`",
+			delUserOfGroups: "`[PAWDPERMTEMPLATES_HTML_LABEL.DelUserOfGroups]`",
+			refresh: "`[PAWDPERMTEMPLATES_HTML_LABEL.Refresh]`"
+		}
+	};
+</script>

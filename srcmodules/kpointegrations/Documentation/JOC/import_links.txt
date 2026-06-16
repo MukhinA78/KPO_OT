@@ -1,0 +1,27 @@
+Test to prod
+//Export appearance
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004828
+//Custom view
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004844
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4019278
+//Categories
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004130
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004168
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004774
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004800
+//Classifications
+http://tstapp40.kio.kz/OTCS/livelink.exe?func=ll&objAction=xmlexport&nodeinfo&versioninfo=all&content=base64&objId=4004820
+ 
+Import
+//Categories
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=3891528&filename=c:\OPENTEXT\temp\joc_import\JOC_Correspondence.xml
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=3891528&filename=c:\OPENTEXT\temp\joc_import\JOC_Projects.xml
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=3891528&filename=c:\OPENTEXT\temp\joc_import\JOC_Reports.xml
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=3891528&filename=c:\OPENTEXT\temp\joc_import\JOC_Work_Program_and_Budget.xml
+//Classiffications
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=6731&filename=c:\OPENTEXT\temp\joc_import\Astana_Office_and_JOC.xml
+//Appearance
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=23800340&filename=c:\OPENTEXT\temp\joc_import\Hide_add_item_menu.xml
+//Custom view
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=23800340&filename=c:\OPENTEXT\temp\joc_import\JOC_menu_add_items_and_reports.xml
+http://kpodoc12.kio.kz/OTCS/livelink.exe?func=admin.XMLImport&objID=23800340&filename=c:\OPENTEXT\temp\joc_import\JOC_Reports_only.xml

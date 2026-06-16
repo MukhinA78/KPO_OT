@@ -1,0 +1,61 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+
+            <table mat-table [dataSource]="permissionData">
+                
+                <!-- Name Column -->
+                <ng-container matColumnDef="RoleName" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Name</th>
+                    <td mat-cell *matCellDef="let element">{{element.RoleName}}</td>
+                </ng-container>
+                 <!-- Name Column -->
+                <ng-container matColumnDef="RoleType" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Type</th>
+                    <td mat-cell *matCellDef="let element">
+                        <img  *ngIf="element.RoleType==1" src="/img/kpodictionaries/dictsAppV2/assets/images/group.png" width="40" height="40"/>
+                        <img  *ngIf="element.RoleType==0" src="/img/kpodictionaries/dictsAppV2/assets/images/user.png" width="40" height="40"/>
+                    </td>
+                </ng-container>
+                <!-- Name Column -->
+                <ng-container matColumnDef="Delete" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Delete</th>
+                    <td mat-cell *matCellDef="let element" style="text-align:right;">
+                        <img (click) = "deleteRow()" src="/img/kpodictionaries/dictsAppV2/assets/images/delete4.png" width="40" height="40"/>
+                    </td>
+                </ng-container>
+
+                <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
+                <tr mat-row *matRowDef="let row; columns: permissionsColumns;" 
+                    (click)="(!selection.selected[0] || row!= selection.selected[0])?selection.toggle(row):'';" 
+                    [ngClass]="{hovered: row.hovered, highlighted: selection.isSelected(row)}"
+                    (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+                </tr>
+            </table>
+        </div>
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button (click)="add()" matTooltip="Add record">Add</button>&nbsp;
+                <button mat-raised-button (click)="remove()" matTooltip="Delete record">Remove</button>&nbsp;
+                <button mat-raised-button (click)="close()" matTooltip="Close window">Close</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>
+<app-select-user-group-dialog
+  #selectUserGroupDialog
+  title="Select User/Group">
+
+  </app-select-user-group-dialog>

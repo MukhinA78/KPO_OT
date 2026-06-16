@@ -1,0 +1,65 @@
+<!-- File: sscommon/LogSettings.html -->
+;String	img = .img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "sscommon" )
+;RecArray logLevels = RecArray.Create({'Value', 'Text'})
+;RecArray.AddRecord(logLevels, {0, '0 - OFF'})
+;RecArray.AddRecord(logLevels, {1, '1 - ERROR'})
+;RecArray.AddRecord(logLevels, {2, '2 - WARNING'})
+;RecArray.AddRecord(logLevels, {3, '3 - INFO'})
+;Record level
+<CENTER>
+
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+				<TR><TD class="tblBackground">
+					<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+						<TR><TD class="tblForeground" align="center">	
+		<h2 style="color:red;">`Str.Format([SSCOMMON.ForThisInstanceOnly], Str.Upper($sscommon.Utils.getServerName()))`</h2>		
+		<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+			<INPUT TYPE="HIDDEN" NAME="func" VALUE="sscommon.LogSettingsUpdate">
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=sscommon.LogSettings">
+					
+			<TABLE CELLSPACING="1" CELLPADDING="2" style='border: 1px solid #ccc; border-collapse: collapse;' width="600">
+				
+				<TR class="adminBoxTitleBar">
+					<TD nowrap>Name</TD>
+					<TD nowrap>Write to file</TD>
+					<TD nowrap>File level</TD>
+					<TD nowrap>Write to db</TD>
+					<TD nowrap>DB level</TD>
+				</TR>
+				<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="5"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+				;Object logger
+				;for logger in .fLoggers
+					<TR>
+						<TD><INPUT TYPE="TEXT" style="border: 0;" NAME="`logger.fLoggerName`_name" VALUE="`logger.fLoggerName`" readonly></TD>
+						<TD><INPUT TYPE="checkbox" NAME="`logger.fLoggerName`_file" `logger.fWriteFile ? 'checked':''`></TD>
+						<TD><select name="`logger.fLoggerName`_file_level">
+							;for level in logLevels
+								<option value="`level.Value`" `logger.fFileLogLevel == level.Value ? 'selected' : ''`>`level.Text`</option>
+							;end
+						</select></TD>
+						<TD><INPUT TYPE="checkbox" NAME="`logger.fLoggerName`_db" `logger.fWriteDB ? 'checked':''`></TD>
+						<TD><select name="`logger.fLoggerName`_db_level">
+							;for level in logLevels
+								<option value="`level.Value`" `logger.fDBLogLevel == level.Value ? 'selected' : ''`>`level.Text`</option>
+							;end
+						</select></TD>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="5"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+				;end
+			</TABLE>
+			
+			//Update button
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">
+			<TR class="adminBoxTitleBar"><TD>
+					<INPUT TYPE="SUBMIT" class="saveButton" value="Update">
+			</TD></TR></TABLE>
+
+		</FORM>
+		</TD></TR></TABLE></TD></TR></TABLE></CENTER>	
+</CENTER>
+
+<!-- End File: sscommon/LogSettings.html -->

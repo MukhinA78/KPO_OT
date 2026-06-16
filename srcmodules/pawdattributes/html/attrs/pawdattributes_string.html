@@ -1,0 +1,27 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_string.html -->
+	
+	;String		displayValue
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;if IsDefined( value )
+		;displayValue = value
+	;end
+	<table>
+		<tr>
+			<td valign="middle" style="padding-top:3px;">
+	;if ( !visModeData.visible )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			<INPUT CLASS="valueEditable" TYPE="text" NAME="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`" SIZE="`attr.DisplayLen`" MAXLENGTH="`attr.Length`" ONCHANGE="markDirty();">
+		;else
+			<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">`displayValue`
+		;end
+	;end
+			</td>
+		</tr>
+	</table>
+	<!-- End File:  pawdattributes/pawdattributes_string.html -->
+;;end

@@ -1,0 +1,496 @@
+<form name="JOCResolutionForm">
+	<div ng-app="myApp" ng-controller="JOCResolutionsCtrl">
+		<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+				ng-style="style()"
+				datacontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground" style="padding:0px;">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground" style="padding:0px;">
+						
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Resolution Map&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="resolutionMapID"
+								ng-model="settings.resolutionMapID"
+								ng-change="changeMap()"
+								ng-options="option.DataID as option.Name for option in gv.existsWFMaps">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Template for eMail reports&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="reportsTemplatePath"
+								ng-model="settings.reportsTemplatePath"
+								ng-options="option.Path as option.Name for option in gv.existsEmailTemplates">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Reports config ID&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input type="number" ng-model="settings.reportsConfigID">
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Reports email aliace&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input type="text" ng-model="settings.reportsEmailAliace">
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.MainResolutionsFolder}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input	type="hidden"
+									name="MainResolutionFolder_PathSaved"
+									ng-model="settings.MainResolutionFolder_PathSaved">
+							<input 	type="hidden"
+									name="MainResolutionFolder_ID"
+									ng-model="settings.mainResolutionFolderID">
+							<input 	class="valueEditable"
+									type="text"
+									id="MainResolutionFolder_Path"
+									name="MainResolutionFolder_Path"
+									ng-model="settings.MainResolutionFolder_PathSaved"
+									size="60" readonly>
+							<input 	class="button"
+									type="button"
+									name="button"
+									value="Browse CS"
+									ng-click="browseFolder( 'mainResolutionFolder', 'MainResolutionFolder', 0 );">
+							<!--
+							;mainResolutionFolderID
+							;;call <thisModulePrefix + 'settings\resolutions\selectSysObject.html'>( urlPrefix, img, {0}, "mResolutionFolder_", "mResolutionFolder_", "", "", mainResolutionFolderID )
+							-->
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.tempForDraftFolder}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input	type="hidden"
+									name="TempForDraftFolder_PathSaved"
+									ng-model="settings.TempForDraftFolder_PathSaved">
+							<input 	type="hidden"
+									name="TempForDraftFolder_ID"
+									ng-model="settings.tempForDraftFolderID">
+							<input 	class="valueEditable"
+									type="text"
+									id="TempForDraftFolder_Path"
+									name="TempForDraftFolder_Path"
+									ng-model="settings.TempForDraftFolder_PathSaved"
+									size="60" readonly>
+							<input 	class="button"
+									type="button"
+									name="button"
+									value="Browse CS"
+									ng-click="browseFolder( 'tempForDraftFolder', 'TempForDraftFolder', 0 );">
+							<!--
+							;tempForDraftFolderID
+							;;call <thisModulePrefix + 'settings\resolutions\selectSysObject.html'>( urlPrefix, img, {0}, "mTempForDraftFolder_", "mTempForDraftFolder_", "", "", tempForDraftFolderID )
+							-->
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.tempForExecutedFolder}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input	type="hidden"
+									name="TempForExecutedFolder_PathSaved"
+									ng-model="settings.TempForExecutedFolder_PathSaved">
+							<input 	type="hidden"
+									name="TempForExecutedFolder_ID"
+									ng-model="settings.tempForExecutedFolderID">
+							<input 	class="valueEditable"
+									type="text"
+									id="TempForExecutedFolder_Path"
+									name="TempForExecutedFolder_Path"
+									ng-model="settings.TempForExecutedFolder_PathSaved"
+									size="60" readonly>
+							<input 	class="button"
+									type="button"
+									name="button"
+									value="Browse CS"
+									ng-click="browseFolder( 'tempForExecutedFolder', 'TempForExecutedFolder', 0 );">
+							<!--
+							;tempForExecutedFolderID
+							;;call <thisModulePrefix + 'settings\resolutions\selectSysObject.html'>( urlPrefix, img, {0}, "mTempForExecutedFolder_", "mTempForExecutedFolder_", "", "", tempForExecutedFolderID )
+							-->
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.YearFolderTemplate}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input	type="hidden"
+									name="YearTemplateFolder_PathSaved"
+									ng-model="settings.YearTemplateFolder_PathSaved">
+							<input 	type="hidden"
+									name="YearTemplateFolder_ID"
+									ng-model="settings.yearTemplateFolderID">
+							<input 	class="valueEditable"
+									type="text"
+									id="YearTemplateFolder_Path"
+									name="YearTemplateFolder_Path"
+									ng-model="settings.YearTemplateFolder_PathSaved"
+									size="60" readonly>
+							<input 	class="button"
+									type="button"
+									name="button"
+									value="Browse CS"
+									ng-click="browseFolder( 'yearTemplateFolder', 'YearTemplateFolder', 0 );">
+							<!--
+							;yearTemplateFolderID
+							;;call <thisModulePrefix + 'settings\resolutions\selectSysObject.html'>( urlPrefix, img, {0}, "mYearTemplateFolder_", "mYearTemplateFolder_", "", "", yearTemplateFolderID )
+							-->
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ResolutionFolderTemplate}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							<input	type="hidden"
+									name="ResolutionTemplateFolder_PathSaved"
+									ng-model="settings.ResolutionTemplateFolder_PathSaved">
+							<input 	type="hidden"
+									name="ResolutionTemplateFolder_ID"
+									ng-model="settings.resolutionTemplateFolderID">
+							<input 	class="valueEditable"
+									type="text"
+									id="ResolutionTemplateFolder_Path"
+									name="ResolutionTemplateFolder_Path"
+									ng-model="settings.ResolutionTemplateFolder_PathSaved"
+									size="60" readonly>
+							<input 	class="button"
+									type="button"
+									name="button"
+									value="Browse CS"
+									ng-click="browseFolder( 'resolutionTemplateFolder', 'ResolutionTemplateFolder', 0);">
+							<!--
+							;resolutionTemplateFolderID
+							;;call <thisModulePrefix + 'settings\resolutions\selectSysObject.html'>( urlPrefix, img, {0}, "mResolutionTemplateFolder_", "mResolutionTemplateFolder_", "", "", resolutionTemplateFolderID )
+							-->
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.YearAttr}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="yearCategory" ng-model="settings.yearCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="yearAttr" ng-model="settings.yearAttr" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.StatusAttr}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="statusCategory" ng-model="settings.statusCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="statusAttr" ng-model="settings.statusAttr" style="width:20px"></input>
+							{{tr.StatusValueForDraft}}: <input type="text" id="status_draft" ng-model="settings.status_draft" style="width:20px"></input>
+							{{tr.StatusValueForApproved}}: <input type="text" id="status_approved" ng-model="settings.status_approved" style="width:20px"></input>
+							{{tr.StatusValueForExecuted}}: <input type="text" id="status_executed" ng-model="settings.status_executed" style="width:20px"></input>
+							{{tr.StatusValueForWithdrawn}}: <input type="text" id="status_withdrawn" ng-model="settings.status_withdrawn" style="width:20px"></input>
+							{{tr.StatusValueForRejected}}: <input type="text" id="status_rejected" ng-model="settings.status_rejected" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.TitleAttr}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="titleCategory" ng-model="settings.titleCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="titleAttr" ng-model="settings.titleAttr" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.DocTypeAttr}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="docTypeCategory" ng-model="settings.docTypeCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="docTypeAttr" ng-model="settings.docTypeAttr" style="width:20px"></input>
+							Value for type 'JOC resolution':<input type="text" id="joc_resolution_type" ng-model="settings.joc_resolution_type" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Attribute "Resolution Number"&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="resolutionNumberCategory" ng-model="settings.resolutionNumberCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="resolutionNumberAttr" ng-model="settings.resolutionNumberAttr" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;Attribute "Sent all participants of WF"&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px">
+							{{tr.Category}}: <input type="text" id="sentAllParticipantsCategoryCategory" ng-model="settings.sentAllParticipantsCategory" style="width:70px"></input>
+							{{tr.Attribute}}: <input type="text" id="sentAllParticipantsCategoryAttr" ng-model="settings.sentAllParticipantsAttr" style="width:20px"></input>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationAllowingAddingAttachments}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ClassAllowingAddingAttachmentsID"
+								ng-model="settings.classificationAllowingAddingAttachments"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationExecutedResolutions}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ExecutedResolutionClassifID"
+								ng-model="settings.executedResolutionClassification"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationExecutedAttachments}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ExecutedAttachClassifID"
+								ng-model="settings.executedAttachClassification"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationExecutedMaterials}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ExecutedMaterialClassifID"
+								ng-model="settings.executedMaterialClassification"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationDraftAttachments}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="DraftAttachClassifID"
+								ng-model="settings.draftAttachClassification"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationDraftSupportingMaterials}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ClassificationDraftSupportingMaterialsID"
+								ng-model="settings.classificationDraftSupportingMaterials"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{tr.ClassificationApprovedResolutions}}&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px" align="center">
+							<select style="width:98%;" 
+								name="ApprovedResolutionClassifID"
+								ng-model="settings.approvedResolutionClassification"
+								ng-options="option.value as option.name for option in gv.existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left" class="adminBoxTitleBar" colspan="2">
+							&nbsp;&nbsp;Cross mailing settings&nbsp;&nbsp;
+							<input type="button" class="button" value="Add" ng-click="addCrossMailingRow()">
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+					
+					<tr valign="center">
+						<td align="left"colspan="2" style="padding:0px; margin:0px;">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:0px; margin:0px;">	
+								<tr><td class="tblBackground" style="padding:0px; margin:0px;">	
+									<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+										<tr><td class="tblForeground" style="padding:0px; margin:0px;">
+							
+								<table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding:0px; margin:0px;">
+									<thead>
+										<tr valign="center">
+											<td align="center" class="label">
+												<b>Step from:</b>
+											</td>
+											<td align="center" class="label">
+												<b>Step to:</b>
+											</td>
+											<td align="center" class="label">
+												<b>Actions:</b>
+											</td>
+										</tr>
+									</thead>
+									<tbody ng-repeat="row in settings.crossMailingData">
+										
+										<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+										
+										<tr valign="center">
+											<td align="center" style="width:45%;">
+												<select style="width:100%;" 
+													name="StepFromID"
+													ng-model="row.stepFrom"
+													ng-options="option.StepID as option.Name for option in existsSteps">
+													<option value="">...</option>
+												</select>
+											</td>
+											<td align="center" style="width:45%;">
+												<input type="button" class="button" value="Add" ng-click="addToField( row.$$hashKey )"><br>
+												<table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding:0px; margin:0px;">
+													<tbody ng-repeat="srow in row.stepToData">
+														<tr valign="center">
+															<td style="width:80%;">
+																<select style="width:100%;" 
+																	name="StepToID"
+																	ng-model="srow.stepTo"
+																	ng-options="option.StepID as option.Name for option in existsSteps">
+																	<option value="">...</option>
+																</select>
+															</td>
+															<td style="width:20%;">
+																<input type="button" class="button" value="Del" ng-click="delToField( row.$$hashKey, srow.$$hashKey )">
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+											<td align="center">
+												<input type="button" class="button" value="Del" ng-click="delMailingRow( row.$$hashKey )">
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td></tr></table></td></tr></table>
+						</td>
+					</tr>
+				</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar"><td>
+				<input type="button" class="button" value="{{tr.Save}}" ng-click="saveSettings()">
+			</td></tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message> 
+	</div>
+</form>

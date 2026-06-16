@@ -1,0 +1,15 @@
+
+
+SET ANSI_PADDING ON
+GO
+
+/****** Object:  Index [IND_KPO_Warehouse_BATCH_RAW_Attr_Batch_Attr_ItemNum]    Script Date: 20/01/2023 17:13:53 ******/
+CREATE NONCLUSTERED INDEX [IND_KPO_Warehouse_BATCH_RAW_Attr_Batch_Attr_ItemNum] ON [dbo].[KPO_Warehouse_BATCH_RAW]
+(
+	[Attr_Batch] ASC,
+	[Attr_ItemNum] ASC
+)
+INCLUDE([Attr_StorageLocation]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+

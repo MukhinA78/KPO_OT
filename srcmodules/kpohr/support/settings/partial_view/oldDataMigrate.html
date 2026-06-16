@@ -1,0 +1,340 @@
+<div ng-controller="OldDataMigrateCtrl as oldDataMigrateCtrl">
+	<form name="DataMigrateForm">
+	    <div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+				ng-style="style()" 
+				datacontent2>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<thead>
+					<tr>
+						<td class="label" width="50%">
+							&nbsp;SRC Folder:
+						</td>
+						<td class="label" width="50%"  colspan="2">
+							&nbsp;DST Folder:
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td class="valueStatic">
+							<input 	type="hidden"
+									name="srcFolder_PathSaved" 
+									ng-model="settings.srcFolder_PathSaved">
+							<input 	type="hidden" 
+									name="srcFolder_ID" 
+									ng-model="settings.srcFolder_ID">
+							<input 	class="valueEditable" 
+									type="text" 
+									id="srcFolder_Path" 
+									name="srcFolder_Path" 
+									ng-model="settings.srcFolder_PathSaved" 
+									size="60" readonly>									
+							<input 	class="button" 
+									type="button" 
+									name="button" 
+									value="Browse CS" 
+									ng-click="browseFolder('srcFolder', 0);">
+						</td>
+						<td class="valueStatic"  colspan="2">
+							<input 	type="hidden"
+									name="dstFolder_PathSaved" 
+									ng-model="settings.dstFolder_PathSaved">
+							<input 	type="hidden" 
+									name="dstFolder_ID" 
+									ng-model="settings.dstFolder_ID">
+							<input 	class="valueEditable" 
+									type="text" 
+									id="dstFolder_Path" 
+									name="dstFolder_Path" 
+									ng-model="settings.dstFolder_PathSaved" 
+									size="60" readonly>									
+							<input 	class="button" 
+									type="button" 
+									name="button" 
+									value="Browse CS" 
+									ng-click="browseFolder('dstFolder', 0);">
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td class="label">
+						    &nbsp;SRC category:
+						</td>
+						<td class="label" colspan="2">
+							&nbsp;DST category:
+						</td>
+					</tr>	
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td class="valueStatic">
+						    <select style="width:100%;" 
+								name="srcCategoryID"
+								ng-model="settings.srcCategoryID"
+								ng-change="changeCategory('src')"
+								ng-options="option.DataID as option.Name for option in existsCategories">
+							</select>
+						</td>
+						<td class="valueStatic">
+							<select style="width:100%;" 
+								name="dstCategoryID"
+								ng-model="settings.dstCategoryID"
+								ng-change="changeCategory('dst')"
+								ng-options="option.DataID as option.Name for option in existsCategories">
+							</select>
+						</td>
+					</tr>	
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr align="center">
+						<td class="label" colspan="3" align="center">
+						    <input type="button" class="button" value="Add attr row" ng-click="addAttrRow()">
+						</td>	
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+				</thead>	
+				<tbody ng-repeat="row in settings.attrsMap">
+					<tr >
+						<td style="width:45%;">
+							<span class="label">Src attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="row.srcAttrID"
+								ng-change="changeAttribute(row.$$hashKey, 'src')"
+								ng-options="option.ID as option.DisplayName for option in srcAttrsData">
+							</select></br>
+							
+							<div ng-if='row.srcAttrType==600'>
+								<span class="label">Src dictionary field:</span>
+								<select style="width:100%;" 
+										name="DictFieldID"
+										ng-model="row.srcDictFieldID"
+										ng-options="option.ID as option.DisplayAttrName for option in row.srcDictFieldsData">
+								</select>
+							</div>
+						</td>
+						<td style="width:45%;">
+							<span class="label">Dst attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="row.dstAttrID"
+								ng-change="changeAttribute(row.$$hashKey, 'dst')"
+								ng-options="option.ID as option.DisplayName for option in dstAttrsData">
+							</select></br>
+							
+							<div ng-if='row.dstAttrType==600'>
+								<span class="label">Dst dictionary field:</span>
+								<select style="width:100%;" 
+										name="DictFieldID"
+										ng-model="row.dstDictFieldID"
+										ng-options="option.ID as option.DisplayAttrName for option in row.dstDictFieldsData">
+								</select>
+							</div>
+						</td>
+						<td>
+							<input type="button" class="button" value="Delete" ng-click="delAttrRow( row.$$hashKey )">
+						</td>
+					</tr>	
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>	
+				</tbody>
+ 				<tfoot>
+					<tr>
+						<td class="label" width="50%"  colspan="3" align="center">
+							&nbsp;SRC Key fields:
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">Person full name attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="settings.srcKeyPersonAttrID"
+								ng-change="changeKeyPersonAttr()"
+								ng-options="option.ID as option.DisplayName for option in srcAttrsData">
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">Person full name field:</span>
+							<select style="width:100%;" 
+									name="DictFieldID"
+									ng-model="settings.srcKeyPersonFullNameID"
+									ng-options="option.ID as option.DisplayAttrName for option in srcKeyPersonAttrFieldsData">
+							</select>
+						</td>
+					</tr>
+
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td class="label" width="50%"  colspan="3" align="center">
+							&nbsp;DST Key fields:
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">Employee number attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="settings.dstEmployeeNumberAttrID"
+								ng-options="option.ID as option.DisplayName for option in dstAttrsData">
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">First Name attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="settings.dstFirstNameAttrID"
+								ng-options="option.ID as option.DisplayName for option in dstAttrsData">
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">Last Name attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="settings.dstLastNameAttrID"
+								ng-options="option.ID as option.DisplayName for option in dstAttrsData">
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:45%;" colspan="3">
+							<span class="label">Patronymic attribute:</span>
+							<select style="width:100%;" 
+								name="AttrID"
+								ng-model="settings.dstPatronymicAttrID"
+								ng-options="option.ID as option.DisplayName for option in dstAttrsData">
+							</select>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td class="label" width="50%"  colspan="3" align="center">
+							&nbsp;Commonn settings:
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:100%;" colspan="3">
+							<span class="label">DST Template ID:</span>
+							<input 	type="hidden"
+									name="dstTemplateWS_PathSaved" 
+									ng-model="settings.dstTemplateWS_PathSaved">
+							<input 	type="hidden" 
+									name="dstTemplateWS_ID" 
+									ng-model="settings.dstTemplateWS_ID">
+							<input 	class="valueEditable" 
+									type="text" 
+									id="dstTemplateWS_Path" 
+									name="dstTemplateWS_Path" 
+									ng-model="settings.dstTemplateWS_PathSaved" 
+									size="60" readonly>
+							<input 	class="button" 
+									type="button" 
+									name="button" 
+									value="Browse CS" 
+									ng-click="browseFolder('dstTemplateWS', 848);">
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="labelHorizontalDivider" colspan="3">
+							<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:100%;" colspan="3">
+							<span class="label">Employee classification ID:</span>
+							<select style="width:100%;" 
+								name="BinderClassifID"
+								ng-model="settings.EmployeeClassifID"
+								ng-options="option.value as option.name for option in existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">
+			<tr class="adminBoxTitleBar" style="padding:0px;"><td>
+				<input class="button" type="button" ng-click="updateWS()" value="0. Update WS after SAP bulk upload">
+				<input class="button" type="button" ng-click="saveCurrentState()" value="1. Save current 'HR persons' state">
+				<input class="button" type="button" ng-click="runMigrateAfterSAP()" value="2. Migrate after SAP">
+				<input class="button" type="button" ng-click="runMigrateRemainingBinders()" value="3. Migrate remaining Binders">
+				<input class="button" type="button" ng-click="runMigrateDifference()" value="4. Migrate difference">
+				<input class="button" type="button" ng-click="clearHistory()" value="5. Clear history">
+				<br>
+				<input class="button" type="button" ng-click="create500WS()" value="Create 10 WS only for test">
+				<input class="button" type="button" ng-click="saveOldMigrateSettings()" value="Save settings">
+			</td></tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</form>
+</div>

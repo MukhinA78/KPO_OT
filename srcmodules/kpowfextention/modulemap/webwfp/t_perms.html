@@ -1,0 +1,346 @@
+;;webscript t_perms( Assoc data )
+	<!-- File: webwfp/t_perms.html -->
+		
+	// Edit permissions for a workflow map user task.
+	// Assumes we're already in the context of an HTML form.
+	
+	;;oscript{
+		Integer		flags
+		Integer		len
+		List		dispositions
+		String		dispo
+		String		checked
+		
+		Boolean		majorityDispo = False
+		Assoc		thePerms = data.Permissions
+		Integer		dispositionDefault = 1
+		Integer		i = 0
+		Integer		pComments = $WFPComments	
+		Integer		pDelegate = $WFPDelegate
+		Integer		pDisposition = $WFPDisposition
+		Integer		pReview = $WFPReview
+		Integer		pSignature = $WFPSignature
+		
+		List	 	systemLanguages
+		Assoc 		multilingual
+		String		htmlwebwfpPrefix = .Module( 'webwfp' ).HTMLPrefix()
+		Assoc		displocalized
+		Dynamic		sysPrefs
+		String		strSystemLanguage
+		String 		displayLang
+		List		recordFieldNames = { 'controlName', 'displayName', 'readOnly', 'values'}
+		RecArray	recInputFields = RecArray.Create( recordFieldNames )
+		String 		strControlName
+		Assoc 		inputFieldValueLoc
+		List		recordLanguageFieldNames = { 'LanguageCode', 'LanguageNameLocal'}
+		RecArray	recLanguages = RecArray.Create( recordLanguageFieldNames )
+		// TL MODIFICATIONS START
+		Integer index
+		List customButtons = {}
+		for index = 1 to 3
+			Assoc customButton			
+			customButton.Text = ''
+			customButton.Action = ''
+			customButton.Func = ''
+			customButtons = {@customButtons, customButton}
+		end
+		// TL MODIFICATIONS ENDS
+
+		if IsDefined( thePerms )
+			flags = thePerms.PERMISSIONS
+			dispositions = thePerms.Dispositions
+			dispositionDefault = thePerms.DispositionDefault
+			// TL MODIFICATIONS START
+			if (IsDefined(thePerms.CustomButtons) && Length(thePerms.CustomButtons) > 0)
+				for index = 1 to Length(thePerms.CustomButtons)
+					customButtons[index].Text = thePerms.CustomButtons[index].Text
+					customButtons[index].Action = thePerms.CustomButtons[index].Action
+					customButtons[index].Func = thePerms.CustomButtons[index].Func
+				end
+			end
+			// TL MODIFICATIONS ENDS
+		else
+			flags = 0
+			dispositions = {}
+		end
+		
+		if ( IsDefined( data.TaskInfo ) && ( data.TaskInfo.EXATTS.DispoChoice == 'Majority' ) )
+			majorityDispo = True
+		end
+		//Get installed Languages and prepare the inputfields list (all disposition fields) for the multilingualeditor.html
+		//systemLanguages = $Kernel.Locale.GetLocalesList()
+		// Call the utility to return the list of defined locales
+		sysPrefs = $Kernel.SystemPreferences
+		systemLanguages = $Kernel.Locale.GetLocalesList()
+		multilingual = Assoc.CreateAssoc()
+		//Create a recordarray with a list of records for the Languages
+		for strSystemLanguage in systemLanguages
+			displayLang = Str.FromBase64(sysPrefs.GetPref( Str.Format( "%1%2", sysPrefs.fLocaleSectionPrefix, strSystemLanguage ), 'DisplayName', "" ))
+			RecArray.AddRecord( recLanguages, { strSystemLanguage, displayLang} )
+		end
+		RecArray.Sort( recLanguages, 'LanguageNameLocal' )
+		multilingual.enabledLanguages = recLanguages
+		//Create a recordarray with a list of records for the inputfields  
+		len = Length( dispositions )
+		for i = 1 to 5
+			strControlName = Str.Format( "disposition_%1", i)
+			inputFieldValueLoc = Assoc.CreateAssoc()
+			if ( IsDefined( thePerms ) && IsDefined( thePerms.DispositionsLocalized ) &&  ( i <= len ))
+				//verify wether a key with the listvalue of the disposition is there 
+				if ( Assoc.IsKey( thePerms.DispositionsLocalized, dispositions[ i ] ) )
+					displocalized = thePerms.DispositionsLocalized.(dispositions[ i ] ) 
+					//look only for the languages installed, because there could be more e.g. when the WF was transported
+					for strSystemLanguage in systemLanguages
+						if ( Assoc.IsKey(displocalized,strSystemLanguage))
+							inputFieldValueLoc.(strSystemLanguage) = displocalized.(strSystemLanguage)
+						end	
+					end
+				end	
+			end	
+			RecArray.AddRecord( recInputFields, { strControlName, '', false, inputFieldValueLoc} ) 
+		end
+		multilingual.inputFields = recInputFields
+		multilingual.readonly = false
+	;;}
+	
+
+				;//********************[ START MULTILINGUAL EDITOR ]************************************
+				;//
+				;//	The call to multilingualeditor.html MUST occur within the <form> tag
+				;//	so that the multilingual data is included on submit.
+				;//
+				;//	All input or textareas that you need to use the multilingual editor
+				;// 	with the must be assigned the class "multilingual"
+				;//	NOTE: an HTML element can contain more than one class. Simply
+				;//	use a space to delimit them ie. <input name="myname "class="myclass multilingual" />
+				;//
+		
+				;;call <htmlwebwfpPrefix + "multilingualeditor.html">( multilingual )
+				
+					
+				;//
+				;//********************[ END MULTILINGUAL EDITOR ]************************************
+							
+	
+      			// Foreground and spacing table
+				<table class="tightTable" style="border-collapse:separate;border-spacing:1px;">
+					<TR>
+						<TD CLASS="tblForeground">
+							// Content Table
+							<TABLE CLASS="tightTable">
+								<TR>
+									<TD CLASS="label cs-valign-top">&nbsp;`[WebWFP_HTMLLabel.AllowUserTo_]`&nbsp;</TD>
+									<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>					
+									<TD>
+										<TABLE class="basicTable">
+											<TR>
+												;checked = ( ( flags & pComments ) == pComments ) ? "CHECKED" : ""
+												<TD CLASS="valueStatic nowrap">
+													<LABEL FOR="SeeAllComments"></LABEL>
+													<INPUT TYPE="CHECKBOX" ID="SeeAllComments" NAME="SeeAllComments" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.SeeAllComments]`
+												</TD>
+											</TR>
+	
+											<TR>
+												;checked = ( ( flags & pReview ) == pReview ) ? "CHECKED" : ""
+												<TD CLASS="valueStatic nowrap">
+													<LABEL FOR="SendForReview"></LABEL>
+													<INPUT TYPE="CHECKBOX" ID="SendForReview" NAME="SendForReview" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.SendForReview]`
+												</TD>
+											</TR>
+	
+											<TR>
+												;checked = ( ( flags & pDelegate ) == pDelegate ) ? "CHECKED" : ""
+												<TD CLASS="valueStatic nowrap">
+													<LABEL FOR="Delegate"></LABEL>
+													<INPUT TYPE="CHECKBOX" ID="Delegate" NAME="Delegate" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.Delegate]`
+												</TD>
+											</TR>
+	
+											<TR>
+												;checked = ( ( flags & pSignature ) == pSignature ) ? "CHECKED" : ""
+												<TD CLASS="valueStatic nowrap">
+													<LABEL FOR="Signature"></LABEL>
+													<INPUT TYPE="CHECKBOX" ID="Signature" NAME="Signature" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.Authenticate]`
+												</TD>
+											</TR>
+											<TR>
+												<TD>&nbsp;</TD>
+											</TR>
+										</TABLE>
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+		
+								<TR>
+									<TD CLASS="label cs-valign-top">
+										<LABEL FOR="RequireDisposition">
+											&nbsp;`[WebWork_HTMLLabel.Disposition_]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>		
+
+									<TD CLASS="valueStatic">
+										<TABLE class="basicTable">
+											<TR>
+												<TD CLASS="valueStatic nowrap">
+													;checked = ( ( flags & pDisposition ) == pDisposition ) ? "CHECKED" : ""
+													<INPUT TYPE="CHECKBOX" ID="RequireDisposition" NAME="RequireDisposition" ONCLICK="markTaskEditDirty();" `checked`>
+													`[WebWFP_HTMLLabel.RequireDisposition]`
+												</TD>
+											</TR>
+											<TR>
+												<TD>
+						
+													<TABLE class="basicTable">			
+														;if ( IsDefined( dispositions ) && Length( dispositions ) )
+														;else
+															;dispositions = { [WebWFP_HTMLLabel.Approve], [WebWFP_HTMLLabel.Reject] }
+														;end
+					
+														;len = Length( dispositions )
+					
+														;for i = 1 to 5
+															<TR>
+																<TD STYLE="width: 20px;">&nbsp;</TD>
+							
+																<TD CLASS="valueStatic">
+																	;checked = ( dispositionDefault == i ) ? "CHECKED" : ""
+
+																	<LABEL FOR="`Str.Format( "disposition_selected_%1",i )`"></LABEL>
+																	<INPUT TYPE="RADIO" ID="`Str.Format( "disposition_selected_%1",i )`" NAME="disposition_selected" VALUE="`i`" ONCLICK="markTaskEditDirty();" `checked`>
+								
+																	;if ( i <= len )
+																		;dispo = dispositions[ i ]
+																	;else
+																		;dispo = ""
+																	;end
+								
+																	<LABEL FOR="`Str.Format( "disposition_%1", i )`"></LABEL>
+																	<INPUT CLASS="valueEditable multilingual" TYPE="TEXT" ID="`Str.Format( "disposition_%1", i )`" MAXLENGTH="32" NAME="`Str.Format( "disposition_%1", i )`" VALUE="`dispo`" ONCHANGE="markTaskEditDirty();">
+																</TD>
+															</TR>
+														;end
+					
+														<TR>
+															<TD>&nbsp;</TD>
+														</TR>
+													</TABLE>
+												</TD>
+											</TR>
+										</TABLE>
+									</TD>
+								</TR>
+								;// TL MODIFICATIONS START
+								<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								<TR>
+									<TD CLASS="label cs-valign-top">
+										<LABEL FOR="CustomButton">
+											&nbsp;`Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButtons_])`:&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>		
+									<TD>
+										<TABLE class="basicTable">
+											;for index = 1 to Length(customButtons)											
+											<TR>
+												<TD CLASS="valueStatic">																
+													<LABEL style="margin-left: 10px;" FOR="`Str.Format( "custom_button_text%1",index )`">`[KPOWFEXTENTION.HTMLLabel_CustomButton_Text_]`&nbsp;</LABEL>
+													<INPUT CLASS="" TYPE="TEXT" ID="`Str.Format( "custom_button_text%1",index )`" MAXLENGTH="32" NAME="CustomButtonText" VALUE="`customButtons[index].Text`" ONCHANGE="markTaskEditDirty();">
+												</TD>
+												<TD CLASS="valueStatic">																
+													<LABEL FOR="`Str.Format( "custom_button_action%1",index )`">`[KPOWFEXTENTION.HTMLLabel_CustomButton_Action_]`&nbsp;</LABEL>
+													<INPUT CLASS="" TYPE="TEXT" ID="`Str.Format( "custom_button_action%1",index )`" MAXLENGTH="200" NAME="CustomButtonAction" VALUE="`customButtons[index].Action`" ONCHANGE="markTaskEditDirty();">
+												</TD>
+												<TD CLASS="valueStatic">																
+													<LABEL FOR="`Str.Format( "custom_button_func%1",index )`">`[KPOWFEXTENTION.HTMLLabel_CustomButton_Func_]`&nbsp;</LABEL>
+													<INPUT CLASS="" TYPE="TEXT" ID="`Str.Format( "custom_button_func%1",index )`" MAXLENGTH="200" NAME="CustomButtonFunc" VALUE="`customButtons[index].Func`" ONCHANGE="markTaskEditDirty();">
+												</TD>
+											</TR>																													
+											<TR>
+												<TD>&nbsp;</TD>
+											</TR>
+											;end
+											<TR>
+												<TD CLASS="valueStatic" colspan = 3>						
+													<i style="margin-left: 10px;">`Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButtons_Description_])` `Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButtons_Title_Description_])`:</i> 
+													<ul style="margin-top: 2px;">
+														<li><i>`Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButton_Text_Description_])`</i></li>
+														<li><i>`Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButton_Action_Description_])`</i></li>
+														<li><i>`Str.Format([KPOWFEXTENTION.HTMLLabel_CustomButton_Func_Description_])`</i></li>
+													</ul>													
+												</TD>
+											</TR>	
+										</TABLE>																				
+									</TD>
+								</TR>
+								;// TL MODIFICATIONS ENDS
+								;if ( data.HideGroupOption != True )
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									<TR>
+										<TD CLASS="label cs-valign-top">&nbsp;`%L[WebWFP_HTMLLabel.GroupStepTabulation_]`&nbsp;</TD>
+										<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>		
+				
+										<TD CLASS="valueStatic">
+											<TABLE class="basicTable">
+												<TR>
+													<TD>
+														<I>`[WebWFP_HTMLLabel.DefaultDispMsg]`</I>
+													</TD>
+												</TR>
+					
+												<TR>
+													<TD>
+														;checked = ( majorityDispo ) ? "" : "CHECKED"
+														<LABEL FOR="dispoChoice1"></LABEL>
+														<INPUT TYPE="RADIO" ID="dispoChoice1" NAME="dispoChoice" VALUE="Concensus" ONCLICK="markTaskEditDirty();" `checked`>
+														`[WebWFP_HTMLLabel.SetDispositionByConsensus]`
+					
+													</TD>
+												</TR>
+					
+												<TR>
+													<TD>
+					
+														;checked = ( majorityDispo ) ? "CHECKED" : ""
+														<LABEL FOR="dispoChoice2"></LABEL>					
+														<INPUT TYPE="RADIO" ID="dispoChoice2" NAME="dispoChoice" VALUE="Majority" ONCLICK="markTaskEditDirty();" `checked`>
+														`[WebWFP_HTMLLabel.SetDispositionByAMajority]`	
+													</TD>
+												</TR>
+											</TABLE>			
+										</TD>
+				
+										<TD>&nbsp;</TD>
+									</TR>
+								;end
+							</TABLE>
+							// End content of table
+						</TD>
+					</TR>
+					<TR >
+						<TD>
+							<TABLE CLASS="tightTable cs-fon-table-header-divider">
+								<TD><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+								<TD ALIGN="CENTER">
+									<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.submit();">
+									<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="markClean()">				
+								</TD>
+							</TABLE>
+						</TD>
+					</TR>
+				</TABLE>
+				//End foreground and spacing table
+					
+
+	<!-- End File: webwfp/t_perms.html -->
+;;end

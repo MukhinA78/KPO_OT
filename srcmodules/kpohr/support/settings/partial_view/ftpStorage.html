@@ -1,0 +1,85 @@
+<div ng-controller="FTPStorageCtrl as ftpStorageCtrl">
+    <div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()" 
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">		
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>			
+			
+			<!-- CategoryID -->
+			<tr>
+				<td class="label">
+				    &nbsp;Incoming FTP folder:
+				</td>
+				<td>
+					<input	type="text" 
+							name="Incoming_FTP_folder" 
+							ng-model="FTP_In"
+							size="50">
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">
+				    &nbsp;Outgoing FTP folder:
+				</td>
+				<td>
+					<input	type="text" 
+							name="Outgoing_FTP_folder" 
+							ng-model="FTP_Out"
+							size="50">
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">
+				    &nbsp;Outgoing file name:
+				</td>
+				<td>
+					<input	type="text" 
+							name="Outgoing_FTP_file" 
+							ng-model="FTP_Out_File"
+							size="50">
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">
+				    &nbsp;Incomming file name:
+				</td>
+				<td>
+					<input	type="text" 
+							name="Incomming_FTP_file" 
+							ng-model="FTP_In_File"
+							size="50">
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+		</table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" ng-click="saveFtpStorageSettings()" value="Save">
+		</td></tr>
+	</table>
+	<modal-message directive-scope="modalScope"></modal-message>
+</div>

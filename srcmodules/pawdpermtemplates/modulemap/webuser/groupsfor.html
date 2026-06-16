@@ -1,0 +1,140 @@
+<!-- File: webuser/groupsfor.html -->
+<!-- RequestHandler: user.GroupsFor -->
+
+	;Assoc		displayParams
+	;Dynamic	component
+
+	;String		img = .Img()
+	;String		url = .URL()
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		rowRequested
+	;String  	sort = .fArgs.Sort
+	;Integer  	userID = .fArgs.UserID
+	;Dynamic	u
+	;String		href
+	;Object		webUtils = $WebLL.WebUtils
+	;String		nextURL = web.escape( .URL() + "?func=user.listusers" )
+	;Assoc		guiComponents = .fGUIComponents
+	;String		sortCol = Web.Escape( "LASTNAME|NAME" )
+
+	// variables for the color settings
+
+	;Assoc		styles = webUtils.DisplayStylesGet( .fPrgCtx )
+	;Integer	rowfactor = 1
+
+
+	<SCRIPT>
+
+		// submit the form that will drill down into a group.
+
+		function Groups_drillDown( groupID, groupName )
+		{
+		 	;rowRequested = $Kernel.SystemPreferences.GetPrefGeneral( "MaxListingOnGroupExpn", "100" )
+
+			var inUTF8 = `( System.CharEncoding() == System.UTF8 ) ? 'true' : 'false'`
+			var url = '`url`?func=user.listusers&_ug_targetType=`UAPI.GROUP`&_ug_searchType=`UAPI.ANY`&_ug_rowsRequest=`rowRequested`&_ug_sortCols=`sortCol`'
+
+			url += '&_ug_groupId=' + groupID
+
+			if ( inUTF8 )
+				url += '&_ug_groupPopup=' + encodeURIComponent( '|' + groupID + '=' + groupName )
+			else
+				url += '&_ug_groupPopup=' + escape( '|' + groupID + '=' + groupName )
+
+			document.location = url
+		}
+
+		function Groups_doSort( userID, whatSort )
+		{
+			var url = '`url`?func=user.groupsfor'
+
+			url += '&userID=' + userID
+
+			url += '&sort=' + whatSort
+
+			document.location = url
+		}
+
+	</SCRIPT>
+
+ 	;;call <htmlPrefix + "box.html">( "BEGIN" )
+	;displayParams.class = ""
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+	<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+
+		<TR CLASS="browseListHeader">
+			<TD WIDTH="1%"> &nbsp;</TD>
+
+			<TD CLASS="browseListHeaderUser" SCOPE="colgroup" NOWRAP>&nbsp;
+				<A HREF="#" onClick="Groups_doSort('`%SuserID`','`sort=='name'?'-':''`name')">`[Home_HTMLLabel.Name]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'name' )`&nbsp;
+			</TD>
+			<TD WIDTH="1%"></TD>
+			<!-- Patch: start -->
+			;if IsFeature(this, "UGActionCB")
+				<TD>&nbsp;
+				</TD>
+			;end
+			<!-- Patch: end -->
+			<TD CLASS="browseListHeaderActions" SCOPE="colgroup" NOWRAP VALIGN="BOTTOM" ALIGN="LEFT">&nbsp;`[WebUser_HTMLLabel.Actions]`&nbsp;</TD>
+		</TR>
+
+		;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+		;if Length( .fContents ) > 0
+
+			;for u in .fContents
+
+				;rowfactor ^= 1
+
+				<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+
+					<TD><IMG HEIGHT=24 alt="" src="`img`px.gif" WIDTH=2 border=0></TD>
+					;href = Str.Format( "javascript:Groups_drillDown( '%1', %2 )", u.ID, Str.CString( u.NAME, "'" ) )
+
+					// is this group the user's base group?
+
+					;if .fDepartmentID == u.ID
+						<TD CLASS="browseItemUser" SCOPE="rowgroup" NOWRAP>&nbsp;<IMG SRC="`img`16x_leadergroup.gif" ALT="`[WebUser_HTMLLabel.Department]`" TITLE="`[WebUser_HTMLLabel.Department]`" BORDER="0">&nbsp;<A HREF="`href`">`u.Name`</A>&nbsp;</TD>
+						<!-- Patch: start -->
+							;if IsFeature(this, "UGActionCB")
+								<TD CLASS="browseItemUser" SCOPE="rowgroup" NOWRAP>
+								&nbsp;`%L.UGActionCB( u )`
+								</TD>
+							;end
+						<!-- Patch: end -->
+					;else
+						<TD CLASS="browseItemUser" SCOPE="rowgroup" NOWRAP>&nbsp;`%LwebUtils.UserGifTag( u.Type )`&nbsp;<A HREF="`href`">`u.Name`</A>&nbsp;</TD>
+						<!-- Patch: start -->
+							;if IsFeature(this, "UGActionCB")
+								<TD CLASS="browseItemUser" SCOPE="rowgroup" NOWRAP>
+								&nbsp;`%L.UGActionCB( u )`
+								</TD>
+							;end
+						<!-- Patch: end -->
+					;end
+
+					<TD><IMG HEIGHT=24 alt="" src="`img`px.gif" WIDTH=2 border=0></TD>
+
+					<TD CLASS="browseItemActions" NOWRAP>
+						&nbsp;`%LStr.Format( '<A HREF="%1?func=userframe.editgroup&groupID=%2&nextURL=%3">%4</A>',url,u.ID,nextURL, u.Modifiable ? [WebUser_HTMLLabel.Edit] : [WebUser_HTMLLabel.View] )`
+					</TD>
+				</TR>
+				;;call <htmlPrefix + "list.html">( "Thin_Line" )
+			;end
+
+		;else
+			<TR>
+				<TD NOWRAP COLSPAN="2">
+					&nbsp;
+				</TD>
+			</TR>
+		;end
+
+	</TABLE>
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+	;;call <htmlPrefix + "box.html">( "END" )
+
+
+	<!-- End File: webuser/groupsfor.html -->

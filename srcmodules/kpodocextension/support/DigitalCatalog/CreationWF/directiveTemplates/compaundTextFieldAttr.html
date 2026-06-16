@@ -1,0 +1,104 @@
+<div style="width:100%;" id="{{prefix}}_Div_Ext_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}">
+	<div ng-if="ngModel.AttributeID" id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_WaitingContainer" style="display:block;">
+		<img	ng-src="{{imgPrefix}}kpodocextension/img/ajax-loader.gif"
+						width="16" height="16" style="float: left;">
+	</div>
+	<div id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_CommonContainer" style="display:none;">
+		<div ng-if="!definition" style="text-align:center;color:#FEBAA3;">
+			<b>Attr definition is not correct</b>
+		</div>
+		<div ng-if="definition">
+			<div style="width:100%;display: block;"
+				id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_ItemsContainer">
+				
+				<div ng-repeat="x in definition.items" style="float:left; width:33%; min-width:250px;">
+					<div style="display:grid; grid-template-columns: auto auto; grid-row-gap: 10px;">
+						<div style="display : flex; align-items : center; height:20px; padding:5px; width:20%; min-width:80px;">
+							<b>&nbsp;&nbsp;&nbsp;{{x.label}}:&nbsp;</b>
+						</div>
+						<!-- Select Text -->
+						<div ng-if="x.type == 1" style="display : flex; align-items : center; height:20px; padding:5px; width:60%;">
+							<select  ng-if="!readonly" style="width:100%; min-width:150px;"
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value"
+									ng-options="option.value as option.name for option in itemsData[ x.name ].availableValues">
+							</select>
+							<input	type="text" ng-if="readonly" style="width:100%; min-width:150px;"
+									readonly
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value"/>
+						</div>
+						<!-- Text -->
+						<div ng-if="x.type == 2" style="display : flex; align-items : center; height:20px;  padding:5px; width:60%;">
+							<input	ng-if="!readonly" type="text"
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value" style="width:100%; min-width:150px;">
+							<input	type="text" ng-if="readonly" style="width:100%; min-width:150px;"
+									readonly
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value"/>
+						</div>
+						<!-- Number -->
+						<div ng-if="x.type == 3" style="display : flex; align-items : center; height:20px;  padding:5px; width:60%;">
+							<input	ng-if="!readonly"	type="number"
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value" style="width:100%; min-width:150px;">
+							<input	ng-if="readonly"	type="number"
+									readonly
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value" style="width:100%; min-width:150px;">
+						</div>
+						<!-- Dictionary -->
+						<div ng-if="x.type == 4" style="display : flex; align-items : center; height:20px;  padding:5px; width:60%;">
+							<select ng-if="!readonly" style="width:100%; min-width:150px;"
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value"
+									ng-options="option.name as option.name for option in itemsData[ x.name ].availableValues">
+							</select>
+							<input	type="text" ng-if="readonly" style="width:100%; min-width:150px;"
+									readonly
+									id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_Item_{{x.name}}"
+									ng-model="itemsData[ x.name ].value"/>
+						</div>
+					</div>
+				</div>
+				<div ng-if="!readonly" style="float:left;  padding-top:2px;">
+					&nbsp;&nbsp;
+					<button class="button" type="button"
+							ng-click="addValue()"
+							style="vertical-align: middle; padding-left: 4px!important;width:110px;">
+						<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+								width="16" height="16" style="float: left;">
+						<div style="margin-top:1px;">Add Value</div>
+					</button>
+				</div>
+			</div>
+			
+			<div style="width:100%;display: inherit; border: 1px solid lightgray; border-radius:3px; margin-top:10px;float: right;"
+				id="{{prefix}}_Attr_Ext_{{ngModel.CategoryID}}_{{ngModel.AttributeID}}_ValuesContainer">
+				<div class="table table-striped files custom-fi-preview">
+					
+					<div ng-repeat="x in ngModel.values track by $index" class="row hovered div-table-row-striped" style="width:100%;">
+						<div class="row-cell" style="vertical-align: middle; padding-right:0px;" ng-click="valueRowclick( x.obj )">
+							<table cellspacing="0" cellpadding="0" border="0" style="width:100%;">
+								<tr>
+									<td style="vertical-align: middle;word-break: break-word;white-space: pre-line;text-align:left; width:100%;" align="left">
+										{{x.value}}
+									</td>
+									<td align="right">
+										<button class="button" type="button"
+												ng-click="deleteItemValue( $index )"
+												style="vertical-align: middle; padding: 2px 5px!important;">
+											<img	ng-src="{{imgPrefix}}kpodocextension/img/delete.png"
+													width="16" height="16" style="float: left;">
+										</button>
+									</td>
+								</tr>
+							<table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

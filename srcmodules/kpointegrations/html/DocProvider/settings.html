@@ -1,0 +1,88 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpointegrations" )
+
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<center>
+	<div ng-app="myApp" ng-controller="parametersCtrl">
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<thead>
+				<tr class="adminBoxTitleBar">
+					<td colspan="3" align="center">
+						Additional parameters for reports
+						<button class="button" ng-click="addNewRow()">Add parameter</button></td>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			</thead>
+			<tbody ng-repeat="x in data">
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr valign="center">
+					<td align="center" class="label" style="vertical-align:middle;" valign="center">ID:<input type="text" ng-model="x.ID"/></td>
+					<td align="center">
+						<table width="100%" border="0" cellspacing="0" cellpadding="0">
+							<tr>
+								<td width="100">
+									<b>Join str:</b>
+								</td>
+								<td width="auto">
+									<input type="text" style="width:100%;" ng-model="x.join"/>
+								</td>
+							</tr>
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+							<tr>
+								<td width="100">
+									<b>Filters str:</b>
+								</td>
+								<td width="auto">
+									<input type="text" style="width:100%;" ng-model="x.filters"/>
+								</td>
+							</tr>
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+							<tr>
+								<td width="100">
+									<b>Key fields:</b>
+								</td>
+								<td width="auto">
+									<input type="text" style="width:100%;" ng-model="x.keys"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td align="center" class="label"  style="vertical-align:middle;">
+						<button class="button" ng-click="deleteRow( x.$$hashKey)">Delete</button>
+					</td>
+				</tr>
+			</tbody>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr class="adminBoxTitleBar">
+				<td colspan="3">
+					<input type="button" class="button" value="Save" ng-click="save()"/>
+					
+				</td>
+			</tr>
+		</table>
+		<modal-message directive-scope="modalScope"><modal-message>
+		</td></tr></table></td></tr></table>
+	</div>
+</center>
+<script> 
+	var gv = {
+		"data": `%LWeb.ToJSON( .fData )`,
+		"url" : "`.Url()`",
+		"img" : "`img`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpointegrations/reports/AdditionalSettings/app.js"></script>

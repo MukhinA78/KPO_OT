@@ -1,0 +1,13 @@
+<!-- File: reports/html/result.html -->
+;;oscript{
+	Assoc res
+	Object prgCtx = .PrgSession()
+	List log = .fLog 
+	Integer i
+;;}
+
+;for i = 1 to Length(log)
+		<p>`log[i]`</p>
+;end
+	
+<!-- End File: reports/html/result.html -->

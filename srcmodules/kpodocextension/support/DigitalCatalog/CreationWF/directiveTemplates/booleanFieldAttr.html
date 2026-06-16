@@ -1,0 +1,17 @@
+<div style="width:100%;padding:0px;text-align: left;">
+	<input
+		ng-if="!readonly"
+		id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+		ng-model="ngModel.values[ 0 ]"
+		ng-change="changeValue()"
+		style="height:17px;margin-top:3px;"
+		type="checkbox"/>
+	
+	<input
+		ng-if="readonly"
+		readonly
+		id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+		ng-model="ngModel.values[ 0 ]"
+		style="height:17px;margin-top:3px;"
+		type="checkbox"/>
+</div>

@@ -1,0 +1,61 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattribute/attrs/pawdattributes_user_edit.html -->
+	
+	;Assoc		displayParams
+	;displayParams.colspanLblHorDvdr = 2
+	;Assoc		theAssoc = data.myAssoc
+	;Integer	selectGroup
+	;String		img = .Img(), selectGroupName = ""
+	;String		htmlPrefix = .HTMLPrefix()
+	
+	;if IsDefined( theAssoc )
+		;selectGroup = theAssoc.selectGroup
+		;if( selectGroup )
+		;	Dynamic	gData = UAPI.getByID(prgCtx.USession().fSession, selectGroup )
+		;	if ( !IsError( gData ) )
+		;		gData = gData[ 1 ]
+		;		selectGroupName = gData.Name
+		;	end	
+		;end
+	;end
+	
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr> 
+			<td class="label" colspan="2" nowrap>
+				<label for="SelectGroup">&nbsp;`[WebAttribute_HTMLLabel.IncludeGroup_]`&nbsp;</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+				<img height="1" alt="" src="`img`spacer.gif" width="2" border="0">
+			</td>
+			<td  ng-controller="selectGroupCtrl">
+				<table style="width:100%;">
+					<tr>
+						<td style="width:100%;">
+							<input type="hidden" name="SelectGroup" id="SelectGroup" ng-model="selectedgroup">
+							<input type="hidden" id="SelectGroup_ID" name="SelectGroup_ID" value="">
+							<input type="text" id="SelectGroup_Name" name="SelectGroup_Name" ng-model="selectedgroupname" style="width:100%;" readonly>
+							<input type="hidden" id="SelectGroup_SavedName" name="SelectGroup_SavedName" value="">
+						</td>
+						<td>
+							<img alt="" src="`.Img()`guy_select.gif" ng-click="selectGroup()"/>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams ) 
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<script>
+		var	commonData = {
+			"selectGroup": `(selectGroup)?(selectGroup):0`,
+			"selectGroupName": "`selectGroupName`",
+			"urlPrefix":"`.Url()`",
+			"selectUserXLATEMsg": "`[PAWDATTRIBUTES_HTML_LABEL.SelectGroupXLATEMsg]`"
+		}
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_userofgroup_edit.js"></script>
+	<!-- End File: pawdattribute/attrs/pawdattributes_user_edit.html -->
+;;end
+

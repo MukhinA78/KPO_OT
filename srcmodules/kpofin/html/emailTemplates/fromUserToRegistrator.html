@@ -1,0 +1,120 @@
+;;webscript void report( Assoc data ) 
+
+	;;oscript{
+		assoc	requestData = data.requestData
+	;;}
+
+<!DOCTYPE html>
+
+<html>
+
+<!-- File: workflowuserstep-email.html -->
+
+<head>
+	// Add the css section.
+	;;call <$Kernel.ModuleSubsystem.GetItem("kpofin").HTMLPrefix() + 'emailTemplates\\' + "css.html">( Undefined )
+</head>
+
+<body style="scrollbar-width:inherit !important;">
+	
+	<p>
+	<hr size="1" color="silver">
+	<p>
+
+	<a name="comments"></a>
+
+	<p>
+	<br><br>
+	
+	<table class="audittable" cellspacing="0" cellpadding="3">
+		<tr>
+			<th align="left" nowrap>
+				Status
+			</th>
+			<th align="left">
+				Invoice type
+			</th>
+			<th align="left">
+				Posting Year
+			</th>
+			<th align="left" width="150">
+				FI
+			</th>
+			<th align="left" width="150">
+				Assigment
+			</th>
+			<th align="left" width="150">
+				AoA / DN number
+			</th>
+			<th align="left" width="150">
+				Vendor code
+			</th>
+			<th align="left" width="150">
+				Department Code
+			</th>
+			<th align="left">
+				Due Date
+			</th>
+			
+			<th align="left">
+				Due modified
+			</th>
+			<th align="left">
+				Is Offset
+			</th>
+		</tr>
+		
+		; Record	r
+		
+		;for r in data.documents
+		<tr>
+			<td class="td3">
+				`(r.status)?r.status:''`
+			</td>
+			<td class="td3">
+				`(r.iType)?r.iType:''`
+			</td>
+			<td class="td3">
+				`(r.postingYear)?r.postingYear:''`
+			</td>
+			<td class="td3">
+				`(r.fi)?r.fi:''`
+			</td>
+			<td class="td3">
+				`(r.assigment)?r.assigment:''`
+			</td>
+			<td class="td3">
+				`(r.AOA_DN_Number)?r.AOA_DN_Number:''`
+			</td>
+			<td class="td3">
+				`(r.vendorCode)?r.vendorCode:''`
+			</td>
+			<td class="td3">
+				`(r.departmentCode)?r.departmentCode:''`
+			</td>
+			<td class="td3">
+				`(r.dueDate)?r.dueDate:''`
+			</td>			
+			<td class="td3">
+				`(r.dueModified)?r.dueModified:''`
+			</td>
+			<td class="td3">
+				;if( r.isOffset )
+					Yes
+				;else
+					No
+				;end
+			</td>
+		</tr>
+		<tr>
+			<td class="td2" colspan="11">
+				<b>comment</b>:&nbsp;`(r.Comment)?r.Comment:''`
+			</td>
+		</tr>
+		;end
+	</table>
+	<div class="messagebox">`[ELINK_HTMLLABEL.AutomaticallyGeneratedEmailDoNotReply]`</div>
+	
+</body>
+</html>
+;;end

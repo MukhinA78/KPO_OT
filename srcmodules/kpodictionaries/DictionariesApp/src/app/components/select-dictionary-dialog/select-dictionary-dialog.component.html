@@ -1,0 +1,54 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div [ngStyle]="windowService.baseModalWindowContentStyle()">
+            <mat-form-field style="width:100%;margin:0px;">
+                
+                <mat-label><img src="/img/kpodictionaries/dictsAppV2/assets/images/search.png" width="20" height="20"/>&nbsp;Search</mat-label>
+                <input matInput (keyup)="applyFilter($event)">
+            </mat-form-field>
+            <div  class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyleWithoutSearch()">
+                <table mat-table [dataSource]="dictionariesDataSource">
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="icon" sticky>
+                        <th mat-header-cell *matHeaderCellDef></th>
+
+                        <td mat-cell *matCellDef="let element">
+                        <img  *ngIf="element.DictType==0" src="/img/kpodictionaries/dictsAppV2/assets/images/dictionary.png" width="40" height="40"/>
+                        <img  *ngIf="element.DictType==1" src="/img/kpodictionaries/dictsAppV2/assets/images/dictionary2.png" width="40" height="40"/>
+                        </td>
+                    </ng-container>
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="DisplayName__en_US" sticky>
+                        <th mat-header-cell *matHeaderCellDef>Name</th>
+                        <td mat-cell *matCellDef="let element">{{element.DisplayName__en_US}}</td>
+                    </ng-container>
+
+                    <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
+                    <tr mat-row *matRowDef="let row; columns: displayedDicrionariesColumns;" 
+                        (click)="(!selection.selected[0] || row.ID != selection.selected[0].ID)?selection.toggle(row):'';"
+                        [ngClass]="{hovered: row.hovered, highlighted: selection.isSelected(row)}"
+                        (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window"(click)="close()" matTooltip="Close window">Close</button>&nbsp;
+                <button mat-raised-button aria-label="Select"(click)="select()" matTooltip="Select dictionary">Select</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>

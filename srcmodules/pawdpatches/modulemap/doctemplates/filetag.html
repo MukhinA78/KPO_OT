@@ -1,0 +1,261 @@
+//
+//	Invoked by WebScripts needing an <INPUT TYPE="file"> tag with optional MacBinary
+//	encoding support for Mac Netscape.  If the file is to be processed by Livelink
+//	(unlike document and version upload), do *not* use this functionality.
+//
+//		;;call < .HTMLPrefix() + "filetag.html" >( .fRequest, "versionFile" )
+//
+//	Parameters:
+//		request
+//			the request Record
+//		name
+//			the <INPUT TYPE="file"> tag's NAME attribute
+//		label
+//			optional <INPUT TYPE="file"> GUI label
+//		extraAttributes
+//			optional <INPUT TYPE="file"> tag attributes (incl. JavaScript event handlers)
+//		size
+//			optional <INPUT TYPE="file"> tag SIZE attribute
+//
+;;webscript FileTag( Object prgCtx, Dynamic request, String name, Object llnode, List classTypes, String label = [WebDoc_HTMLLabel.File_] )
+
+	<!-- File: filetag.html -->
+	
+	;Assoc 		classification
+	;Assoc		template
+	;Dynamic 	c
+	;Integer 	rowfactor
+	;List		creates
+	;Object 	open
+	;Object 	webNode
+	;Record		nodeRec
+
+	;Assoc 		config = $DocTemplates.Util.GetConfig( prgCtx, .fArgs.objType )
+	;Boolean	someCreate = FALSE
+	;String 	extraAttributes = ""
+	;String 	size = "40"
+	;String		img = .Img()
+	;String		creationType = "Ex"
+	
+	;if ( ( IsFeature( .fResponse, "cacheAssoc" ) ) && ( IsFeature( .fResponse.cacheAssoc, "Document1Create" ) ) && ( IsFeature ( .fResponse.cacheAssoc.Document1Create, "creationType" ) )	)
+		;creationType = .fResponse.cacheAssoc.Document1Create.creationType
+	;end
+	
+	//
+	//	File tag.
+	//
+	<TR id="templaterow">
+		<TD CLASS="label" NOWRAP VALIGN="TOP">
+			;if ( !llNode.fContainer )
+				&nbsp;`llnode.fName`:&nbsp;
+			;else
+				&nbsp;`[DOCTEMPLATES_ADMIN.Template]`:&nbsp;
+			;end
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			
+			
+			
+			;if ( .fRequest.WebNode.fSubType in $WebEdit.CreateSubtypes )
+				;creates = $WebEdit.EditUtils.GetCreateObjects( prgCtx, TRUE )
+				;someCreate = Length( creates ) > 0
+			;end
+			// Don't allow "create new" on Mac or Netscape
+			;if ( $WebLL.WebUtils.MacClient( request ) /*|| $WebLL.WebUtils.NetscapeClient( request )*/ )
+				;someCreate = FALSE
+				;creates = {}
+			;end
+			<TABLE WIDTH="98%" BORDER="0">
+			
+			;if ( !llnode.fContainer )
+				<TR><TD>
+					<TABLE>
+						<TR>
+							<TD NOWRAP>
+								<INPUT ONCLICK="javascript:onClickExisting(this.form);" TITLE="`[WebEditStrings.Existing]`" TYPE="RADIO" NAME="creationType" `creationType == "Ex" ? "CHECKED":""` VALUE="Ex" id="creationTypeExisting">
+									`[WebEditStrings.Existing]`
+							</TD>
+							<script language="JavaScript">
+								$(function() {
+									if($('#creationTypeExisting').is(':checked') === true) {
+										ClearName();
+										onDocumentChange(this.form);
+									}
+								});
+
+								function ClearName ()
+								{
+								 document.getElementById("name").value = "";
+								 clearMultilingualNames();
+								}
+
+								function onClickExisting (theForm)
+								{
+								 ClearName();
+								 getFileName();
+								 onDocumentChange(theForm);
+								}
+
+								function uploadOnChange(theForm) {
+									document.getElementById("creationTypeExisting").checked = true;
+									ClearName();
+									getFileName();
+									onDocumentChange(theForm);
+								}
+
+								function addNewDefaultName( theForm )
+								{
+									try
+									{
+										if (!$('#creationTypeExisting').is(':checked'))
+										{
+											var ext = "";
+											var type = theForm.NewType.options[theForm.NewType.selectedIndex].text;
+											;Dynamic creationType
+											;for creationType in $WebEdit.EditUtils.GetCreateObjects( .fPrgCtx, True )
+											;	String ext=$webedit.utils.GetFileNameExtension(creationType.fPath)
+												if (type == "`creationType.fName`")
+												{
+													ext = "`ext`";
+												}
+											;end
+											// Patched start ( For compatibility Word template manager )
+											//theForm.name.value =  "`[FASTEDIT_HTML.NewDocument]`" + "." + ext;
+											theForm.name.value =  ""
+											// Patched end
+											onDocumentChange(theForm);
+										}
+									}
+									catch(e)
+									{
+									}
+								}
+							</script>
+							<TD>
+								<INPUT CLASS="valueEditable" TYPE="file" ID="`%Lname`" NAME="`%Lname`" TITLE="`[WEBSBROKER_HTMLLABEL.Browse]` `[WebLL_HTMLLabel.OpensANewWindow]`" SIZE="`%Lsize`" 
+									`%LextraAttributes` 
+									onchange="uploadOnChange(this.form);" 
+									onclick="uploadOnChange(this.form);"
+								/>
+							</TD>
+						</TR>
+
+						;if ( someCreate )
+						<TR>
+							<TD NOWRAP>
+								<INPUT OnClick="ClearName();javascript:document.CreateForm.creationType.value='New';addNewDefaultName(this.form);" TITLE="`[WebEditStrings.New]`" TYPE="RADIO" id="creationTypeNew" NAME="creationType" `creationType == "New" ? "CHECKED":""` VALUE="New">
+								`[WebEditStrings.New]`
+							</TD>
+							<TD>
+								<SELECT NAME="NewType" id="creationTypeNewOptions" OnChange="ClearName();javascript:document.CreateForm.creationType.value='New';addNewDefaultName(this.form);">
+
+									;for c in creates
+										<OPTION VALUE="`c.fType`">`c.fName`
+									;end
+								</SELECT>
+							</TD>
+						</TR>
+						;end
+						<INPUT TYPE="HIDDEN" NAME="uponCreate" VALUE="nextURL">
+					</TABLE>
+				</TD></TR>
+			;end  // if !llnode.fContainer
+
+			
+			
+			;if ( config.docTemplateSelection == "enabled" )
+//////////////////////////////////////////////////// Templates
+///////////////////////////////////////////////////
+
+				<TR id="AllTemplates">
+					<TD COLSPAN="3">
+				    	<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+				        	<TR>
+				            	<TD>
+				            		;if ( Length(classtypes) < 1 )
+				            			`[DOCTEMPLATES_ERRMSG.TheClientHasNoConfiguredTemplates]`
+				            		;end
+									
+									;for classification in classtypes
+										;if ( Length( classification.Templates ) > 0 )
+											<TABLE ID="templates_`classification.id`" style="display:none;border: 1px solid #999999;" WIDTH="100%" CELLSPACING="0" CELLPADDING="2" BORDER="0">                      
+
+											<TR CLASS="boxTitleBar">
+												<TD>&nbsp;</TD>
+												<TD CLASS="cellDivider"></TD>
+												<TD style="font-size:11px;" SCOPE="colgroup" NOWRAP>
+													&nbsp;`[WEBNODE_HTMLLABEL.Type]`&nbsp;
+												</TD>
+												<TD CLASS="cellDivider"></TD>
+												<TD WIDTH="25%" style="font-size:11px;" SCOPE="colgroup" NOWRAP>
+													&nbsp;`[WEBNODE_HTMLLABEL.Name]`&nbsp;
+												</TD>
+												<TD CLASS="cellDivider" ></TD>
+												<TD WIDTH="75%"  style="font-size:11px;" SCOPE="colgroup" NOWRAP>
+													&nbsp;`[WEBDOC_RHPARAMS.Description]`&nbsp;
+												</TD>
+											</TR>
+											<TR CLASS="horizontalCellDivider"><TD CLASS="featuredItemBG" COLSPAN="100"><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD></TR>
+											<TR CLASS="horizontalCellDivider"><TD CLASS="browseRowDivider" COLSPAN="100"><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="1" BORDER="0"></TD></TR>
+											;rowfactor = 1
+											
+											;for template in classification.Templates
+												;nodeRec = template.nodeRec
+												;webNode = $Webnode.webNodes.GetItem( nodeRec.subtype )
+												;open = webNode.Cmd( "open" )
+
+												;rowfactor ^= 1	
+												<TR CLASS="`Str.Format('browseRow%1', rowfactor+1)`">
+													<TD CLASS="browseItemCheck" NOWRAP>
+														<INPUT TYPE="RADIO" NAME="creationType" VALUE="NewFromTemplate`template.id`_`classification.id`" TITLE="" ONCLICK="SetNameFromTemplateId('`nodeRec.dataId`', '`classification.id`', '`template.activeLangCode`');" >
+													 <INPUT TYPE="HIDDEN" ID="template_`template.id`_activeLangCode" value="`template.activeLangCode`">
+														<INPUT TYPE="HIDDEN" ID="template_`template.id`_`classification.id`" value="`nodeRec.name`">
+													</TD>
+																						
+													<TD>
+														<IMG HEIGHT="24" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0">
+													</TD>
+													
+													<TD CLASS="browseItemType" NOWRAP>
+														`%Lopen.DisabledUnescapedLink( prgCtx, request, nodeRec, webNode.IMG( nodeRec ) )`
+													</TD>
+																	
+													<TD><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+												
+													<TD WIDTH="34%" CLASS="browseItemName" SCOPE="rowgroup">
+														`nodeRec.name`
+													</TD>									
+												
+													<TD>
+														<IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0">
+													</TD>
+													
+													<TD WIDTH="64%" CLASS="browseItemDescription">
+														 `$Doctemplates.Util.JavaEscapeString ( template.nodeRec.DComment )`
+													</TD>
+												</TR>
+												;;call <.HTMLPrefix() + "list.html">( "Thin_Line" )
+											;end
+											</TABLE>
+										;end
+									;end
+
+									<TABLE ID="notemplate" style="display:none;" WIDTH="100%" CELLSPACING="0" CELLPADDING="2" BORDER="0">				
+										<TR CLASS="browseRow1">
+											<TD>`[DOCTEMPLATES_ERRMSG.TheTypeHasNoAssignedTemplates]`</TD>
+										</TR>
+									</TABLE>
+								</TD>
+							</TR>
+						</TABLE>
+					</TD>
+				</TR>
+//////////////////////////////////////////////////// End Templates
+			; end
+			</TABLE>
+		</TD>
+	</TR>
+	
+	<!-- End File: filetag.html -->
+;;end

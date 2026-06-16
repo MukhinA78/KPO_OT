@@ -1,0 +1,233 @@
+;;webscript t_comments( Dynamic data )
+	<!-- File: sapdmwfextension/t_sapdmview.html -->
+		
+	// Edit attributes for a workflow map task.
+	// Assumes we're already in the context of an HTML form.
+	
+	;;oscript{
+			
+		Record		theTask = data.taskInfo
+		Assoc		theForm = theTask.Form
+		
+		if ( !IsDefined( theForm ) )
+			theForm = Assoc.CreateAssoc()
+		end
+		
+	;;}
+	
+	// Foreground and spacing table
+	<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+		<TR>
+			<TD CLASS="tblForeground">
+				// Content Table
+				<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.StepType_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="StepType" NAME="StepType" SIZE="33" VALUE="`data.StepType`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP valign="TOP">
+							<LABEL FOR="Instructions">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.AdditionalParams_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>		
+						<TD>
+							<TEXTAREA CLASS="valueEditable" ID="AdditionalParams" NAME="AdditionalParams" ROWS="6" COLS="45" WRAP="SOFT" ONCHANGE="markTaskEditDirty();">`data.AdditionalParams`</TEXTAREA>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP VALIGN="MIDDLE">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.UseCalendar_]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<INPUT TYPE="CHECKBOX" ID="UseCalendar" NAME="UseCalendar" ONCHANGE="markTaskEditDirty();" `( data.UseCalendar == TRUE )? 'CHECKED' : ''`>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>					
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.Duration_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Duration" NAME="Duration" SIZE="33" VALUE="`data.Duration`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();" `( data.RefreshTitle == FALSE )? 'DISABLED' : ''`>
+						</TD>
+					</TR>					
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.DueDateUtc_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="DueDateUtc" NAME="DueDateUtc" SIZE="33" VALUE="`data.DueDateUtc`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();" />
+						</TD>
+					</TR>					
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>					
+					<TR>
+						<TD CLASS="label" NOWRAP VALIGN="MIDDLE">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.UseResultStorage_]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<INPUT TYPE="CHECKBOX" ID="UseResultStorage" NAME="UseResultStorage" ONCHANGE="markTaskEditDirty();" `( data.UseResultStorage == TRUE )? 'CHECKED' : ''`>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>					
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.ObjectId_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="ObjectId" NAME="ObjectId" SIZE="33" VALUE="`data.ObjectId`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();" `( data.UseResultStorage == FALSE )? 'DISABLED' : ''`>
+						</TD>
+					</TR>					
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>					
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.StorageGroupId_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="StorageGroupId" NAME="StorageGroupId" SIZE="33" VALUE="`data.StorageGroupId`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();" `( data.UseResultStorage == FALSE )? 'DISABLED' : ''`>
+						</TD>
+					</TR>					
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP VALIGN="MIDDLE">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.RefreshTitle_]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<INPUT TYPE="CHECKBOX" ID="RefreshTitle" NAME="RefreshTitle" ONCHANGE="markTaskEditDirty();" `( data.RefreshTitle == TRUE )? 'CHECKED' : ''`>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>					
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.TaskTitle_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="TaskTitle" NAME="TaskTitle" SIZE="33" VALUE="`data.TaskTitle`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();" `( data.RefreshTitle == FALSE )? 'DISABLED' : ''`>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP VALIGN="MIDDLE">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.UseStepDoneCustom_]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<INPUT TYPE="CHECKBOX" ID="UseStepDoneCustom" NAME="UseStepDoneCustom" ONCHANGE="markTaskEditDirty();" `( data.UseStepDoneCustom == TRUE )? 'CHECKED' : ''`>
+						</TD>
+					</TR>
+					<TR class=horizontalCellDivider>
+						<TD class=labelHorizontalDivider><IMG border=0 alt="" src="/img/spacer.gif" width=1 height=1></TD>
+						<TD class=valueHorizontalDivider colSpan=5><IMG border=0 alt="" src="/img/tbl-divider-hor.gif" width=3 height=1></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP VALIGN="MIDDLE">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.ShowTaskForm_]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<INPUT TYPE="CHECKBOX" ID="ShowTaskForm" NAME="ShowTaskForm" ONCHANGE="markTaskEditDirty();" `( data.ShowTaskForm == TRUE )? 'CHECKED' : ''`>
+						</TD>
+					</TR>					
+				</TABLE>
+				// End content of table
+			</TD>
+		</TR>
+		<TR >
+			<TD>
+				<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`.Img()`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+					<TD><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+					<TD ALIGN="CENTER">
+						<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.submit();">
+						<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="markClean()">
+					</TD>
+				</TABLE>
+			</TD>
+		</TR>
+	</TABLE>
+	<script type="text/javascript">
+		$(function(){
+			$('#RefreshTitle').click(function() {
+				if ($(this).attr('CHECKED'))
+					$('#TaskTitle').removeAttr('disabled');
+				else
+					$('#TaskTitle').attr('disabled', 'disabled');
+			});
+			
+			$('#UseCalendar').click(function() {
+				if ($(this).attr('CHECKED'))
+					$('#Duration').removeAttr('disabled');
+				else
+					$('#Duration').attr('disabled', 'disabled');
+			});
+			
+			$('#UseResultStorage').click(function() {
+				if ($(this).attr('CHECKED'))
+					$('#StorageGroupId, #ObjectId').removeAttr('disabled');
+				else
+					$('#StorageGroupId, #ObjectId').attr('disabled', 'disabled');
+			});	
+		});
+	</script>
+	//End foreground and spacing table
+
+	<!-- End File: sapdmwfextension/t_sapdmview.html -->
+;;end

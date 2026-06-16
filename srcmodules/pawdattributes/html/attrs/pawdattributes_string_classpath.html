@@ -1,0 +1,22 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_string_classpath.html -->
+	
+	;String		displayValue
+	
+	;if IsDefined( request.node )
+		;displayValue = $PAWDATTRIBUTES.Utils.getDisplayDataForAttrClassPath( prgCtx, request.node, attr )
+	;end
+	
+	<div style="display:none">
+		<TEXTAREA CLASS="valueEditable multiline" ID="`fieldname`" NAME="`fieldname`" TITLE="`attr.DisplayName`" WRAP="soft" ROWS="`attr.Rows`" COLS="`attr.Columns`" ONFOCUS="`readOnly?'this.blur()':''`" ONCHANGE="markDirty();">`displayValue`</TEXTAREA>
+	</div>
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	
+	;if ( visModeData.visible )
+		<div style="max-width:400px;max-height:100px;overflow-y:auto;">
+			`%LdisplayValue`
+		</div>
+	;end
+	<!-- End File: pawdattributes/pawdattributes_string_classpath.html -->
+;;end

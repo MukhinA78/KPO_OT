@@ -1,0 +1,6 @@
+#1=SSEMAILSUPPORT::SSEMailSupportRoot
+#101=SSEMAILSUPPORT::SSEMailSupportGlobals
+#106=SSEMAILSUPPORT::Configure
+#107=SSEMAILSUPPORT::SS EMailSupport RequestHandlerGroup
+#105=SSEMAILSUPPORT::SS EMailSupport WebModule
+#10e=SSEMAILSUPPORT::eLinkMessagesUtil

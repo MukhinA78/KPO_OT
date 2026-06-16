@@ -1,0 +1,8 @@
+#10f=WAREHOUSEDOCS::Utils
+#10e=WAREHOUSEDOCS::Constants
+#107=WAREHOUSEDOCS:: warehousedocs RequestHandlerGroup
+#123=WAREHOUSEDOCS::NodeCallbacks
+#105=WAREHOUSEDOCS:: warehousedocs WebModule
+#106=WAREHOUSEDOCS::Configure
+#1=WAREHOUSEDOCS::warehousedocsRoot
+#101=WAREHOUSEDOCS::warehousedocsGlobals

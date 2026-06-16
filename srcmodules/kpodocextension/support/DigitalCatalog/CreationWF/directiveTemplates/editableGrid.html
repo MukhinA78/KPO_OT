@@ -1,0 +1,90 @@
+<div>
+<table class="table table-striped table-resizable" style="width:100%;" cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+	<thead style="
+		float: left;
+		width: 100%;
+		display: grid;
+	">
+		<tr class="gridHeader">
+			<th ng-repeat="col in columns track by $index" 
+				ng-if="col.show==true" align="left" 
+				style="height:40px;">
+				
+				<div style="{{ ( col.noResize ) ? 'resize:none;': 'resize: horizontal;overflow: auto;'}};height:100%;display: flex;justify-content: left;align-items: center;{{ ( col.initialWidth ) ? 'width:' + col.initialWidth + 'px;': ''}};"
+					class="ResizibleColumn_{{id}} ResizibleColumn_{{id}}_{{$index}}">
+					
+					<img ng-if="col.showHeaderIcon" ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}"/>
+					<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}" style="font-size: 12px; font-weight: bold;">
+						{{col.name}}
+					</a>
+				</div>
+			</th>
+		</tr>
+		<tr class="mavGridFilter" style="border-bottom: 1px solid rgb(232, 232, 232);">
+			<th colspan="{{showedColumns-1}}" style="padding:5px;width:100%;">
+				<table cellspacing="0" cellpadding="0">
+					<tr>
+						<td style="min-width:25px; padding-right:10px;">
+							<img width="16" height="16" ng-src="{{imgPrefix}}kpodocextension/digitalcatalog/img/search.png"/>&nbsp;&nbsp;
+						</td>
+						<td style="width:100%; padding-right:10px;">
+							<input
+								type="text" style="width:100%;"
+								ng-model="filteredValue" placeholder="value for filter"
+								ng-change="changeFilteredValue()"/>
+						</td>
+				</table>
+			</th>
+		</tr>
+	</thead>
+	<tbody style="width:100%;overflow-x:hidden;overflow-y: auto;display:grid;" maincontent ng-style="setGridDemension( rows.length )">
+		
+		<tr class="mavGridRow"
+			ng-repeat="(rowindex, row) in rows"
+			ng-click="rowClick(row)"
+			ng-dblclick="rowDoubleClickFunc(row)"
+			ng-class="{selectedGridRow: (row.$$hashKey==selectedRowKey), oddGridRow:checkOddRow( rowindex, (row.$$hashKey==selectedRowKey) )}"
+			style="background-color:{{row.background}};">
+			
+			<td align="left" ng-repeat="col in columns track by $index" ng-if="col.show==true" ng-dblclick="editCell( row, col, $index )" 
+				style="height:30px;padding:0px;" >
+				
+				<div class="ResizibleColumn ResizibleColumn_{{id}}_{{$index}}"
+					style="min-height:36px;display: {{ ( col.display ) ? col.display : 'flex'}};justify-content: center;align-items: center;{{ ( col.initialWidth ) ? 'width:' + col.initialWidth + 'px;': ''}};"
+				>
+					<div ng-if="row[col.id].edited == true" class="editedIconContainer">
+						<img class="editedIconImg" width="24" height="24" ng-src="{{imgPrefix}}kpodocextension/digitalcatalog/img/pencil.png"/>
+					</div>
+					<div style="height:100%; width:100%;padding:10px;" 
+						id="cell_{{row.$$hashKey}}_{{$index}}"
+						class="noSelectable middleAlign" 
+						ng-if="col.renderType != 'boolean' && col.renderType != 'icon'">
+						
+						&nbsp;&nbsp;{{row[col.id].value}}
+					</div>
+					<div style="height:100%;"
+						class="noSelectable middleAlign"
+						ng-if="col.renderType == 'boolean'" 
+						title="{{col.name}}">
+						
+						<div ng-if="row[col.id].value == 1" style="color:green; font-weight:900;">v</div>
+						<div ng-if="row[col.id].value != 1" style="color:red; font-weight:900;">x</div>
+					</div>
+					<div style="height:100%;width:30px;"
+						class="noSelectable middleAlign"
+						ng-if="col.renderType == 'icon'">
+						<img width="24" height="24" ng-src="{{row[col.id].value}}"/>&nbsp;&nbsp;
+					</div>
+				</div>
+			</td>
+		</tr>
+		<tr style="height:0px;">
+			<td>
+				<div><modal-message directive-scope="modalScope"></modal-message></div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<div style="height:100%;">
+</div>
+</div>

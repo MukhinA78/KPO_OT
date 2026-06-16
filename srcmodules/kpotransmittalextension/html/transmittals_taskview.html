@@ -1,0 +1,257 @@
+;;webscript View( String what, String area = '', String areas = '', Dynamic nodeRec = undefined )
+	
+	<!-- File: kpotransmittalextension/transmittals_taskview.html -->
+	
+	;Dynamic 	info
+	;Dynamic 	now
+	;Dynamic 	open
+	;Dynamic 	x
+	;Dynamic 	webnode
+	;Dynamic 	webRoot
+	;Dynamic	openRoot
+	
+	;Boolean	pageHandling = ( Str.Upper( .fArgs.Mode ) == 'SHOW' ) && IsDefined( .fPageInfo )
+	;Integer 	tab = .fArgs.Tab
+	;String  	mode = .fArgs.Mode
+	;String  	sort = .fArgs.Sort
+	;String     img = .IMG()
+	;String	 	htmlPrefix = .HTMLPrefix()
+	
+	// variables for the color settings
+	
+	;Object		webUtils = $WebLL.WebUtils
+	;Assoc		styles = webUtils.DisplayStylesGet( .fPrgCtx )
+	;Integer	rowfactor = 1
+	
+	;switch Str.Upper( what )
+		;case 'SHOW'
+			;//scheduler.debugbreak()
+			<TR CLASS="cs-valign-top">
+			<TD STYLE="width: 100%;" CLASS="tblBackground">
+			// End table creates outer line
+			// This table creates outer library view
+			<table class="tightTable" style="border-collapse:separate;border-spacing:1px;">
+			<TR>
+			<TD>
+			
+			<TABLE CLASS="tightTable">
+				
+				<TR CLASS="browseListHeader">
+					<TD STYLE="width: 1%;"> &nbsp;</TD>
+
+					<TD CLASS="browseListHeaderType nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='type'?'-':''`type')">`[Home_HTMLLabel.Type]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'type' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderName nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='name'?'-':''`name')">`[Home_HTMLLabel.Name]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'name' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderDate nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='due'?'-':''`due')">`[Home_HTMLLabel.DueDate]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'due' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderStatus nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='priority'?'-':''`priority')">`[Home_HTMLLabel.Priority]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'priority' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderStatus nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='status'?'-':''`status')">`[Home_HTMLLabel.Status]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'status' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='from'?'-':''`from')">`[Home_HTMLLabel.From]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'from' )`&nbsp;
+					</TD>
+					<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+					<TD CLASS="browseListHeaderLocation nowrap" SCOPE="colgroup">
+						&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='location'?'-':''`location')">`[Home_HTMLLabel.Location]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'location' )`&nbsp;
+					</TD>
+				</TR>
+
+				;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+				;if Length( .fContents ) > 0
+
+					;Object	webNodes = $WebNode.WebNodes
+
+					;now = CAPI.Now( .fPrgCtx.fDBConnect.fConnection )
+
+					;for nodeRec in .fContents
+
+						;rowfactor ^= 1
+
+						<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+							<TD><IMG HEIGHT="24" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							;webnode = webNodes.GetItem( nodeRec.SubType )
+
+							;open = webnode.Cmd( 'open' )
+
+							<TD CLASS="browseItemType nowrap">`%Lopen.DisabledUnescapedLink( .fPrgCtx, .fArgs, nodeRec, webNode.IMG( nodeRec ) )`</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="browseItemName" SCOPE="rowgroup">`%Lopen.DisabledLink( .fPrgCtx, .fArgs, nodeRec, nodeRec.Name )`</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="browseItemDate nowrap"><FONT COLOR="`nodeRec.DateDue_Color`">`.FmtDate( nodeRec.DateDue, TRUE )`</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="browseItemStatus nowrap"><FONT COLOR="`nodeRec.Priority_Color`">&nbsp;`%LnodeRec.Priority_String`</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD  CLASS="browseItemStatus nowrap"><FONT COLOR="`nodeRec.Status_Color`">&nbsp;`%LnodeRec.Status_String`</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="browseItemUser nowrap">
+								;if IsDefined( nodeRec.CreatedBy )
+									;;call <.HTMLPrefix() + 'douserdialog.html'>( nodeRec.CreatedBy, nodeRec._CreatedBy_Name )
+								;end
+							</TD>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							;if( ( nodeRec.subType == $TypePersonalStagingFolder ) &&  ( Math.Abs( nodeRec.OwnerID ) == nodeRec.parentID ) )
+								<TD CLASS="browseItemLocation">&nbsp;</TD>
+							;else
+	 							;if ( ( IsFeature( nodeRec, 'RootRec' ) ) && (  IsDefined( nodeRec.RootRec ) ) && ( IsFeature( nodeRec.RootRec, 'SubType' ) ) && ( IsDefined( nodeRec.RootRec.SubType ) ) )
+	 								;webRoot = $WebNode.WebNodes.GetItem( nodeRec.RootRec.SubType )
+	 								;openRoot = webRoot.Cmd( 'open' )
+	 								<TD CLASS="browseItemLocation">`%LwebRoot.IMG( nodeRec.RootRec )`&nbsp;`%LopenRoot.DisabledLink( .fPrgCtx, .fArgs, nodeRec.RootRec, nodeRec.RootRec.Name )`</TD>
+	 							;else
+									<TD CLASS="browseItemLocation">&nbsp;</TD>
+								;end
+							;end
+						</TR>
+						<tr>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<td></td>
+							<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<td colspan="11">
+								<table BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+									;Record transDocRec
+									;for transDocRec in nodeRec.transmittaldocuments
+										<tr `transDocRec.forReview ? "" : "style='color:gray'"`>
+											<td WIDTH="20px;">`transDocRec.DisplayVersion`</td>
+											<TD WIDTH="10px;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+											<td WIDTH="200px;" nowrap>`transDocRec.Name`</td>
+											;//<td WIDTH="200px;" nowrap><A href="`.URL()`?func=ll&objid=`transDocRec.DataID`&objaction=browse" target="_blank">`transDocRec.Name`</A></td>
+											<TD WIDTH="10px;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+											<td>`transDocRec.Description`</td>
+											;//<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+											;//<td WIDTH="80px;">`transDocRec.ModifyDate`</td>
+										</tr>
+									;end
+								</table>
+							</td>
+							
+						</tr>
+						;;call <htmlPrefix + "list.html">( "Thin_Line" )
+					;end
+
+				;else
+					;rowfactor ^= 1
+					<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+						<TD STYLE="height: 24px;" CLASS="explanatoryText nowrap" COLSPAN="100">
+							&nbsp;&nbsp;`Str.Format( [Home_HTMLLabel.No1_], areas )`
+						</TD>
+					</TR>
+					;;call <htmlPrefix + "list.html">( "Thin_Line" )
+				;end
+
+			</TABLE>
+
+			</TD>
+			</TR>
+			// End table creates outer line
+			</TABLE>
+			// End table creates outer line
+
+			</TD>
+			<TD CLASS="cs-form-shadow-right" STYLE="width: 2px;"><IMG HEIGHT="2" ALT="" SRC="`img`form-shadow-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+			;if pageHandling
+				<TABLE CLASS="tightTable">
+					<TR ALIGN="CENTER">
+						<TD STYLE="width: 100%;" CLASS="heavyHorizontalDivider"><IMG SRC="`.Img()`spacer.gif" ALT="" WIDTH="1" HEIGHT="1" BORDER="0"></TD>
+					</TR>
+				</TABLE>
+
+				<table style="width:100%;">
+					<TR>
+						<TD CLASS="label">
+
+							;Integer	j
+
+							;Integer	numPages = .fPageInfo[ 2 ]
+							;Integer	currPage = .fPageInfo[ 1 ]
+
+
+							<INPUT TYPE="hidden" NAME="EditPage" VALUE="`currPage`">
+
+							&nbsp;`[Home_HTMLLabel.Page_]`
+
+							<LABEL FOR="EditPagePopup"></LABEL>
+							<SELECT ID="EditPagePopup" NAME="EditPagePopup" ONCHANGE="doSubmit('Show','','`%S.fArgs.Sort`', this.options[ this.selectedIndex ].value)">
+
+								;for j = 1 to numPages
+									<OPTION VALUE="`j`" `(currPage==j)?'SELECTED':''`>`j` of `numPages`
+								;end
+
+							</SELECT>
+						</TD>
+					</TR>
+				</TABLE>
+				;end
+
+		;end
+		;case 'EDIT_HEADER'
+
+			<TD CLASS="browseListHeaderType nowrap">&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='type'?'-':''`type')">`[Home_HTMLLabel.Type]`</A>&nbsp;</TD>
+			<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseListHeaderName nowrap">&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='name'?'-':''`name')">`[Home_HTMLLabel.Name]`</A></TD>
+			<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseListHeaderDate nowrap"><A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='due'?'-':''`due')">`[Home_HTMLLabel.DueDate]`</A></TD>
+			<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseListHeaderStatus nowrap">&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='priority'?'-':''`priority')">`[Home_HTMLLabel.Priority]`</A></TD>
+			<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseListHeaderStatus nowrap">&nbsp;<A HREF="#" onClick="doSubmit('`%Smode`','`%Stab`','`sort=='status'?'-':''`status')">`[Home_HTMLLabel.Status]`</A></TD>
+			<TD CLASS="cellDivider" STYLE="width: 1%;"><IMG HEIGHT="19" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+		;end
+		;case 'EDIT_BODY'
+
+			;webnode = $WebNode.WebNodes.GetItem( nodeRec.SubType )
+
+			;open = webnode.Cmd( 'open' )
+
+			<TD CLASS="browseItemType nowrap">`%Lopen.DisabledUnescapedLink( .fPrgCtx, .fArgs, nodeRec, webNode.IMG( nodeRec ) )`</TD>
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseItemName nowrap">`%Lopen.DisabledLink( .fPrgCtx, .fArgs, nodeRec, nodeRec.Name )`</TD>
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseItemDate nowrap"><FONT COLOR="`nodeRec.DateDue_Color`">`.FmtDate( nodeRec.DateDue, TRUE )`</TD>
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseItemStatus nowrap"><FONT COLOR="`nodeRec.Priority_Color`">&nbsp;`%LnodeRec.Priority_String`</TD>
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			<TD CLASS="browseItemStatus nowrap">
+				;if nodeRec.SubType == $TypeTask
+					<INPUT TYPE="hidden" NAME="tabdef_oldstatus_`.ReferenceKeyString(nodeRec)`" VALUE="`nodeRec.Status`">
+					<SELECT id="tabdef_newstatus_`.ReferenceKeyString(nodeRec)`" TITLE="`Str.Format( "%1 %2", [Home_HTMLLabel.Status], nodeRec.name )`" name="tabdef_newstatus_`.ReferenceKeyString(nodeRec)`" onchange="setDirty()">
+						;for x in $Inbox.InboxUtil.CodesStatus()
+							<OPTION VALUE="`x[ 1 ]`" `(nodeRec.Status==x[ 1 ])?'SELECTED':''`>`x[ 2 ]`
+						;end
+					</SELECT>
+				;else
+					<FONT COLOR="`nodeRec.Status_Color`">`%LnodeRec.Status_String`
+				;end
+			</TD>
+		;end
+	;end
+
+	<!-- End File: kpotransmittalextension/transmittals_taskview.html -->
+;;end

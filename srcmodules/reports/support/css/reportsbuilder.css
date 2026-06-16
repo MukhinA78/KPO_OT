@@ -1,0 +1,70 @@
+.k-grid table, .k-pager-wrap {
+	font-size: 14px;
+}
+.k-pager-wrap .k-link .k-icon {
+    margin-top: 10px;
+}
+.button-group {
+	font-size: 14px;
+	padding: 20px;
+}
+textarea.k-textbox {
+    white-space: normal;
+    padding: 10px;
+}
+.max-width {
+	width: 100%;
+}
+#parameters .k-grid-content > table, #parameters .k-grid-header-wrap > table, #parameters .k-button {
+	font-size: 11px;
+}
+#parameters .k-dropdown-wrap .k-select {
+	padding-top: 5px;
+}
+.k-primary {
+    color: #fff !important;
+}
+#columns .k-grid-content > table, #columns .k-grid-header-wrap > table, #columns .k-button {
+	font-size: 11px;
+}
+#columns .k-dropdown-wrap .k-select {
+	padding-top: 5px;
+}
+#access .k-grid-content > table, #access .k-grid-header-wrap > table, #access .k-button {
+	font-size: 11px;
+}
+[role="listbox"] {
+    height: auto;
+	overflow: hidden;
+}
+.k-popup .k-list .k-item {
+    padding: 1px 25px;
+}
+
+.button-group > .k-upload {
+	float: right;
+	width: 400px;
+}
+
+.replogo-group {
+	font-size: 14px;
+	padding: 40px;
+	margin-top: -40px;
+    height: 100px;
+}
+
+.replogo-group > .k-upload {
+	float: right;
+	width: 400px;
+}
+
+.logoimgpicel {
+	height: 70px;
+	margin-right: 20px;
+}
+
+.replogo-header {
+	font-size: 24px;
+	font-weight: bold;
+	margin-right: 20px;
+}

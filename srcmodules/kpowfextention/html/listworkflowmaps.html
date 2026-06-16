@@ -1,0 +1,146 @@
+<!-- File: kpowfextention/listworkflowmaps.html -->
+;;oscript{
+	String     	img = .IMG()
+	Dynamic		component
+	Assoc		displayParams
+	dynamic		userinfo = .fUserInfo
+	String		pfx = 'up'
+	Integer		updown = 1
+	Boolean		firstTab=TRUE
+	String		sysImage = UNDEFINED
+	recarray	wfmaps = .fWorkflowMaps
+	record		thewfmaps
+	Assoc		guiComponents = .fGUIComponents
+	String		htmlPrefix = .HTMLPrefix()
+	
+	dynamic		docID = .fDocID
+	dynamic		docVersion = .fDocVersion
+	dynamic		parentID = .fParentID
+	dynamic		showMessages = .fCategories
+	String		selected = ' SELECTED'
+;;}
+
+// Setup the dirty flag java script
+;;call <.ModHTMLPrefix( 'webwork' ) + 'wfcommonsetup.html'>()
+
+<SCRIPT LANGUAGE="JavaScript">
+
+	function onLoadFunction()
+	{
+		window.document.ListWFMForm.WFMapsDataID.focus()
+	}
+
+
+	function doSubmit() {
+
+    if (document.ListWFMForm.WFMapsDataID.selectedIndex == -1)
+    	alert("`[WFINITIATEFROMITEM_HTMLLABEL.PleaseSelectAWorkflow]`")
+    else
+    	document.ListWFMForm.submit()
+	}
+
+</SCRIPT>
+
+	;component = guiComponents.llmasthead
+	;;call <component.fHTMLPath>( guiComponents )
+
+<FORM NAME="ListWFMForm" METHOD="POST" ACTION="`.URL()`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="wfinitiation.InitiateWorkflowMap">
+	<INPUT TYPE="HIDDEN" NAME="docID" VALUE="`docID`">
+	<INPUT TYPE="HIDDEN" NAME="docVersion" VALUE="`docVersion`">
+	<INPUT TYPE="HIDDEN" NAME="parentID" VALUE="`parentID`">
+	<INPUT TYPE="HIDDEN" NAME="NextURL" VALUE="`.fArgs.NextURL`">
+
+	//tab
+	<TABLE WIDTH="100%" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+		<TR>
+			<TD>
+				<TABLE WIDTH="100%" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+					<TR>
+					   	<TD class="selectedTab" NOWRAP ALIGN="RIGHT" VALIGN=`(updown>0)?"TOP":"BOTTOM"` BACKGROUND="`img`tab-active.gif"><NOBR><IMG SRC="`img`tableft`pfx`-active`(firstTab)?"-0":""`.gif" WIDTH="5" HEIGHT="31" BORDER="0" ALT=""></NOBR></TD>
+						<TD WIDTH="80" NOWRAP `%L(updown>0)?'VALIGN="MIDDLE"':''` class="selectedTab" BACKGROUND="`img`tab-active.gif"><NOBR>&nbsp;`[WFINITIATEFROMITEM_HTMLLABEL.SelectAWorkflow]`&nbsp;</NOBR></TD>
+						<TD class="selectedTab" NOWRAP ALIGN="RIGHT" VALIGN=`(updown>0)?"TOP":"MIDDLE"` BACKGROUND="`img`tab-active.gif" BACKGROUND="`img`tab-inactive.gif"><NOBR><IMG SRC="`img`tabright`pfx`-active.gif" WIDTH="10" HEIGHT="31" BORDER="0" ALT=""></NOBR></TD>
+						<TD ALIGN="RIGHT" BACKGROUND="`img`tabrightline.gif" WIDTH="100%"><IMG SRC="`img`tab-right.gif" WIDTH="4" HEIGHT="31" BORDER="0"></TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+		//bkGround table
+		<TR>
+			<TD CLASS="tblBackground">
+				<TABLE WIDTH="100%" BORDER="0" CELLPADDING="0" CELLSPACING="1">
+					<TR>
+						<TD CLASS="tblForeground">
+			
+			
+							// Content Table
+							<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+			
+								<TR>
+									<TD CLASS="label" NOWRAP valign="TOP">
+										<LABEL FOR="WFMapsDataID">&nbsp;`[WEBWORK_HTMLLABEL.Workflows]`:</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+			
+									<TD CLASS="valueStatic">
+										;if IsUndefined( .fWorkflowMaps ) || Length( .fWorkflowMaps ) == 0
+											`[WFINITIATEFROMITEM_HTMLLABEL.NoWorkflowsAvailableToInitiate]`
+										;else
+											;// We do not want the select option - size=1
+											;Integer selSize = Math.Max(Math.Min(Length(.fWorkflowMaps), 10), 2)
+											<SELECT ID="WFMapsDataID" NAME="WFMapsDataID" SIZE="`selSize`">
+												;if Length( .fWorkflowMaps ) > 1
+													;selected=''
+												;end
+												;for thewfmaps in .fWorkflowMaps
+													<OPTION VALUE="`thewfmaps.DATAID`" `selected`>`thewfmaps.NAME`
+													;selected = ''
+												;end
+											</SELECT>
+										;end
+			
+									</TD>
+								</TR>
+			
+								;if IsDefined( .fCategories ) && ( Length ( .fCategories ) > 0 )
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									<TR>
+										<TD CLASS="label" NOWRAP valign="TOP">&nbsp;`[WFINITIATEFROMITEM_HTMLLABEL.TheItemHasFollowingCategories]`:</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+										<TD NOWRAP>&nbsp;`showMessages`&nbsp;</TD>
+									</TR>
+								;end
+			
+							</TABLE>
+			
+						</TD>
+					</TR>
+					<TR>
+					    <TD>
+							<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`.Img()`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+								<TR>
+									<TD><IMG SRC="`.Img()`spacer.gif" HEIGHT="28" WIDTH="1"></TD>
+									<TD ALIGN="CENTER">
+										;if IsDefined( .fWorkflowMaps ) && Length( .fWorkflowMaps ) > 0
+											<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WEBWORK_HTMLLABEL.InitiateButtonLabel]`" ONCLICK="doSubmit()">
+											<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WEBWORK_HTMLLABEL.Reset]`">
+										;end
+										<INPUT CLASS="cancelButton" TYPE="BUTTON" VALUE="`[WEBDSP_HTMLLABEL.CancelButtonLabel]`" ONCLICK= "openURL( '`.fArgs.NextUrl`', '' )" >
+									</TD>
+								</TR>
+							</TABLE>
+						</TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+	</TABLE>
+</FORM>
+
+;component = guiComponents.llfooter
+;;call <component.fHTMLPath>( guiComponents )
+
+<!-- End File: kpowfextention/listworkflowmaps.html -->

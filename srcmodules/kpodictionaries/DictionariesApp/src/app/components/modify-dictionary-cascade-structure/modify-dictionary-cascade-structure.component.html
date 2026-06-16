@@ -1,0 +1,43 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+
+            <div *ngFor="let mainDict of mainDictionaries; index as i; trackBy: trackByIndex">
+               
+                <app-cascade-main-dictionary-field
+                    [model] = "mainDictionaries[i]" (modelChange) = "mainDictionaries[i] = $event"
+                    [dictionaryID] = "dictionary.id"
+                    [dictionaryName] = "dictionary.dysplay_name"
+                    label = "Description">
+
+                </app-cascade-main-dictionary-field>
+            </div>
+        </div>
+
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window"(click)="addPrimaryDictionary()" matTooltip="Add Primary Dictionary">Add Primary Dictionary</button>&nbsp;
+                <button mat-raised-button aria-label="Close window"(click)="save()" matTooltip="Save data">Save</button>&nbsp;
+                <button mat-raised-button aria-label="Close window"(click)="close()" matTooltip="Close window">Close</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>
+<app-select-dictionary-dialog
+  #selectDictionaryDialog
+  title="Select Dictionary">
+
+</app-select-dictionary-dialog>

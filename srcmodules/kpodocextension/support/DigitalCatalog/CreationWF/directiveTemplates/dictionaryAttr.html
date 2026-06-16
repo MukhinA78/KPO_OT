@@ -1,0 +1,43 @@
+<div style="width:100%;" id="{{prefix}}_Div_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}">
+	<table cellspacing="0" cellpadding="0" border="0" style="width:100%;">
+		<tr>
+			<td>
+				<input
+						style="height:17px;width:100%;"
+						ng-if="!readonly"
+						id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+						ng-model="ngModel.displayValue"
+						type="text" readonly />
+				<input
+						style="display:none;"
+						ng-if="readonly"
+						id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+						ng-model="ngModel.displayValue"
+						type="text" readonly />
+				<input
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					type="text" style="display:none;"
+					ng-model="ngModel.values[ 0 ]"
+				/>
+				<div
+					ng-if="readonly"
+					class="readOnlyDiv">
+					{{ngModel.displayValue}}
+				</div>
+			</td>
+			<td ng-if="loadingDisplayValue">
+				<img	ng-src="{{imgPrefix}}kpodocextension/img/ajax-loader.gif"
+						width="16" height="16" style="float: left;">
+			</td>
+			<td style="padding-left:10px;width:30px;">
+				<button class="button" type="button"
+						ng-if="!readonly"
+						ng-click="deleteValue()"
+						style="vertical-align: middle; padding: 2px 5px!important;">
+					<img	ng-src="{{imgPrefix}}kpodocextension/img/delete.png"
+							width="16" height="16" style="float: left;">
+				</button>
+			</td>
+		</tr>
+	</table>
+</div>

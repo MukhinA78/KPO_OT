@@ -1,0 +1,158 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl				= urlPrefix + "?func=admin.index"
+;String		webAdminPrefix		= .ModHTMLPrefix( "webadmin" )
+;String 	thisModulePrefix	= .ModHTMLPrefix( "kpojoc" )
+;Dynamic	settings			= .fSettings
+;Dynamic	existsWFMaps			= .fExistsWFMaps
+;//scheduler.debugbreak()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpojoc/UsersProxy/app.css" />
+<form name="ProxyUsersForm">
+<center>
+	<div ng-app="myApp" ng-controller="proxyCtrl" style="width:95%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="label">
+							<td  align="center">
+								User:
+							</td>
+							<td align="center">
+								By default:
+							</td>
+							<td align="center">
+								Proxy user:
+							</td>
+							<td align="center">
+								WF Map:
+							</td>
+							<td align="center" ng-if="selectGroupEnabled == true">
+								For Role:
+							</td>
+							<td align="center">
+								Due date:
+							</td>
+							<td align="center">
+								<input type="button" class="button" value="Add" ng-click="addRow()">
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="row in settings">
+						<tr class="horizontalCellDivider">
+							<td class="labelHorizontalDivider" colspan="5" ng-if="selectGroupEnabled == true">
+								<img height="1" alt="" src="`img`spacer.gif" width="1" border="0">
+							</td>
+							<td class="labelHorizontalDivider" colspan="4" ng-if="selectGroupEnabled == false">
+								<img height="1" alt="" src="`img`spacer.gif" width="1" border="0">
+							</td>
+						</tr>
+						<tr>
+							<td align="center">
+								<input	type="hidden" 
+										name="user_{{row.$$hashKey}}_ID"
+										ng-model="row.userID">
+								<input	type="text" readonly
+										name="user_{{row.$$hashKey}}_Name"
+										ng-model="row.userName">
+								<input type="button" class="button" ng-click="browseUsers( 'user', row.$$hashKey )" value="Select user">
+							</td>
+							<td align="center">
+								<input	type="checkbox"
+										ng-model="row.byDefault"
+										ng-checked="row.byDefault">
+							</td>
+							<td align="center">
+								<input	type="hidden" 
+										name="proxy_{{row.$$hashKey}}_ID"
+										ng-model="row.proxyID">
+								<input	type="text" readonly
+										name="proxy_{{row.$$hashKey}}_Name"
+										ng-model="row.proxyName">
+								<input type="button" class="button" ng-click="browseUsers( 'proxy', row.$$hashKey )" value="Select proxy">
+							</td>
+							<td align="center">
+								<select ng-model='row.WFMapID'
+										ng-options='t.DataID as t.Name for t in existsWFMaps'
+										style='width:300px;'>
+										<option value=''>...</option>
+								</select>
+							</td>
+							<td align="center" ng-if="selectGroupEnabled == true">
+								<select ng-model='row.GroupID'
+										ng-options='t.id as t.name for t in availableGroups'
+										style='width:300px;' 
+										ng-change="selectGroup( row.$$hashKey )"
+										required>
+										<option value=''>...</option>
+								</select>
+								<input	type="hidden" readonly
+										ng-model="row.GroupName">
+							</td>
+							<td align="center">
+								<input class="valueEditable" readonly
+									type="text" 
+									id="DateBefore_{{row.$$hashKey}}"
+									name="DateBefore_{{row.$$hashKey}}"
+									ng-model="row.dateBefore" 
+									placeholder="Due date"><input type="button" class="button" ng-click="clearDueDate( row.$$hashKey )" value="Clear">
+							</td>
+							<td align="center">
+								<input type="button" class="button" value="Delete" ng-click="delRow( row.$$hashKey )">
+								<br>
+								<input type="button" class="button" value="Remove assign" ng-click="removeAssign( row.$$hashKey )">
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr><td class="tblBackground">
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar">
+				<td colspan="4" align="center">
+					<input type="button" class="button" value="Save and Apply" ng-click="saveAndApply()">
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+</form>
+<script src="`img`sscommon/js/libs/jquery.ui.datepicker-ru.js"></script>
+<script src="`img`sscommon/js/libs/jquery-ui-timepicker-addon.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script>
+	var g_vars = {
+		"urlPrefix" : '`urlPrefix`',
+		existsWFMaps : `%LWeb.ToJSON( existsWFMaps )`,
+		caledar: {
+			monthNamesShort:[ '`[WebDsp_HTMLLabel.Jan]`', '`[WebDsp_HTMLLabel.Feb]`', '`[WebDsp_HTMLLabel.Mar]`', '`[WebDsp_HTMLLabel.Apr]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.Jun]`', '`[WebDsp_HTMLLabel.Jul]`', '`[WebDsp_HTMLLabel.Aug]`', '`[WebDsp_HTMLLabel.Sep]`', '`[WebDsp_HTMLLabel.Oct]`', '`[WebDsp_HTMLLabel.Nov]`', '`[WebDsp_HTMLLabel.Dec]`' ],
+			monthNames:[ '`[WebDsp_HTMLLabel.January]`', '`[WebDsp_HTMLLabel.February]`', '`[WebDsp_HTMLLabel.March]`', '`[WebDsp_HTMLLabel.April]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.June]`', '`[WebDsp_HTMLLabel.July]`', '`[WebDsp_HTMLLabel.August]`', '`[WebDsp_HTMLLabel.September]`', '`[WebDsp_HTMLLabel.October]`', '`[WebDsp_HTMLLabel.November]`', '`[WebDsp_HTMLLabel.December]`' ],
+			dayNamesMin:[ '`[WebDsp_HTMLLabel.Su]`', '`[WebDsp_HTMLLabel.Mo]`', '`[WebDsp_HTMLLabel.Tu]`', '`[WebDsp_HTMLLabel.We]`', '`[WebDsp_HTMLLabel.Th]`', '`[WebDsp_HTMLLabel.Fr]`', '`[WebDsp_HTMLLabel.Sa]`' ],
+			dayNamesShort:[ '`[WebDsp_HTMLLabel.Sun]`', '`[WebDsp_HTMLLabel.Mon]`', '`[WebDsp_HTMLLabel.Tue]`', '`[WebDsp_HTMLLabel.Wed]`', '`[WebDsp_HTMLLabel.Thu]`', '`[WebDsp_HTMLLabel.Fri]`', '`[WebDsp_HTMLLabel.Sat]`' ],
+			dayNames:[ '`[WebDsp_HTMLLabel.Sunday]`', '`[WebDsp_HTMLLabel.Monday]`', '`[WebDsp_HTMLLabel.Tuesday]`', '`[WebDsp_HTMLLabel.Wednesday]`', '`[WebDsp_HTMLLabel.Thursday]`', '`[WebDsp_HTMLLabel.Friday]`', '`[WebDsp_HTMLLabel.Saturday]`' ],
+			prevText: "`[WEBNODE_HTMLLABEL.Previous]`",
+			nextText: "`[WEBNODE_HTMLLABEL.Next]`",
+			closeText: "`[PAWDATTRIBUTES_HTML_LABEL.Close]`",
+			nowText: "`[PAWDATTRIBUTES_HTML_LABEL.Now]`",
+			timeText:  "`[PAWDATTRIBUTES_HTML_LABEL.timeText]`",
+			hourText: "`[PAWDATTRIBUTES_HTML_LABEL.hourText]`",
+			minuteText:  "`[PAWDATTRIBUTES_HTML_LABEL.minuteText]`"
+		}
+	};
+</script>
+<script src="`img`kpojoc/UsersProxy/app.js"></script>	

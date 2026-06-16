@@ -1,0 +1,96 @@
+;;webscript InfoTabs( String thisInfoCmd, List infoCmds, Record args, Record nodeRec, String dirtyFlag = UNDEFINED )
+//
+// InfoTabs - display the tabs for the Info page.
+//
+// thisInfoCmd - name of the active Info Cmd
+// infoCmds - list of InfoCmd objects to use
+// args - request handler arguments
+// nodeRec - record for the current node
+//
+
+
+	<!-- File: webnode/infotabs.html -->
+
+	;;oscript{
+
+		Object		infoCmd
+		Record		infoCmdRec
+		Assoc		tab
+		Assoc		result
+		List		theTabs
+
+		Boolean		foundProperties = FALSE
+		Integer		wantTabs = 1
+		RecArray	infoCmdRA = RecArray.Create( { 'Name', 'InfoCmd' } )
+
+
+		// Put the infoCmds into a RecArray so we can sort them.
+
+		for infoCmd in infoCmds
+			RecArray.AddRecord( infoCmdRA, { infoCmd.Name(), infoCmd } )
+		end
+
+		RecArray.Sort( infoCmdRA, 'Name' )
+
+		// Walk through the RecArray, creating a list of Assocs for tabber.html.
+
+		for infoCmdRec in infoCmdRA
+
+			infoCmd = infoCmdRec.infoCmd
+			String		infoCmdName = infoCmd.OSName
+
+			if infoCmdName == ""
+				infoCmdName = OS.Name( infoCmd )
+			end
+
+			tab = Assoc.CreateAssoc()
+
+			if infoCmdName == 'Properties'	// Special-case the Info tab (do not xlate!)
+
+				infoCmdRec.Name = [WebNode_HTMLLabel.General]		// Rename to 'General'
+				theTabs = { tab, @theTabs }		// Put it first in the list
+
+				foundProperties = TRUE
+
+			elseif infoCmdName == 'Info'		// Special-case the Info tab (do not xlate!)
+
+				infoCmdRec.Name = [WebNode_HTMLLabel.Specific]	// Rename to 'Specific'
+
+				if foundProperties
+					theTabs = { theTabs[ 1 ], tab, @theTabs[ 2: ] }		// Put it second in the list
+				else
+					theTabs = { tab, @theTabs }							// Put it first in the list
+				end
+
+			else
+				theTabs = { @theTabs, tab }
+			end
+
+			if thisInfoCmd == infoCmdName
+				tab.Label = infoCmdRec.Name
+				tab.URL = ''
+				tab.Active = TRUE
+			else
+				tab.Label = infocmdRec.Name
+				tab.URL = infoCmd.URL( args, nodeRec )
+				tab.Active = FALSE
+			end
+		end
+
+		result = $WEBLL.WebUtils.GetSessionCache( this.fPrgCtx, "tabber" )
+
+		if ( result.ok )
+
+			if ( IsFeature( result.data, "updown" ) && Type( result.data.updown ) == IntegerType )
+
+				wantTabs = result.data.updown
+
+			end
+		end
+
+		;;call <.HTMLPrefix() + 'tabber.html'>( wantTabs, '#666666', theTabs, Undefined, dirtyFlag )
+	;;}
+
+
+	<!-- End File: webnode/infotabs.html -->
+;;end

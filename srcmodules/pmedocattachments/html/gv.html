@@ -1,0 +1,18 @@
+;;webscript gv
+	
+	<script>
+		if ( !urlPrefix ) {
+			var urlPrefix = '`.Url()`';
+		}
+		if ( !gv ){
+			var gv = {
+				urlPrefix: '`.Url()`',
+				imgModPrefix: "`.Img()`pmedocattachments",
+				InstallDB: "`[PME_ATTACHMENTS_HTML_LABEL.InstallDB]`",
+				DropDB: "`[PME_ATTACHMENTS_HTML_LABEL.DropDB]`",
+				installSuccess: "`[PME_ATTACHMENTS_HTML_LABEL.installSuccess]`",
+				dropSuccess: "`[PME_ATTACHMENTS_HTML_LABEL.dropSuccess]`"
+			}
+		}
+	</script>
+;;end

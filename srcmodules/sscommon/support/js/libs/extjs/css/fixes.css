@@ -1,0 +1,24 @@
+#allUsers .x-grid-view1{height: 144px !important;}
+#viewport-id {}
+.x-grid-row-checker {
+    margin-left: 45px !important;
+}
+.hideToolTip{
+	display: none;
+}
+#widthContainer{
+	position: absolute;
+	top: -100px;
+	font: 11px/15px tahoma,arial,verdana,sans-serif;
+}
+
+#textfield-1012-bodyEl,
+#textareafield-1013-bodyEl{
+	width: auto !important;
+}
+
+
+#navTree .x-tree-icon-leaf {
+    background-image: url("resources/themes/images/default/tree/folder-open.gif");
+    width: 16px;
+}

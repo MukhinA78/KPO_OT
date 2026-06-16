@@ -1,0 +1,160 @@
+<div class='windowTemplate_block'>
+	
+	<div	class='windowTemplate_block_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;
+						<img width='20' height='20' src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<b style="margin-top: 4px;position: absolute;" ng-bind-html="headerText"></b>
+					</td>
+					<td align="right" style="padding: 0px">
+						<img	alt='' 
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpodocextension/DigitalCatalog/img/icon-close.png' style='margin-right:5px;cursor:pointer;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' ng-style='modalPageContent(eHeight-60, eWidth)' style="padding-left:0px;padding-top:0px;">
+			<div style="height: 100%;">
+				<div id="editRuleModalWindowContent" style="height: 100%; padding:0px; overflow: hidden; overflow-y: auto;">
+					<div class="table div-table-striped files custom-fi-preview">
+						<div class="row div-table-row-striped" style="vertical-align:middle;">
+							<div class="row-cell" style="vertical-align:middle; padding:10px;">
+								&nbsp;&nbsp;<b>Run WTM:</b>&nbsp;&nbsp;
+								<input type="checkbox" ng-model="settings.runWTM"/>
+							</div>
+							<div class="row-cell">
+							</div>
+						</div>
+						<div class="row div-table-row-striped" ng-repeat="x in settings.rules">
+							
+							<div ng-if="x.type==1" class="row-cell" style="width:100%;padding:0px;">
+								<div class="table files custom-fi-preview"style="width: 100%; margin:0px;border-bottom: solid 1px gray;">
+									<div class="row div-table-row-striped">
+										<div class="row-cell BoxTitleBar" style="width:100%;border-top: 1px solid #757e8a;">
+											<table border="0" cellspacing="0" cellpadding="0" style="display: initial;">
+												<tr><td>
+													<button class="button" style="width:150px;" type="button"
+															ng-click="addCorrespondence( x )"
+															style="vertical-align: middle; padding-left: 5px;">
+														<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+																width="16" height="16" style="float: left;margin-left: -7px;">
+														<div style="padding-top:1px;padding-left:0px;float: right;">Add condition</div>
+													</button>
+												</td><td>
+													<select style="width:90px;"
+														ng-model="x.andOr">
+														<option value="">...</option>
+														<option value="and">and</option>
+														<option value="or">or</option>
+													</select>
+												</td></tr>
+											</table>
+										</div>
+										<div class="row-cell BoxTitleBar" style="border-top: 1px solid #757e8a;"></div>
+									</div>
+									<div class="row div-table-row-striped" ng-repeat="y in x.data">
+										<div class="row-cell" style="padding-left:10px;">
+											
+											<condition-row
+												ng-model="y"
+												categories="categories"
+												template-attrs="templateAttrs"
+												img-prefix="imgPrefix"
+												dialog-scope="$parent"
+												app-scope="appScope">
+											</condition-row>
+											
+										</div>
+										<div class="row-cell" style="width:100px;background-color: #a2bbcf; border-left: 1px solid #757e8a;">
+											<button class="button" style="width:70px;" type="button"
+													ng-click="deleteCondition( x.$$hashKey,  y.$$hashKey )"
+													style="vertical-align: middle; padding-left: 5px;">
+												<img	ng-src="{{imgPrefix}}kpodocextension/img/delete.png"
+														width="16" height="16" style="float: left;margin-left: -7px;">
+												<div style="padding-top:1px;padding-left:0px;float: right;">Del</div>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							
+							<div class="row-cell" ng-if="x.type==0" style="padding-left:10px;">
+								
+								<condition-row
+									ng-model="x"
+									categories="categories"
+									template-attrs="templateAttrs"
+									img-prefix="imgPrefix"
+									dialog-scope="$parent"
+									app-scope="appScope">
+								</condition-row>
+								
+							</div>
+							
+							<div class="row-cell" style="width:100px;background-color: #a2bbcf; border-left: 1px solid #757e8a;">
+								<button class="button" style="width:70px;"
+										ng-click="deleteCondition( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Del</div>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_modal_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style="text-align: right;">
+						<button class="button" style="width:150px;" type="button"
+								ng-click="addCorrespondence()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Add condition</div>
+						</button>
+					</td>
+					<td style="text-align: right;">
+						<button class="button" style="width:120px;" type="button"
+								ng-click="addGroup()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Add group</div>
+						</button>
+					</td>
+					<td style="width:100%;">
+					</td>
+					<td style="text-align: right;">
+						<button class="button" style="width:80px;" type="button"
+								ng-click="save()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+						</button>
+					</td>
+					<td style="text-align: right;">
+						<button class="button" style="width:80px;" type="button"
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

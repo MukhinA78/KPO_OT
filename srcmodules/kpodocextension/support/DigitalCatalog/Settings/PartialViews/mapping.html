@@ -1,0 +1,167 @@
+<div ng-app="dcApp" ng-controller="MDRCreationStepsDataMappingCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()" 
+			maincontent>
+		<center>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="BoxTitleBar">
+							<td colspan="5">
+								<b>Correspondence of WF steps and categories</b>
+								<button class="button" style="width:80px;" type="button"
+										ng-click="addRowToMap()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Add</div>
+								</button>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="x in categoriesMap">
+						<tr>
+							<td class="label"><!-- Category -->
+								Category:
+							</td>
+							<td><!-- Category -->
+								<select style="width:300px;" 
+										name="MDR Category"
+										ng-model="x.categoryID"
+										ng-options="option.DataID as option.Name for option in existsCategories">
+								</select>
+							</td>
+							<td class="label"><!-- WF Step -->
+								WF Step:
+							</td>
+							<td><!-- WF Step -->
+								<select style="width:300px;" 
+										name="MDR Step"
+										ng-model="x.stepID"
+										ng-options="option.StepID as option.Name for option in existWFSteps">
+								</select>
+							</td>
+							<td style="width:80px; text-align: center;padding:0px!important;vertical-align:middle;"  class="label"><!-- Delete button -->
+								<button class="button" style="width:90px;" type="button"
+										ng-click="delMapRow( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+								</button>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+				
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="BoxTitleBar">
+							<td colspan="5">
+								<b>Order of WF steps</b>
+								<button class="button" style="width:110px;" type="button"
+										ng-click="addStep()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Add Step</div>
+								</button>
+								<button class="button" style="width:120px;" type="button"
+										ng-click="addGroupStep()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Add Group</div>
+								</button>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="x in stepsOrder">
+						<tr ng-if="x.type == 0">
+							<td class="label"><!-- WF Step -->
+								WF Step:
+							</td>
+							<td><!-- WF Step -->
+								<select style="width:300px;" 
+										name="MDR Step"
+										ng-model="x.stepID"
+										ng-options="option.StepID as option.Name for option in existWFSteps">
+								</select>
+							</td>
+							<td style="width:80px; text-align: center;padding:0px!important;vertical-align:middle;"  class="label"><!-- Delete button -->
+								<button class="button" style="width:90px;" type="button"
+										ng-click="delStepRow( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+								</button>
+							</td>
+						</tr>
+						<tr ng-if="x.type == 1">
+							<td colspan="2" style="padding:0px!important">
+								<table width="100%" border="0" cellspacing="0" cellpadding="0">
+									<thead>
+										<tr class="BoxTitleBar1">
+											<td colspan="5">
+												<b>Steps</b>
+												<input type="button" class="button" name="mappingAdd" id="mappingAdd" value="Add Step" ng-click="addGStep( x.$$hashKey )"/>
+											</td>
+										</tr>
+									</thead>
+									<tbody ng-repeat="y in x.gr">
+										<td><!-- WF Step -->
+											<select style="width:300px;" 
+													name="MDR Step"
+													ng-model="y.stepID"
+													ng-options="option.StepID as option.Name for option in existWFSteps">
+											</select>
+										</td>
+										<td style="width:80px; text-align: center;padding:0px!important;vertical-align:middle;"  class="label"><!-- Delete button -->
+											<button class="button" style="width:90px;" type="button"
+													ng-click="delStepRowinGr( x.$$hashKey, y.$$hashKey )"
+													style="vertical-align: middle; padding-left: 5px;">
+												<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+														width="16" height="16" style="float: left;margin-left: -7px;">
+												<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+											</button>
+										</td>
+									</tbody>
+								</table>
+							</td>
+							<td style="width:80px; text-align: center;padding:0px!important;vertical-align:middle;"  class="label"><!-- Delete button -->
+								<button class="button" style="width:90px;" type="button"
+										ng-click="delStepRow( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+								</button>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+			</td></tr></table></td></tr></table>
+		</center>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<button class="button" style="width:80px;" type="button"
+						ng-click="saveSettings()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+				</button>
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,175 @@
+<div ng-controller="DictionariesMapCtrl as dictionariesMapCtrl">
+    <div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()" 
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<tr>
+				<td style="padding:0px;width:50%;">
+					<table border="0" cellspacing="0" cellpadding="0" style="margin:0px; width:100%;">
+						<tr>
+							<td class="label">
+							    &nbsp;XML Root tag:
+							</td>
+							<td style="width:100%;">
+								<input	type="text" 
+										name="XML_Root_tag" 
+										ng-model="rootTag"
+										style="width:100%;">
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider">
+							<td class="labelHorizontalDivider" colspan="3">
+								<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+							    &nbsp;XML dictionary tag:
+							</td>
+							<td style="width:100%;">
+								<input	type="text" 
+										name="XML_Dictionary_tag" 
+										ng-model="dictionaryTag"
+										style="width:100%;">
+							</td>
+						</tr>
+						
+					</table>
+				</td>
+					
+				<td style="padding:0px;width:50%;">
+					<table border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+						
+						<tr>
+							<td class="label">
+							    &nbsp;XML record tag:
+							</td>
+							<td style="width:100%;">
+								<input	type="text" 
+										name="XML_Record_tag" 
+										ng-model="recordTag"
+										style="width:100%;">
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider">
+							<td class="labelHorizontalDivider" colspan="3">
+								<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+							    &nbsp;XML column tag:
+							</td>
+							<td style="width:100%;">
+								<input	type="text" 
+										name="XML_Column_tag" 
+										ng-model="columnTag"
+										style="width:100%;">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+		</table>
+		<table	border="1" 
+				style="border-collapse:collapse; 
+				border-color: #d2d2d2;width:100%;">
+			<thead>
+				<tr class="adminBoxTitleBar">
+					<td colspan="4">
+						&nbsp;List of exported dictionaries.
+						<input	class="button" 
+								type="button"  
+								ng-click="addDictionary()" 
+								value="Add dictionary">
+					</td>
+				</tr>
+			</thead>
+			<tbody ng-repeat="row in dictionariesMapSettings.mapRows">
+				<tr class="adminBoxTitleBar">
+					<td class="messageWait">Export enabled</td>
+					<td class="messageWait">Dictionary name</td>
+					<td class="messageWait">Key field</td>
+					<td class="messageWait">
+						Export fields
+						<input	class="button" 
+								type="button"  
+								ng-click="addDictionaryField(row.$$hashKey)" 
+								value="Add field">
+						<input	class="button" 
+								type="button"  
+								ng-click="delDictionary(row.$$hashKey)" 
+								value="Delete dictionary">
+					</td>
+				</tr>
+				<tr>
+					<td class="messageWait">
+						<input	type="checkbox"
+								ng-model="row.isEnabled"
+								value="Delete">
+					</td>
+					<td class="messageWait">
+						<select style="width:100%;" 
+							name="dictID"
+							ng-model="row.dictionaryID"
+							ng-change="changeDictionary(row.$$hashKey)"
+							ng-options="option.ID as option.Name for option in existDictionaries">
+						</select>
+					</td>
+					<td class="messageWait">
+						<select style="width:100%;" 
+								name="KeyFieldID"
+								ng-model="row.keyField"
+								ng-options="option.ID as option.DisplayAttrName for option in row.existFields">
+						</select>
+					</td>
+					<td class="messageWait" style="padding:0px;">
+						<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">
+							<tbody ng-repeat="fileldRow in row.fileldsRows">
+								<tr>
+									<td style="width:100%;">
+										<select style="width:100%;" 
+											name="dictFieldID"
+											ng-model="fileldRow.ID"
+											ng-options="option.ID as option.DisplayAttrName for option in row.existFields">
+										</select>
+									</td>
+									<td>
+										<input	class="button" 
+											type="button"
+											ng-click="delField(row.$$hashKey, fileldRow.$$hashKey)" 
+											value="Delete field">
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider">
+									<td class="labelHorizontalDivider" colspan="2"> 
+										<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"><!-- console error:  %7B%7Bgv.img%7D%7Dspacer.gif:1 GET http://kpcapp20.kio.kz/otcs/%7B%7Bgv.img%7D%7Dspacer.gif 404 (Not Found) -->
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" ng-click="saveDictMapSettings()" value="Save">
+			<input class="button" type="button" ng-click="createTest()" value="Test creation">
+		</td></tr>
+	</table>
+	<modal-message directive-scope="modalScope"></modal-message>
+</div>

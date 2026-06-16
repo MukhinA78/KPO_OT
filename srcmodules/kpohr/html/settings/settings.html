@@ -1,0 +1,243 @@
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic	existsClassifications = .fExistsClassifications
+;Dynamic	existsCategories = .fExistsCategories
+;dynamic	existsCSObjectTypes = .fExistsCSObjectTypes
+;Dynamic	existsDictionaries = .fExistsDictionaries
+;Dynamic	existsDoumentTypes = .fExistsDoumentTypes
+;Dynamic	existsUsersGroups = .fExistsUsersGroups
+;Dynamic	existsWSTypes = .fExistsWSTypes
+;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Object		usession = prgCtx.USession().fSession
+;Integer	writePerms = $PSee | $PSeeContents | $PModify | $PEditAtts | $PCreateNode | $PRemoveNode | $PDeleteVersions | $PDelete | $PCheckout
+;Integer	readPerms = $PSee | $PSeeContents
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpohr/Settings/app.css" />
+;//for pretty view
+<center>
+	<div ng-app="myApp" ng-controller="MainCtrl as mainCtrl" style="width:90%;">
+		<div class="modal-dialog"></div>
+		<div class="tabbedPanels" style="width:100%;">
+			<ul class="tabs">
+				
+				<li><a 	class="active"
+						id="FTPStorage" 
+						href="javascript:void(0)" 
+						ng-click="tabClick( 'FTPStorage' )">
+					FTP storage
+				</a></li>
+				<li><a 	id="XMLMappingPanel_a"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'XMLMappingPanel_a' )">
+					XML attributes mapping
+				</a></li>
+				<li><a 	id="XMLMappingPanelEmployee_a"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'XMLMappingPanelEmployee_a' )">
+					XML Employee attributes mapping
+				</a></li>
+				<li><a 	id="XMLMappingPanel_d"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'XMLMappingPanel_d' )">
+					XML dictionaries mapping
+				</a></li>
+				<li><a 	id="Agents"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'Agents' )">
+					Agents
+				</a></li>
+				<li><a	id="OldDataMigrate"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'OldDataMigrate' )">
+					Old data migrate
+				</a></li>
+				<li><a	id="PersonnelRegisterPanel"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'PersonnelRegisterPanel' )">
+					Personnel register
+				</a></li>
+				<li><a	id="EmployeeRegisterPanel"
+						href="javascript:void(0)" 
+						ng-click="tabClick( 'EmployeeRegisterPanel' )">
+					Employee register
+				</a></li>
+			</ul>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+						<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+							<table border="0" cellspacing="1" cellpadding="0" width="100%">
+								<tr><td class="tblForeground">
+			<div	class="panelContainer"  
+			 		style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			 		ng-style="style()" 
+			 		maincontent>
+					
+				<div	id="c_FTPStorage"
+						ng-include 
+						src="'`img`kpohr/settings/partial_view/ftpStorage.html'"
+						class="panel">
+				</div>
+				
+				<div	id="c_XMLMappingPanel_a"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/attribute_mapping.html'"
+						class="panel hidden">
+				</div>
+				
+				<div	id="c_XMLMappingPanelEmployee_a"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/attribute_employee_mapping.html'"
+						class="panel hidden">
+				</div>
+				
+				<div	id="c_XMLMappingPanel_d"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/dictionary_mapping.html'"
+						class="panel hidden">
+				</div>
+				<div	id="c_Agents"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/agents.html'"
+						class="panel hidden">
+				</div>
+				<div 	id="c_OldDataMigrate"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/oldDataMigrate.html'"
+						class="panel hidden">
+				</div>
+				<div 	id="c_PersonnelRegisterPanel"
+						ng-include
+						src="'`img`kpohr/settings/partial_view/personel_register.html'"
+						class="panel hidden">
+				</div>
+				<div	id="c_EmployeeRegisterPanel"
+						ng-include 
+						src="'`img`kpohr/settings/partial_view/employee_register.html'"
+						class="panel hidden">
+				</div>
+			</div>
+			</td></tr></table></td></tr></table>
+		</div>
+		
+	</div>
+	<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+</center>
+<script>
+	
+	var gv_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img: "`img`",
+		readPerms : `readPerms`,
+		writePerms : `writePerms`,
+		existsClassifications : `%LWeb.ToJSON( existsClassifications )`,
+		existsCategories : `%LWeb.toJSON( existsCategories )`, 
+		existsCSObjectTypes : `%LWeb.toJSON( existsCSObjectTypes )`,
+		existsDictionaries : `%LWeb.toJSON( existsDictionaries )`,
+		existsDoumentTypes: `%Lweb.toJSON( .fExistsDoumentTypes )`,
+		existsUsersGroups: `%Lweb.toJSON( existsUsersGroups )`,
+		existsWSTypes: `%Lweb.toJSON( existsWSTypes )`,
+		controllerInstances : {},
+		tr:{
+			AllFieldsRequired: "`[KPOHR.AllFieldsRequired]`",
+			save: "`%L[KPOHR.SAVE]`",
+			
+			AttrPersonID: "`%L[KPOHR.AttrPersonID]`",
+			AttrPersonIDDescr: '`%L[KPOHR.AttrPersonIDDescr]`',
+			AttrBirthDateID: '`%L[KPOHR.AttrBirthDateID]`',
+			AttrBirthDateIDDescr: '`%L[KPOHR.AttrBirthDateIDDescr]`',
+			AttrDocumentTypeID: '`%L[KPOHR.AttrDocumentTypeID]`',
+			AttrDocumentTypeIDDescr: '`%L[KPOHR.AttrDocumentTypeIDDescr]`',
+			ActiveXLATEMsg:'`[PAWDATTRIBUTES_HTML_LABEL.ActiveXLATEMsg]`',
+			AgentSetup:'`[KPOHR.AgentSetup]`',
+			BinderClassifID: '`%L[KPOHR.BinderClassifID]`',
+			BinderClassifIDDescr: '`%L[KPOHR.BinderClassifIDDescr]`',
+			CategoryIDDescr: "`%L[KPOHR.CategoryIDDescr]`",
+			CategoryID: "`%L[KPOHR.CategoryID]`",
+			ClassificationMappingRules: '`%L[KPOHR.ClassificationMappingRules]`',
+			ClassifForMapping_Default: '`%L[KPOHR.ClassifForMapping_Default]`',
+			DocumentClassifID: '`%L[KPOHR.DocumentClassifID]`',
+			DocumentClassifIDDescr: '`%L[KPOHR.DocumentClassifIDDescr]`',
+			DocumentTypesRenameRules: '`%L[KPOHR.DocumentTypesRenameRules]`',
+			DocumentTypesRenameRulesHelp: '`%L[KPOHR.DocumentTypesRenameRulesHelp]`',
+			DocumentTypeValue: '`[KPOHR.DocumentTypeValue]`',
+			Dictionary: '`[KPOHR.Dictionary]`',
+			DictionaryFieldValue: '`[KPOHR.DictionaryFieldValue]`',
+			EnableAgent: '`[KPOHR.EnableAgent]`',
+			Field:'`[KPOHR.Field]`',
+			General: '`[KPOHR.General]`',
+			IsEnabled: '`%L[KPOHR.IsEnabled]`',
+			PermissionsMappingRules: '`%L[KPOHR.PermissionsMappingRules]`',
+			PermissionsMappingRules_Descr: '`%Lstr.replaceall(str.replaceall([KPOHR.PermissionsMappingRules_Descr], Str.LF, " "), Str.CR, " ")`',
+			PersonDictionary:'`[KPOHR.PersonDictionary]`',
+			PersonsFolder:'`[KPOHR.PersonsFolder]`',
+			RequireCSrestart:'`[PAWDATTRIBUTES_HTML_LABEL.RequireCSrestart]`',
+			RunAgentNow:'`[PAWDATTRIBUTES_HTML_LABEL.RunAgentNow]`',
+			RootFolder:'`[KPOHR.RootFolder]`',
+			Reset:'`[KPOHR.RESET]`',
+			ScheduleXLATEMsg:'`[PAWDATTRIBUTES_HTML_LABEL.ScheduleXLATEMsg]`',
+			Save:'`[SSCOMMON.Save]`',
+			StartNow:'`[KPOHR.STARTNOW]`',
+			SelectFolder:'`[KPOHR.SelectFolder]`',
+			SuccessfullySaved	: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+			STARTNOW:'`[KPOHR.STARTNOW]`',
+			TemplatesMapping:'`[KPOHR.TemplatesMapping]`',
+			TemplateFolder:'`[KPOHR.TemplateFolder]`',
+			TemplateFolderDescr:'`[KPOHR.TemplateFolderDescr]`',
+			Template:'`[KPOHR.Template]`',
+			UserService: '`%L[KPOHR.UserService]`',
+			UserServiceDescr: '`%L[KPOHR.UserServiceDescr]`',
+			UpdatedAgentXLATEMsg: '`[PAWDATTRIBUTES_HTML_LABEL.UpdatedAgentXLATEMsg]`',
+			LineManagerService: '`%L[KPOHR.LineManagerService]`',
+			GetUpdatesService: '`%L[KPOHR.GetUpdatesService]`',
+			PurgeUpdatesService: '`%L[KPOHR.PurgeUpdatesService]`',
+			LogFile: '`[KPOHR.LogFile]`',
+			LineManagerServiceDescr: '`%L[KPOHR.LineManagerServiceDescr]`',
+			GetUpdatesServiceDescr: '`%L[KPOHR.GetUpdatesServiceDescr]`',
+			PurgeUpdatesServiceDescr: '`%L[KPOHR.PurgeUpdatesServiceDescr]`',
+			UserServiceAcount: '`%L[KPOHR.UserServiceAcount]`',
+			ExportRootFolder: '`[KPOHR.ExportRootFolder]`',
+			AttrOfficialDocumentNumberIDDescr: '`%L[KPOHR.AttrOfficialDocumentNumberIDDescr]`',
+			AttrIssueDateIDDescr: '`%L[KPOHR.AttrIssueDateIDDescr]`',
+			Days				: "`[SSCOMMON.Days]`",
+			Sun					: "`[WebNotify_HTMLLabel.Sun]`",
+			Mon					: "`[WebNotify_HTMLLabel.Mon]`",
+			Tues				: "`[WebNotify_HTMLLabel.Tues]`",
+			Wed					: "`[WebNotify_HTMLLabel.Wed]`", 
+			Thurs				: "`[WebNotify_HTMLLabel.Thurs]`",
+			Fri					: "`[WebNotify_HTMLLabel.Fri]`",
+			Sat					: "`[WebNotify_HTMLLabel.Sat]`",
+			Hours				: "`[SSCOMMON.Hours]`",
+			Minutes				: "`[SSCOMMON.Minutes]`",
+			BrowseLivelinkDDD	: "`[WebClassification_HTMLLabel.BrowseLivelinkDDD]`"
+		}
+	}
+
+</script>
+<script src="`img`sscommon\js\libs\jquery.cookie.js"></script> 
+<script src="`img`sscommon\js\libs\angular-1.8.2\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\angular-1.8.2\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+
+<script src="`img`kpohr\Settings\app.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\ftpStorageCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\attrsMapCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\attrsEmployeeMapCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\dictionariesMapCtrl.js"></script>
+
+<script src="`img`kpohr\Settings\agentsCtrls\a9016.js"></script>
+<script src="`img`kpohr\Settings\agentsCtrls\a9022.js"></script>
+<script src="`img`kpohr\Settings\agentsCtrls\a9030.js"></script>
+<script src="`img`kpohr\Settings\agentsCtrls\a9073.js"></script>
+<script src="`img`kpohr\Settings\agentsCtrls\a9074.js"></script>
+<script src="`img`kpohr\Settings\agentsCtrls\a9036.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\agentsCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\personelRegisterCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\employeeRegisterCtrl.js"></script>
+<script src="`img`kpohr\Settings\partialCtrls\oldDataMigrateCtrl.js"></script>

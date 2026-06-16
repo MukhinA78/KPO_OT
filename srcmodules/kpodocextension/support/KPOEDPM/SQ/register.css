@@ -1,0 +1,36 @@
+.label-wrapper {
+	padding: 0 10px 0 20px;
+	display: inline-block;
+}
+
+[role="listbox"] {
+	overflow-y: hidden;
+}
+
+.sq-detail-template * {
+	font-size: 16px;
+}
+
+.sq-detail-template-li {
+	padding: 10px;
+}
+
+.addFileDialog {
+	border: hidden;
+	width: 50%;
+}
+
+.addFileDialog * {
+	font-size: 16px;
+	padding: 10px;
+}
+
+.addDocumentDialog {
+	border: hidden;
+	width: 50%;
+}
+
+.addDocumentDialog * {
+	font-size: 16px;
+	padding: 10px;
+}

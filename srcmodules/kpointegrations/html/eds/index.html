@@ -1,0 +1,78 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl = .fArgs.nextUrl
+
+<div>
+
+	<div class="input-group-prepend">
+		<label class="input-group-text" for="storageSelect">Key Storage</label>
+	</div>
+	<select class="custom-select" id="storageSelect" style="width: 200px;">
+		<option value="PKCS12" selected>PKCS12</option>
+	</select>
+	
+	<input id="base64Content" design="STANDARD" value="`.fBase64Data`"
+		type="hidden" alignment="CENTER" cssClass="form-control" size="20" />
+	<input id="signature" value="<%= signature %>" size="20" type="hidden"/>
+
+	<!-- <div class="" btn-group" role="" group" area-label="Workflow actions"> -->
+	<h2>`.fNodeName`
+	<button 
+		title="Approve and Sign document with NCA Layer"
+		id="SignButton"
+		onclick="signBase64($('#storageSelect').val(), $('#base64Content').val(), true);"
+		type="button" class="button">Sign document</button>
+		
+	<input type="button" class="button" value="back" onclick="back()">
+	</h2>
+	<button id="btnOK" onClick="SaveSignatured()" style="display:none;">Save signatured to CS</button>
+</div>
+
+;if IsDefined(.fWarning)
+	<div id="warning">
+	<table class="tightTableBackground">
+		<tr>
+			<TD ALIGN="CENTER">
+				<div>
+					`%L.fWarning`
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+;end
+
+<div id="result" hidden>
+	<table class="tightTableBackground">
+		<tr>
+			<TD ALIGN="CENTER">
+				<div id="message">
+					Unknown error
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<br>
+<div id="wrap" style="text-align: center;">
+	<iframe scrolling="auto" frameborder="no" style="display: none; width: 70%; height:600px; border:none;" id="infoSigners" src="#"></iframe>
+</div>
+<script>
+	
+	var g_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img : "`img`",
+		parentID: `.fParentID`,
+		origNodeID: `.fOrigNodeID`,
+		signNodeID: `.fSignNodeID`,
+		nextUrl : "`%LnextUrl`"
+	}
+	
+</script>
+
+<script src="`img`kpointegrations\eds\libs\jquery.blockUI.js" charset="utf-8"></script>
+<script src="`img`kpointegrations\eds\libs\ncalayer.js" charset="utf-8"></script>
+<script src="`img`kpointegrations\eds\libs\process-ncalayer-calls.js" charset="utf-8"></script>
+<script src="`img`kpointegrations\eds\kpo-sign.js" charset="utf-8"></script>

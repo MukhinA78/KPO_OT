@@ -1,0 +1,79 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_security_template.html -->
+
+	;String		displayValue, viewValue
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	
+	;String		sqlQuery = Str.Trim( attr.Query )
+	;Boolean    ManualEntryAllowed = IsFeature(attr, "ManualEntryAllowed") && attr.ManualEntryAllowed
+	;sqlQuery = Str.ReplaceAll( sqlQuery, Str.Ascii( 13 ), Str.Ascii( 32 ) );
+	;sqlQuery = Str.ReplaceAll( sqlQuery, Str.Ascii( 10 ), Str.Ascii( 32 ) );
+	;if IsFeature( data, 'nodeRec' )
+	;	sqlQuery = Str.ReplaceAll( sqlQuery, "{DataID}", Str.String( data.nodeRec.DataID ) );
+	;	sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( data.nodeRec.OwnerID ) );
+	;else
+	;	if IsFeature( request, 'parentid' )
+	;		dynamic dNode = DAPI.GetNodeByID( prgCtx.fDSession.fSession, request.parentid )
+	;		if IsNotError( dNode )
+	;			if ( dNode.pSubType == 848 )
+	;				sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( dNode.pID ) );
+	;			else
+	;				sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( dNode.pVolumeID ) );
+	;			end
+	;		end
+	;	end
+	;end
+	
+	;if IsDefined( value )
+		;displayValue = Str.String( value )
+		;viewValue = displayValue
+	;end
+	
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`" value="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			<input class="valueEditable" type="hidden" name="`fieldName`" title="`attr.DisplayName`" id="`fieldName`" value="`displayValue`" size="20" maxlength="20" onchange="markDirty();">
+			
+			<script id="`fieldName`_dataLiveSearchTemplate" type="text/x-handlebars-template">
+		    	<table style="width:100%" align="center" id="`fieldName`_table">
+					{{#each this}}
+						<tr class="`fieldName`_row popupListRow" 
+							data-name="{{value}}" data-id="{{value}}">
+							<td>
+								{{value}}
+							</td>
+						</tr>
+					{{/each}}
+				</table>
+			</script>
+			
+			;;call <thisModulePrefix + 'attrs/templates/sql_popup_template.html'>( fieldName, viewValue, .Img() )
+			
+			<script>
+				var `fieldName`_settingsData = {
+					"urlPrefix":"`.Url()`",
+					"imgPrefix":"`.Img()`",
+					"nextUrl":"`request.nextUrl`",
+					"sqlQuery":"`%LsqlQuery`",
+					"attrName":"`attr.DisplayName`",
+					"ManualEntryAllowed":`ManualEntryAllowed`
+				};
+				var `fieldName`_messagesData = {
+				};
+				includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/editcommoncontent.css">' );
+				includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/pawdattributes_doclink_integer.css">' );
+				includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+				includeJS ( "`.Img()`sscommon/js/libs/handlebars-v3.0.3.js" );
+				includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+				includeJS ( "`.Img()`pawdattributes/attrs/js/pawdattributes_sql_puopup_select.js" );
+				var `fieldName`_sTemplate = new SqlPopUp("`fieldName`", `fieldName`_settingsData, `fieldName`_messagesData );
+			</script>
+		;else
+			<input type="hidden" name="`fieldName`" value="`displayValue`">`displayValue`
+		;end
+	;end
+	
+	<!-- End File: pawdattributes/pawdattributes_security_template.html -->
+;;end

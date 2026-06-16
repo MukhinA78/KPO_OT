@@ -1,0 +1,310 @@
+;string		img = .Img()
+;Dynamic	existsClassifications = .fExistsClassifications
+;Dynamic	existsCategories = .fExistsCategories
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdattributes/mapping/css/app.css" />
+
+<center>
+	<div ng-app="MapApp" ng-controller="mapCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td width="100%" nowrap>
+							&nbsp;&nbsp;
+							`[PAWDATTRIBUTES_HTML_LABEL.permitedClassificationsXLATEMsg]`
+							&nbsp;&nbsp;
+						</td>
+						<td align="center" style="padding:4px;">
+							
+							<input type="button" class="button" ng-click="addPermissionsRow()" value="Add"/>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</thead>
+				<tbody ng-style="!permitedClassificationsChange && {'background-color': '#C2DBE7'}">
+					<tr>
+						<td>
+							<table width="100%" ng-repeat="permission in permissionsClassifications">
+								<tr>
+									<td style="min-width:120px"><b>`[PAWDATTRIBUTES_HTML_LABEL.ClassificationXLATEMsg]`:</b></td>
+									<td style="width:100%;">
+										<select style="width:100%;" 
+											required
+											ng-model="permission.classification"	
+											ng-change="changePermitedClassification()" 
+											ng-options="option.value as option.name for option in existsClassifications">
+										</select>
+									</td>
+									<td>
+										<input type="button" class="button" ng-click="delPermissionsRow( permission.$$hashKey )" value="Del"/>
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>									
+							</table>
+						</td>
+						<td style="padding:4px;" class="label">
+							<input type="button" class="button" ng-click="avePermitedClassifications()" value="Save"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td></tr></table></td></tr></table>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td width="100%" nowrap>
+							&nbsp;&nbsp;
+							`[PAWDATTRIBUTES_HTML_LABEL.deniedClassificationsXLATEMsg]`
+							&nbsp;&nbsp;
+						</td>
+						<td align="center" style="padding:0px;">
+							<input type="button" class="button" ng-click="addDeniedRow()" value="Add"/>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</thead>
+				<tbody ng-style="!deniedClassificationsChange && {'background-color': '#C2DBE7'}">
+					<tr>
+						<td style="padding:0px;">
+							<table width="100%" ng-repeat="permission in deniedClassifications">
+								<tr>
+									<td style="min-width:120px"><b>`[PAWDATTRIBUTES_HTML_LABEL.ClassificationXLATEMsg]`:</b></td>
+									<td style="width:100%;">
+										<select style="width:100%;" 
+											required
+											ng-model="permission.classification"
+											ng-change="changeDeniedClassification()"
+											ng-options="option.value as option.name for option in existsClassifications">
+										</select>
+									</td>
+									<td style="padding:0px;">
+										<input type="button" class="button" ng-click="delDeniedRow( permission.$$hashKey )" value="Del"/>
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>									
+							</table>
+						</td>
+						<td style="padding:4px;" class="label">
+							<input type="button" class="button" ng-click="saveDeniedClassifications()" value="Save"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td></tr></table></td></tr></table>
+			<br/>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td width="100%" nowrap>
+							&nbsp;&nbsp;
+							`[PAWDATTRIBUTES_HTML_LABEL.AppropiateClassAndAttrsXLATEMsg]`
+							&nbsp;&nbsp;
+						</td>
+						<td align="center">
+							<input type="button" class="button" ng-click="addSettingsRow()" value="Add"/>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</thead>
+				<tbody ng-repeat="setting in settingsData">
+					<tr ng-style="setting.changed==false && {'background-color': '#C2DBE7'} || setting.changed==true && {'background-color': 'white'}" >				
+						<td width="100%" nowrap>
+							<form ng-submit="saveRowSettings( setting.$$hashKey )">
+								<table width="100%">
+									<thead>
+										<tr>
+											<td>
+												<table width="100%">
+													<tr>
+														<td><b>`[PAWDATTRIBUTES_HTML_LABEL.ClassificationXLATEMsg]`:</b></td>
+														<td style="width:100%;">
+															<select style="width:100%;" 
+																required
+																ng-model="setting.classification"
+																ng-init="setting.oldValue=setting.classification"
+																ng-change="changeClassification( setting.$$hashKey, setting.oldValue )" 
+																ng-options="option.value as option.name for option in existsClassifications">
+															</select>
+														</td>
+														<td>
+															<input type="button" class="button" ng-click="addAttributeToRow( setting.$$hashKey )" value="Add"/>
+														</td>
+													</tr>
+												</table>
+											</td>
+										</tr>
+										<tr class="horizontalCellDivider"><td class="labelHorizontalDivider"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+									</thead>
+									<tbody ng-repeat="attr in setting.attrs">
+										<tr>
+											<td>
+												<table width="100%">
+													<tr>
+														<td style="width:50%;">
+															<table style="width:100%;">
+																<tr>
+																	<td width="100">
+																		<b>`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`:</b>
+																	</td>
+																	<td>
+																		<select	style="width:100%;" 
+																				required
+																				ng-change="changeCategory( setting.$$hashKey, attr.$$hashKey )" 
+																				ng-model="attr.categoryId"
+																				ng-options="option.DataID as option.Name for option in existsCategories">
+																				<option value="">...</option>
+																		</select>
+																	</td>
+																</tr>
+																<tr>
+																	<td width="100">
+																		<b>`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`:</b>
+																	</td>
+																	<td>
+																		<select style="width:100%;" 
+																				required
+																				ng-model="attr.attrId"
+																				ng-init="attr.oldValue=attr.attrId"
+																				ng-change="changeAttribute( setting.$$hashKey, attr.$$hashKey, attr.oldValue )"
+																				ng-options="option.ID as option.DisplayName for option in attr.attributes">
+																				<option value="">...</option>
+																		</select>
+																	</td>
+																</tr>
+															</table>
+														</td>
+														<td width="16">
+															<img src="`.Img()`pawdattributes/img/right16.png"/>
+														</td>
+														<td  style="width:50%;">
+															<table style="width:100%;">
+																<tr>
+																	<td width="100">
+																		<b>`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`:</b>
+																	</td>
+																	<td>
+																		<select	style="width:100%;" 
+																				required
+																				ng-change="objChangeCategory( setting.$$hashKey, attr.$$hashKey )" 
+																				ng-model="attr.objCategoryId"
+																				ng-options="option.DataID as option.Name for option in existsCategories">
+																				<option value="">...</option>
+																		</select>
+																	</td>
+																</tr>
+																<tr>
+																	<td width="100">
+																		<b>`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`:</b>
+																	</td>
+																	<td>
+																		<select style="width:100%;" 
+																				required
+																				ng-model="attr.objAttrId"
+																				ng-init="attr.objOldValue=attr.objAttrId"
+																				ng-change="changeAttributeObj( setting.$$hashKey, attr.$$hashKey, attr.objOldValue )"  
+																				ng-options="option.ID as option.DisplayName for option in attr.objattributes">
+																				<option value="">...</option>
+																		</select>
+																	</td>
+																</tr>
+															</table>
+														</td>
+														<td>
+															<input type="button" class="button" ng-click="deleteAttributeOfRow( setting.$$hashKey, attr.$$hashKey )" value="Del"/>
+														</td>
+													</tr>
+												</table>
+											</td>
+										</tr>
+										<tr class="horizontalCellDivider"><td class="labelHorizontalDivider"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+									</tbody>
+								</table>
+								<input type="submit" style="display:none;" id="buttonSubmitForm_{{setting.$$hashKey}}">
+							</form>
+						</td>
+						<td class="label" style="padding:0px;" align="center">
+							<table>
+								<tr>
+									<td style="padding:0px;" align="center">
+										<input type="button" class="button" ng-click="deleteSettingsRow( setting.$$hashKey )" value="Del"/>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:0px;" align="center">
+										<input type="button" class="button" ng-click="submitSettingsRow( setting.$$hashKey )" value="Save"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tbody>
+			</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr class="adminBoxTitleBar">
+				<td style="padding:0;">
+					<table class="ContentTool">
+						<tr >
+							<td style="width:100%">&nbsp&nbsp`[PAWDATTRIBUTES_HTML_LABEL.totalRecords]`:&nbsp;&nbsp;<b>{{countRecords}}</b></td>
+							<td ><img class="margin5" src="`.Img()`pawdattributes/img/2_left_20.png" ng-click="firstPage();"></td>
+							<td ><img class="margin5" id="prevPage" src="`.Img()`pawdattributes/img/left_20.png" ng-click="prevPage();"></td>
+							<td ><input size="3" readonly value="{{currentPage}}" style="text-align:center;"></input></span></td>
+							<td ><input readonly value="{{currentPage}} / {{pageCount}}" style="text-align:center;"></input></td>
+							<td ><img class="margin5" src="`.Img()`pawdattributes/img/right_20.png" ng-click="nextPage();"></td> 
+							<td ><img class="margin5" src="`.Img()`pawdattributes/img/2_right_20.png" ng-click="lastPage();"></td>
+							<td ><img class="margin5" src="`.Img()`pawdattributes/img/refresh_20.png" ng-click="refresh();"></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+<script>
+	var	urlPrefix = "`.Url()`";
+	var	countRecords = `.fCountRecords`;
+	var pageCount = `.fPageCount`;
+	var existsClassifications = `%LWeb.ToJSON( existsClassifications )`;
+	var existsCategories = `%LWeb.ToJSON( existsCategories )`;
+	var mapPermitedClassifications = `%LWeb.ToJSON( .fMapPermitedClassifications )`;
+	var mapDeniedClassifications = `%LWeb.ToJSON( .fMapDeniedClassifications )`;
+	var translates = {
+		successfullySaved: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+		classificationIsExist: "`[PAWDATTRIBUTES_HTML_LABEL.ClassificationIsExistXLATEMsg]`",
+		attributeIsExist: "`[PAWDATTRIBUTES_HTML_LABEL.AttributeIsExistXLATEMsg]`",
+		areYouSureDeleteRecord: "`[PAWDATTRIBUTES_HTML_LABEL.AreYouSureDeleteRecord]`",
+		areYouSure: "`[PAWDATTRIBUTES_HTML_LABEL.AreYouShure]`",
+		message: "`[PAWDATTRIBUTES_HTML_LABEL.MessageXLATEMsg]`",
+		error: "`[SSCOMMON.Error]`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pawdattributes/mapping/js/app.js"></script>

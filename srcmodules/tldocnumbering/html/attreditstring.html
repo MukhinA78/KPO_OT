@@ -1,0 +1,401 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: tldocnumbering/attreditstring.html -->
+	
+	;Assoc		displayParams
+	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;Boolean	useOnlyMaxToGenerateSequenceNo
+	
+	//	Text maximum length.
+	;Integer	maxLen = 50
+	
+	;if IsDefined( myAssoc )
+		;maxLen = myAssoc.Length
+	;end
+	
+	;;oscript{	
+	
+		Assoc		ret
+		String 		template
+		Integer		seqNoAttrID
+		Integer		subDrawingAttrID
+		Integer		seqFullLength
+		Boolean		retainSequenceSetting = false
+		Boolean		changeNodeName = false
+		Boolean		subdrawingAutoGenerate = false
+		RecArray	catAttrs
+		Dynamic		selectedAttributes
+		Dynamic 	curSelectedAttr	
+		Integer		i
+		Integer		j
+		Integer		cacheID
+		Assoc		status
+		List 		categoryAttributes
+	
+	
+		// Load attribute list from cache
+		cacheID = IsDefined( data.CacheID ) ? data.CacheID : request.CacheID
+		status = $LLIApi.CacheUtil.Load( prgCtx, cacheID )
+	
+		if ( status.OK )	
+			categoryAttributes = status.ObjectValue.RootSet.Children
+	
+			ret = $TLDOCNUMBERING.Utils.GetCategoryAttributeDefs( prgCtx, categoryAttributes )
+			if ( ret.Ok )
+				catAttrs = ret.Attributes
+			end		
+		end	
+	
+		
+		if IsFeature( data, 'myAssoc' )
+	
+			myAssoc = data.myAssoc
+	
+			if IsDefined( myAssoc )
+	
+				template = IsDefined( myAssoc.Template ) ? myAssoc.Template : ""
+				seqNoAttrID = IsDefined( myAssoc.SequenceNumAttribute ) ? myAssoc.SequenceNumAttribute[2] : 0
+				subDrawingAttrID = IsDefined( myAssoc.SubdrawingAttribute ) ? myAssoc.SubdrawingAttribute[2] : 0		
+				seqFullLength = IsDefined( myAssoc.SeqNoFullLength ) ? Str.StringToValue( myAssoc.SeqNoFullLength ) : 0
+				retainSequenceSetting = IsDefined( myAssoc.RetainSequenceSetting ) ? myAssoc.RetainSequenceSetting : false
+				changeNodeName = IsDefined( myAssoc.ChangeNodeName ) ? myAssoc.ChangeNodeName : false
+				subdrawingAutoGenerate = IsDefined( myAssoc.SubdrawingAutoGenerate ) ? myAssoc.SubdrawingAutoGenerate : false
+				useOnlyMaxToGenerateSequenceNo = IsDefined( myAssoc.UseOnlyMaxToGenerateSequenceNo ) ? myAssoc.UseOnlyMaxToGenerateSequenceNo : false
+				
+				if IsDefined( myAssoc.AttributeList )
+					selectedAttributes = myAssoc.AttributeList
+				end
+				
+			end
+		end
+	;;}
+
+	
+	<SCRIPT LANGUAGE="JavaScript">	
+		//window.jQuery || document.write('<script type="text/javascript" SRC="`img`core/jquery-1.10.2.js"><\/script>')
+	</SCRIPT>
+	
+	<link href="`img`sscommon/js/libs/fancybox/jquery.fancybox.css" rel="stylesheet" />
+	<SCRIPT LANGUAGE="JavaScript" SRC="`img`sscommon/js/libs/fancybox/jquery.fancybox.js"></script>
+	
+	<SCRIPT LANGUAGE="JavaScript">
+				
+		function getSelectedAttributes(){
+
+			var newValue = "";
+			;for i = 1 to Length(  selectedAttributes )
+				newValue = newValue + "{`selectedAttributes[ i ].ID`, '`selectedAttributes[ i ].Name`', `selectedAttributes[ i ].Key`, `selectedAttributes[ i ].SetID`, `selectedAttributes[ i ].Type`, '`selectedAttributes[ i ].DictAttribute`'}";
+			;end
+
+			jQuery('#AttributeList').val('{' + newValue + '}');
+		}		
+
+		
+		// Build a table of supported category attributes
+		function buildAttributeTable(){
+		
+			var str;
+		
+			str = '<thead style="font-weight:bold;">';
+			str += '<td STYLE="display: none"></td>';
+			str += '<td STYLE="display: none"></td>';
+			str += '<td NOWRAP>`[TLDOCNUMBERING_HTMLLABEL.ID]`</td>';
+			str += '<td NOWRAP>`[TLDOCNUMBERING_HTMLLABEL.Name]`</td>';
+			str += '<td ALIGN="CENTER" NOWRAP>`[TLDOCNUMBERING_HTMLLABEL.Apply]`</td>';
+			str += '<td ALIGN="CENTER" NOWRAP>`[TLDOCNUMBERING_HTMLLABEL.Key]`</td>';
+			str += '<td NOWRAP>`[TLDOCNUMBERING_HTMLLABEL.DictionaryAttribute]`</td>';
+			str += '</thead>';
+			str += $('#AttributeTable').append(str);
+			
+			;for i = 1 to Length( catAttrs )
+			
+			;if ( catAttrs[i].IsValid )
+				str = '<tr>';
+				str += '<td class="SetId" STYLE="display: none">`catAttrs[i].SetID`</td>';
+				str += '<td class="AttrType" STYLE="display: none">`catAttrs[i].Type`</td>';
+				str += '<td class="AttrId" style="font-weight:bold;" NOWRAP>`catAttrs[i].ID`</td>';
+				str += '<td class="AttrName" NOWRAP>`catAttrs[i].Name`</td>';
+				
+				;curSelectedAttr = Undefined
+				;for j = 1 to Length(  selectedAttributes )
+				;	if ( selectedAttributes[j].ID == catAttrs[i].ID )
+				;		curSelectedAttr = selectedAttributes[j]
+				;		break
+				;	end
+				;end
+				
+				;if ( IsDefined( curSelectedAttr ) )
+					str += '<td ALIGN="CENTER"><input type="checkbox" class="IsUsed" checked /></td>';
+				;else
+					str += '<td ALIGN="CENTER"><input type="checkbox" class="IsUsed" /></td>';
+				;end
+
+				;if ( IsDefined( curSelectedAttr ) && ( curSelectedAttr.Key == 1 ) )
+					str += '<td ALIGN="CENTER"><input type="checkbox" class="IsKey" checked /></td>';
+				;else
+					str += '<td ALIGN="CENTER"><input type="checkbox" class="IsKey" /></td>';
+				;end
+
+				;if ( catAttrs[i].Type == 600 ||  catAttrs[i].Type == 620)
+				
+					str += '<td>';
+					str += '<SELECT class="DictionaryAttribute" >';
+					
+					;RecArray arr = catAttrs[i].DictionaryAttributes
+					;for j = 1 to Length(  arr )
+					;	if ( IsDefined( curSelectedAttr ) && arr[j].Name == curSelectedAttr.DictAttribute )
+							str += '<OPTION VALUE="`arr[j].Name`" SELECTED>`arr[j].Name`</OPTION>';
+					;	else
+							str += '<OPTION VALUE="`arr[j].Name`">`arr[j].Name`</OPTION>';
+					;	end
+					;end
+					
+					str += '</SELECT>';
+					str += '</td>';
+				;else
+					str += '<td ALIGN="CENTER"></td>';
+				;end
+						
+				str += '</tr>';
+				str += $('#AttributeTable').append(str);
+			
+			;end
+			;end
+			
+			$('#AttributeTable').append('<tr><td colspan="5"  ALIGN="CENTER" STYLE="PADDING-TOP: 5px;"><INPUT STYLE="width: 80px" CLASS="button" TYPE="BUTTON" NAME="SaveAttrListBtn" ID="SaveAttrListBtn" VALUE="`[TLDOCNUMBERING_HTMLLABEL.Save]`"></td><tr>');						
+		}
+		
+				
+		jQuery(document).ready(function(){
+
+			getSelectedAttributes();
+			buildAttributeTable();
+			
+			// Show category attributes
+			jQuery('#SelectAttrsBtn').click(function () {
+
+				jQuery.fancybox({
+					'href': '#AttributeListPopup',
+					'titleShow': true,
+					'title': 'Attribute list',
+					'transitionIn': 'elastic',
+					'transitionOut': 'elastic'
+				});
+			});
+			
+			// Save selected category attributes
+			jQuery('#SaveAttrListBtn').click(function () {
+			
+				var newValue = "";
+			
+				$('#AttributeTable tr').filter(function( index ) {
+						return $( "input:checkbox:checked.IsUsed", this ).length === 1;
+						}).each(function() {
+
+					var id = $(this).find('td.AttrId').html();
+					var setId = $(this).find('td.SetId').html();
+					var attrType = $(this).find('td.AttrType').html();
+					var name = $(this).find('td.AttrName').html();
+					//var isKey = $(this).find('input:checkbox[class=IsKey]').attr('checked') ? 1 : 0;
+					var isKey = $(this).find('input:checkbox[class=IsKey]').prop('checked') ? 1 : 0;
+					var dictAttr = $(this).find('.DictionaryAttribute').find(":selected").text();
+
+					newValue = newValue + "{" + id + ",'" + name + "'," + isKey + "," + setId + "," + attrType + ",'" + dictAttr + "'}";
+				});
+				
+				jQuery('#AttributeList').val('{' + newValue + '}');
+				
+				jQuery.fancybox.close();
+			});
+		});
+	</SCRIPT>
+
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD><INPUT CLASS="valueEditable" TYPE="text" NAME="AttrLength" ID="AttrLength" VALUE="`Str.ValueToString( maxLen )`" SIZE="8" MAXLENGTH="4"></TD>
+	</TR>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	//	Text display length.
+	
+	;Integer	displayLen = 50
+	
+	;if IsDefined( myAssoc )
+		;displayLen = myAssoc.DisplayLen
+	;end
+	
+	
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD><INPUT CLASS="valueEditable" TYPE="text" NAME="AttrDisplayLen" ID="AttrDisplayLen" VALUE="`Str.ValueToString( displayLen )`" SIZE="8" MAXLENGTH="4"></TD>
+	</TR>
+
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLabel.Template_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			<INPUT CLASS="valueEditable" TYPE="text" NAME="Template" TITLE="Template" ID="Template" VALUE="`template`" SIZE="50" MAXLENGTH="200">
+			<INPUT CLASS="saveButton" TYPE="BUTTON" NAME="SelectAttrsBtn" ID="SelectAttrsBtn" VALUE="`[TLDOCNUMBERING_HTMLLABEL.SelectAttributes]`">			
+			<INPUT TYPE="HIDDEN" NAME="AttributeList" ID="AttributeList" VALUE="`selectedAttributes`">
+		</TD>
+		
+		<TD STYLE="display: none">
+			<DIV ID="AttributeListPopup" STYLE="padding: 10px 20px">
+				<TABLE ID="AttributeTable" CELLPADDING="5" CELLSPACING="5">
+				</TABLE>
+			</DIV>
+		</TD>
+	</TR>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	<TR>
+		<TD class="label" ROWSPAN="3" VALIGN="TOP" NOWRAP>&nbsp;`[TLDOCNUMBERING_HTMLLABEL.SequenceNo_]`&nbsp;</TD>
+		<TD class="label" VALIGN="TOP" NOWRAP>&nbsp;`[TLDOCNUMBERING_HTMLLABEL.Attribute_]`&nbsp;</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			<SELECT CLASS="selectMenu" ID="SequenceNumAttribute" NAME="SequenceNumAttribute" ONCHANGE="markDirty();">
+				<OPTION VALUE="{}" `seqNoAttrID==0?'SELECTED':''`>`[WebAttribute_HTMLLabel._None_]`</OPTION>
+				
+				;for i = 1 to Length( catAttrs )
+				;	if ( catAttrs[i].Type == 2 || catAttrs[i].Type == 640 )
+						<OPTION VALUE="{`catAttrs[i].SetID`, `catAttrs[i].ID`}" `seqNoAttrID==catAttrs[i].ID?'SELECTED':''`>`catAttrs[i].Name`</OPTION>
+				;	end
+				;end
+			</SELECT>
+		</TD>
+	</TR>
+	
+	<TR CLASS="horizontalCellDivider">
+		<TD CLASS="labelHorizontalDivider" COLSPAN="1"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+		<TD CLASS="valueHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`tbl-divider-hor.gif" WIDTH="3" BORDER="0"></TD>
+	</TR>
+
+	
+	<TR>
+		<TD class="label" VALIGN="TOP" NOWRAP>&nbsp;`[TLDOCNUMBERING_HTMLLABEL.FullLength_]`&nbsp;</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			<SELECT CLASS="selectMenu" ID="SeqNoFullLength" NAME="SeqNoFullLength" ONCHANGE="markDirty();">
+				;for i = 0 to 15
+					<OPTION VALUE="`i`" `seqFullLength==i?'SELECTED':''`>`i`</OPTION>
+				;end
+			</SELECT>
+		</TD>
+	</TR>
+
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLABEL.SubdrawingCodeAttribute_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			<SELECT CLASS="selectMenu" ID="SubdrawingAttribute" NAME="SubdrawingAttribute" ONCHANGE="markDirty();">
+				<OPTION VALUE="{}" `subDrawingAttrID==0?'SELECTED':''`>`[WebAttribute_HTMLLabel._None_]`</OPTION>
+
+				;for i = 1 to Length( catAttrs )
+				;	if ( catAttrs[i].Type == 2 || catAttrs[i].Type == 640 )
+						<OPTION VALUE="{`catAttrs[i].SetID`, `catAttrs[i].ID`}" `subDrawingAttrID==catAttrs[i].ID?'SELECTED':''`>`catAttrs[i].Name`</OPTION>
+				;	end
+				;end
+			</SELECT>
+		</TD>
+	</TR>	
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLABEL.RetainSequenceSetting_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			;if retainSequenceSetting == true
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="RetainSequenceSetting" ID="RetainSequenceSetting" CHECKED></TD>
+			;else
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="RetainSequenceSetting" ID="RetainSequenceSetting"></TD>
+			;end			
+		</TD>
+	</TR>
+
+
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLabel.ChangeName_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			;if changeNodeName == true
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="ChangeNodeName" ID="ChangeNodeName" CHECKED></TD>
+			;else
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="ChangeNodeName" ID="ChangeNodeName"></TD>
+			;end
+		</TD>
+	</TR>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLabel.SubdrawingAutoGenerate_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			;if subdrawingAutoGenerate == true
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="SubdrawingAutoGenerate" ID="SubdrawingAutoGenerate" CHECKED></TD>
+			;else
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="SubdrawingAutoGenerate" ID="SubdrawingAutoGenerate"></TD>
+			;end
+		</TD>
+	</TR>	
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLabel.UseOnlyMaxToGenerateSequenceNo_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD>
+			;if useOnlyMaxToGenerateSequenceNo == true
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="UseOnlyMaxToGenerateSequenceNo" ID="UseOnlyMaxToGenerateSequenceNo" CHECKED></TD>
+			;else
+				<INPUT CLASS="valueEditable" TYPE="checkbox" NAME="UseOnlyMaxToGenerateSequenceNo" ID="UseOnlyMaxToGenerateSequenceNo"></TD>
+			;end
+		</TD>
+	</TR>	
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+		
+	<!-- End File: tldocnumbering/attreditstring.html -->
+;;end
+

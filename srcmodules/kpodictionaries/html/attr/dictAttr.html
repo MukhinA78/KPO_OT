@@ -1,0 +1,103 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: KPODICTIONARIES/dictAttr.html -->
+	;String		img = .Img()
+	;String		displayValue = undefined
+	;String		urlPrefix = .Url();
+	;String 	thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+	;Boolean	isEditMode = $KPODICTIONARIES.Utils.checkUserInGroupForEditDictsContent( prgCtx, prgCtx.fUSession.fUserId, attr.DictionaryID )
+	;if IsDefined( value )
+	;	displayValue = Str.String( value )
+	;end
+	
+	;String TableFieldName = ''
+	;If IsFeature(attr, 'TableFieldName')
+	;	TableFieldName = attr.TableFieldName
+	;end
+	;Integer AnotherAttrNum = 0
+	;If IsFeature(attr, 'AnotherAttrNum')
+	;	AnotherAttrNum = attr.AnotherAttrNum
+	;end
+	;List field_name = Str.Elements(fieldName, "_")
+	;field_name[4] = AnotherAttrNum
+	;String AnotherAttrFieldName = Str.Catenate(field_name, "_")
+	;AnotherAttrFieldName = AnotherAttrFieldName[:Length(AnotherAttrFieldName)-1]
+	
+	
+	;if( displayValue == undefined )
+	;	displayValue = "''"
+	;end
+	
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	;Dynamic		DictionaryID = ( attr.DictionaryID && attr.DictionaryID > 0 )?attr.DictionaryID : undefined;
+	;;call <thisModulePrefix + 'attrsInitialData.html'>( fieldName, attr, .Img(), .Url() )
+	<script>
+		includeCSS ( '<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/css/restful.css">' );
+		includeCSS ( '<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css">' );
+		includeJS ( "`img`sscommon/js/libs/lodash.min.js" );
+		includeJS ( "`img`sscommon/js/libs/bluebird.js" );
+		includeJS ( "`img`sscommon/js/libs/extjs/js/ext-all.js" );
+		includeJS ( "`img`kpodictionaries/dictAttr/app.js" );
+		var `fieldName`_PrimaryKey = undefined;
+		var `fieldName`_dictAttr;
+	</script>
+	
+	;if ( readOnly )
+		<table style="margin: 0px;padding: 0px;">
+			<tr  style="padding: 0px;">
+				<td id="`fieldName`_attrDisplayValueCell" width="330px" style="margin: 0px;padding: 0px;height:auto;">
+				
+					<div NAME="`fieldName`_attrDisplayValue" TITLE="`attr.DisplayName`" ID="`fieldName`_attrDisplayValue" style="margin: 0px;padding: 0px;border: 1px solid gray;width: 100%;height: auto;min-height: 16px;color:black; overflow: auto; "> <!-- overflow-y: scroll; -->
+					</div>
+				</td>
+				<td width="5px" style="margin: 0px;padding: 0px;">
+				</td>
+				<td>
+					<INPUT CLASS="valueEditable" hidden  TYPE="text" NAME="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`" style="display:none;width: 0px;height:0px;margin: 0px;padding: 0px;font-size: 0px;line-height: 0px;float:left;">
+				</td>
+			</tr>
+		</table>
+	;else
+		<table style="margin: 0px;padding: 0px;">
+			<tr  style="margin: 0px;padding: 0px;">
+				<td id="`fieldName`_attrDisplayValueCell" width="330px"  style="margin: 0px;padding: 0px;height:auto;">
+					<div id="`fieldName`_attrDisplayValueContainer">
+						<div name="`fieldName`_attrDisplayValue" title="`attr.DisplayName`" id="`fieldName`_attrDisplayValue"
+						 onfocus="`fieldName`_dictAttr.searchValue();"
+						 tabIndex="0" 
+						 style="margin: 0px;padding: 0px;border: 1px solid gray;width: 100%; height: auto;min-height: 20px;color:black;">
+						</div>
+						<div id="`fieldName`_attrSearchBlock" style="display:none; width: 100%;">
+							<div id="`fieldName`_attrDisplayValueContainerSearch" style="width: 100%; margin:0px; padding:0px;">
+							</div>
+						</div>
+					</div>
+				</td>
+				<td width="5px" style="margin: 0px;padding: 0px;">
+				</td>
+				<td style="margin: 0px;padding: 0px;">
+					<INPUT class="button" TYPE="button" NAME="`fieldName`_SelectButton" ID="`fieldName`_SelectButton" VALUE="`[KPODICTIONARIES.SelectXLATEMsg]`" onclick="`fieldName`_dictAttr.showSelectValueWindow();"  style="font-size: 8pt; height:20px;">
+					<INPUT class="button" TYPE="button" NAME="`fieldName`_ClearButton" ID="`fieldName`_ClearButton" VALUE="`[KPODICTIONARIES.ClearXLATEMsg]`" onclick="`fieldName`_dictAttr.clearValue();" style="font-size: 8pt; height:20px;">
+					<INPUT CLASS="valueEditable" hidden TYPE="text" NAME="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`" onchange="markDirty();" style="display:none;width: 0px;height:0px;margin: 0px;padding: 0px;font-size: 0px;line-height: 0px;float:left;">
+				</td>
+			</tr>
+		</table>
+	;end
+	<script>
+	
+		Ext.onReady(function() {
+			`fieldName`_dictAttr = Ext.create(	'KPODictionariesAttr',
+												'`fieldName`',
+												'`attr.DictionaryID`',
+												'`attr.DictionaryTableName`',
+												'`attr.CurrentPrimaryKey`',
+												`readOnly`,
+												`displayValue`,
+												`isEditMode`,
+												'`TableFieldName`',
+												'`attr.DisplayName`',
+												'`AnotherAttrFieldName`',
+												'`img`');
+		});
+	</script>
+	<!-- End File: KPODICTIONARIES/dictAttr.html -->
+;;end

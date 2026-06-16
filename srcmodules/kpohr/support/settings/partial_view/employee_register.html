@@ -1,0 +1,833 @@
+<!-- Data table -->
+<form name="employeeSettingsForm" id="employeeSettingsForm">
+<div ng-controller="EmployeeRegisterCtrl as employeeRegisterCtrl">
+	<div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()" 
+			id="EmployeeRegisterDataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar"><td colspan="3">{{::tr.AllFieldsRequired}}</td></tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">
+					&nbsp;Employee template:
+				</td>
+				<td style="width:100%;" colspan="3">
+					<input 	type="hidden"
+							name="employeeTemplateWS_PathSaved" 
+							ng-model="employeeRegisterSettings.employeeTemplateWS_PathSaved">
+					<input 	type="hidden" 
+							name="employeeTemplateWS_ID" 
+							ng-model="employeeRegisterSettings.employeeTemplateWS_ID">
+					<input 	class="valueEditable" 
+							type="text" 
+							id="employeeTemplateWS_Path" 
+							name="employeeTemplateWS_Path" 
+							ng-model="employeeRegisterSettings.employeeTemplateWS_PathSaved" 
+							size="60" readonly>
+					<input 	class="button" 
+							type="button" 
+							name="button" 
+							value="Browse CS" 
+							ng-click="browseFolder('employeeTemplateWS', 848);">
+				</td>
+				<!-- Description -->
+				<td width="80%"></td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<!-- Employee refrrence type -->
+			<tr>
+				<td class="label">
+					&nbsp;Employee reference type:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="EmployeeRefTypeID"
+							ng-model="employeeRegisterSettings.EmployeeReferenceTypeID"
+							ng-options="option.id as option.name for option in existsWSTypes">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%"></td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+
+			<!-- CategoryID -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.CategoryID}}:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="EmployeeCategoryID"
+							ng-model="employeeRegisterSettings.CategoryID"
+							ng-change="changeCategory()"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+					</select>
+					<!-- <input type="text" name="categoryID" ng-model="employeeRegisterSettings.CategoryID" size="10"> -->
+				</td>
+				<!-- Description -->
+				<td width="80%">HR > Employee</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+
+			<!-- AttrCategoryID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Category:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrCategoryID"
+							ng-model="employeeRegisterSettings.AttrCategoryID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Category"</td>
+			</tr>
+
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+
+			<!-- AttrEmployeeNumberID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Employee Number:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrEmployeeNumberID"
+							ng-model="employeeRegisterSettings.AttrEmployeeNumberID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Employee Number"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrFirstNameID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute First Name:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrFirstNameID"
+							ng-model="employeeRegisterSettings.AttrFirstNameID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "First Name"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrPatronymicID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Patronymic:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrPatronymicID"
+							ng-model="employeeRegisterSettings.AttrPatronymicID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Patronymic"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrLastNameID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Last Name:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrLastNameID"
+							ng-model="employeeRegisterSettings.AttrLastNameID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Last Name"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrJobID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Job:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrJobID"
+							ng-model="employeeRegisterSettings.AttrJobID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Job"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrDepartmentID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Department:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrDepartmentID"
+							ng-model="employeeRegisterSettings.AttrDepartmentID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Department"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrDivisionID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Division:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrDivisionID"
+							ng-model="employeeRegisterSettings.AttrDivisionID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Division"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrContractTypeID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Contract Type:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrContractTypeID"
+							ng-model="employeeRegisterSettings.AttrContractTypeID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Contract Type"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrCompanyID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Company:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrCompanyID"
+							ng-model="employeeRegisterSettings.AttrCompanyID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Company"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrDateOfBirthID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Date of Birth:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrDateOfBirthID"
+							ng-model="employeeRegisterSettings.AttrDateOfBirthID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Date of Birth"</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrDocumentTypeID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Document Type:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrDocumentTypeID"
+							ng-model="employeeRegisterSettings.AttrDocumentTypeID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">{{::tr.AttrDocumentTypeIDDescr}}</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrOfficialDocumentNumberID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Official Document Number:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrOfficialDocumentNumberID"
+							ng-model="employeeRegisterSettings.AttrOfficialDocumentNumberID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">{{::tr.AttrOfficialDocumentNumberIDDescr}}</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrIssueDateID -->
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Issue Date:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrIssueDateID"
+							ng-model="employeeRegisterSettings.AttrIssueDateID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">{{::tr.AttrIssueDateIDDescr}}</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- AttrClassificationID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Attribute Classification:
+				</td>
+				<td>
+					<select style="width:100%;" 
+							name="AttrClassificationID"
+							ng-model="employeeRegisterSettings.AttrClassificationID"
+							ng-options="option.ID as option.DisplayName for option in attrsData">
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">Attribute "Classification"</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- BinderClassifID -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;Workspace Classification:
+				</td>
+				<td>
+					<select style="width:100%;" 
+						name="BinderClassifID"
+						ng-model="employeeRegisterSettings.WorkspaceClassifID"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">HR > Object Types > Workspace</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- DocumentClassifID -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.DocumentClassifID}}:
+				</td>
+				<td>
+					<select style="width:100%;" 
+						name="DocumentClassifID"
+						ng-model="employeeRegisterSettings.DocumentClassifID"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+				<!-- Description -->
+				<td width="80%">{{::tr.DocumentClassifIDDescr}}</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- Workspace template ID -->
+			<tr>
+				<td class="label">
+					&nbsp;Workspace template:
+				</td>
+				<td align="right">
+					<input 	type="hidden"
+							name="employeeTemplate_PathSaved" 
+							ng-model="employeeRegisterSettings.employeeTemplate_PathSaved">
+					<input 	type="hidden" 
+							name="employeeTemplate_ID" 
+							ng-model="employeeRegisterSettings.employeeTemplate_ID">
+					<input 	class="valueEditable" 
+							type="text" 
+							id="employeeTemplate_Path" 
+							name="employeeTemplate_Path" 
+							ng-model="employeeRegisterSettings.employeeTemplate_PathSaved" 
+							size="60" readonly>
+					<br>
+					<input 	class="button" 
+							type="button" 
+							name="button" 
+							value="Browse CS" 
+							ng-click="browseCS('employeeTemplate');">
+				</td>
+				<!-- Description -->
+				<td width="80%">HR > Employee</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- Document types rename rules -->
+			
+			<tr>
+				<td class="label">
+					<div style="width:200px; align:left; white-space: pre-line;white-space: -moz-pre-wrap;white-space: -pre-wrap;white-space: -o-pre-wrap;word-wrap: break-word;">
+						{{::tr.DocumentTypesRenameRules}}:
+					</div>
+				</td>
+				<td colspan="2">
+					{{::tr.DocumentTypesRenameRulesHelp}}
+					<br/><br/>
+					<input type="checkbox" name="EnableRenameDocumentByType" id="EnableRenameDocumentByType" ng-model="employeeRegisterSettings.EnableRenameDocumentByType"/>
+					<label for="EnableRenameDocumentByType">{{::tr.IsEnabled}}</label>
+					<br/><br/>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- Employee classification mapping -->
+			<!--
+			<tr>
+				<td class="label">
+					&nbsp;Employee Classifications:
+				</td>
+				<td colspan="2">
+					<table width="100%">
+						<tr>
+							<td>
+								&nbsp;Expat:
+							</td>
+							<td>
+								<select style="width:100%;" 
+									name="ExpatClass"
+									ng-model="employeeRegisterSettings.personClassificationMap.Expat[0]"
+									ng-options="option.value as option.name for option in existsClassifications">
+									<option value="">...</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								&nbsp;National:
+							</td>
+							<td>
+								<select style="width:100%;" 
+									name="ExpatClass"
+									ng-model="employeeRegisterSettings.personClassificationMap.National[0]"
+									ng-options="option.value as option.name for option in existsClassifications">
+									<option value="">...</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								&nbsp;Student:
+							</td>
+							<td>
+								<select style="width:100%;" 
+									name="ExpatClass"
+									ng-model="employeeRegisterSettings.personClassificationMap.Student[0]"
+									ng-options="option.value as option.name for option in existsClassifications">
+									<option value="">...</option>
+								</select>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			-->
+			<!-- Classification mapping rules -->
+			
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.ClassificationMappingRules}}:
+				</td>
+				<td colspan="2">
+					{{::tr.ClassifForMapping_Default}}:
+					<select style="width:100%;" 
+						name="DefaultClassifForMapping"
+						ng-model="employeeRegisterSettings.DefaultClassifForMapping"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- Permissions mapping rules -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.PermissionsMappingRules}}:
+				</td>
+				<td colspan="2" style="padding:0px;width:100%;">
+					<div style="width:100%; height:400px;
+								margin:0px; padding:0px; overflow:hidden;overflow-y:auto;"
+								id="EmployeeMapScrollContainerID">
+						{{::tr.PermissionsMappingRules_Descr}}<br><br>
+						<table	border="1" 
+								style="border-collapse:collapse; 
+								border-color: #d2d2d2;width:100%;">
+							<tbody id="PermTable">
+								<tr class="adminBoxTitleBar">
+									<td class="messageWait">Classification</td>
+									<td class="messageWait">Document Type</td>
+									<td class="messageWait">Group or Role</td>
+									<td class="messageWait">See Content</td>
+									<td class="messageWait">Full Access</td>
+									<td align="center" style="width:20px;;padding:0px;">
+										<!--<img	src="/img/add-row.gif" 
+												ng-click="showAddPermRowDialog()" 
+												class="shadow">-->
+										<img	src="/img/add-row.gif" 
+												ng-click="addPermRow()" 
+												class="shadow">
+									</td>
+								</tr>
+								<!-- <tr ng-repeat="PermRow in employeeRegisterSettings.PermRows"> -->
+								<tr ng-repeat="PermRow in employeeRegisterSettings.PermRows track by PermRow.$$hashKey">
+									<td style="width:200px;">
+										<select style="width:100%;" 
+											name="Perm_Classif"
+											ng-model="PermRow.Perm_Classif"
+											ng-options="option.value as option.name for option in existsClassifications">
+											<option value="">...</option>
+										</select>
+									</td>
+									<td style="width:200px;">
+										<select style="width:100%;" 
+											name="Perm_DocType"
+											ng-model="PermRow.Perm_DocType"
+											ng-options="option.Attr_RecordID as option.Attr_Type for option in employeeRegisterSettings.DocTypes">
+											<option value="">...</option>
+										</select>
+									</td>
+									<td><!--{{::PermRow.Perm_GroupTitle}}&nbsp;&nbsp;({{::PermRow.Perm_Group}})-->
+										<live-search-request 
+												name-id="User_{{::PermRow.$$hashKey}}_Name"
+												record-model="UGRecordModel"
+												live-search-query="query"
+												live-search-callback="mySearchCallback( PermRow.$$hashKey, query )"
+												live-search-select-callback="mySearchSelectCallback( PermRow.$$hashKey, PermRow.UGID, PermRow.UGName )"
+												live-search-item-template="<b><strong>{{::result.UGName}}</strong></b>"
+												blocked="false"
+												ng-model="PermRow" />
+										</live-search-request>
+										
+									</td>
+									<td align="center">
+										<label><input name="Perm_Perm_{{::$index+1}}" type="radio" ng-value="readPerms" ng-model="PermRow.Perm_Perm" ng-checked="check(PermRow.Perm_Perm, readPerms)"> </label>
+									</td>
+									<td align="center">
+										<label><input name="Perm_Perm_{{::$index+1}}" type="radio" ng-value="writePerms" ng-model="PermRow.Perm_Perm" ng-checked="check(PermRow.Perm_Perm, writePerms)"> </label>
+									</td>
+									<td align="center" style="width:20px;padding:0px;">
+										<div>
+										<img ng-src="/img/delete-row.gif" ng-click="delRow(PermRow.$$hashKey)" class="shadow">
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- @User service -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.UserService}}:
+				</td>
+				<td nowrap>
+					<input class="button" type="button" ng-click="callTestSeviceButton('e_UserService')" value="Test call">
+					<input type="text" name="e_UserService" ng-model="employeeRegisterSettings.UserService" size="60" placeholder="http://OrgChartTst/Interface/GetUserById/<personID>">
+				</td>
+				<!-- Description -->
+				<td width="70%">{{::tr.UserServiceDescr}}</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- @LineManager service -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.LineManagerService}}:
+				</td>
+				<td>
+					<input class="button" type="button" ng-click="callTestSeviceButton('e_LineManagerService')" value="Test call">
+					<input type="text" name="e_LineManagerService" ng-model="employeeRegisterSettings.LineManagerService" size="60" placeholder="http://OrgChartTst/Interface/GetLineManagersByUserId/<personID>">
+				</td>
+				<!-- Description -->
+				<td width="70%">{{::tr.LineManagerServiceDescr}}</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- @Get Updates service -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.GetUpdatesService}}:
+				</td>
+				<td>
+					<input class="button" type="button" ng-click="callTestUpdateSeviceButton()" value="Test call">
+					<input type="text" name="e_GetUpdatesService" ng-model="employeeRegisterSettings.GetUpdatesService" size="60" placeholder="http://OrgChartTst/Interface/GetOrgChartUpdates">
+				</td>
+				<!-- Description -->
+				<td width="70%">{{::tr.GetUpdatesServiceDescr}}</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+
+			<!-- @Purge Updates service -->
+			<tr>
+				<td class="label">
+					&nbsp;{{::tr.PurgeUpdatesService}}:
+				</td>
+				<td>
+					<input class="button" type="button" ng-click="callTestSeviceButton('e_PurgeUpdatesService')" value="Test call">
+					<input type="text" name="e_PurgeUpdatesService" ng-model="employeeRegisterSettings.PurgeUpdatesService" size="60" placeholder="http://OrgChartTst/Interface/PurgeOrgChartUpdates">
+				</td>
+				<!-- Description -->
+				<td width="70%">{{::tr.PurgeUpdatesServiceDescr}}</td>
+			</tr>	
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			
+			<!-- @Usercervice acount -->
+			<tr>
+				<td class="label">
+				&nbsp;{{::tr.UserServiceAcount}}:
+				</td>
+				<td colspan="2">
+					<table style="width:100%">
+						<tr>
+							<td style="width:50%">
+								<span>Login:</span>
+								<input type="text" name="e_UserServiceAcountLogin" ng-model="employeeRegisterSettings.UserServiceAcountLogin" size="30">
+							</td>
+							<td style="width:50%">
+								<span>Password:</span>
+								<input type="text" name="e_UserServiceAcountPassword" ng-model="employeeRegisterSettings.UserServiceAcountPassword" size="30">
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="labelHorizontalDivider" colspan="3">
+					<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+				</td>
+			</tr>
+			<!-- <personID> test value -->
+			<tr>
+				<td class="label">
+				&nbsp;&lt;employeeNumber&gt; test value:
+				</td>
+				<td colspan="2">
+					<table>
+						<tr>
+							<td>
+								<input type="number" name="EmployeeNumberTestValue" value="" size="30">
+							</td>
+							<tr>
+								<td>
+									<img id="e_ajaxloader" style="display:none; margin-bottom: -4px;" ng-src="{{::gv.modStylesPrefix}}ajax-loader.gif">
+									<div id="e_test_result" style="width:100%; max-height:100px; overflow:hidden; overflow-y:auto;">
+									</div>
+								</tr>
+							</tr>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" ng-click="saveEmployeeRegisterSettings()" value="{{::tr.save}}">
+		</td></tr>
+	</table>
+	<modal-message directive-scope="modalScope"></modal-message>
+	<add-new-perm-row-dialog 
+		id="addNewPermissionRuleDialog"
+		save-src		=	""
+		class-prefix	=	"modal"
+		e-height		=	"300" 
+		e-width			=	"500"
+		doc-types		= 	"employeeRegisterSettings.DocTypes"
+		message-scope	=	"modalScope"
+		directive-scope	=	"permMapScope">
+	</add-new-perm-row-dialog>
+</div>
+</form>

@@ -1,0 +1,26 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_string_multiline.html -->
+	
+	;String		displayValue
+	
+	;if IsDefined( value )
+		;displayValue = value
+	;end
+	
+	;//readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	
+	;//<textarea class="valueEditable multiline" id="`fieldname`" name="`fieldname`" title="`attr.DisplayName`" wrap="soft" rows="`attr.Rows`" cols="`attr.Columns`" onfocus="`readOnly?'this.blur()':''`" onchange="markDirty();">`displayValue`</TEXTAREA>
+	
+	;if ( !visModeData.visible )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`" style="display:none;">
+	;else
+		;if ( visModeData.available )
+			<textarea class="valueEditable multiline" id="`fieldname`" name="`fieldname`" title="`attr.DisplayName`" wrap="soft" rows="`attr.Rows`" cols="`attr.Columns`" onfocus="`''`" onchange="markDirty();">`displayValue`</TEXTAREA>
+		;else
+			<textarea class="valueEditable multiline" id="`fieldname`" name="`fieldname`" title="`attr.DisplayName`" wrap="soft" rows="`attr.Rows`" cols="`attr.Columns`" onfocus="this.blur()" onchange="markDirty();">`displayValue`</TEXTAREA>
+		;end
+	;end
+
+	<!-- End File:  pawdattributes/pawdattributes_string_multiline.html -->
+;;end

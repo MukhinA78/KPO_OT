@@ -1,0 +1,145 @@
+;;webscript void report( Assoc data ) 
+
+	;;oscript{
+		assoc	requestData = data.requestData
+		string	headerMsg =		"The JOCR status report below represents the <u>current status</u> of %1 JOC Resolutions %2 at the time of receiving this report from the ECM system, and <u>is subject to change</u> until actual PSA approval signature is obtained.<br>" 
+				headerMsg +=	"For any questions, please refer to the JOC Secretariat team at JOCSec@kpo.kz.<br>"
+		string	statusTxt, yearTxt
+	;;}
+
+<!DOCTYPE html>
+
+<html>
+
+<!-- File: workflowuserstep-email.html -->
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	// Add the css section.
+	;;call <$Kernel.ModuleSubsystem.GetItem("kpojoc").HTMLPrefix() + 'eLinkTemplates\\' + "css_workflowemail.html">( Undefined )
+</head>
+
+<body style="scrollbar-width:inherit !important;">
+	<!--
+	Dear user, 
+	<br><br>
+	Below is the latest available report on the current status of ongoing JOC Resolutions.<br> 
+	Please note that the status presented below is valid at the time of receiving the report from the ECM and may change later.<br> 
+	If any questions, please refer to the JOC Secretariat team at JOCSec@kpo.kz.<br>
+	-->
+	;if( isDefined( requestData.status ) && requestData.status != "" )
+		;statusTxt = requestData.status
+	;else
+		;statusTxt = "all"
+	;end
+	;if( isDefined( requestData.year ) && str.string( requestData.year ) != "" )
+		;yearTxt = str.format( "initiated in %1", requestData.year )
+	;else
+		;yearTxt = ""
+	;end
+	; headerMsg = str.format( headerMsg, statusTxt, yearTxt )
+	`%LheaderMsg`
+	<p>
+	<hr size="1" color="silver">
+	<p>
+
+	<a name="comments"></a>
+
+	<div class="label">Resolutions report:</div>
+	<p>
+	<br><br>
+	
+	<table class="audittable" cellspacing="0" cellpadding="3">
+		<tr>
+			<th align="left" nowrap>
+				Year
+			</th>
+			<th align="left">
+				Subject
+			</th>
+			<th align="left">
+				Title
+			</th>
+			<th align="left" width="150"> 
+				Sent to Partners
+			</th>
+			<th align="left" width="150">
+				Approved by Shell
+			</th>
+			<th align="left" width="150">
+				Approved by ENI
+			</th>
+			<th align="left" width="150">
+				Approved by Chevron
+			</th>
+			<th align="left" width="150">
+				Approved by Lukoil
+			</th>
+			<th align="left" width="150">
+				Approved by KMG K
+			</th>
+			<th align="left" width="150">
+				Sent to PSA
+			</th>
+			<th align="left" width="150">
+				Signed by PSA
+			</th>
+			<th align="left">
+				Status
+			</th>
+		</tr>
+		
+		; Record	r
+		
+		;for r in data.data
+		<tr>
+			<td class="td3">
+				`r.A_Year`
+			</td>
+			<td class="td3">
+				`r.A_Subject`
+			</td>
+			<td class="td3">
+				`r.A_Title`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Sent_to_Partners,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Approved_by_Shell,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Approved_by_ENI,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Approved_by_Chevron,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Approved_by_Lukoil,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Approved_by_KMG_K,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Sent_to_PSA,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`date.DateTostring( r.A_Signed_by_PSA,"%Y-%m-%d" )`
+			</td>
+			<td class="td3">
+				`r.A_Status`
+			</td>
+		</tr>
+		<tr>
+			
+			<td class="td2" colspan="12">
+				<b>comment</b>:&nbsp;`r.A_Comments`
+			</td>
+		</tr>
+		;end
+	</table>
+	<div class="messagebox">`[ELINK_HTMLLABEL.AutomaticallyGeneratedEmailDoNotReply]`</div>
+	
+</body>
+</html>
+;;end

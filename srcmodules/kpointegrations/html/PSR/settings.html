@@ -1,0 +1,116 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpointegrations/PSR/app.css" />
+
+<center>
+	<div ng-app="psrApp" ng-controller="mainCtrl" style="width:90%;">
+		<form name="SettingsForm">
+
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">
+						<tr><td class="tblForeground">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%">
+								<tr class="adminBoxTitleBar"><td>
+									<input class="button" type="button" value="Add new rule" ng-click="addNewRule()">
+								</td></tr>
+							</table>
+
+							<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" datacontent>
+								<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+									<tr><td class="tblBackground" style="padding:0px;">	
+										<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+											<tr><td class="tblForeground" style="padding:0px;">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">	
+													<thead>
+														<tr class="label">
+															<td align="left" style="width:45%;">
+																<b>`[KPOINTEGRATIONS_HTML_LABEL.Category]`</b>
+															</td>
+															<td align="left">
+																<b>`[KPOINTEGRATIONS_HTML_LABEL.PRAttrID]`</b>
+															</td>
+															<td align="left" style="width:35%;">
+																<b>`[KPOINTEGRATIONS_HTML_LABEL.DispAttrList]`</b>
+															</td>
+															<td align="center">
+																<b>Actions</b>
+															</td>
+														</tr>
+													</thead>
+				
+													<tbody ng-repeat="row in settings">
+														<tr>
+															<td align="left">
+																<select style="width:100%;" 
+																		name="category"
+																		ng-model="row.category"
+																		ng-options="option.DataID as option.Name for option in existsCategories">
+																</select>
+															</td>
+															<td align="left">
+																<input type="text" ng-model="row.prAttrId"/>
+															</td>
+															<td align="left">
+																<input type="text" ng-model="row.attrList"/>
+															</td>
+															<td align="center">
+																<input	class="button"
+																	type="button"
+																	ng-click="delMapRow(row.$$hashKey)"
+																	value="Delete">
+															</td>
+														</tr>
+														<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="10"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+													</tbody>
+												</table>
+											</td></tr>
+										</table>
+									</td></tr>
+								</table>
+							</div>
+
+							<table width="100%" border="0" cellspacing="0" cellpadding="0">
+								<tr class="adminBoxTitleBar">
+									<td colspan="2" align="center">
+										<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+									</td>
+								</tr>
+							</table>
+						</td></tr>
+					</table>
+				</td></tr>
+			</table>
+		</form>
+
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>	
+</center>
+
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"existsCategories" : `%LWeb.toJSON( .fExistsCategories )`,
+		"psrSettings" : `%Lweb.toJSON( .fPsrSettings )`
+	};
+
+	var translates = {
+		CategoryNotSpecify		: "`[KPOINTEGRATIONS_ERROR.CategoryNotSpecify]`",
+		PRAttrIdNotSpecify		: "`[KPOINTEGRATIONS_ERROR.PRAttrIdNotSpecify]`",
+		PRAttrIdNotPosInt		: "`[KPOINTEGRATIONS_ERROR.PRAttrIdNotPosInt]`",
+		ArrListInvalidFormat	: "`[KPOINTEGRATIONS_ERROR.ArrListInvalidFormat]`",
+		SuccessfullySaved 		: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	}
+
+</script>
+
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpointegrations/PSR/app.js"></script>

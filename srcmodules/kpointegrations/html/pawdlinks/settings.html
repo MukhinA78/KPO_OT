@@ -1,0 +1,95 @@
+<html>
+;String img = .Img()
+;String	htmlPrefix = .ModHTMLPrefix( 'webadmin' )
+;Dynamic class
+
+<head>
+`%L.Styles()`
+<title>Classification settings</title>
+</head>
+<body>
+;;call <htmlPrefix + 'masthead.html'>('Classification settings')
+<center>
+	<form name="saveSettings" method="post" action="" style="width:80%;">
+		<input type="hidden" name="func" value="pawdlinksadmin.SettingsSave">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td>
+					Classification for main folder activity
+				</td>
+				
+				<td>	
+					<select name="classMain">
+					;for class in .classList.Value
+					
+						;if IsDefined( .settings ) && ( .settings.classMain == class.value )
+						
+							<option value="`class.value`" selected>`class.Name`</option>
+						;else
+						
+							<option value="`class.value`">`class.Name`</option>
+						;end
+					;end
+					</select>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr>
+				<td>
+				Classification for document
+				</td>
+				
+				<td>	
+					<select name="classForDoc">
+					;for class in .classList.Value
+						
+						;if IsDefined( .settings ) && ( .settings.classForDoc == class.value )
+						
+							<option value="`class.value`" selected>`class.Name`</option>
+						;else
+						
+							<option value="`class.value`">`class.Name`</option>
+						;end
+					;end
+					</select>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr>
+				<td>
+				Excluding classification for Pre-Award document
+				</td>
+				
+				<td>	
+					<select name="classPreAward">
+					;for class in .classList.Value
+						
+						;if IsDefined( .settings ) && ( .settings.classPreAward == class.value )
+						
+							<option value="`class.value`" selected>`class.Name`</option>
+						;else
+						
+							<option value="`class.value`">`class.Name`</option>
+						;end
+					;end
+					</select>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr class="adminBoxTitleBar" align="center">
+				<td colspan="2">
+					<input type="submit" value="Save settings">
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</form>
+</center>
+;;call <htmlPrefix + 'adminfoot.html'>
+</body>
+</html>

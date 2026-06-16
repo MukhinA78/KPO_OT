@@ -1,0 +1,311 @@
+;;webscript search
+
+	<!-- File: websbroker/search.html -->
+
+	// Do CHECKPOINT logging
+	;if ( $SBroker.fWantCheckpointLogs )
+
+		;$WebSbroker.BrokerUtil.EchoCheckpoint( "Search request handler end -> search.html start", TRUE )
+	;end
+
+	;Dynamic	key
+	;Dynamic	tickNowFile
+	;Assoc		facetConfig
+	;Assoc		facetDisplay
+	;Integer	cacheID
+	;Integer	startAt
+	;List		displayList
+	;List		renderList
+	;Object		facetComp
+	;Object		o
+	;Object		currentComp
+	;String		nextURL
+	;String		sidebarSideClass
+	;String		sidebarEnabledClass
+	
+	;Assoc		data			= .fResponse.data
+	;Assoc		dspOptsForm		= data.dspOptsForm
+	;Assoc		template		= data.template
+	;Record		request			= .fRequest
+	;Integer 	listPos			= 1
+	;Integer	templateID		= data.templateID
+	;String 	funcStmt		= "ll"
+	;String		url				= .URL()
+	;Boolean	centreStarted	= FALSE
+	;Boolean	sideStarted		= FALSE
+
+
+	;if ( $ConfigOptions.wantDebugSearch )
+
+		;echo( "search.html start" )
+		;tickNowFile = AdminService.GetCurrentTimeInMilliSecs()
+	;end
+
+	;if ( IsUndefined( templateID ) )
+
+		;templateID = 0;
+	;end
+
+	;if ( IsDefined( data.context ) )
+
+		;facetConfig = data.context.facetConfig
+	;end
+
+	// Hack to ensure only IE reads this value
+	<!--[if IE]>
+
+	<STYLE type="text/css">
+
+	   .sidebarOnLeft .sidebarOpen .sidebarSeparator {
+
+			margin-left:-1em;
+			left:6px !important;
+		}
+
+		.sidebarOnLeft .sidebarSeparator {
+
+			margin-left:.5em;
+		}
+
+		.sidebarOnRight .sidebarSeparator
+		{
+			right:-3px !important;
+		}
+
+		#browseAndSidebarContainer {
+
+			margin-left: -.5em;
+		}
+
+ 	</STYLE>
+
+	<![endif]-->
+
+	// Include performing search dialog if nobrand option is set
+	// otherwise this is already included with the search bar
+	;;call <data.sbrokerHTMLPrefix + "performingsearch.html">
+
+	<SCRIPT SRC="`data.sbrokerSupportPrefix`search.js`.fResourceVersion`"></SCRIPT>
+
+	// By putting AdminService.GetCurrentTimeInMilliSecs in path_info, we avoid a Netscape cache bug that makes the back
+	// button fetch the wrong thing from cache when dealing with post results.
+	<FORM ACTION="`url`" METHOD="POST" ID="SearchForm" NAME="SearchForm">
+
+		// set  startAt point
+		;if ( RecArray.IsColumn( request, 'StartAt' ) )
+
+			;startAt = request.StartAt
+		;else
+
+			;startAt = 0
+		;end
+
+		;if ( .fArgs.func == "Search" || .fArgs.func == "NewSearch" )
+
+			;funcStmt = "NewSearch"
+		;end
+
+		;if ( IsDefined( data.cacheID ) )
+
+			;cacheID = data.cacheID
+		;end
+
+		;if ( cacheID > 0 )
+	
+			<INPUT TYPE="hidden" NAME="cacheID" VALUE="`cacheID`">
+			;nextURL = Str.Format( '%1?func=srch.SearchCache&cacheID=%2', url, cacheID )
+			<INPUT TYPE="hidden" NAME="nextUrl" VALUE="`%LnextUrl`">
+		;else
+			<INPUT TYPE="hidden" NAME="dspOptsForm" VALUE="`Str.ValueToString( dspOptsForm )`">
+			<INPUT TYPE="hidden" NAME="template" VALUE="`Str.ValueToString( template )`">
+		;end
+
+		<INPUT TYPE="hidden" NAME="templateID" VALUE="`templateID`">
+		<INPUT TYPE="hidden" NAME="startAt" VALUE="`startAt`">
+		<INPUT TYPE="hidden" NAME="HowMany" VALUE="`data.dspOptsForm.howMany`">
+		<INPUT TYPE="hidden" NAME="objAction" VALUE="">
+		<INPUT TYPE="hidden" NAME="objType" VALUE="`$TypeSearchBroker`">
+		<INPUT TYPE="hidden" NAME="func" VALUE="`funcStmt`">
+		<INPUT TYPE="hidden" NAME="rankby" VALUE="`data.dspOptsForm.rankBy`">
+		<INPUT TYPE="hidden" NAME="sortby" VALUE="`data.dspOptsForm.sortBy`">
+		<INPUT TYPE="hidden" NAME="rankdirection" VALUE="`data.dspOptsForm.rankdirection`">
+		
+		<!-- PATCH by KPOFIN -->
+		<!-- add parentID param for search -->
+		//scheduler.debugbreak()
+		;if isFeature(data, "parentID")
+			<INPUT TYPE="hidden" NAME="parentID" VALUE="`data.parentID`">
+		;end
+		<!-- PATCH by KPOFIN end -->
+
+		// Input field used for Save as Template functionality
+		<INPUT TYPE="hidden" NAME="operation" VALUE="">
+
+		;if ( RecArray.IsColumn( request, 'redirectPost' ) && IsDefined( request.redirectPost ) )
+
+			<INPUT TYPE="hidden" NAME="redirectPost" VALUE="`request.redirectPost`">
+		;else
+			<INPUT TYPE="hidden" NAME="redirectPost" VALUE="`$SBroker.fRedirectPost`">
+		;end
+
+		// Check for no branding in the standard HTML.
+		;if ( IsFeature( .fResponse.data, 'noBrand' ) && .fResponse.data.noBrand )
+
+			<INPUT TYPE="hidden" NAME="noBrand" VALUE="TRUE">
+		;end
+
+		;if ( IsFeature( .fResponse.data, 'dspOptsForm' ) && IsFeature( .fResponse.data.dspOptsForm, 'displayList' ) && ( Length( .fResponse.data.dspOptsForm.displayList ) > 0 ) )
+
+			// Get the display list from the current template
+			;displayList = .fResponse.data.dspOptsForm.displayList
+		;else
+			// Get the default display list and add it to the response
+			;if ( ! IsFeature( .fResponse.data, 'dspOptsForm' ) )
+
+			;	.fResponse.data.dspOptsForm = Assoc.CreateAssoc()
+			;end
+
+			;displayList = $WebSBroker.BrokerUtil.DefaultDisplayList( .fPrgCtx )
+			;.fResponse.data.dspOptsForm.displayList = displayList
+		;end
+
+		;for key in displayList
+
+			// Eat Themes and bottom component keys that might still be lingering in other objects after the SystemObj 8044 upgrade (SFWK-2766)
+			;if ( IsUndefined( key ) || 
+			;	  ( key[1] == 1030 || key[1] == 1040 || key[1] == 1050 || key[1] == 1060 || key[1] == 1070 || key[1] == 500 || key[1] == 700 ) )
+
+				;echo( Str.Format( 'search.html: Skipping unknown displayList key: %1', key ) )
+
+				;continue
+			;end
+
+			;currentComp = $WebSBroker.ResultListHTMLCBs.GetItem( key )
+
+			;continueIf ( IsUndefined( currentComp ) || ! currentComp.IsOn( .fResponse, listPos ) )
+
+			;renderList = { currentComp }
+
+			// Dynamically show facets on the left or right of result list if search facets are enabled
+			// Assume: No other result page side components
+			;if ( currentComp.IsResultComponent() && 
+			;     IsDefined( facetConfig ) && 
+			;     ( facetConfig.enabled ) )
+
+				// Insert facet panel on left or right of result list
+				;facetComp = $WebSBroker.ResultListHTMLCBs.GetItem( $WebSBroker.fResultComponentKeys.FacetsKey )
+
+				;if ( IsUndefined( facetComp ) )
+
+					;echo( Str.Format( 'search.html: facets result component not found' ) )
+				;else
+					;sidebarEnabledClass = 'class="hasSidebar"'
+
+					;facetDisplay = $WebSBroker.FacetUtil.GetDisplayConfig( .fPrgCtx )
+
+					;if ( facetDisplay.sidebarLocation == 1 )
+
+						// Facets right
+						;renderList = { currentComp, facetComp }
+						;sidebarSideClass = 'class="sidebarOnRight"'
+					;else
+						// Facets left
+						;renderList = { facetComp, currentComp }
+						;sidebarSideClass = 'class="sidebarOnLeft"'
+					;end
+				;end
+			;end
+
+			;for o in renderList
+
+				// We must now decide on what supporting HTML must be put out to the file
+				// in order for the next component to be displayed properly
+				;if ( ! centreStarted && ( o.IsCentreComponent() || o.IsResultComponent() ) )
+
+					// We have to start the table for the display of the centre (middle) components (i.e. facets, resultlist, etc.)
+					;centreStarted = TRUE
+
+					// See: webnode/browseview.html
+					<DIV ID="browseAndSidebarContainer" `%LsidebarEnabledClass` style="clear: both;">
+					<DIV ID="sidebarSideIndicator" `%LsidebarSideClass`>
+					<DIV ID="sidebarIndicator" `%L( facetDisplay.enabled ) ? 'class="sidebarOpen"' : ''`>
+					<DIV class="browseview-shim">&nbsp;</DIV>
+
+					<table style="width:100%;">
+						<TR>
+				;end
+
+				;if ( !sideStarted && ( o.IsCentreComponent() ) )
+
+					// Need to start the beginning of a new side-panel table cell
+					;sideStarted = TRUE
+
+					<TD ID="sideComponent" class="sidebar-wrapper sidebar-wrapper-open cs-valign-top" role="complementary">
+						<TABLE CLASS="tightTable">
+				;end
+
+				;if ( sideStarted && o.IsResultComponent() )
+
+					// The end of the side-panel has been reached, so we must end the side panel column
+					;sideStarted = FALSE
+
+						</TABLE>
+					</TD>
+				;end
+
+				;if ( centreStarted && ! ( o.IsCentreComponent() || o.IsResultComponent() ) )
+
+					// Need to enter the HTML code to end the result table
+					;centreStarted = FALSE
+
+						</TR>
+					</TABLE>
+
+					</DIV>
+					</DIV>
+					</DIV>
+				;end
+
+				;;call <o.HTMLFile( request )>
+
+				;listPos += 1
+
+			;end // for
+
+		;end // for
+
+		// Need to perform a final check to see if we need to end a side panel and/or centre
+		// result table.  This could happen in the event that there are no bottom components to display
+		;if ( sideStarted )
+
+			// End the current side panel
+				</TABLE>
+			</TD>
+		;end
+
+		;if ( centreStarted )
+
+			// End the current centre result table
+				</TR>
+			</TABLE>
+
+			</DIV>
+			</DIV>
+			</DIV>
+		;end
+
+	</FORM>
+
+	;if ( $ConfigOptions.wantDebugSearch )
+
+		;echo ( "search.html: ", AdminService.GetCurrentTimeInMilliSecs() - tickNowFile )
+	;end
+
+	// Do CHECKPOINT logging
+	;if ( $SBroker.fWantCheckpointLogs )
+
+		;$WebSbroker.BrokerUtil.EchoCheckpoint( "search.html start -> search.html end", TRUE )
+	;end
+
+	<!-- End File: websbroker/search.html -->
+;;end

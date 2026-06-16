@@ -1,0 +1,90 @@
+<div id="{{prefix}}_PopUp_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}" ng-show='visible'
+	ng-style="{'top':top,'left':left}"
+	class='searchresultspopup'  tabindex="-1"
+	style="display: table;align-items: center;text-align: center;">
+	<div style="height:100%; width:inherit;display:block">
+		<div class="searchresultspopup_container">
+			<div ng-if="!loadingHide" style="width:100%;height:100%;display: table-cell; vertical-align: middle;">
+				<img alt='' id='{{id}}_close' width='60' height='60' ng-src='{{imgPrefix}}kpodocextension/DigitalCatalog/img/loading.png'/>
+				<h1 style="color:gray;">Data loading...</h1>
+			</div>
+			<div class="popUpTabbedPanels" style="margin-top:0px!important;overflow:hidden;">
+				<ul class="tabs" style="margin:0px!important;padding:0px!important;">
+					<li><a	class="active"
+							id="{{prefix}}_DataPartContent_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DataPartContent' )">
+						Data
+					</a></li>
+					<li><a	id="{{prefix}}_ValuesPartContent_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'ValuesPartContent' )">
+						Values
+					</a></li>
+					<li style="padding-top:6px;">
+						<button class="button"
+								ng-disabled="activeTab == 'Values'" 
+								style="width:103px; margin: 2px 2px 0px 10px;" type="button"
+								ng-click="addSelectedValues()"
+								style="vertical-align: middle; padding-left: 7px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/addValue.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Add</div>
+						</button>
+						<button class="button"
+								ng-disabled="activeTab == 'Data'"
+								style="width:100px; margin: 2px 2px;" type="button"
+								ng-click="delSelectedValues()"
+								style="vertical-align: middle; padding-left: 7px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/delValue.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Del</div>
+						</button>
+						<div class="dropdown">
+							<button class="button" style="width:140px; margin: 2px 2px;" type="button"
+									style="vertical-align: middle; padding-left: 7px;">
+								<img	ng-src="{{imgPrefix}}kpodocextension/img/config.png"
+										width="16" height="16" style="float: left;margin-left: -7px;">
+								<div style="padding-top:1px;padding-left:0px;float: right;">Additional</div>
+							</button>
+							<div class="dropdown-content">
+								<a href="#" ng-click="addAllSelectedValues()" ng-disabled="activeTab == 'Values'">
+									<img
+										ng-disabled="activeTab == 'Values'"
+										ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/addValue.png"
+										width="16" height="16" style="float: left;margin-left: 3px;">
+									&nbsp;&nbsp;Add All Selected Value
+								</a>
+								<a href="#" ng-click="deleteAllSelectedValues()" ng-disabled="activeTab == 'Data'">
+									<img
+										ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/delValue.png"
+										ng-disabled="activeTab == 'Data'"
+										width="16" height="16" style="float: left;margin-left: 3px;">
+									&nbsp;&nbsp;Delete All Selected Values
+								</a>
+								<a href="#" ng-click="returnHistoricalData()">
+									<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/return.png"
+										width="16" height="16" style="float: left;margin-left: 3px;">
+									&nbsp;&nbsp;Return Historical Values
+								</a>
+							</div>
+						</div>
+					</li>
+				</ul>
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:hidden;width:100%;height:255px;margin-top: 42px;">
+					<div	id="c_{{prefix}}_DataPartContent_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+							ng-include
+							src="'/img/kpodocextension/DigitalCatalog/CreationWF/directiveTemplates/mdictDataContent.html'"
+							class="panel" style="height:100%;">
+					</div>
+					<div	id="c_{{prefix}}_ValuesPartContent_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}"
+							ng-include
+							src="'/img/kpodocextension/DigitalCatalog/CreationWF/directiveTemplates/mdictValuesContent.html'"
+							class="panel hidden" style="height:100%;">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

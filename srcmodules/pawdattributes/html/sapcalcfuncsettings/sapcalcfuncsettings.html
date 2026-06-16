@@ -1,0 +1,56 @@
+;String img = .Img()
+;String	key
+;Assoc	sapsystem
+<center>
+	<form name="saveSettings" method="post" action="" style="width:80%;">	
+		<input type="hidden" name="func" value="pawdatrributesadmin.sapcalcfuncsettingssave">
+		
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td class="label">
+					SAP system
+				</td>
+				<td>	
+					<select name="SAPSystemID">
+					;for key in Assoc.Keys( .SAPSystemList )
+						;sapsystem = .SAPSystemList.( key )
+						;if IsDefined( .settings ) && ( .settings.SAPSystemID == sapsystem.DEST )
+						
+							<option value="`sapsystem.DEST`" selected>`sapsystem.DEST`</option>
+						;else
+						
+							<option value="`sapsystem.DEST`">`sapsystem.DEST`</option>
+						;end
+					;end
+					</select>
+				</td> 
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr>
+				<td class="label">
+					RFC function
+				</td>
+				
+				<td>
+					;if IsDefined( .settings ) && IsFeature( .settings, 'RFCName' )
+						<input name="RFCName" value="`.settings.RFCName`">
+					;else
+						<input name="RFCName" value="">
+					;end
+				</td> 
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr class="adminBoxTitleBar">
+				<td colspan="2">
+					<input type="submit" value="Save settings">
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</form>
+</center>

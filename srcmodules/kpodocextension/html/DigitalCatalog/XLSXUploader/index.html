@@ -1,0 +1,634 @@
+;;webscript scores
+	<!-- File: kpodocextension/digitalcatalog/creationwf/index.html -->
+	;Object			prgCtx			= .fPrgCtx
+	
+	;Assoc			data			= .fData
+	;String			dirtyFlag		= Undefined
+	;String			superHTMLPrefix	= .Module( 'webnode').HTMLPrefix()
+	;Assoc			displayParams
+	;Integer		rowparity		= 0
+	;String			img				= .Img()
+	;String			urlPrefix		= .Url()
+	;String			nextUrl			= .fArgs.nextUrl
+	
+	<link rel="stylesheet" href="`img`kpodocextension\DigitalCatalog\CreationWF\app.css">
+	<link rel="stylesheet" href="`img`kpodocextension\DigitalCatalog\XLSXUploader\app.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\dropzone\dropzone.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\datetimepicker-master\jquery.datetimepicker.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+	<link rel="stylesheet" href="`img`sscommon\js\libs\jsgrid-1.5.3\dist\jsgrid-theme.min.css" />
+	
+	<table width="100%" cellspacing="0" cellpadding="0" border="0" class="mainBodyContent" tabindex="-1">
+		
+		<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="1"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			
+			<td ng-app="fileUploaderApp" ng-controller="mainCtrl">
+				
+				<modal-message directive-scope="modalScope"></modal-message>
+				<edit-big-text
+					id="editTextDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/edit.png"
+					name-validator	=	''
+					ng-model		=	"textData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"editTextDialog">
+				</edit-big-text>
+				<upload-file
+					id="uploadFileDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	".xlsx"
+					header-src		=	"`img`kpodocextension/img/add.png"
+					name-validator	=	''
+					server-func		=	"ddcatalog.uploadXLSXFile"
+					ng-model		=	"fileData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"uploadFileDialog"
+					callback-func	=	"DDMUpload">
+				</upload-file>
+				<upload-ddm-file
+					id="uploadDdmFileDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	".xlsx"
+					header-src		=	"`img`kpodocextension/img/add.png"
+					name-validator	=	''
+					server-func		=	"ddcatalog.uploadXLSXFile"
+					ng-model		=	"fileData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"uploadDdmFileDialog"
+					callback-func	=	"DDMUpload">
+				</upload-ddm-file>
+				<upload-files
+					id="uploadFilesDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/add.png"
+					name-validator	=	''
+					server-func		=	"ddcatalog.uploadDDMFile"
+					ng-model		=	"fileData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"uploadFilesDialog">
+				</upload-files>
+				<edit-task-comment
+					id="editTaskCommentDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/edit.png"
+					message-scope	=	"modalScope"
+					directive-scope	=	"editTaskCommentDialog">
+				</edit-task-comment>
+				<edit-ddm-document
+					id="editDdmDocument"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					header-src		=	"`img`kpodocextension/digitalcatalog/img/edit.png"
+					directive-scope	=	"editDdmDocumentDialog"
+					message-scope	=	"modalScope"
+					app-scope		=	"this">
+				</edit-ddm-document>
+				<ddm-info
+					id="ddmInfo"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					header-src		=	"`img`kpodocextension/digitalcatalog/img/edit.png"
+					directive-scope	=	"ddmInfoDialog"
+					message-scope	=	"modalScope"
+					app-scope		=	"this">
+				</ddm-info>
+				<start-ddm-window
+					id="ddmStartWFWindow"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					header-src		=	"`img`kpodocextension/digitalcatalog/img/tracker.png"
+					directive-scope	=	"startDDMWFDialog"
+					message-scope	=	"modalScope"
+					app-scope		=	"this">
+				</start-ddm-window>
+				<ddm-tasks-list-window
+					id="ddmTasksListWindow"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					header-src		=	"`img`kpodocextension/digitalcatalog/img/list.png"
+					directive-scope	=	"ddmTasksListWindow"
+					message-scope	=	"modalScope"
+					app-scope		=	"this">
+				</ddm-tasks-list-window>
+				<edit-task-comment
+					id="editTaskCommentDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/digitalcatalog/img/edit.png"
+					message-scope	=	"modalScope"
+					directive-scope	=	"editTaskCommentDialog">
+				</edit-task-comment>
+				<div id="initialContainer" style="display:none;" maincontent  tabindex="-1">
+					<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style2()">
+						<div	class="panel-container" id="mainLayout" 
+								style="border-left:0px!important;border-right:0px!important;border-top:0px!important;">
+							<div class="panel-left resizable" id="panel-left" ng-style="leftPanelContainer()" tabindex="-1">
+								<!--left panel-->
+								
+								<div id="templatesGrid" ng-style="( gv.isXMLUploader && !gv.isTask) ? leftPanel2() : leftPanel3()" tabindex="-1">
+									<editable-grid ng-if="gv.isXMLUploader && !gv.isTask"
+										columns="ddmListData.columns"
+										rows="ddmListData.data"
+										doselect="selectDDM( data.ID.value )"
+										row-double-click="getDDMInfo( data.ID.value )"
+										img-prefix="`img`"
+										typeid="templates"
+										noselected="noSelected"
+										datachangeexternalfunc="gridDataChanged()"
+										directive-scope="directivesScopes.ddmListScope"
+										messages="modalScope">
+									</editable-grid>
+									
+									<div ng-if="!gv.isXMLUploader && gv.isTask" ng-style="comentsPanel()">
+										<table class="table table-striped">
+											<tr>
+												<td style="font-weight: bold;"><br>WF Name:</td>
+												<td><br>{{wfTaskData.fWFStatusData.Map_Title}}</td>
+											</tr>
+											<tr>
+												<td style="font-weight: bold;">Task Name:</td>
+												<td>{{wfTaskData.fWFStatusData.Task_Title}}</td>
+											</tr>
+											<tr>
+												<td style="font-weight: bold;">Status:</td>
+												<td>{{wfTaskData.fWFStatusData.Task_Status_Name}}</td>
+											</tr>
+											<tr>
+												<td style="font-weight: bold;">Assigned to:</td>
+												<td>{{wfTaskData.fWFStatusData.performer}}</td>
+											</tr>
+										</table>
+										<div style="height:350px; overflow-x: hidden; overflow-y: auto;">
+											<table	style="width:100%;" cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+												
+												<tbody style="width:100%;height:350px;">
+													<tr class="gridHeader">
+														<td style="height:36px; text-align:center;width:100%;">
+															<div style="vertical-align: middle;display: inline-block;">
+																<table	cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+																	<tr>
+																		<td>
+																			Discipline Responsible Users
+																		</td>
+																		<td>
+																			 <b style="color:red;font-size:40px!important;">*</b>
+																		</td>
+																	</tr>
+																</table>
+															</div>
+														</td>
+													</tr>
+													<tr class="" style="height:100%;">
+														<td>
+															<div style="width:100%; height:100%;" tabindex="-1">
+																<div ng-repeat="x in subDisciplines" style="border-bottom:1px solid lightgray; padding:5px;">
+																	<table	style="width:100%;" cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+																		<tr>
+																			<td>
+																				{{x.name}}:
+																			</td>
+																			<td style="width:100%;">
+																				<table	style="width:100%;" cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+																					<tr ng-repeat="u in x.users">
+																						
+																						<!-- change-value-call-back="changeDisciplineUser( x, u )" -->
+																						
+																						<td style="padding:3px;">
+																							<user-field
+																								ng-model="u.data"
+																								prefix="prefix"
+																								datasource="getUGDisciplines"
+																								staticdata="disResposibleUsers"
+																								change-value-call-back="changeDisciplineUser"
+																								img-prefix="imgPrefix"
+																								modal-scope="modalScope"
+																								app-model="ddmController"
+																								app-scope="this"
+																								dirty="dirty"
+																								readonly="readonly">
+																							</user-field>
+																						</td>
+																						<td>
+																							<button class="button" style="width:30px;" type="button" ng-if="!readonly"
+																									ng-click="delUserForDiscipline( x.$$hashKey, u.$$hashKey )"
+																									style="vertical-align: middle; padding-left: 5px;">
+																								<img	ng-src="`img`kpodocextension/img/delete.png"
+																										width="16" height="16" style="float: left;margin-left:-10px;">
+																								<div style="padding-top:1px;padding-left:0px;float: right;"></div>
+																							</button>
+																						</td>
+																					</tr>
+																				</table>
+																			</td>
+																			<td align="right">
+																				<button class="button" style="width:102px;" type="button" ng-if="!readonly"
+																						ng-click="addUserForDiscipline( x.$$hashKey )"
+																						style="vertical-align: middle; padding-left: 5px;">
+																					<img	ng-src="`img`kpodocextension/img/add.png"
+																							width="16" height="16" style="float: left;margin-left:-10px;">
+																					<div style="padding-top:1px;padding-left:0px;float: right;">Add User</div>
+																				</button>
+																			</td>
+																		</tr>
+																	</table>
+																</div>
+															</div>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<div ng-style="comentsPanelTable()">
+											<table class="table table-striped table-resizable" style="width:100%;" cellspacing="0" border="0" cellspacing="0" cellpadding="0">
+												
+												<tbody style="width:100%;overflow-x:hidden;overflow-y: auto;display:grid;" ng-style="setGridDemension( rows.length )">
+													<tr class="gridHeader">
+														<td style="vertical-align: middle;width:30px;min-width:30px;"></td>
+														<td style="height:36px; text-align:center;width:150px;">
+															<div style="vertical-align: middle;">
+																
+																Step Name
+															</div>
+														</td>
+														<td style="height:36px; text-align:center; min-width:100px;">
+															<div style="vertical-align: middle;">
+																
+																Performer
+															</div>
+														</td>
+														<td style="height:36px; text-align:center; width:200px; min-width:200px;">
+															<div style="vertical-align: middle;">
+																
+																Comment
+															</div>
+														</td>
+														<td style="height:40px; text-align:center; min-width:200px;">
+															<div style="vertical-align: middle;">
+																
+																Date
+															</div>
+														</td>
+													</tr>
+													<tr class="mavGridRow"
+														ng-repeat="(rowindex, x) in wfTaskData.fWFStatusData.commentsHistory"
+														ng-class="{selectedGridRow: (x.$$hashKey==selectedRowKey), oddGridRow:checkOddRow( rowindex, (x.$$hashKey==selectedRowKey) )}">
+														
+														<td style="vertical-align: middle;width:30px;min-width:30px;">
+															<div class="ResizibleColumn ResizibleColumn_{{id}}_{{$index}}"
+																style="min-height:36px;display: flex;justify-content: center;align-items: center;">
+																<div class="row-cell" style="vertical-align: middle;">
+																	<img	ng-src="{{imgPrefix}}{{x.MODULENAME}}/{{x.GIF}}"
+																		width="16" height="16" style="float: left;"/>
+																</div>
+															</div>
+														</td>
+														<td style="height:40px; text-align:center;width:150px;">
+															<div style="vertical-align: middle;">
+																
+																<b style="color:green;">{{x.STEPNAME}}</b>
+															</div>
+														</td>
+														<td style="height:40px; text-align:center; min-width:100px;">
+															<div style="vertical-align: middle;">
+																
+																<b style="color:black;">{{x.USERNAME}}</b>
+															</div>
+														</td>
+														<td style="height:40px; text-align:center; width:200px; min-width:200px;">
+															<div style="vertical-align: middle; width:200px;max-width:200px;word-break: break-word;white-space: break-spaces;">
+																
+																<span ng-bind-html="x.COMMENTS"></span>
+															</div>
+														</td>
+														<td style="height:40px; text-align:center; min-width:200px;">
+															<div style="vertical-align: middle;">
+																
+																<b style="color:blue;">{{moment(x.DATESAVED).format('YYYY-MM-DD  HH:mm:ss')}}</b>
+															</div>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									
+								</div>
+								
+								<table border="0" cellspacing="0" cellpadding="0" width="100%">
+									<tr><td class="tblBackground" style="border-right:0px!important;border-left:0px!important;border-bottom:0px!important;">
+										<table border="0" cellspacing="1" cellpadding="0" width="100%">
+											<tr><td class="tblForeground">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0" ng-if="!gv.isXMLUploader && gv.isTask">
+													<tr class="BoxToolBar">
+														<td colspan="4" align="center">
+															<button class="button"
+																	style="width:80px;" type="button" ng-if="!readonly && selectedDDMID"
+																	ng-click="saveSubDisciplinesUsers()"
+																	ng-disabled="disciplineUsersSaved"
+																	style="vertical-align: middle; padding-left: 5px;">
+																<img	ng-src="`img`kpodocextension/DigitalCatalog/img/save.png"
+																		width="16" height="16" style="float: left;margin-left:-10px;">
+																<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;Save</div>
+															</button>
+														</td>
+													</tr>
+												</table>
+												<table width="100%" border="0" cellspacing="0" cellpadding="0" ng-if="gv.isXMLUploader && !gv.isTask">
+													<tr class="BoxToolBar">
+														<td colspan="4" align="center">
+															<button class="button"
+																	ng-if="directivesScopes.ddmListScope && directivesScopes.ddmListScope.selectedRow && directivesScopes.ddmListScope.selectedRow.workID.value == null"
+																	ng-disabled="!directivesScopes.ddmListScope.selectedRow || directivesScopes.ddmListScope.selectedRow.workID.value != null"
+																	style="width:110px;" type="button" ng-if="!readonly"
+																	ng-click="startDDMWF()"
+																	style="vertical-align: middle; padding-left: 5px;">
+																<img	ng-src="`img`kpodocextension/DigitalCatalog/img/tracker.png"
+																		width="16" height="16" style="float: left;margin-left:-10px;">
+																<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;Start WF</div>
+															</button>
+															<button class="button"
+																	ng-if="directivesScopes.ddmListScope && directivesScopes.ddmListScope.selectedRow && ( directivesScopes.ddmListScope.selectedRow.workID.value != null && directivesScopes.ddmListScope.selectedRow.completed.value == 0 ) "
+																	ng-disabled="!directivesScopes.ddmListScope.selectedRow || directivesScopes.ddmListScope.selectedRow.workID.value == null"
+																	style="width:110px;" type="button" ng-if="!readonly"
+																	ng-click="showTasksList()"
+																	style="vertical-align: middle; padding-left: 5px;">
+																<img	ng-src="`img`kpodocextension/DigitalCatalog/img/list.png"
+																		width="16" height="16" style="float: left;margin-left:-10px;">
+																<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;Tasks List</div>
+															</button>
+														</td>
+														<td style="width:100%;"></td>
+														<td colspan="4" align="center">
+															<button class="button"
+																	ng-disabled="!directivesScopes.ddmListScope.selectedRow || directivesScopes.ddmListScope.selectedRow.workID.value"
+																	style="width:95px;" type="button" ng-if="!readonly"
+																	ng-click="delDDM()"
+																	style="vertical-align: middle; padding-left: 5px;">
+																<img	ng-src="`img`kpodocextension/img/delete.png"
+																		width="16" height="16" style="float: left;margin-left:-10px;">
+																<div style="padding-top:1px;padding-left:0px;float: right;">Del DDM</div>
+															</button>
+															<button class="button" style="width:95px;" type="button" ng-if="!readonly"
+																	ng-click="addFiles()"
+																	style="vertical-align: middle; padding-left: 5px;">
+																<img	ng-src="`img`kpodocextension/img/add.png"
+																		width="16" height="16" style="float: left;margin-left:-10px;">
+																<div style="padding-top:1px;padding-left:0px;float: right;">Add File</div>
+															</button>
+														</td>
+													</tr>
+												</table>
+											</td></tr>
+										</table>
+									</td></tr>
+								</table>
+							</div>
+							
+							<!-- VERICAL SPLITTER <<-->
+							
+							<div class="splitter-v" id="splitter-center">
+								<div style="float: right;margin:1px;height:14px;">
+									<img class="hoveredimg"	ng-src="`img`kpodocextension/DigitalCatalog/img/arrow-right.png"
+										ng-click="resizeRight()"
+										width="12" height="12">
+									</div>
+								<div style="float: right;margin:1px;height:14px;">
+									<img class="hoveredimg"	ng-src="`img`kpodocextension/DigitalCatalog/img/arrow-left.png"
+										ng-click="resizeLeft()"
+										width="12" height="12">
+								</div>
+							</div>
+							
+							<!-- VERICAL SPLITTER >>-->
+							
+							<div	class="panel-right well well-sm"
+									id="panel-right"
+									ng-style="rightPanel()" style="display: block;overflow: auto;overflow-x: hidden;min-height: 100px;">
+								
+								<!--right panel-->
+								<div id="templatesGrid2" ng-style="leftPanel2()">
+									<editable-grid ng-if="gv.isXMLUploader && !gv.isTask"
+										columns="ddmDocumentsData.columns"
+										rows="ddmDocumentsData.data"
+										doselect="selectDDMDocument( data )"
+										row-double-click="changeDocument()"
+										img-prefix="`img`"
+										typeid="templates"
+										noselected="noSelected"
+										datachangeexternalfunc="gridDataChanged()"
+										directive-scope="directivesScopes.ddmDocumentsScope"
+										messages="modalScope">
+									</editable-grid>
+									<editable-grid ng-if="!gv.isXMLUploader && gv.isTask"
+										columns="ddmTaskDocumentsData.columns"
+										rows="ddmTaskDocumentsData.data"
+										doselect="selectDDMDocument( data )"
+										row-double-click="changeDocument()"
+										img-prefix="`img`"
+										typeid="templates"
+										noselected="noSelected"
+										datachangeexternalfunc="gridDataChanged()"
+										directive-scope="directivesScopes.ddmDocumentsScope"
+										messages="modalScope">
+									</editable-grid>
+								</div>
+								<table border="0" cellspacing="0" cellpadding="0" width="100%">
+									<tr><td class="tblBackground" style="border-right:0px!important;border-left:0px!important;border-bottom:0px!important;">
+										<table border="0" cellspacing="1" cellpadding="0" width="100%">
+											<tr><td class="tblForeground">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">
+													<tr class="BoxToolBar" style="height: 44px;">
+														<td style="width:100%; padding:0px;" align="center">
+															
+															
+															<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																<tr>
+																	<td style="padding:0px!important;" align="left">
+																		<table border="0" cellspacing="0" cellpadding="0">
+																			<tr><td>
+																				<b>&nbsp;<span style="color:blue;">Total:</span></b>
+																			</td><td><b><span style="color:black;">{{countOfDocuments}}</span></b>
+																			</td></tr>
+																		</table>
+																	</td>
+																	<td align="center" style="width:100%; padding:0px;">
+																		<table border="0" cellspacing="1" cellpadding="0"
+																			ng-if="!gv.isXMLUploader && gv.isTask">
+																			<tr ng-if="wfTaskData.fWFStatusButtons<=0">
+																				<td>
+																					<b style="color:red"> This task already completed.</b>
+																				</td>
+																			</tr>
+																			<tr>
+																				<td ng-repeat="x in wfTaskData.fWFStatusButtons" style="padding:0px;">
+																					<button	class="button"
+																							ng-if = "dataCanged"
+																							disabled
+																							ng-click="taskDone( x.xAction, x.Disposition )">
+																						{{x.Value}}
+																					</button>
+																					<button	class="button"
+																							ng-if = "!dataCanged"
+																							ng-disabled="!disciplineUsersAssigned || !disciplineUsersSaved"
+																							ng-click="taskDone( x.xAction, x.Disposition )">
+																						{{x.Value}}
+																					</button>
+																				</td>
+																				<td style="padding:0px;" 
+																					ng-if="wfTaskData.fWFStatusButtons.length > 0">
+																					<button	class="button"
+																							ng-if = "dataCanged"
+																							disabled
+																							ng-click="editTaskComment()">
+																						Edit task comment
+																					</button>
+																					<button	class="button"
+																							ng-if = "!dataCanged"
+																							ng-disabled="!disciplineUsersAssigned || !disciplineUsersSaved || wfTaskData.fWFStatusButtons.IsGroupStep == 1"
+																							ng-click="editTaskComment()">
+																						Edit task comment
+																					</button>
+																				</td>
+																			</tr>
+																		</table>
+																		<table	border="0" cellspacing="0" cellpadding="0"
+																				ng-if="gv.isXMLUploader && !gv.isTask">
+																			<tr>
+																			<!--
+																			<td>
+																				<button ng-disabled="!selectedDocument"
+																						class="button"
+																						style="width:160px;" type="button" ng-if="!readonly"
+																						ng-click="changeDocument()"
+																						style="vertical-align: middle; padding-left: 5px;">
+																					<img	ng-src="`img`kpodocextension/digitalcatalog/img/edit.png"
+																							width="16" height="16" style="float: left;margin-left:-10px;">
+																					<div style="padding-top:1px;padding-left:0px;float: right;">Change Document</div>
+																				</button>
+																			</td>
+																			-->
+																			<td>
+																				<button ng-disabled="!selectedDDMID || directivesScopes.ddmListScope.selectedRow.workID.value"
+																						class="button"
+																						style="width:165px;" type="button" ng-if="!readonly"
+																						ng-click="addNewDocument()"
+																						style="vertical-align: middle; padding-left: 5px;">
+																					<img	ng-src="`img`kpodocextension/digitalcatalog/img/add.png"
+																							width="16" height="16" style="float: left;margin-left:-10px;">
+																					<div style="padding-top:1px;padding-left:0px;float: right;">Add New Document</div>
+																				</button>
+																			</td><td>
+																				<button ng-disabled="!selectedDocument"
+																						class="button"
+																						style="width:155px;" type="button" ng-if="!readonly"
+																						ng-click="deleteDocument()"
+																						style="vertical-align: middle; padding-left: 5px;">
+																					<img	ng-src="`img`kpodocextension/digitalcatalog/img/delete.png"
+																							width="16" height="16" style="float: left;margin-left:-10px;">
+																					<div style="padding-top:1px;padding-left:0px;float: right;">Delete Document</div>
+																				</button>
+																			</td>
+																			<!--
+																			<td>
+																				<button ng-disabled="!directivesScopesddmDocumentsScope.dataChanged" class="button"
+																						style="width:105px;" type="button" ng-if="!readonly"
+																						ng-click="saveChangedDocuments()"
+																						style="vertical-align: middle; padding-left: 5px;">
+																					<img	ng-src="`img`kpodocextension/digitalcatalog/img/save.png"
+																							width="16" height="16" style="float: left;margin-left:-10px;">
+																					<div style="padding-top:1px;padding-left:0px;float: right;">Save Data</div>
+																				</button>
+																			</td>
+																			-->
+																			</tr>
+																		</table>
+																	</td>
+																	<td style="">
+																	</td>
+																</tr>
+															</table>
+														</td>
+													</tr>
+												</table>
+											</td></tr>
+										</table>
+									</td></tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</td>
+		<tr>
+	</table>
+	
+	<script>
+		var gv = {
+			isAdmin:`data.isAdmin`,
+			WorkID:`(data.WorkID)?data.WorkID:-1`,
+			SubWorkID:`(data.SubWorkID)?data.SubWorkID:-1`,
+			TaskID:`(data.TaskID)?data.TaskID:-1`,
+			isTask:false,
+			isXMLUploader:false,
+			urlPrefix : "`urlPrefix`",
+			imgPrefix : "`img`"
+		};
+		if( gv.WorkID > 0 && gv.SubWorkID > 0 && gv.TaskID > 0) {
+			gv.isTask = true;
+		}
+		if( gv.WorkID == -1 && gv.SubWorkID == -1 && gv.TaskID == -1 ) {
+			gv.isXMLUploader = true;
+		}
+	</script>
+	
+	<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+	<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/colResizable.js"></script>
+	
+	<script>
+		var $x = jQuery.noConflict();
+	</script>
+	<script src="`img`sscommon\js\libs\jquery-3.1.1.min.js"></script>
+	<script src="`img`sscommon\js\libs\jquery.resizable.min.js"></script>
+	<script>
+		var jQ = jQuery.noConflict();
+		$ = $x;
+	</script>
+	<script src="`img`sscommon\js\libs\jquery.cookie.js"></script>
+	
+	<script src="`img`sscommon\js\libs\angular.min.js"></script>
+	<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+	<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+	<script src="`img`sscommon\js\libs\bluebird.js"></script>
+	<script src="`img`sscommon\js\libs\moment.js"></script>
+	<script src="`img`sscommon\js\libs\dropzone\dropzone.js"></script>
+	<script src="`img`sscommon\js\libs\datetimepicker-master\build\jquery.datetimepicker.full.js"></script>
+
+	<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+	<script src="`img`sscommon\js\libs\xlsx.full.min.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directives.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes2.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes3.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributesExt.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\DDMInfoDirective.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\DDMWFDirectives.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\editDDMDocumentDirective.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\initApp.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\ddmController.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\wfController.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\model.js"></script>
+	
+	<script src="`img`kpodocextension\DigitalCatalog\XLSXUploader\app.js"></script>
+	
+	<!-- End File: kpodocextension/digitalcatalog/creationwf/index.html -->
+;;end

@@ -1,0 +1,53 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_security_template.html -->
+
+	;String		displayValue, viewValue
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;if IsDefined( value )
+		;displayValue = Str.String( value );
+		;viewValue = $PAWDPERMTEMPLATES.Utils.getTemplateNameByID( prgCtx, value )
+	;end
+	
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`" value="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			<input class="valueEditable" type="hidden" name="`fieldName`" title="`attr.DisplayName`" id="`fieldName`" value="`displayValue`" size="20" maxlength="20" onchange="markDirty();">
+			<script id="`fieldName`_dataLiveSearchTemplate" type="text/x-handlebars-template">
+		    	<table style="width:100%" align="center" id="`fieldName`_table">
+					{{#each data}}
+						<tr class="`fieldName`_row popupListRow" 
+							data-name="{{TemplateName}}" data-id="{{TemplateID}}">
+							<td>
+								{{TemplateName}}
+							</td>
+						</tr>
+					{{/each}}
+				</table>
+			</script>
+			;;call <thisModulePrefix + 'attrs/templates/security_template.html'>( fieldName, viewValue, .Img() )
+			<script>		
+				var `fieldName`_settingsData = {
+					"urlPrefix":"`.Url()`",
+					"imgPrefix":"`.Img()`",
+					"nextUrl":"`request.nextUrl`"
+				};
+				var `fieldName`_messagesData = {
+				};
+				includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/editcommoncontent.css">' );
+				includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/pawdattributes_doclink_integer.css">' );
+				includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+				includeJS ( "`.Img()`sscommon/js/libs/handlebars-v3.0.3.js" );
+				includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+				includeJS ( "`.Img()`pawdattributes/attrs/js/pawdattributes_security_template.js" );
+				var `fieldName`_sTemplate = new SecurityTemplate("`fieldName`", `fieldName`_settingsData, `fieldName`_messagesData );
+			</script>
+		;else
+			<input type="hidden" name="`fieldName`" value="`displayValue`">`displayValue`
+		;end
+	;end
+
+	<!-- End File: pawdattributes/pawdattributes_security_template.html -->
+;;end

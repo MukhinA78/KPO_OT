@@ -1,0 +1,1054 @@
+
+function Object Execute( List args = {} )
+        String         mainTag = Str.String(.fData)
+        List           myTag = {'TRANS', @args}
+        Object         DSession = .fPrgCtx.DSession()
+        Object         prgCtx = .fPrgCtx
+        Dynamic         i
+        Integer         l,m,n
+		Integer			userId
+        Object		templatePkg = $FormAPI.FormTemplatePkg
+        DAPINODE	template
+		DAPINODE	original
+		DAPINODE	gen
+        Object		documentType
+		Dynamic		status
+		
+		RecArray headerRec = RecArray.Create()	
+		RecArray documentsRec = RecArray.Create()	
+		RecArray recipientRec = RecArray.Create()
+		List HeaderData	
+		List DocumentsData	
+		List RecipientsData
+		List FormData
+		String FormDataStr
+		String seperator
+		Record rec
+		Assoc	projectDetails
+		String projectName
+		
+		if (myTag[ 2 ] == "HEADER")             //Display HEADER
+        	Integer parentid = Str.StringToInteger(myTag[ 3 ])
+			String sqlSTR = "SELECT DTree.DataID,T.due_date, T.comments TRANSMITTAL_COMMENTS, T.project_id TRANSMITTAL_PROJECT, TL.duration TRANSLIST_DURATION "
+			sqlStr       += " FROM DTree "
+			sqlStr       += " 	   INNER JOIN trans_data T "
+			sqlStr       += "           ON T.trans_id = DTree.OwnerID "
+			sqlStr       += "        INNER JOIN DTree D2 "
+			sqlStr       += "           ON D2.DataID = T.trans_id "
+			sqlStr       += "        INNER JOIN trans_list_data TL "
+			sqlStr       += "           ON TL.trans_list_id = D2.ParentID "
+			sqlStr       += "  WHERE DTree.ParentID = :A1"
+
+			Dynamic results = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr, parentid)
+			if(!IsError(results) AND Length(results) > 0)
+				for rec in results					
+            		DAPINODE node = DAPI.GetNodeById(prgCtx.fDSession.fSession, rec.DataID)
+            		Assoc	data = $TRANSMITTAL.Utils.GetFormData( node )	
+					Assoc	templateAssoc = templatePkg.TemplateNodeFromFormNode( prgCtx, node )
+						
+					if ( templateAssoc.OK )
+					
+						template = templateAssoc.Template
+						// Check to make sure that required fields have been filled out
+						Dynamic status = $FormAPI.FormUtil.CheckRequiredFields( template, data.FormData.DataAssoc )
+					
+						if ( status[ 1 ] == TRUE )
+						
+							templateAssoc = templatePkg.GetTemplateFieldInfo( template )
+					
+							if ( templateAssoc.OK ) && IsFeature(templateAssoc.Schema, "Children")	
+											
+								Integer index
+								List fields
+								for index = 1 to Length( templateAssoc.Schema.Children )
+									if templateAssoc.Schema.Children[index].Type== -18
+										for j=1 to Length(templateAssoc.Schema.Children[ index ].Children)
+											fields = {@fields, templateAssoc.Schema.Children[ index ].DisplayName+":"+templateAssoc.Schema.Children[ index ].Children[j].DisplayName}										
+										end
+									else
+										fields = {@fields, templateAssoc.Schema.Children[ index ].DisplayName}
+									end
+								end	
+								fields={@fields,"TRANSLIST_DURATION"}
+								fields={@fields,"TRANSMITTAL_COMMENTS"}
+								fields={@fields,"TRANSMITTAL_DUE_DATE"}
+								fields={@fields,"TRANSMITTAL_PROJECT"}
+								
+								RecArray.AddField(headerRec,fields)
+						
+								Integer j 
+								for j = 1 to Length( templateAssoc.Schema.Children )
+									if (templateAssoc.Schema.Children[j])
+									//-----------------------
+									// root attribute
+									//-----------------------
+									//if !(IsFeature(templateAssoc.Schema, 'Children') )	
+									 	if(templateAssoc.Schema.Children[j].Type == -18)
+											Integer x
+											for x = 1 to Length(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[1])
+												if((templateAssoc.Schema.Children[ j ].Children[x]).Type == 14)
+													if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values) )
+														// Get the username from DB with user id
+														userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values[1]
+														FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+														if ( IsUndefined ( FormData[1] ) )
+															FormData[1] = ""
+														end
+														HeaderData = {@HeaderData, FormData}
+													else
+														HeaderData = {@HeaderData,""}
+													end
+												elseif(IsDefined(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values))
+													FormData =  data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values
+													seperator = ''
+													FormDataStr = ''
+													for l = 1 to Length( FormData )
+														if ( IsDefined ( FormData[l] ) )
+															if Type(FormData[l]) == StringType
+																FormDataStr = FormDataStr + seperator + FormData[l]
+															else
+																FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[l])
+															end
+															seperator = ','
+														end
+													end
+													FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+													FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+													FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+													HeaderData = {@HeaderData, FormDataStr}
+												else
+													HeaderData = {@HeaderData,""}
+												end										
+											end
+										elseif(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+											if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+												// Get the username from DB with user id
+												userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values[1]
+												FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+												if ( IsUndefined ( FormData[1] ) )
+													FormData[1] = ""
+												end
+												HeaderData = {@HeaderData, FormData}
+											else
+												HeaderData = {@HeaderData,""}
+											end
+										else
+											if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+												FormData = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values
+												seperator = ''
+												FormDataStr = ''
+												for m = 1 to Length( FormData )
+													if ( IsDefined ( FormData[m] ) )
+														if Type(FormData[m]) == StringType
+															FormDataStr = FormDataStr + seperator + FormData[m]
+														else
+															FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[m])
+														end
+														seperator = ','
+													end
+												end
+												FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+												HeaderData = {@HeaderData, FormDataStr}
+											else
+												HeaderData = {@HeaderData,""}
+											end
+										end
+									else
+									//-----------------------
+									// attribute set
+									//-----------------------
+										Integer k
+										for k = 1 to Length(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values)
+											if(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+												if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+													// Get the username from DB with user id
+													userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+													FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+													if ( IsUndefined ( FormData[1] ) )
+														FormData[1] = ""
+													end
+													HeaderData = {@HeaderData, FormData}
+												else
+													HeaderData = {@HeaderData,""}
+												end
+											elseif(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]))
+												FormData = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+												seperator = ''
+												FormDataStr = ''
+												for n = 1 to Length( FormData )
+													if ( IsDefined ( FormData[n] ) )
+														if Type(FormData[n]) == StringType
+															FormDataStr = FormDataStr + seperator + FormData[n]
+														else
+															FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[n])
+														end
+														seperator = ','
+													end
+												end
+												FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+												HeaderData = {@HeaderData, FormDataStr}
+												break
+											else
+												HeaderData = {@HeaderData,""}
+											end
+										end
+									end
+								end
+								
+								if( IsUndefined( rec.TRANSLIST_DURATION  ) )
+									HeaderData = {@HeaderData, ""}
+								else
+									HeaderData = {@HeaderData, rec.TRANSLIST_DURATION}
+								end
+								if( IsUndefined( rec.TRANSMITTAL_COMMENTS  ) )
+									HeaderData = {@HeaderData, ""}
+								else
+									HeaderData = {@HeaderData, rec.TRANSMITTAL_COMMENTS} 
+								end
+								if( IsUndefined( rec.DUE_DATE  ) )
+									HeaderData = {@HeaderData, ""}
+								else
+									HeaderData = {@HeaderData, rec.DUE_DATE}
+								end
+								
+								//Setting project name into cover sheet
+								if IsDefined( $CRT ) && IsDefined( rec.TRANSMITTAL_PROJECT )
+									projectDetails = $CRT.RestUtils.GetProjectName( prgCtx, rec.TRANSMITTAL_PROJECT )
+									if projectDetails.OK
+										projectName = projectDetails.projectName
+									end
+								end				
+								HeaderData = {@HeaderData, projectName}
+
+							end
+               			end
+             		end
+             	    RecArray.AddRecord(headerRec, HeaderData)
+             		
+				end
+			end               		   		
+		.fData = headerRec
+	elseif(myTag[ 2 ] == "DOCUMENT")
+		Boolean fieldsFlag = false
+		String sqlStr,compversion
+		Dynamic results
+		Dynamic Status1
+		Dynamic release
+		List documents
+		List documents1
+		Dynamic	doc		
+		Record 		rec1	
+		Dynamic 	status 
+		DAPINODE	gen
+		Object 		documentType
+		Assoc 		transDocuments
+		Object		dapiCtx	= prgCtx.DSession()		
+		Integer 	parentid = Str.StringToInteger(myTag[ 3 ])
+		String sqlStr1 = " select Name, DataID from DTree where ParentID= :A1 and SubType=223 "		
+		Dynamic results1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr1, parentid)
+		if(!IsError(results1) AND Length(results1) > 0)
+			for rec1 in results1
+				// Getting ExAtt1 attribute of the Data ID
+				String sql1 = " SELECT ExAtt1 FROM DTree WHERE DataID = :A1 "
+				Dynamic formres = CAPI.Exec(prgCtx.fDbConnect.fConnection, sql1, rec1.DataId)
+				Integer genID = Str.StringToInteger(formres[1].ExAtt1) // ExAtt1 is the ID of the generation
+				
+				status = DAPI.GetNodeByID( dapiCtx.fSession, DAPI.BY_DATAID, genID )
+				if ( IsError( status ) )
+					continue
+				end
+				gen = status
+				
+				status = DAPI.GetNodeByID( dapiCtx.fSession, DAPI.BY_DATAID, gen.pOriginalID )
+				if ( IsError( status ) )
+					continue
+				end
+				Dynamic original1 = status
+							
+				documentType = $Transmittal.DocumentTypeSubsystem.GetItemBySubType( original1.pSubType )
+				status = documentType.GetDisplayVersion( original1, gen )
+				if ( status.OK )
+					//rec1.OriginalDisplayVersion = status.DisplayVersion
+					rec1.Name = original1.pName
+				end
+				transDocuments.( rec1.Name ) = ""
+			end
+			for rec in results1
+				String docNames = ''
+				String seperatr = ''
+				String docCount = ''
+				String where
+				
+				// Getting ExAtt1 attribute of the Data ID
+				String sql = " SELECT ExAtt1 FROM DTree WHERE DataID = :A1 "
+				Dynamic res = CAPI.Exec(prgCtx.fDbConnect.fConnection, sql, rec.DataId)
+				Integer exAtt1 = Str.StringToInteger(res[1].ExAtt1) // ID of the generation
+				
+				// Getting Data Type of the Data ID
+				sql = "Select DataType from DTree Where DataID in (select ExAtt1 from DTree where DataID = :A1) "
+				res = CAPI.Exec(prgCtx.fDbConnect.fConnection, sql, rec.DataId)
+								
+				DocumentsData = {}
+				if(res[1].DataType == 136)
+					sqlStr = "Select D.DataID, D.Name,dt.Major,dt.Minor from DTree t, DTree dt,DTree D Where dt.OriginDataID= D.DataID AND dt.DataID=t.ExAtt1 AND t.DataID = :A1"
+					results = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr, rec.DataId)
+					if((results[1].minor)!= 0)
+						compversion = "Revision"+Str.ValueToString(results[1].Major)+"."+Str.ValueToString(results[1].Minor)
+					else
+						compversion = "Release"+Str.ValueToString(results[1].Major)+"."+Str.ValueToString(results[1].Minor)
+					end
+					query = "select Name from DTreeCore where OwnerID = :A1 and ParentID = -:A2 and Major = :A3 and Minor = :A4"
+					status = CAPI.Exec(prgCtx.fDbConnect.fConnection, query, results[1].DataID, results[1].DataID, results[1].Major, results[1].Minor)
+					compversion = status[1].Name
+					// Getting list of sub documents to update in the cover sheet for compound documents
+					Status1 = $Transmittal.Utils.ReleaseGet( DAPI.GetNodeByID(prgCtx.DSession().fSession, DAPI.BY_DATAID,results[1].DataID), results[1].Major, results[1].Minor )
+					if ( Status1.OK )
+						release = Status1.Release		
+						where = Str.Format( 'SubType=%1', $TypeCompoundDoc )				
+						documents = DAPI.ListSubNodes( release, where )
+						if IsDefined( documents ) && IsNotError(documents)
+							documents1 = DAPI.ListSubNodes( documents[1] )
+							if IsDefined( documents1 ) && IsNotError(documents1)
+								docCount = Str.ValueToString( Length( documents1 ) )
+								for doc in documents1
+									docNames = docNames + seperatr + doc.pName 
+									seperatr = ","+ "    " 
+								end
+							end
+						end
+					end
+				else
+					sqlStr = "Select D.DataID, D.Name,dt.VersionNum from DTree t, DTree dt,DTree D Where dt.OriginDataID= D.DataID AND dt.DataID=t.ExAtt1 AND t.DataID = :A1"
+					results = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr, rec.DataId)					
+				end
+				
+				if IsNotError(results) AND Length(results) > 0
+					String attributename			
+					String rename_category_name								
+					String	rename_category_attribute
+					String  relationships
+					Dynamic dbsession  = prgCtx.fDBConnect.fConnection
+					Object	dapiCtx	= prgCtx.DSession()
+					original = DAPI.GetNodeByID( dapiCtx.fSession, DAPI.BY_DATAID, results[1].Dataid)								   
+					String query_listid ="select ParentID from DTree where DataID =:A1"													
+					dbsession  = prgCtx.fDBConnect.fConnection									
+					Recarray tra_id = CAPI.Exec(dbsession,"select trans_id from trans_data where doc_folder_id =:A1 ",parentid)								
+					Recarray result_tid = CAPI.Exec(dbsession,query_listid,tra_id[1].trans_id)				
+					INTEGER Trans_list_id = result_tid[1].ParentID						
+					INTEGER recat_i
+					String query_cat_name ="select relationships, renamecategory,renameattribute,seperator from trans_list_data where trans_list_id =:A1"
+					Recarray result_cat_name = CAPI.Exec(dbsession,query_cat_name,Trans_list_id)
+					if ( IsNotError( result_cat_name ) AND Length(result_cat_name) > 0)
+						 relationships = result_cat_name[1].relationships
+						 rename_category_name=result_cat_name[1].renamecategory					
+						 rename_category_attribute = result_cat_name[1].renameattribute
+						 rename_category_seperator = result_cat_name[1].seperator				
+					end // if
+					List renameCategories  = Str.Elements(rename_category_name, '|')
+					List renameAttributes  = Str.Elements(rename_category_attribute, '|')
+					List seperator  = Str.Elements(rename_category_seperator, '|')
+					Integer cat
+					renamed=''
+					for cat = 1 to Length(renameCategories)
+						
+						Assoc rcatid = $Transmittal.Utils.GetCategoryID( prgCtx, renameCategories[cat] )							
+						INTEGER CATEGORYID =rcatid.categoryID						
+						
+						String cat_query ="select CatName from CatRegionMap where CatID=:A1"					
+					
+						Recarray result_cat = CAPI.Exec(dbsession,cat_query,CATEGORYID)
+						
+						String category_r_name =result_cat[1].CatName
+						 // document categories in result
+						Assoc result = $Transmittal.Utils.GetCategoryData( prgCtx, original.pID )
+						Dynamic key
+						Integer i;
+						Integer j;
+						Integer a;	
+						Boolean flag = FALSE;
+						INTEGER  count=1;
+						// loop through document categories						
+						for key in Assoc.keys(result.attrData.fData)
+
+							String query ="select Name from DTree where DataID =:A1"
+							Recarray result1 = CAPI.Exec(dbsession,query,key[1])	
+							for j=1 to Length ( result1) 				 
+								if(result1[1].Name == category_r_name)						
+									 DAPINODE Catnode = DAPI.GetNodeByID( prgCtx.DSession().fSession, DAPI.BY_DATAID, key[1])						 
+									 Dynamic  attributes =  $Transmittal.Utils.LoadCatAttributes( prgCtx, Catnode )						 
+									 for a=1 to   length(attributes.Attributes.Content.RootSet.Children)	        
+										attributename =  attributes.Attributes.Content.RootSet.Children[ a ].DisplayName             
+										if(attributename == renameAttributes[cat])						  
+											INTEGER attribute_id =attributes.Attributes.Content.RootSet.Children[ a ].ID
+											String attr_query ="select ValStr from LLAttrData where ID=:A1 and DefId =:A2  and AttrID =:A3"
+											Recarray result_attrname = CAPI.Exec(dbsession,attr_query,original.pID,key[1],attribute_id)
+											if IsDefined(seperator) AND Length(seperator) >= cat AND seperator[cat] !='' 
+												renamed  +=result_attrname[1].Valstr+seperator[cat]	
+											else
+												renamed  +=result_attrname[1].Valstr
+											end
+										end
+									 end
+			
+								end						
+							end
+						end					
+					end
+					if renamed!=''
+						DocumentsData = {@DocumentsData, renamed}
+					else
+						if ( IsUndefined( results[1].Name ) )
+							DocumentsData = {@DocumentsData, ""}
+						else
+							DocumentsData = {@DocumentsData, results[1].Name}
+						end
+					end					
+					if(res[1].DataType == 136)
+						DocumentsData = {@DocumentsData, compversion}
+					else
+						status = DAPI.GetNodeByID( dapiCtx.fSession, DAPI.BY_DATAID, exAtt1 )
+						if ( IsError( status ) )
+							continue
+						end
+						gen = status
+							
+						status = DAPI.GetNodeByID( dapiCtx.fSession, DAPI.BY_DATAID, gen.pOriginalID )
+						if ( IsError( status ) )
+							continue
+						end
+						original = status
+
+						documentType = $Transmittal.DocumentTypeSubsystem.GetItemBySubType( original.pSubType )
+						status = documentType.GetDisplayVersion( original, gen )
+						if ( status.OK )
+							if ( IsUndefined( status.DisplayVersion ) )
+								DocumentsData = {@DocumentsData, ""}
+							else
+								DocumentsData = {@DocumentsData, status.DisplayVersion}
+							end
+						end
+					end
+					if ( IsUndefined( results[1].Dataid ) )
+						DocumentsData = {@DocumentsData, ""}
+					else
+						DocumentsData = {@DocumentsData, results[1].Dataid}
+					end
+					
+					DocumentsData = {@DocumentsData, docCount }					
+					DocumentsData = {@DocumentsData, docNames }
+					
+					// Getting the child documents
+					String		children		 = ""
+					if ( IsDefined( $CADMAN ) )
+
+						if ( IsDefined( relationships ) && relationships != "" )
+
+							RecArray	returtnVal	
+							
+							String 		docName							
+
+
+							returtnVal = $Transmittal.Utils.GetChildDocuments(
+											 prgCtx,
+											 original.pName,
+											 original.pID,
+											 original.pVersionNum,
+											 relationships )
+
+							if ( Length( returtnVal ) > 0 )
+															
+								for i = 1 to Length( returtnVal )
+								
+									if ( Assoc.IsKey( transDocuments, returtnVal[ i ].Name ) )
+									
+										if ( Length( children ) == 0 )
+
+											children = returtnVal[ i ].Name
+
+										else
+
+											children += "," + "    " + returtnVal[ i ].Name
+
+										end
+									end	
+
+								end
+									
+							end
+						
+							DocumentsData = {@DocumentsData, children }	
+
+						else
+						
+							DocumentsData = {@DocumentsData, children }
+							
+						end
+						
+					else
+					
+						DocumentsData = {@DocumentsData, children }
+						
+					end
+					
+				end
+           		DAPINODE node = DAPI.GetNodeById(prgCtx.fDSession.fSession, rec.DataId)
+           		Assoc	data = $TRANSMITTAL.Utils.GetFormData( node )	
+				Assoc	templateAssoc = templatePkg.TemplateNodeFromFormNode( prgCtx, node )
+						
+				if ( templateAssoc.OK )
+					
+					template = templateAssoc.Template
+					// Check to make sure that required fields have been filled out
+					Dynamic status = $FormAPI.FormUtil.CheckRequiredFields( template, data.FormData.DataAssoc )
+					
+					if ( status[ 1 ] == TRUE )
+					
+						templateAssoc = templatePkg.GetTemplateFieldInfo( template )
+					
+						if ( templateAssoc.OK ) && IsFeature(templateAssoc.Schema, "Children")	
+										
+							Integer index
+							Integer j
+							if !fieldsFlag
+								List fieldNameslist = {"DocumentName","Version", "Dataid", "Number of internal documents", "Internal document names", "Child Documents"}
+							
+								for index = 1 to Length( templateAssoc.Schema.Children )							
+									if (templateAssoc.Schema.Children[index].Type == -18)
+										for j=1 to Length(templateAssoc.Schema.Children[ index ].Children)
+											fieldNameslist = {@fieldNameslist, templateAssoc.Schema.Children[ index ].DisplayName+":"+templateAssoc.Schema.Children[ index ].Children[j].DisplayName}										
+										end
+									else
+										fieldNameslist = {@fieldNameslist, templateAssoc.Schema.Children[ index ].DisplayName}
+									end
+								end							
+								RecArray.AddField(documentsRec,fieldNameslist)								
+								fieldsFlag = true
+							end
+						
+				
+							for j = 1 to Length( templateAssoc.Schema.Children )
+								if (templateAssoc.Schema.Children[j])
+									//-----------------------
+									// root attribute
+									//-----------------------
+									//if !(IsFeature(templateAssoc.Schema, 'Children') )		
+									if(templateAssoc.Schema.Children[j].Type == -18)
+										Integer x
+										for x = 1 to Length(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[1])										
+											if((templateAssoc.Schema.Children[ j ].Children[x]).Type == 14)
+													if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values) )
+														// Get the username from DB with user id
+														userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values[1]
+														FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+														if ( IsUndefined ( FormData[1] ) )
+															FormData[1] = ""
+														end
+														DocumentsData = {@DocumentsData, FormData}
+													else
+														DocumentsData = {@DocumentsData,""}
+													end
+											elseif(IsDefined(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values))
+												FormData =  data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values
+												seperator = ''
+												FormDataStr = ''
+												for l = 1 to Length( FormData )
+													if ( IsDefined ( FormData[l] ) )
+														if Type(FormData[l]) == StringType
+															FormDataStr = FormDataStr + seperator + FormData[l]
+														else
+															FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[l])
+														end
+														seperator = ','
+													end
+												end
+												FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+												DocumentsData = {@DocumentsData, FormDataStr}
+											else
+												DocumentsData = {@DocumentsData,""}
+											end										
+										end
+									elseif(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+										if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+											// Get the username from DB with user id
+											userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values[1]
+											FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+											if ( IsUndefined ( FormData[1] ) )
+												FormData[1] = ""
+											end
+											DocumentsData = {@DocumentsData, FormData}
+										else
+											DocumentsData = {@DocumentsData,""}
+										end
+									else
+										if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values))
+											FormData = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values
+											seperator = ''
+											FormDataStr = ''
+											for m = 1 to Length( FormData )
+												if ( IsDefined ( FormData[m] ) )
+													if Type(FormData[m]) == StringType
+														FormDataStr = FormDataStr + seperator + FormData[m]
+													else
+														FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[m])
+													end
+													seperator = ','
+												end
+											end
+											FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+											FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+											FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+											DocumentsData = {@DocumentsData, FormDataStr}
+										else
+											DocumentsData = {@DocumentsData,""}
+										end
+									end
+								else
+									//-----------------------
+									// attribute set
+									//-----------------------				
+									Integer k
+									for k = 1 to Length(data.FormData.DataAssoc.Values[ k ].(templateAssoc.Schema.Children[ j ].ID).Values)
+										if(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+											if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+												// Get the username from DB with user id
+												userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+												FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+												if ( IsUndefined ( FormData[1] ) )
+													FormData[1] = ""
+												end
+												DocumentsData = {@DocumentsData, FormData}
+											else
+												DocumentsData = {@DocumentsData,""}
+											end
+										elseif(Isdefined(data.FormData.DataAssoc.Values[ k ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]))
+											FormData = data.FormData.DataAssoc.Values[ k ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+											seperator = ''
+											FormDataStr = ''
+											for n = 1 to Length( FormData )
+												if ( IsDefined ( FormData[n] ) )
+													if Type(FormData[n]) == StringType
+														FormDataStr = FormDataStr + seperator + FormData[n]
+													else
+														FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[n])
+													end
+													seperator = ','
+												end
+											end
+											FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+											FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+											FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+											DocumentsData = {@DocumentsData, FormDataStr}
+											break
+										else
+								    		DocumentsData = {@DocumentsData,""}
+										end																				
+									end
+								end
+							end
+						end
+               		end
+             	end
+				RecArray.AddRecord(documentsRec,DocumentsData)				
+			end
+		end               		   		
+		.fData = documentsRec
+	elseif(myTag[ 2 ] == "RECIPIENT")
+		Boolean fieldsFlag = false
+		Dynamic tid
+		Integer trans_id
+		DAPINODE transmittal
+		Dynamic  status
+		Assoc 	 recipient
+		Dynamic delivery_method
+		List fieldNameslist = {"FirstName","MiddleName","LastName","Email","Organization","DeliveryMethod","Acknowledgment","IsPrimary"}
+			Integer parentid = Str.StringToInteger(myTag[ 3 ])
+			String sqlStr1 = "Select DataID from DTree where ParentID= :A1"		
+			Dynamic results1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr1, parentid)
+			
+			String sqlStr2 = "Select ParentID from DTree where DataID= :A1"		
+			Dynamic results2 = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr2, parentid)
+			if(!IsError(results2) AND Length(results2) > 0)						 			
+				tid = Str.Elements(Str.ValueToString(results2[1].ParentID),"-")
+				trans_id = Str.StringToInteger(tid[2])
+			end
+			
+			if(IsDefined(trans_id))
+				transmittal = DAPI.GetNodeById(prgCtx.fDSession.fSession, trans_id)
+			end
+			
+			for rec in results1			
+				String sqlStr = "Select dataid from recip_contacts where dataid in (Select ExAtt1 from DTree where DataID = :A1)"
+				Dynamic results = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr, rec.DataID)
+				if(!IsError(results) AND Length(results) > 0)	
+					status = $LLIAPI.LLNodeSubsystem.GetItem( 31401 ).GetRecipient( transmittal, results[1].DataID )				
+				end
+				if(IsDefined(status) && IsFeature(status,'recipient') && IsDefined(status.recipient))
+					recipient = status.recipient
+					RecipientsData = {}
+					if ( IsUndefined(  recipient.first_name ) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, recipient.first_name}
+					end
+					if ( IsUndefined( recipient.middle_initial) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, recipient.middle_initial}
+					end
+					if ( IsUndefined( recipient.last_name ) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, recipient.last_name}
+					end
+					if ( IsUndefined( recipient.email ) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, recipient.email}
+					end
+					if ( IsUndefined( recipient.organization ) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, recipient.organization}
+					end	
+					
+					delivery_method = $Transmittal.DeliveryMethodSubsystem.GetItem( recipient.delivery_method ).fName
+					
+					if ( IsUndefined( delivery_method ) )
+						RecipientsData = {@RecipientsData, ""}
+					else
+						RecipientsData = {@RecipientsData, delivery_method}
+					end
+					
+					if ( IsUndefined( recipient.ack_type ) )
+						RecipientsData = {@RecipientsData, 0}
+					else
+						RecipientsData = {@RecipientsData, recipient.ack_type}
+					end
+					
+					if ( IsUndefined( recipient.is_primary ) )
+						RecipientsData = {@RecipientsData, 0}
+					else
+						RecipientsData = {@RecipientsData, recipient.is_primary}
+					end
+					
+            		DAPINODE node = DAPI.GetNodeById(prgCtx.fDSession.fSession, rec.DataID)
+            		Assoc	data = $TRANSMITTAL.Utils.GetFormData( node )
+					
+					Assoc	templateAssoc = templatePkg.TemplateNodeFromFormNode( prgCtx, node )
+						
+					if ( templateAssoc.OK )
+					
+						template = templateAssoc.Template
+						// Check to make sure that required fields have been filled out
+						Dynamic status = $FormAPI.FormUtil.CheckRequiredFields( template, data.FormData.DataAssoc )
+					
+						if ( status[ 1 ] == TRUE )
+						
+							templateAssoc = templatePkg.GetTemplateFieldInfo( template )
+					
+							if ( templateAssoc.OK ) && IsFeature(templateAssoc.Schema, "Children")	
+											
+								Integer index
+								if !fieldsFlag
+									for index = 1 to Length( templateAssoc.Schema.Children )																
+										if templateAssoc.Schema.Children[index].Type == -18
+											for j=1 to Length(templateAssoc.Schema.Children[ index ].Children)
+												fieldNameslist = {@fieldNameslist, templateAssoc.Schema.Children[ index ].DisplayName+":"+templateAssoc.Schema.Children[ index ].Children[j].DisplayName}										
+											end
+										else
+											fieldNameslist = {@fieldNameslist, templateAssoc.Schema.Children[ index ].DisplayName}
+										end
+							   		end								
+									RecArray.AddField(recipientRec,fieldNameslist)
+									fieldsFlag = true
+								end
+						
+								Integer j 
+								for j = 1 to Length( templateAssoc.Schema.Children )
+									if (templateAssoc.Schema.Children[j])
+									//-----------------------
+									// root attribute
+									//-----------------------
+									//if !(IsFeature(templateAssoc.Schema, 'Children') )
+										if(templateAssoc.Schema.Children[j].Type == -18)
+											Integer x
+											for x = 1 to Length(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[1])
+												if((templateAssoc.Schema.Children[ j ].Children[x]).Type == 14)
+													if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values) )
+														// Get the username from DB with user id
+														userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values[1]
+														FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+														if ( IsUndefined ( FormData[1] ) )
+															FormData[1] = ""
+														end
+														RecipientsData = {@RecipientsData, FormData}
+													else
+														RecipientsData = {@RecipientsData,""}
+													end
+												elseif(IsDefined(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values))						
+													FormData =  data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ 1 ].(templateAssoc.Schema.Children[ j ].Children[x].ID).Values
+													seperator = ''
+													FormDataStr = ''
+													for l = 1 to Length( FormData )
+														if ( IsDefined ( FormData[l] ) )
+															if Type(FormData[l]) == StringType
+																FormDataStr = FormDataStr + seperator + FormData[l]
+															else
+																FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[l])
+															end
+															seperator = ','
+														end
+													end
+													FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+													FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+													FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+													RecipientsData = {@RecipientsData, FormDataStr}
+												else
+													RecipientsData = {@RecipientsData,""}
+												end
+											end
+										elseif(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+											if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+												// Get the username from DB with user id
+												userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values[1]
+												FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+												if ( IsUndefined ( FormData[1] ) )
+													FormData[1] = ""
+												end
+												RecipientsData = {@RecipientsData, FormData}
+											else
+												RecipientsData = {@RecipientsData,""}
+											end
+										else
+											if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values))
+												FormData = 	data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values
+												seperator = ''
+												FormDataStr = ''
+												for m = 1 to Length( FormData )
+													if ( IsDefined ( FormData[m] ) )
+														if Type(FormData[m]) == StringType
+															FormDataStr = FormDataStr + seperator + FormData[m]
+														else
+															FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[m])
+														end
+														seperator = ','
+													end
+												end
+												FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+												RecipientsData = {@RecipientsData, FormDataStr}
+											else
+												RecipientsData = {@RecipientsData,""}
+											end
+										end
+									else
+									//-----------------------
+									// attribute set
+									//-----------------------				
+										Integer k
+										for k = 1 to Length(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values)
+											if(templateAssoc.Schema.Children[j].Type == 14) // User Field Type
+												if(IsDefined( data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[j].ID).Values) )
+													// Get the username from DB with user id
+													userId = data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+													FormData = {$LLIAPI.UsersPkg.NameGetByID( prgCtx.USession(), userId).Name}
+													if ( IsUndefined ( FormData[1] ) )
+														FormData[1] = ""
+													end
+													RecipientsData = {@RecipientsData, FormData}
+												else
+													RecipientsData = {@RecipientsData,""}
+												end
+											elseif(IsDefined(data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]))
+												FormData = 	data.FormData.DataAssoc.Values[ 1 ].(templateAssoc.Schema.Children[ j ].ID).Values[ k ]
+												seperator = ''
+												FormDataStr = ''
+												for n = 1 to Length( FormData )
+													if ( IsDefined ( FormData[n] ) )
+														if Type(FormData[n]) == StringType
+															FormDataStr = FormDataStr + seperator + FormData[n]
+														else
+															FormDataStr = FormDataStr + seperator + Str.ValueToString(FormData[n])
+														end
+														seperator = ','
+													end
+												end
+												FormDataStr = Str.ReplaceAll(FormDataStr, '&', '&amp;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '<', '&lt;')
+												FormDataStr = Str.ReplaceAll(FormDataStr, '>', '&gt;')
+												RecipientsData = {@RecipientsData, FormDataStr}
+												break
+											else
+									   		 RecipientsData = {@RecipientsData," "}
+											end										
+										end
+									end
+								end
+							end
+               			end
+             		end
+             	    RecArray.AddRecord(recipientRec,RecipientsData)
+				end
+			end
+			Integer iIndex = RecArray.IsColumn(recipientRec, "IsPrimary")
+			if iIndex > 0
+				recipientRec = RecArray.Sort(recipientRec, -iIndex)
+			end
+		.fData = recipientRec
+	elseif(myTag[ 2 ] == "CoversheetImage")
+		
+		Dynamic base64
+		Integer dataid = Str.StringToInteger(mainTag)
+		String sqlStr = "Select ParentID from DTree where DataID= :A1"		
+		Dynamic results = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr, dataid)
+		if(!IsError(results) AND Length(results) > 0)
+			String sqlStr1 = "Select coversheet_image,use_image from trans_list_data where trans_list_id= :A1"		
+			Dynamic results1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, sqlStr1, results[1].ParentID)
+			if(!IsError(results1) AND Length(results1) > 0)	
+				if( results1[1].use_image == "on" )
+					if(IsDefined(results1[1].coversheet_image))
+						if(myTag[ 3 ] == "html")
+							.fData = results1[1].coversheet_image
+						elseif(myTag[ 3 ] == "word")
+							base64 = Str.Elements(results1[1].coversheet_image,",")
+							.fData = base64[2]
+						end
+					else
+						.fData = "false"
+					end
+				else
+					.fData = "false"
+				end
+			else
+					.fData = "false"
+			end
+		else
+					.fData = "false"
+		end	
+	elseif(myTag[ 2 ] == "TransmittalDocumentList")
+		Dynamic	fromDocSendDate
+		Dynamic	toDocSendDate
+		RecArray transDocRec
+		
+		Assoc 	param = Assoc.createAssoc()
+	
+		fromDocSendDate = Str.StringToValue(myTag[ 3 ])
+		toDocSendDate = Str.StringToValue(myTag[ 4 ])
+		
+		if( Type(fromDocSendDate)!= DateType )	
+			fromDocSendDate = Date.StringToDate(myTag[ 3 ],$Kernel.Systempreferences.GetPrefLocale('ShortDateFormat'))
+		end
+		
+		if( Type(toDocSendDate)!= DateType )
+			toDocSendDate = Date.StringToDate(myTag[ 4 ],$Kernel.Systempreferences.GetPrefLocale('ShortDateFormat'))
+		end
+	
+		param.tlName = myTag[ 8 ]
+		param.fromDocSendDate = fromDocSendDate
+		param.toDocSendDate = toDocSendDate
+		param.ouName = myTag[ 5 ]
+		param.osName = myTag[ 6 ]
+		param.projectName = myTag[ 7 ]
+
+		transDocRec = $Transmittal.Utils.TransmittalDocumentReport( prgCtx, param )
+		
+		if( IsUndefined(transDocRec) )
+			transDocRec = RecArray.Create({"DOCUMENTNAME","ADNID","VERSION","REVISION","REVISIONTYPE","REVISIONSTATUS","CRTPROJECT","ORGSEGMENT","ORGUNIT","TRANSMITTALLIST","TRANSMITTALNUM","TMSENDDATE","TMDUEDATE","STATUS","PRIMARYCONTACT","DELIVERYMETHOD","DATAID"})
+		end
+
+		.fData = transDocRec
+	elseif(myTag[ 2 ] == "TransmittalList")
+	
+		Dynamic OUname = myTag[ 3 ]
+		Dynamic OSname = myTag[ 4 ]
+		Dynamic Proname = myTag[ 5 ]
+				
+		String sqlSTR, tlid,sql
+		Integer osid,ouid,pid,i=0
+		Dynamic res,res1,recd,r
+		List TransList		
+		
+		if(IsDefined(OUname) && Length(OUname)>0)
+			res = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select OrgUnitId from AdnOrgUnits where UPPER(Name) = UPPER(:A1) ", OUname)
+			if(!IsError(res) AND Length(res) > 0)
+				ouid = res[1].OrgUnitID	
+			else
+				.fData = TransList
+				return this
+			end		
+		end
+						
+		if(IsDefined(OSname) && Length(OSname)>0)
+			res = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select ID from CRT_ENTITY where OUID =:A1 and UPPER(NAME) = UPPER(:A2) ", ouid,OSname)
+			if(!IsError(res) AND Length(res) > 0)
+				osid = res[1].ID
+			else
+				.fData = TransList
+				return this			
+			end
+		else
+			osid = 0
+		end
+		
+		if(IsDefined(Proname) && Length(Proname)>0)
+			res = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select PROJECTID from CRT_PROJECT where OUID = :A1 and ENTITYID = :A2 and UPPER(PROJECT) = UPPER(:A3)", ouid,osid,Proname)
+			if(!IsError(res) AND Length(res) > 0)
+				pid = res[1].PROJECTID
+			else
+				.fData = TransList
+				return this	
+			end
+		end
+		
+		
+		sql = "Select DEF_IB_TRANSMITTAL_LIST, DEF_IB_TRANSMITTAL_TYPE, DEF_OB_TRANSMITTAL_LIST, DEF_OB_TRANSMITTAL_TYPE from CRT_PROJECT"
+		if( IsDefined(pid) && pid !=0)
+			sql += " where PROJECTID = :A1"	
+			res = CAPI.Exec(prgCtx.fDbConnect.fConnection, sql , pid)
+		else
+			sql += " where OUID =:A1 and ENTITYID = :A2 "
+			res = CAPI.Exec(prgCtx.fDbConnect.fConnection, sql,ouid,osid)				
+		end
+		
+		for i=1 to length(res) 
+			if(!IsError(res) AND Length(res) > 0)
+				if (res[i].DEF_IB_TRANSMITTAL_TYPE == 0)
+					res1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select Name from DTree where DataID = :A1", res[i].DEF_IB_TRANSMITTAL_LIST)
+					if(!IsError(res1) AND Length(res1) > 0)
+						TransList = List.SetAdd(TransList,res1[1].Name)
+					end				
+				else
+					res1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select Name from DTree where ParentID = :A1 and SubType=31400", res[i].DEF_IB_TRANSMITTAL_LIST)
+					if(!IsError(res1) AND Length(res1) > 0)
+						for r in res1
+							TransList = List.SetAdd(TransList,r.Name)
+						end
+					end
+				end
+				if(res[i].DEF_OB_TRANSMITTAL_TYPE == 0)
+					res1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select Name from DTree where DataID = :A1", res[i].DEF_OB_TRANSMITTAL_LIST)
+					if(!IsError(res1) AND Length(res1) > 0)
+						TransList = List.SetAdd(TransList,res1[1].Name)
+					end
+				else
+					res1 = CAPI.Exec(prgCtx.fDbConnect.fConnection, "Select Name from DTree where ParentID = :A1 and SubType=31400", res[i].DEF_OB_TRANSMITTAL_LIST)
+					if(!IsError(res1) AND Length(res1) > 0)
+						for r in res1
+							TransList = List.SetAdd(TransList,r.Name)
+						end
+					end
+				end	
+			end
+		end	
+		.fData = TransList
+		return this
+	end
+	return this
+end

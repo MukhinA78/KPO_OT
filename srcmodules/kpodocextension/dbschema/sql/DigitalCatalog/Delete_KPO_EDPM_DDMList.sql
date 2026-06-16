@@ -1,0 +1,8 @@
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID( 'KPO_EDPM_DDMList' ) AND type = 'U')
+BEGIN
+	EXEC('
+		ALTER TABLE KPO_EDPM_DDMList
+			DROP CONSTRAINT KPO_EDPM__UniqueKeyDDMList;
+		DROP TABLE [KPO_EDPM_DDMList];
+	')
+END

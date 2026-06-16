@@ -1,0 +1,153 @@
+<html>
+	;String	img = .Img()
+	;String	urlPrefix = .Url()
+	;String htmlPrefix = .HTMLPrefix()
+	;String	nextUrl = urlPrefix + "?func=admin.index"
+	;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;Dynamic data = .fResponse.data
+	;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+	;Object		usession = prgCtx.USession().fSession
+	<head>
+		`%L.Styles()`
+		<title>`[KPOCORRESPONDENCE.AFESetupTitle]`</title>
+	</head>
+	
+	<body>
+		;;call <webAdminPrefix + 'masthead.html'>( [KPOCORRESPONDENCE.AFESetupTitle] )
+		<CENTER>
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+				<TR><TD class="tblBackground">
+					<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+						<TR><TD class="tblForeground" align="center">	
+					
+		<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+			<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpocorrespondence.AFESetupUpdate">
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=kpocorrespondence.AFESetup">
+					
+			<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="2" width="604">			
+				// CategoryID
+				<TR>
+					<TD class="label">
+					    &nbsp;`[KPOCORRESPONDENCE.CategoryID]`
+					</TD>
+					<TD>
+						<INPUT type="text" NAME="categoryID" value="`data.categoryID`" size="10">
+					</TD>
+				</TR>
+				
+				//AttrID
+				<TR>
+					<TD class="label">
+					    &nbsp;`[KPOCORRESPONDENCE.AttrID]`
+					</TD>
+					<TD>
+						<INPUT type="text" NAME="attrID" value="`data.attrID`" size="10">
+					</TD>
+				</TR>
+			</TABLE>
+			<br>
+			;Integer	writePerms = $PSee | $PSeeContents | $PModify | $PEditAtts | $PCreateNode | $PRemoveNode | $PDeleteVersions | $PDelete | $PCheckout
+			;Integer	readPerms = $PSee | $PSeeContents
+			
+			;if !(IsFeature(data, 'Perms') && IsDefined(data.Perms))
+			// set default values
+			;	data.Perms = Assoc{	'S0':Assoc{	2541274:readPerms, 		\ //AKS_KPO : AFE : Finance Administrators
+			;									2541275:writePerms,		\ //AKS_KPO : AFE : Initiators
+			;									2541277:readPerms	}, 	\ //AKS_KPO : AFE : Readers
+			;						'S1':Assoc{	2541274:readPerms, 		\ //AKS_KPO : AFE : Finance Administrators
+			;									2541275:readPerms,		\ //AKS_KPO : AFE : Initiators
+			;									2541277:readPerms	}, 	\ //AKS_KPO : AFE : Readers
+			;						'S2':Assoc{	2541274:writePerms, 	\ //AKS_KPO : AFE : Finance Administrators
+			;									2541275:readPerms,		\ //AKS_KPO : AFE : Initiators
+			;									2541277:readPerms	}, 	\ //AKS_KPO : AFE : Readers
+			;						'S3':Assoc{	2541274:readPerms, 		\ //AKS_KPO : AFE : Finance Administrators
+			;									2541275:readPerms,		\ //AKS_KPO : AFE : Initiators
+			;									2541277:readPerms	}, 	\ //AKS_KPO : AFE : Readers		
+			;						'SM':Assoc{	2541274:readPerms, 		\ //AKS_KPO : AFE : Finance Administrators
+			;									2541275:readPerms,		\ //AKS_KPO : AFE : Initiators
+			;									2541277:readPerms	}} 	 //AKS_KPO : AFE : Readers										
+			;end
+			
+			;Assoc perms = data.Perms
+			;String statusKey, prevStatusKey = ''
+			;Integer groupID
+			<SCRIPT LANGUAGE="JavaScript">
+			
+			function chooseUser( prefix )
+			{
+				;String		title = [KPOCORRESPONDENCE.SelectGroup]
+				var windowWidth = 800,
+				windowHeight = 600,
+				dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left,
+				dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top,
+				screenwidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width,
+				screenheight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height,
+				leftpos = ( ( screenwidth / 2 ) - ( windowWidth / 2 ) ) + dualScreenLeft,
+				toppos = ( ( screenheight / 2 ) - ( windowHeight / 2 ) ) + dualScreenTop;
+				window.open("`.URL()`?func=user.SelectUserDlg&formname=configForm&fieldprefix=" + prefix + "&title=`%Utitle`&NoUsers=TRUE","", 
+				'height=' + windowHeight + ',width=' + windowWidth + ',left=' + leftpos + ', top=' + toppos + ', resizable=yes, scrollbars=yes, menubar=no');
+			}
+			function clearUser(theForm, prefix){
+				theForm[prefix + "_ID"].value = '';
+				theForm[prefix + "_Name"].value = '';
+			}
+			
+			</SCRIPT>
+			
+			<TABLE CELLSPACING="1" CELLPADDING="2" style='border: 1px solid #ccc; border-collapse: collapse;' width="600">
+				
+				<TR class="adminBoxTitleBar">
+					<TD >`[KPOCORRESPONDENCE.Status]`</TD>
+					<TD >`[KPOCORRESPONDENCE.Groups]`</TD>
+					<TD >`[KPOCORRESPONDENCE.SeeContent]`</TD>
+					<TD >`[KPOCORRESPONDENCE.FullAccess]`</TD>
+				</TR>
+				<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="4"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+				;Integer statusCounter = 1
+				;for statusKey in Assoc.Keys(perms)
+					;Integer groupCounter = 1
+					;for groupID in Assoc.Keys(perms.(statusKey))		
+						<TR>
+						;if (prevStatusKey == '' || prevStatusKey != statusKey)
+							<TD rowspan="3"><INPUT type="text" NAME="status_`statusCounter`" value="`statusKey`" size="1"></TD>
+						;end					
+							<TD nowrap>		
+								<INPUT TYPE="HIDDEN" NAME="group_`statusCounter`_`groupCounter`_ID" VALUE="`groupID`">
+								;String groupName = ''
+								;Dynamic group = UAPI.GetByID( usession, groupID )
+								;if IsNotError(group)
+								;	groupName = '"' + group[1].Name + '"'
+								;else
+								;	groupName = Str.String(groupID) + " - " + Str.String(group)
+								;end
+								<INPUT CLASS="valueEditable" TYPE="TEXT" NAME="group_`statusCounter`_`groupCounter`_Name" VALUE="`groupName`" onFocus="this.blur()" SIZE="50">
+								<A HREF="#" onClick="chooseUser( 'group_`statusCounter`_`groupCounter`' )">
+									<IMG SRC="`.IMG()`guy_select.gif" ALT="`[Report_AltTextLabel.SelectGroup]`" TITLE="`[Report_AltTextLabel.SelectGroup]`" BORDER="0">
+								</A>
+								//<input type="button" class="button" style="margin-left:10px;" value="`[WEBDOC_HTMLLABEL.Clear]`" title="`[WEBDOC_HTMLLABEL.Clear]`" onclick="clearUser(this.form, 'group_`statusKey`_`groupCounter`')">
+							</TD>
+							<TD align="center">
+								<label> <input name="perm_`statusCounter`_`groupCounter`" type="radio" value="`readPerms`" `perms.(statusKey).(groupID) == readPerms?"checked":""`> </label>
+							</TD>
+							<TD align="center">
+								<label> <input name="perm_`statusCounter`_`groupCounter`" type="radio" value="`writePerms`" `perms.(statusKey).(groupID) == writePerms?"checked":""`> </label>
+							</TD>
+						</TR>
+						;groupCounter += 1
+						;prevStatusKey = statusKey
+					;end
+					;statusCounter += 1
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="4"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+				;end
+			</TABLE>
+			
+			//Update button
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">
+			<TR class="adminBoxTitleBar"><TD>
+					<INPUT TYPE="SUBMIT" class="saveButton" value="`[KPOCORRESPONDENCE.Update]`">
+			</TD></TR></TABLE>
+		</FORM>
+		</TD></TR></TABLE></TD></TR></TABLE></CENTER>	
+		;;call <webAdminPrefix + "adminfoot.html">
+	</body>
+</html>

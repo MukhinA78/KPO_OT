@@ -1,0 +1,1 @@
+var app = angular.module('bravaExApp', ['MavAngularDirectives', 'ngSanitize', 'Directives'] );

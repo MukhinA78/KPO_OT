@@ -1,0 +1,53 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl = .fArgs.nextUrl
+
+<h2>`.fNodeName`</h2>
+;Record item
+;Boolean checked = true
+<fieldset>
+	<legend>Select signature file:</legend>
+;for item in .fData
+	<p><input type="radio" name='signature' value='`item.DataID`' `checked ? "checked":""`><label for='`item.DataID`'>`item.Name`</label></p>
+;checked = false
+;end
+</fieldset>
+<br>
+<button 
+	title="Verify document"
+	id="VerifyButton"
+	onclick="verify(`.fArgs.nodeID`);"
+	type="button" class="button">Verify
+</button>
+
+<input type="button" class="button" value="back" onclick="back()">
+
+<div id="result" hidden>
+	<table class="tightTableBackground">
+		<tr>
+			<TD ALIGN="CENTER">
+				<div id="message">
+					Unknown error
+				</div>
+			</td>
+		</tr>
+	</table>
+</div>
+<br>
+<div id="wrap" style="text-align: center;">
+	<iframe scrolling="auto" frameborder="no" style="display: none; width: 70%; height:600px; border:none;" id="infoSigners" src="#"></iframe>
+</div>
+
+<script>
+	
+	var g_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img : "`img`",
+		nextUrl : "`%LnextUrl`"		
+	}
+	
+</script>
+<script type="text/javascript" src="`img`kpointegrations\eds\libs\jquery.blockUI.js" charset="utf-8"></script>
+<script type="text/javascript" src="`img`kpointegrations\eds\kpo-verify.js" charset="utf-8"></script>

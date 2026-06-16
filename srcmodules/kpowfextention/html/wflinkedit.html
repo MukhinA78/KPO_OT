@@ -1,0 +1,235 @@
+<!-- File: kpowfextention/wflinkadd.html -->
+<!-- RequestHandler: kpowfextention.wflinkAdd -->
+
+
+// Setup the dirty flag java script
+;;call <.ModHTMLPrefix( 'webwork' ) + 'dirtyflag.html'>()
+
+
+;Assoc		data = .fData
+;String		imgPrefix = .Img()
+;Boolean	checked = false
+
+<SCRIPT LANGUAGE="JavaScript">
+
+	;Assoc	tbargs
+
+	;tbargs.screenStr = "selectScreen=" + Str.ValueToString( data.TemplateTypes )
+	;tbargs.extParams = "&morevols=" + Str.ValueToString( data.VolIDs )
+	;tbargs.headerLabel = [WebFormWF_HTMLLabel.SelectTemplate_]
+	;tbargs.javaFuncName = "doSelectTemplate"
+
+	;;call < .HTMLPrefix() + 'targetbrowsedialog.html'>( tbargs, Undefined, FALSE )
+
+	function submitMyForm()
+	{		
+		var		ok = true;			
+		var		formName = document.AddForm.Name.value;
+
+
+		for ( i = 0; i < formName.length; i++ )
+		{
+			if ( formName[ i ] == '=' )
+			{
+				ok = false
+				
+				break
+			}
+		}
+
+		if ( ok )
+		{
+			document.AddForm.submit();
+		}
+		else
+		{
+			alert( `%LStr.CString( [WebFormWF_ErrMsg.TheFormNameMayNotContain], "'" )` );
+		}
+	}
+
+	function deleteForm()
+	{
+		if ( confirm( `%LStr.CString( [WebFormWF_HTMLLabel.AreYouSureYouWantToDeleteThisForm], "'" )` ) )
+		{
+			document.AddForm.xAction.value='Delete';
+
+			document.AddForm.submit();
+		}
+	}
+
+</SCRIPT>
+
+<TABLE HEIGHT="100%" WIDTH="100%" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+	<TR>
+		<TD VALIGN="TOP">
+
+
+;String		leftLabel
+
+;String		buttonLabel = ( .fArgs.NewForm ) ? [WebFormWF_HTMLLabel.AddForm] : [WebFormWF_HTMLLabel.UpdateForm]
+;String		myURL = $WEBDSP.HTMLPkg.ArgsToUrl( .fArgs )
+
+		</TD>
+	</TR>
+
+	<TR>
+		<TD VALIGN="TOP" HEIGHT="100%">
+			<TABLE CLASS="pageBody" WIDTH="100%" HEIGHT="100%"ALIGN="CENTER" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+				<TR>
+					<TD VALIGN="TOP">
+
+	<FORM ACTION="`.url()`" NAME="AddForm" METHOD="POST">
+		<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpowfextention.wflinkSave">
+		<INPUT TYPE="HIDDEN" NAME="MapID" VALUE="`.fArgs.MapID`">
+		<INPUT TYPE="HIDDEN" NAME="NewLink" VALUE="`.fArgs.NewLink`">
+		<INPUT TYPE="HIDDEN" NAME="Index" VALUE="`.fArgs.Index`">
+		<INPUT TYPE="HIDDEN" NAME="NextURL" VALUE="`.fArgs.nextURL`">
+		<INPUT TYPE="HIDDEN" NAME="xAction" VALUE="Add">
+
+
+		<TABLE ALIGN="CENTER" WIDTH="60%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+    		<TR vAlign="top">
+      			<TD CLASS="tblBackground">
+					<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+						<TR>
+							<TD CLASS="tblForeground">
+								<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+								
+									// activate
+									;checked = (data.LinkActive)?'checked':''
+									<TR>
+										<TD CLASS="label" NOWRAP>
+											<LABEL FOR="Title">
+												&nbsp;`[KPOWFEXTENTION.LinkSettingsActive]`&nbsp;
+											</LABEL>
+										</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`imgPrefix`spacer.gif" width=2 border=0></TD>
+										<TD>
+											<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkActive" NAME="LinkActive" `checked` ONCLICK="markTaskEditDirty();">
+										</TD>
+									</TR>
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									
+									// link name
+									<TR>
+										<TD CLASS="label" NOWRAP valign="TOP">
+											<LABEL FOR="Description">
+												&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkName]`&nbsp;
+											</LABEL>
+										</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`imgPrefix`spacer.gif" width=2 border=0></TD>
+
+										<TD>
+											<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkName" NAME="LinkName" SIZE="35" VALUE="`data.LinkName`" MAXLENGTH="235" ONCHANGE="markTaskEditDirty();">
+										</TD>
+									</TR>
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									
+									// URL link
+									<TR>
+										<TD CLASS="label" NOWRAP >
+											<LABEL FOR="RoleType">
+												&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkURL]`&nbsp;
+											</LABEL>
+										</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`imgPrefix`spacer.gif" width=2 border=0></TD>
+
+										<TD>
+											<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkURL" NAME="LinkURL" SIZE="254" VALUE="`data.linkURL`" MAXLENGTH="254" ONCHANGE="markTaskEditDirty();">
+										</TD>
+									</TR>
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									
+									// block accessibility
+									;checked = (data.LinkLockBtn)?'checked':''
+									<TR>
+										<TD CLASS="label" NOWRAP >
+											<LABEL FOR="MapFlags">
+												&nbsp;`[KPOWFEXTENTION.LinkSettingsLockTaskButtons]`&nbsp;
+											</LABEL>
+										</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`imgPrefix`spacer.gif" width=2 border=0></TD>
+
+										<TD>
+											<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkLockBtn" NAME="LinkLockBtn" `checked` ONCLICK="markTaskEditDirty();">
+										</TD>
+									</TR>
+									<TR CLASS="horizontalCellDivider">
+										<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+										<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+									</TR>
+									
+									// block visibility
+									;checked = (data.LinkInviseBtn)?'checked':''
+									<TR>
+										<TD CLASS="label" NOWRAP>
+											<LABEL FOR="WorkflowType">
+												&nbsp;`[KPOWFEXTENTION.LinkSettingsInviseTaskButtons]`&nbsp;
+											</LABEL>
+										</TD>
+										<TD CLASS="labelVerticalDividerRight" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`imgPrefix`spacer.gif" width=2 border=0></TD>
+
+										<TD>
+											<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkInviseBtn" NAME="LinkInviseBtn" `checked` ONCLICK="markTaskEditDirty();">
+										</TD>
+									</TR>
+	
+								</TABLE>
+								// End content of table
+							</TD>
+						</TR>
+
+						//	Actions.
+						<TR >
+							<TD>
+								<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`imgPrefix`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+
+			<TR>
+				<TD><IMG SRC="`imgPrefix`spacer.gif" HEIGHT="28" WIDTH="1"></TD>
+				<TD ALIGN="CENTER">
+
+					<INPUT CLASS="applyButton" TYPE="BUTTON" VALUE="`buttonLabel`" ONCLICK="submitMyForm();">
+										
+					<INPUT CLASS="resetButton" TYPE="reset" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`">
+					
+					;if ( !.fArgs.NewLink )
+						<INPUT CLASS="deleteButton" TYPE="BUTTON" VALUE="`[LLIAPI_Label.Delete]`" onClick="deleteForm()">
+					;end
+				</TD>
+			<TR>
+
+								</TABLE>
+							</TD>
+						</TR>
+
+					</TABLE> 
+					//End foreground and spacing table
+				</TD>
+				<TD style="BACKGROUND-REPEAT: repeat-y" width="2"  BACKGROUND="`.Img()`form-shadow-right.gif"><IMG HEIGHT="2" ALT="" SRC="`.Img()`form-shadow-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+			<TR>
+				<TD WIDTH="100%" BACKGROUND="`.Img()`form-shadow-bottom.gif"><IMG height=2 alt="" src="`.Img()`block-shadow-bottom-left.gif" width=2 border=0></TD>
+				<TD VALIGN="top" WIDTH="2"><IMG HEIGHT="2" ALT="" SRC="`.Img()`block-shadow-bottom-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+		</TABLE> 
+		//End of the whole kit and kaboodle
+
+	</FORM>
+
+					</TD>
+				</TR>
+			</TABLE>
+		</TD>
+	</TR>
+</TABLE>
+
+<!-- End File: kpowfextention/wflinkadd.html -->

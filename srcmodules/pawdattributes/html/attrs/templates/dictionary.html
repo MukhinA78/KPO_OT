@@ -1,0 +1,58 @@
+;;webscript dictionary( String fieldName, String img )
+	<table style="width:100%; margin-top:5px; padding: 0px;" cellspacing="0">
+		<tr style="margin:0px; padding: 0px;">
+			<td style="width:100%; margin:0px; padding: 0px;">
+				<input	type="text" 
+						autocomplete="off"
+						style="width:100%;margin:0px; padding: 0px;"
+						id="`fieldName`_searchAttrView_{{attr.category}}_{{attr.attribute}}" 
+						name="`fieldName`_searchAttrView_{{attr.category}}_{{attr.attribute}}"
+						class="`fieldName`_searchAttrDict"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}"
+						data-dictionaryid="{{attr.dictionaryid}}">
+				<input	type="hidden" 
+						id="`fieldName`_searchAttr_{{attr.category}}_{{attr.attribute}}" 
+						name="`fieldName`_searchAttr_{{attr.category}}_{{attr.attribute}}"
+						class="`fieldName`_searchAttr"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}"
+						data-dictionaryid="{{attr.dictid}}">
+				<div	
+						id="`fieldName`_searchAttrPopUp_{{attr.category}}_{{attr.attribute}}"
+						name="`fieldName`_searchAttrPopUp_{{attr.category}}_{{attr.attribute}}"
+						class="`fieldName`_searchAttrPopUp popUpAttrWindow cliarHide"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}">
+				</div>
+			</td>
+			<td>
+				&nbsp;&nbsp;
+				<img	alt=""	
+						id="`fieldName`_clearDictAttr" 
+						class="`fieldName`_clearDictAttr"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}"
+						data-dictionaryid="{{attr.dictionaryid}}"
+						src="`.Img()`delete2.gif" 
+						width="18" height="16" style="" />
+			</td>
+		</tr>
+	</table>
+;;end

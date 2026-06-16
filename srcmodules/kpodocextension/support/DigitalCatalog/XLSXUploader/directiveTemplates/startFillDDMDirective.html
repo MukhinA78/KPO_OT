@@ -1,0 +1,66 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%; overflow:hidden;' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<div style="height: 20px; overflow: hidden; position: relative; float: right; width: 430px; text-align: left;">
+							<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+						</div>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<div class="table div-table-striped custom-fi-preview">
+				<div class="row hovered div-table-row-striped" ng-repeat="r in data.tasks"
+					style="height: 36px; justify-content: center;align-items: center;">
+					<div class="row-cell cell-label-text" style="width:50px;">
+						<div style="display: flex;width:100%;height:100%;padding-top:3px;">
+							<img	alt='' 
+								id='{{id}}_close'
+								width='26' height='26'
+								ng-click="goToTask( r.$$hashKey )"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/rocket.png' style='margin-right:5px;'/>
+						</div>
+					</div>
+					<div class="row-cell">
+						
+						{{r.displayName}}
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button class="button"
+								style="width:80px;" type="button"
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/icon-close.png"
+									width="16" height="16" style="float: left;margin-left:-10px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">&nbsp;Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

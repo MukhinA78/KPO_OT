@@ -1,0 +1,183 @@
+;;webscript recipientsOrCc( string objectName )
+	<table style="width:100%;padding-left:5px;">
+		<tr ng-repeat="c in `objectName`" valign="middle">
+			<td>
+				<span style="display:inline-block">
+					<label for="RecipientsType_{{c.$$hashKey}}_ID" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.type}}</b></label>
+						<select ng-model='c.Type'
+								id="RecipientType_{{c.$$hashKey}}"
+								ng-options='t.value as t.name for t in recipientTypes'
+								ng-change="recipientTypeChange(c.$$hashKey)"
+								style='width:100px;margin: 0px 0px 0px 0px;'>
+								<option value=''>...</option>
+						</select>
+				</span>
+			</td>
+			<td>
+				<div ng-if="c.Type == 'wfstep'">
+					<table ng-if="selectedRuleRow.type == 2">
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="AttrSource_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.stepID}}</b></label>
+									<select ng-model='c.StepID'
+											id="StepID_{{c.$$hashKey}}"
+											ng-options='t.StepID as t.Name for t in availableWFSteps'
+											style='width:110px;'>
+										<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="c.Type == 'attribute'">
+					<table ng-if="selectedRuleRow.type == 1 || selectedRuleRow.type == 4">
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="AttrRecipientSource_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attrSourse}}</b></label>
+										<select ng-model='c.AttrSource'
+											id="AttrRecipientSource_{{c.$$hashKey}}"
+											ng-options='t.value as t.name for t in attributesSource'
+											style='width:110px;'>
+										<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+							<td>
+								<span style="display:inline-block">
+									<label for="CategoryRecipient_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.category}}</b></label>
+									<select ng-model='c.CatID'
+											id="CategoryRecipient_{{c.$$hashKey}}"
+											ng-options='t.DataID as t.Name for t in availableCategories'
+											ng-change="changeRecipientCategory( c.$$hashKey )"
+											style='width:200px;'>
+										<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+							<td>
+								<span style="display:inline-block">
+									<label for="AttributeRecipient_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attribute}}</b></label>
+									<select ng-model='c.AttrID'
+											id="AttributeRecipient_{{c.$$hashKey}}"
+											ng-options='t.ID as t.DisplayName + " (" + t.Type + ")" for t in c.attributes'
+											ng-change="changeRecipientAttribute( c.$$hashKey )"
+											style='width:200px;'>
+										<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+						</tr>
+					</table>
+					<table ng-if="selectedRuleRow.type == 2">
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="Attribute_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attribute}}</b></label>
+									<select ng-model='c.AttrID'
+											id="Attribute_{{c.$$hashKey}}"
+											ng-options='t.ID as t.DisplayName + " (" + t.Type + ")" for t in availableWFAttributes'
+											ng-change="changeRecipientWFAttribute( c.$$hashKey )"
+											style='width:210px;'>
+										<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="c.Type == 'user'"> 
+					<table>
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="RecipientsUser_{{c.$$hashKey}}_Name" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.user}}</b></label>
+										<input	type="text"
+												readonly
+												id="RecipientsUser_{{c.$$hashKey}}_Name"
+												ng-model='c.UGName' style='width:290px;'>
+								</span>
+							</td>
+							<td>
+								<img 
+									alt="" 
+									ng-src="{{model.icons.userIcon}}"
+									ng-click="selectRecipientUG(c.$$hashKey, 1)"
+									title="`[KPONOTIFICATIONS_XLATE.selectUser]`"
+									width="25"
+									height="25"
+								/>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="c.Type == 'group'">
+					<table>
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="RecipientsGroup_{{c.$$hashKey}}_Name" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.group}}</b></label>
+										<input	type="text"
+												readonly
+												id="RecipientsGroup_{{c.$$hashKey}}_Name"
+												ng-model='c.UGName' style='width:290px;'>
+								</span>
+							</td>
+							<td>
+								<img 
+									alt="" 
+									ng-src="{{model.icons.groupIcon}}" 
+									ng-click="selectRecipientUG(c.$$hashKey, 0)"
+									title="`[KPONOTIFICATIONS_XLATE.selectGroup]`"
+									width="25"
+									height="25"
+								/>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="c.Type == 'email'"> 
+					<table>
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="RecipientsEmail_{{c.$$hashKey}}_Name" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.email}}</b></label>
+										<input	type="text"
+												id="RecipientsEmail_{{c.$$hashKey}}_Name"
+												ng-change="changeRecipientEmail(c.$$hashKey)"
+												ng-model='c.eMail' style='width:290px;'>
+								</span>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="c.Type == 'service'"> 
+					<table>
+						<tr>
+							<td>
+								<span style="display:inline-block">
+									<label for="RecipientsService_{{c.$$hashKey}}_Name" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.service}}</b></label>
+									<select ng-model='c.ServiceID'
+										id="ServiceRecipient_{{c.$$hashKey}}"
+										ng-options='t.methodID as t.methodName for t in sevices'
+										style='width:300px;'>
+									<option value=''>...</option>
+									</select>
+								</span>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+			<td style="width:25px;">
+				<img 	width='20' 
+					height='20'
+					ng-click='delRecipient(c.$$hashKey)' 
+					title='`[KPONOTIFICATIONS_XLATE.delete]`'
+					ng-src='{{model.icons.delConditionIcon}}'/>
+			</td>
+		</tr>
+	</table>
+;;end

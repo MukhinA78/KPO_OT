@@ -1,0 +1,63 @@
+<!-- File: kpomarketing/dbSettings.html -->
+;String	img = .img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpomarketing" )
+;Assoc	DBData = .fDBData
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<center>
+	<div ng-app="myApp" ng-controller="customersCtrl">
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+					
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<thead>
+				<tr class="adminBoxTitleBar">
+					<td colspan="4">
+					`[SSCOMMON.ObjectsOfBDForThisModule]`
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			</thead>
+			<tbody ng-repeat="x in names | toArray | orderBy:'order':false">
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td align="center" class="label">{{ x.DBObjectType }}</td>
+					<td align="center">{{ x.DBObjectName }}</td>
+					<td align="center" class="label">
+					<button class="button" ng-model="isExists" ng-disabled=x.isExists ng-click="runScriptObject( x.InstallScriptName, scriptsPath, this );">`[SSCOMMON.InstallOject]`</button></td>
+					<td align="center" class="label">
+					<button class="button" ng-model="isAbsent" ng-disabled=x.isAbsent ng-click="runScriptObject( x.DeleteScriptName, scriptsPath, this );">`[SSCOMMON.DropOject]`</button></td>
+				</tr>
+			</tbody>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr class="adminBoxTitleBar">
+				<td colspan="4" ng-controller="commandCtrl">
+					<input type="button" class="button" name="installDBS" id="instalDBSID" value="`[KPOMARKETING.installDBS]`" ng-click="kpomarketing_installDBS( this )"/>
+					<input type="button" class="button" name="dropDBS test" id="dropDBSID" value="`[KPOMARKETING.dropDBS]`" ng-click="kpomarketing_dropDBS( this )"/>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+<script> 
+	var jQ = $;var dbData = `%LWeb.ToJSON( DBData )`;var urlPrefix = "`.Url()`";
+	var gv = { 
+		installSuccess:"`[KPOMARKETING.installSuccess]`",
+		dropSuccess:"`[KPOMARKETING.dropSuccess]`",
+		InstallDB:"`[KPOMARKETING.installDBS]`",
+		DropDB:"`[KPOMARKETING.dropDBS]`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`sscommon/js/commoConfigureDB.js"></script>
+<script src="`img`kpomarketing/db/configureDB.js"></script>
+<!-- End File: kpomarketing/dbsettings.html -->

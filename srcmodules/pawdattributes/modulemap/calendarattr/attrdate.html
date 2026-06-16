@@ -1,0 +1,18 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: calendarattr/attrdate.html -->
+
+	;Date		displayValue = UNDEFINED
+	
+	
+	;if Type( value ) == DATETYPE
+		;displayValue = value
+	;end
+	
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	;String		calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	
+	;;call <calHTML + 'attrs/ot_datefield.html'>( fieldName, displayValue, attr.timeField, !readOnly )
+
+
+	<!-- End File: calendarattr/attrdate.html -->
+;;end

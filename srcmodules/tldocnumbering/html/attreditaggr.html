@@ -1,0 +1,41 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: tldocnumbering/attreditaggr.html -->
+	
+	;Assoc		displayParams
+	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+
+	
+	//	Text maximum length.
+	;Integer	len = 10
+	;String 	symbol = ''
+	
+	;if IsDefined( myAssoc )
+		;len = myAssoc.Length
+		;symbol = myAssoc.Symbol
+	;end
+	
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD><INPUT CLASS="valueEditable" TYPE="text" NAME="AttrLength" ID="AttrLength" VALUE="`Str.ValueToString( len )`" SIZE="8" MAXLENGTH="4"></TD>
+	</TR>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	<TR>
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="AttrDisplayLen">&nbsp;`[TLDOCNUMBERING_HTMLLABEL.Symbol_]`</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD><INPUT CLASS="valueEditable" TYPE="text" NAME="Symbol" ID="Symbol" VALUE="`symbol`" SIZE="1" MAXLENGTH="1"></TD>
+	</TR>	
+		
+	<!-- End File: tldocnumbering/attreditaggr.html -->
+;;end
+

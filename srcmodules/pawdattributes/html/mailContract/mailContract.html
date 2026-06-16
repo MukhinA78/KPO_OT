@@ -1,0 +1,119 @@
+;Dynamic		emailTemplateData = .fEmailTemplateData
+;Boolean		go = .fGo
+;String			errorMessage = .fErrorMessage
+;Dynamic		valueAttributeDistributionGroups = .fValueAttributeDistributionGroups 
+;Dynamic		valueAttributeDocuments = .fValueAttributeDocuments
+
+<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/mailContract/app.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<div ng-app="mailContractApp" ng-controller="mainCtrl">
+	<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+		;if( .fIsTest )
+		<table border="1" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+			<tr>
+				<td>
+					<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+						<tr>
+							<td width="50%" align="right" bgcolor="#666666">
+								<img alt="" src="`.Img()`required.gif" style="margin-left:3px;margin-right:3px;"/>
+							</td>
+							<td width="50%" align="left" bgcolor="#666666">
+								<font size="3" face="`[WebDsp_Font.SansSerif]`" color="#F9F9F9">
+									&nbsp;&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.testModeEnabledXLATEMsg]`</b>&nbsp;&nbsp;
+								</font>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		;end
+		<table border="1" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+				<!-- Constants -->
+				<!-- 
+				<tr valign="center">
+					<td colspan="2" align="center" nowrap bgcolor="#666666" width="100%">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.selectMailTemplateXLATEMsg]`&nbsp;&nbsp;
+						</font>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" width="40%">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.MailTemplateXLATEMsg]`&nbsp;&nbsp;
+						</font>
+					</td>
+					<td style="width:100%;">
+						<table style="width:100%;">
+							<tr>
+								<td>
+									<img src="/img/required.gif" style="margin-right:5px;">
+								</td>
+								<td style="width:100%;">
+									<select ng-model="emailTemplateID" 
+											ng-options="tmpl.TemplateID as tmpl.Name for tmpl in emailTemplatesData" required style="width:100%;"
+											ng-change="changeMailTemplate()">
+										<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				-->
+				<tr valign="center">
+					<td align="center" bgcolor="#999999" width="10%">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[PAWDATTRIBUTES_HTML_LABEL.MessageXLATEMsg]`:
+						</font>
+					</td>
+					<td style="width:100%;">
+						<div style="width:100%; height:250px; overflow:auto; padding:15px;" id="currentTemplateElement" ng-bind-html="emailTemplateMessage">
+						</div>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td style="width:90%;" colspan="2" align="center" >
+						<div ng-if="go==true" style="padding:5px;">
+							<input type="button" class="button" value="`[PAWDATTRIBUTES_HTML_LABEL.SendXLATEMsg]`" ng-click="sendNotifications()" ng-disabled="disableSend">
+							<input type="button" class="button" value="`[PAWDATTRIBUTES_HTML_LABEL.CancelXLATEMsg]`" ng-click="cancel()">
+						</div>
+						<div ng-if="go!=true">
+							<b style="color:red;">{{errorMessage}}</b>
+						</div>
+					</td>
+				</tr>
+			</table>
+	</div>
+	<modal-message directive-scope="modalScope"><modal-message>
+</div>
+
+<script>
+	var	urlPrefix = "`.Url()`";
+	var	sendingReady = `%Lgo`;
+	var	errorMessage =  decodeURIComponent( "`Web.escape( errorMessage )`" );
+	var objID = `.fObjID`;
+	var valueAttributeDistributionGroups = ( `%LWeb.toJSON( valueAttributeDistributionGroups )` ) ? `%LWeb.toJSON( valueAttributeDistributionGroups )` : [];
+	var valueAttributeDocuments = ( `%LWeb.toJSON( valueAttributeDocuments )` ) ? `%LWeb.toJSON( valueAttributeDocuments )` : [];
+	var	emailTemplateMessage = "", emailTemplateData = ( `%LWeb.toJSON( emailTemplateData )` ) ? `%LWeb.toJSON( emailTemplateData )` : null;
+	
+	if( emailTemplateData && emailTemplateData.ok ) {
+		emailTemplateData = emailTemplateData.data[0];
+		emailTemplateMessage = emailTemplateData['Message']
+	}
+	var	nextUrl = "`%L.fNextUrl`"; 
+	var translates = {
+			"NotificationsAreSuccessfullySent": "`[PAWDATTRIBUTES_HTML_LABEL.NotificationsAreSuccessfullySent]`",
+			"waiting": "`[PAWDATTRIBUTES_HTML_LABEL.Waiting]`",
+			"sendNotificationsInProcess": "`[PAWDATTRIBUTES_HTML_LABEL.sendNotificationsInProcess]`",
+			"updatePRRightsInProcess": "`[PAWDATTRIBUTES_HTML_LABEL.updatePRRightsInProcess]`"
+	}
+	
+</script>
+<script src="`.Img()`sscommon\js\libs\angular.min.js"></script>
+<script src="`.Img()`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`.Img()`sscommon\js\libs\lodash.min.js"></script>
+<script src="`.Img()`sscommon\js\libs\bluebird.js"></script>
+<script src="`.Img()`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`.Img()`pawdattributes\mailContract\app.js"></script>

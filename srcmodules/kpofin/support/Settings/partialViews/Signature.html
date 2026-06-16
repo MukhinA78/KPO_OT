@@ -1,0 +1,67 @@
+<div ng-app="finApp" ng-controller="SignatureCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tbody ng-repeat="row in settings.mapRows">
+				<tr>
+					<td>
+						<table style="width:100%;">
+							<tr>
+								<td style="width:44px;" align="center">
+									<img ng-hide="row.UserDeleted == 0" height="24" width="24" ng-src="{{gv.img}}required_big.gif" title="The user has been deleted, select a new user or delete the row" border="0">
+								</td>
+								<td style="width:45%;">
+									<input	type="text"
+											style="width:100%;"
+											ng-model="row.userName"
+											id="user_{{row.$$hashKey}}_Name"
+											name="user_{{row.$$hashKey}}_Name"
+											ng-click="selectUser( row.$$hashKey, false, 'user' )"
+											readonly>
+									<input type="text" ng-model="row.userID" id="user_{{row.$$hashKey}}_ID" name="user_{{row.$$hashKey}}_ID" style="display:none;">
+									<input type="text" ng-model="row.userName" id="user_{{row.$$hashKey}}_SavedName" name="user_{{row.$$hashKey}}_SavedName" style="display:none;">
+								</td>
+								<td>
+									<input type="button" class="button" value="Select user" ng-click="selectUser( row, false, 'user' )">
+								</td>
+								<td>
+									<img ng-src="{{row.signatureImg}}" width="120" height="120"/>
+								</td>
+								<td>
+									<input	type="file" style="display:none;"
+										id="{{row.$$hashKey}}_img" 
+										name="image"
+										ng-model="fileDataCloseContract"
+										files-input
+										ng-change="setImg( row.$$hashKey )" 
+										accept="image/x-png,image/gif,image/jpeg">
+									<input type="button" class="button" ng-click="selectImg( row.$$hashKey )" value="Select file"/>
+								</td>
+								<td>
+									<input type="button" class="button" ng-click="deleteRow( row.$$hashKey )" value="Delete"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			</tbody>
+			
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input type="button" class="button" value="Add signature" ng-click="addSignature()">
+			<input class="button" type="button" value={{tr.Save}} ng-click="saveSettings()">
+		</td></tr>
+	</table>
+</div>

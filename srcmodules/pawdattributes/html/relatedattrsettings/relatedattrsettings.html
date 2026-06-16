@@ -1,0 +1,139 @@
+;String img = .Img()
+;Dynamic class, row
+<style>
+	html{
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+</style>
+<center>
+	<div style="width:80%;">
+		<form name="saveSettings" method="post" action="">
+			<input type="hidden" name="func" value="pawdatrributesadmin.relatedattrsettingssave">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr><td class="tblBackground">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td class="label">
+						Post-Award COR classification
+					</td>
+					
+					<td style="padding-left:20px;">	
+						<select name="classCOR" style="width:600px;">
+						;for class in .classList.nodeList
+						
+							;if IsDefined( .settings ) && ( .settings.classCOR == class.pID )
+							
+								<option value="`class.pID`" selected>`class.pNAME`</option>
+							;else
+							
+								<option value="`class.pID`">`class.pNAME`</option>
+							;end
+						;end
+						</select>
+					</td> 
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td class="label">
+						COr :: CON Number 
+					</td>
+					
+					<td style="padding-left:20px;">	
+						<select name="CORContractAttr" style="width:600px;">
+						;for row in .attrList
+						
+							;if IsDefined( .settings ) && ( .settings.CORContractAttr == row.RegionName )
+							
+								<option value="`row.RegionName`" selected>`row.CatName`.`row.AttrName`</option>
+							;else
+							
+								<option value="`row.RegionName`">`row.CatName`.`row.AttrName`</option>
+							;end
+						;end
+						</select>
+					</td> 
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td class="label">
+						CON :: Contract Number
+					</td>
+					
+					<td style="padding-left:20px;">	
+						<select name="CONContractAttr" style="width:600px;">
+						;for row in .attrList
+						
+							;if IsDefined( .settings ) && ( .settings.CONContractAttr == row.RegionName )
+							
+								<option value="`row.RegionName`" selected>`row.CatName`.`row.AttrName`</option>
+							;else
+							
+								<option value="`row.RegionName`">`row.CatName`.`row.AttrName`</option>
+							;end
+						;end
+						</select>
+					</td> 
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td class="label">
+						CON :: Validity Start 
+					</td>
+					
+					<td style="padding-left:20px;">	
+						<select name="CONValidityStart" style="width:600px;">
+						;for row in .attrList
+						
+							;if IsDefined( .settings ) && ( .settings.CONValidityStart == row.RegionName )
+							
+								<option value="`row.RegionName`" selected>`row.CatName`.`row.AttrName`</option>
+							;else
+							
+								<option value="`row.RegionName`">`row.CatName`.`row.AttrName`</option>
+							;end
+						;end
+						</select>
+					</td> 
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td class="label">
+						CON ::Validity End
+					</td>
+					
+					<td style="padding-left:20px;">	
+						<select name="CONValidityEnd" style="width:600px;">
+						;for row in .attrList
+						
+							;if IsDefined( .settings ) && ( .settings.CONValidityEnd == row.RegionName )
+							
+								<option value="`row.RegionName`" selected>`row.CatName`.`row.AttrName`</option>
+							;else
+							
+								<option value="`row.RegionName`">`row.CatName`.`row.AttrName`</option>
+							;end
+						;end
+						</select>
+					</td> 
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+			
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td>
+						<input type="submit" value="Save settings">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</form>
+	</div>
+</center>

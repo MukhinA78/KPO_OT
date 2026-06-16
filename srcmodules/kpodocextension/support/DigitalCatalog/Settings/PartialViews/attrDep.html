@@ -1,0 +1,275 @@
+<div ng-app="dcApp" ng-controller="AttrDepCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()"
+			maincontent>
+		<center>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr><td class="tblBackground" style="padding:0px;">
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					
+					<tbody ng-repeat="x in depSettings"  class="settings-table">
+						<tr>
+							<td style="padding:0px;">
+								<table width="100%" border="0" cellspacing="0" cellpadding="0">
+									<thead>
+										<tr>
+											
+											<td class="label" align="center">
+												<div>
+													<img	ng-src="{{gv.imgPrefix}}kpodocextension/DigitalCatalog/img/info.png"
+														width="16" height="16" style="float: right;" ng-click="getSecondaryInfo( x )">
+													&nbsp;&nbsp;Secondary Attribute&nbsp;&nbsp;
+												</div>
+											</td>
+											<td class="label" align="center">
+												<div>
+													
+													&nbsp;&nbsp;Primary Attribute&nbsp;&nbsp;
+												</div>
+											</td>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<!-- Secondary block -->
+											<td style="padding:0px; width:50%;border-left: 1px lightgray solid;">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">
+													<tr>
+														<td style="padding:0px;">
+															<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																<tbody class="settings-table2">
+																	<tr>
+																		<td style="min-width:160px;">
+																			<b>&nbsp;&nbsp;Category:&nbsp;&nbsp;</b>
+																		</td>
+																		<td style="width:100%;">
+																			<select style="width:100%;"
+																					ng-model="x.secondaryAttr.CategoryID"
+																					ng-change="changeSecondaryCategory( x.$$hashKey )"
+																					ng-options="option.DataID as option.Name for option in existsCategories">
+																			</select>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td>
+																			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																				<tr>
+																					<td>
+																						<b>&nbsp;&nbsp;Attribute:&nbsp;&nbsp;</b>
+																					</td>
+																					<td ng-if="x.secondaryAttr.IsExtensionAttr">
+																						<img	ng-src="{{gv.imgPrefix}}kpodocextension/DigitalCatalog/img/puzzlepieces.png"
+																							width="16" height="16" style="float: right;" title="Attribute of Extension">
+																					</td>
+																			</table>
+																		</td>
+																		<td style="width:100%;">
+																			<input type="text" style="display:none;" ng-model="x.secondaryAttr.IsExtensionAttr"/>
+																			<select style="width:100%;"
+																					ng-model="x.secondaryAttr.AttributeKey"
+																					ng-change="changeSecondaryAttribute( x.$$hashKey )"
+																					ng-options="option.ID + '_' + ((option.IsExtensionAttr)?1:0).toString() as option.DisplayName for option in x.secondaryAttr.Attributes">
+																			</select>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td>
+																			<b>&nbsp;&nbsp;Clear (</b><b style="color:blue;">&nbsp;for Hide&nbsp;</b><b>):&nbsp;&nbsp;</b>
+																		</td>
+																		<td style="width:100%;">
+																			<input type="checkbox" ng-model="x.secondaryAttr.Clear" style="margin-left:2px;margin-top:4px;">
+																		</td>
+																	</tr>
+																	<tr>
+																		<td>
+																			<b>&nbsp;&nbsp;Action:&nbsp;&nbsp;</b>
+																		</td>
+																		<td style="width:100%;">
+																			<select style="width:100%;"
+																					ng-if="x.secondaryAttr.CategoryID && x.secondaryAttr.AttributeID"
+																					ng-model="x.actions[ x.secondaryAttr.CategoryID + '_' + x.secondaryAttr.AttributeID]"
+																					ng-change="changeAction( x.$$hashKey )"
+																					ng-options="option.ID as option.Name for option in actions">
+																			</select>
+																		</td>
+																	</tr>
+																	<tr ng-if="x.actions[ x.secondaryAttr.CategoryID + '_' + x.secondaryAttr.AttributeID ] == 3 && !x.secondaryAttr.IsExtensionAttr">
+																		<td>
+																			<b>&nbsp;&nbsp;Value:&nbsp;&nbsp;</b>
+																		</td>
+																		<td style="width:100%;">
+																			<attribute-field
+																				ng-model="x.secondaryAttr.Attribute"
+																				prefix="secondaryPrefix + '_' + x.$$hashKey"
+																				change-value-call-back="changeSecondaryValueCallBack( x.secondaryAttr.Attribute.values[ 0 ], x.$$hashKey )"
+																				img-prefix="img_pref"
+																				modal-scope="$parent.$parent.modalScope"
+																				app-model="model"
+																				app-scope="$parent.$parent"
+																				dirty="false"
+																				readonly="false">
+																			</attribute-field>
+																		</td>
+																	</tr>
+																	<tr ng-if="x.actions[ x.secondaryAttr.CategoryID + '_' + x.secondaryAttr.AttributeID ] == 3 && x.secondaryAttr.IsExtensionAttr">
+																		<td>
+																			<b>&nbsp;&nbsp;Value:&nbsp;&nbsp;</b>
+																		</td>
+																		<td style="width:100%;">
+																			<attribute-ext-field
+																				ng-model="x.secondaryAttr.Attribute"
+																				prefix="secondaryPrefix + '_' + x.$$hashKey"
+																				change-value-call-back="changeSecondaryValueCallBack( x.secondaryAttr.Attribute.values, x.$$hashKey )"
+																				img-prefix="img_pref"
+																				modal-scope="$parent.$parent.modalScope"
+																				app-model="model"
+																				app-scope="$parent.$parent"
+																				dirty="false"
+																				readonly="false">
+																			</attribute-ext-field>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</td>
+													</tr>
+												</table>
+											</td>
+											<!-- Primary block -->
+											<td style="padding:0px; width:50%;">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">
+													<tbody class="settings-table2">
+														<tr>
+															<td>
+																<b>&nbsp;&nbsp;Category:&nbsp;&nbsp;</b>
+															</td>
+															<td style="width:100%;">
+																<select style="width:100%;"
+																		ng-model="x.primaryAttr.CategoryID"
+																		ng-change="changePrimaryCategory( x.$$hashKey )"
+																		ng-options="option.DataID as option.Name for option in existsCategories">
+																</select>
+															</td>
+														</tr>
+														<tr>
+															<td>
+																<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																	<tr>
+																		<td>
+																			<b>&nbsp;&nbsp;Attribute:&nbsp;&nbsp;</b>
+																		</td>
+																		<td ng-if="x.primaryAttr.IsExtensionAttr">
+																			<img	ng-src="{{gv.imgPrefix}}kpodocextension/DigitalCatalog/img/puzzlepieces.png"
+																				width="16" height="16" style="float: right;" title="Attribute of Extension">
+																		</td>
+																</table>
+															</td>
+															<td style="width:100%;">
+																<input type="text" style="display:none;" ng-model="x.primaryAttr.IsExtensionAttr"/>
+																<select style="width:100%;"
+																		ng-model="x.primaryAttr.AttributeKey"
+																		ng-change="changePrimaryAttribute( x.$$hashKey )"
+																		ng-options="option.ID + '_' + ((option.IsExtensionAttr)?1:0).toString() as option.DisplayName for option in x.primaryAttr.Attributes">
+																</select>
+															</td>
+														</tr>
+														<tr>
+															<td>
+																<b>&nbsp;&nbsp;Condition:&nbsp;&nbsp;</b>
+															</td>
+															<td style="width:100%;">
+																<select style="width:100%;"
+																		ng-model="x.primaryAttr.Condition"
+																		ng-options="option.ID as option.Name for option in conditions">
+																</select>
+															</td>
+														</tr>
+														<tr ng-if="!x.primaryAttr.IsExtensionAttr">
+															<td>
+																<b>&nbsp;&nbsp;Value:&nbsp;&nbsp;</b>
+															</td>
+															<td style="width:100%;">
+																<attribute-field
+																	ng-model="x.primaryAttr.Attribute"
+																	prefix="primaryPrefix + '_' + x.$$hashKey"
+																	change-value-call-back="changePrimaryValueCallBack( x.primaryAttr.Attribute.values, x.$$hashKey )"
+																	img-prefix="img_pref"
+																	modal-scope="$parent.$parent.modalScope"
+																	app-model="model"
+																	app-scope="$parent.$parent"
+																	dirty="false"
+																	readonly="false">
+																</attribute-field>
+															</td>
+														</tr>
+														<tr ng-if="x.primaryAttr.IsExtensionAttr">
+															<td>
+																<b>&nbsp;&nbsp;Value:&nbsp;&nbsp;</b>
+															</td>
+															<td style="width:100%;">
+																<attribute-ext-field
+																	ng-model="x.primaryAttr.Attribute"
+																	prefix="primaryPrefix + '_' + x.$$hashKey"
+																	change-value-call-back="changePrimaryValueCallBack( x.primaryAttr.Attribute.values[ 0 ], x.$$hashKey )"
+																	img-prefix="img_pref"
+																	modal-scope="$parent.$parent.modalScope"
+																	app-model="model"
+																	app-scope="$parent.$parent"
+																	dirty="false"
+																	readonly="false">
+																</attribute-ext-field>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td>
+							<td style="width:10px;padding:0px;vertical-align:middle;background-color:#e2e2e2;">
+								<button class="button" style="width:90px;" type="button"
+										ng-click="deleteRow( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+								</button>
+							</td>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="7"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+						</tr>
+					</tbody>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+					
+				</table>
+			</td></tr></table></td></tr></table>
+		</center>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<button class="button" style="width:160px;" type="button"
+						ng-click="addDependence()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Add Dependency</div>
+				</button>
+			</td>
+			<td>
+				<button class="button" style="width:80px;" type="button"
+						ng-click="save()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+				</button>
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+</div>

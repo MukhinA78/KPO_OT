@@ -1,0 +1,164 @@
+<table class="table table-striped" cellspacing="0" cellspacing="0"">
+	<thead>
+		<tr class="gridHeader">
+			<th ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'button'">
+				<table>
+					<tr>
+						<td>
+							<img ng-if="col.showHeaderIcon"  ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}">
+						</td>
+						<td width="{{col.width}}">
+							<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}">
+								{{col.name}}
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+			<th ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'OpenBravaMaster'">
+				<table>
+					<tr>
+						<td>
+							<img ng-if="col.showHeaderIcon"  ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}">
+						</td>
+						<td width="{{col.width}}">
+							<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}">
+								{{col.name}}
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+			<th ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'EditCoverSheet'">
+				<table>
+					<tr>
+						<td>
+							<img ng-if="col.showHeaderIcon"  ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}">
+						</td>
+						<td width="{{col.width}}">
+							<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}">
+								{{col.name}}
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+			<th ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'EditCoverSheet'">
+				<table>
+					<tr>
+						<td>
+							
+						</td>
+						<td width="150">
+							<a title="Add Cover Sheet">
+								Add Cover Sheet
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+			<th ng-repeat="col in columns" ng-if="col.show==true && col.renderType != 'button' && col.renderType != 'OpenBravaMaster' && col.renderType != 'EditCoverSheet'">
+				<table>
+					<tr>
+						<td>
+							<img ng-if="col.showHeaderIcon"  ng-click="sort(col)" width="16" height="16" ng-src="{{col.icon}}" title="{{col.name}}">
+						</td>
+						<td width="{{col.width}}">
+							<a ng-if="col.showHeaderText" ng-click="sort(col)" title="{{col.name}}">
+								{{col.name}}
+							</a>
+						</td>
+					</tr>
+				</table>
+			</th>
+		</tr>
+	</thead> 
+	<tbody id="ScopeGrid">
+
+		<!--<tr class="mavGridFilter" style="border-bottom: 1px solid lightgray;" ng-if="columns">
+			<td colspan="{{columns.length}}" style="padding:5px;" align="center">
+				<input type="text" style="width:90%" ng-model="filteredValue" placeholder="value for filter" ng-change="changeFilteredValue()"/>
+			</td>
+			
+		</tr>-->
+	
+		<tr  class="mavGridRow"
+			ng-repeat="(rowindex, row) in rows"
+			ng-click="rowClick(row)"
+			ng-class="{selectedGridRow: (row.$$hashKey==selectedRowKey), oddGridRow:checkOddRow( rowindex, (row.$$hashKey==selectedRowKey) )}">
+			<!--
+			<td width="{{col.width}}" ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'button'" style="text-align: center; cursor: pointer;">
+				<a  href={{row[col.id]}} ng-click="$event.stopPropagation()" style="padding: 4px; font-size: 14px;" target="_blank">Open</a>
+			</td>
+			-->
+			<td width="{{col.width}}" ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'button'" style="text-align: center; cursor: pointer;" type="select-one">
+				<a  ng-click="popup_link(row[col.id])" style="padding: 4px; font-size: 14px;" target="_blank"  type="select-one">Open</a>
+			</td>
+
+			<td width="{{col.width}}" ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'OpenBravaMaster'" style="text-align: center; cursor: pointer;">
+				<a  ng-click="popup_run(row[col.id], row)" style="padding: 4px; font-size: 14px;" target="_blank">{{col.name}}</a>
+			</td>
+			<td width="{{col.width}}" ng-repeat="col in columns" ng-if="col.show==true && col.renderType == 'EditCoverSheet'" style="text-align: center; cursor: pointer;">
+				<a  ng-click="auto_close_window(row[col.id], row)" style="padding: 4px; font-size: 14px;" target="_blank">{{col.name}}</a>
+			</td>
+
+			<td width="150" ng-if="row.hasOwnProperty('CheckValue')&&(row.CheckValue==='Unpackaged')" style="text-align: center; cursor: pointer;">
+				<a  ng-click="addCoverSheet(row)" style="padding: 4px; font-size: 14px;">Add Cover Sheet</a>
+			</td>
+
+			<td width="{{col.width}}" ng-repeat="col in columns" ng-if="col.show==true && col.renderType != 'button' && col.renderType != 'OpenBravaMaster' && col.renderType != 'EditCoverSheet'"">
+				<label width="{{col.width}}" style="margin-top:8px;margin-bottom:8px;margin-right: 5px; display: block;">
+					<table width="{{col.width}}" cellspacing="0" cellspacing="0" style="margin-right: 5px;">
+						<tr>
+							 <td width="{{col.width}}" style="margin-right: 5px;" align="center">
+								
+								<!-- <div class="noSelectable"  ng-if="col.renderType == 'button'">
+										<a  href={{row[col.id]}} ng-click="$event.stopPropagation()" target="_blank">Open</a>
+								</div> -->
+								
+								<div class="noSelectable" ng-if="col.renderType == 'text'">
+									<div ng-if="col.editable == true">
+										&nbsp;&nbsp;<input type="text" ng-model="row[col.id]" style="width:100%; margin-top:-10px;margin-bottom:8px; margin-right: 5px; text-align: center;">
+									</div>
+									<div ng-if="col.editable != true" ng-class="{biggerFont : (row.hasOwnProperty('CheckValue')&&(row.CheckValue==='Unpackaged'))}">
+										&nbsp;&nbsp;{{row[col.id]}}
+									</div>
+								</div>
+
+								<div class="noSelectable"  ng-if="col.renderType == 'select'">
+									
+										<select ng-model ="row.DocClass" style="margin-top:13px;margin-bottom:8px;">
+									      	<option  value="CON1" >Supplier numbering(CON1)</option>
+											<option  value="CON3" >KPO numbering(CON3)</option> 
+									    </select><br>
+								</div>
+								<div class="noSelectable" ng-if="col.renderType == 'integer'">
+									<div ng-if="col.editable == true">
+										&nbsp;&nbsp;<input type="number" ng-model="row[col.id]" style="width:100%; margin-top:-10px;margin-bottom:8px; margin-right: 5px; text-align: center;">
+									</div>
+									<div ng-if="col.editable != true">
+										&nbsp;&nbsp;{{row[col.id]}}
+									</div>
+								</div>
+								<div class="noSelectable" ng-if="col.renderType == 'date'">
+									&nbsp;&nbsp;{{row[col.id]}}
+								</div>
+								<div class="noSelectable" ng-if="col.renderType == 'boolean'" title="{{col.name}}">
+									<div ng-if="row[col.id] == 1" style="color:green; font-weight:900;">v</div>
+									<div ng-if="row[col.id] != 1" style="color:red; font-weight:900;">x</div>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</label>
+			</td>
+
+			
+		</tr>
+		<tr>
+			<td>
+				<div><modal-message directive-scope="modalScope"></modal-message></div>
+			</td>
+		</tr>
+	</tbody>
+</table>

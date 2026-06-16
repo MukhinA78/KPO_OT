@@ -1,0 +1,89 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl				= urlPrefix + "?func=admin.index"
+;String		webAdminPrefix		= .ModHTMLPrefix( "webadmin" );
+;String 	thisModulePrefix	= .ModHTMLPrefix( "kpomarketing" );
+;Dynamic	settings			= .fSettings;
+;Dynamic	existsClassifications = .fClassification
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpomarketing/css/wfClassificationSettings.css" />
+<center>
+	<div ng-app="myApp" ng-controller="settingsCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					//<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr valign="center">
+						<td align="left"" class="label">
+							&nbsp;&nbsp;`[KPOMARKETING_HTML_LABEL.IncludeClassifications]`&nbsp;&nbsp;
+						</td>
+						<td style="padding:0px;">
+							<table width="100%" border="0" cellspacing="0" cellpadding="0">
+								<thead>
+									<tr align="center" class="adminBoxTitleBar">
+										<td style="width:100%">
+										</td>
+										<td>
+											<input type="button" class="button" value="Add classification" ng-click="addClassification()">
+										</td>
+									</tr>
+								</thead>
+								<tbody ng-repeat="x in classifications">
+									<tr align="center" >
+										<td style="width:100%">
+											<select style="width:100%;" 
+												name="ClassifID"
+												ng-model="x.ID"
+												ng-options="option.value as option.name for option in existsClassifications">
+												<option value="">...</option>
+											</select>
+										</td>
+										<td style="width:100%">
+											<input type="button" class="button" value="Del classification" ng-click="delClassification( x.$$hashKey )">
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center">
+						<input type="button" class="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+					</td>
+				</tr>
+			</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message> 
+	</div>
+</center>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script>
+	var urlPrefix = '`urlPrefix`';
+	var SSDICT_GV = {CloseXLATEMs:"`[KPOMARKETING_HTML_LABEL.CloseXLATEMsg]`"};
+	var jQ = $;
+	var	settings = `%LWeb.toJSON( settings )`
+	var messagesObj = {
+		warning: "`[KPOMARKETING_HTML_LABEL.WarningXLATEMsg]`",
+		error: "`[KPOMARKETING_HTML_LABEL.ErrorXLATEMsg]`"
+	};
+	var gv_vars = {
+		existsClassifications : `%LWeb.ToJSON( existsClassifications )` }
+</script>
+<script src="`img`kpomarketing/wfClassificationList/app.js"></script>	

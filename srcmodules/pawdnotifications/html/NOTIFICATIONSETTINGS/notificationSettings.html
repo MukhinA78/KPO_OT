@@ -1,0 +1,47 @@
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;Dynamic	agentsData = .fAgentsData
+;Dynamic	emailTemplatesData = .fEmailTemplatesData
+;Dynamic	categoriesList = .fCategoriesList
+;Dynamic	classificationsList = .fClassificationsList
+;String thisModulePrefix = .ModHTMLPrefix( "pawdnotifications" )
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdnotifications/notificationsettings/css/app.css" />
+<center>
+	<div ng-app="nonifApp" ng-controller="mainCtrl"  style="width:90%;height:100%;">
+		<table style="width:100%;height:100%;">
+			<tr>
+				<td>
+					<b><label for="agentSelect"> `[PAWD_NOTIFICATIONS.selectAgentForAjust]`: </label></b>
+					</br>
+					<select name="agentSelect" id="agentSelect" ng-model="currentAgentId" ng-change="changeAgent();" style="width:100%;">
+						<option ng-repeat="option in agentsData" value="{{option.id}}">{{option.description}}</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div ng-include="includedPartial"></div>
+				</td>
+			</tr>
+		</table>
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>
+</center>
+;;call <thisModulePrefix + "gv.html">()
+<script>
+	var imgPrefix = "`img`";
+	var urlPrefix = "`urlPrefix`";
+	var agentsData = `%LWeb.toJSON( agentsData )`;
+	var emailTemplatesData = ( `%LWeb.toJSON( emailTemplatesData )` ) ? `%LWeb.toJSON( emailTemplatesData )` : [];
+	var categoriesList = `%LWeb.toJSON( categoriesList )`;
+	var classificationsList = `%LWeb.toJSON( classificationsList )`;
+	var jQ = $;
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/jquery.mask.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pawdnotifications/notificationsettings/app.js"></script>

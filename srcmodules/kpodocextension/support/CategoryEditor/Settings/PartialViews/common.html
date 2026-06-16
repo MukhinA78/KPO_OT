@@ -1,0 +1,107 @@
+<div ng-app="dcApp" ng-controller="CommonSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()" 
+			maincontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tbody ng-repeat="rule in settings.rules">
+				<tr>
+					<td style="width:50%;">
+						<b>Classification:</b><br>
+						<select style="width:100%;" 
+							name="ClassificationID"
+							ng-model="rule.ClassificationID"
+							ng-options="option.value as option.name for option in existsClassifications">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:50%;">
+						<table style="width:100%;">
+							<thead>
+								<tr>
+									<td>
+										<button class="button" style="width:150px;" type="button"
+												ng-click="addNewGroup(rule.$$hashKey)"
+												style="vertical-align: middle; padding-left: 5px;">
+											<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+													width="16" height="16" style="float: left;margin-left: -7px;">
+											<div style="padding-top:1px;padding-left:0px;float: right;">Add New Group</div>
+										</button>
+									</td>
+								</tr>
+							</thead>
+							<tbody ng-repeat="group in rule.groups">
+								<tr>
+									<td style="width:100%;">
+										<input	type="text"
+												style="width:100%;"
+												ng-model="group.GroupName"
+												id="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_Name"
+												name="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_Name"
+												ng-click="selectGroup( 'group_' + rule.$$hashKey + '_' + group.$$hashKey, false, 'Group', group, 'Group' )"
+												readonly>
+										<input type="text" ng-model="group.GroupID" id="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_ID" name="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_ID" style="display:none;">
+										<input type="text" ng-model="group.GroupName" id="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_SavedName" name="group_{{rule.$$hashKey}}_{{group.$$hashKey}}_SavedName" style="display:none;">
+									</td>
+									<td>
+										<input type="button" class="button" value="Select group" ng-click="selectGroup( 'group_' + rule.$$hashKey + '_' + group.$$hashKey, false, 'Group', group, 'Group' )">
+									</td>
+									<td>
+										<img 
+											alt=""
+											src="data:image/png;base64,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" style="margin-left:3px;margin-right:3px;" 
+											ng-click="deleteGtoup(rule.$$hashKey, group.$$hashKey)"
+											title="Delete group"
+											width="16"
+											height="16"
+										/>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+					<td>
+						<img 
+							alt=""
+							src="data:image/png;base64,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" style="margin-left:3px;margin-right:3px;" 
+							ng-click="deleteRule(rule.$$hashKey)"
+							width="16"
+							title="Delete rule"
+							height="16"
+						/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+			</tbody>
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar"><td align="center" style="padding: 0px;">
+			<table border="0" cellspacing="0" cellpadding="0">
+				<tr><td>
+					<button class="button" style="width:80px;" type="button"
+							ng-click="saveSettings()"
+							style="vertical-align: middle; padding-left: 5px;">
+						<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+								width="16" height="16" style="float: left;margin-left: -7px;">
+						<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+					</button>
+				</td><td>
+				<button class="button" style="width:140px;" type="button"
+						ng-click="addRule()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Add New Rule</div>
+				</button>
+			</td></tr></table>
+		</td></tr>
+	</table>
+</div>

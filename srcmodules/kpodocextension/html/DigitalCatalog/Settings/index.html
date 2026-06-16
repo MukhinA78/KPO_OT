@@ -1,0 +1,214 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpodocextension" )
+;Dynamic	existsCategories		= .fExistsCategories
+;Dynamic	existsDictionaries		= .fExistsDictionaries
+;Dynamic	existsClassifications	= .fExistsClassifications
+;//scheduler.debugbreak();
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/datetimepicker-master/jquery.datetimepicker.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid-theme.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/DigitalCatalog/Settings/app.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/DigitalCatalog/CreationWF/app.css">
+
+<center>
+	<form name="SettingsForm" action="">
+		<div ng-app="dcApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;" class="mainBodyContent">
+			<div class="tabbedPanels">
+				<ul class="tabs">
+					;if( .fIsAdmin )
+					<li><a	class="active"
+							id="CommonSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'CommonSettings' )">
+						Common settings
+					</a></li>
+					<li><a	id="DCSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DCSettings' )">
+						Digital Catalog Settings
+					</a></li>
+					<li><a	id="DBSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DBSettings' )">
+						DB Settings
+					</a></li>
+					<li><a	id="MDRCreationStepsDataMapping"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'MDRCreationStepsDataMapping' )">
+						MDR Creation Steps Data Mapping
+					</a></li>
+					<li><a	id="MDRCreationAgentSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'MDRCreationAgentSettings' )">
+						MDR Creation Agent Settings
+					</a></li>
+					<li><a	id="AttrExtensionSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'AttrExtensionSettings' )">
+						Attributes Extension Settings
+					</a></li>
+					<li><a	id="LayerAttributesDependencies"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'LayerAttributesDependencies' )">
+						Layer of Attributes Dependencies 
+					</a></li>
+					<li><a	id="ExportToXLSXSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'ExportToXLSXSettings' )">
+						Export to XLSX Settings
+					</a></li>
+					<li><a	id="XLSXUploaderSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'XLSXUploaderSettings' )">
+						XLSX Uploader Settings
+					</a></li>
+					<!--else
+					<li><a	class="active"
+							id="DCSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DCSettings' )">
+						Digital Catalog Settings
+					</a></li>
+					;end
+					-->
+				</ul>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">
+									<tr><td class="tblForeground">
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+					;if( .fIsAdmin )
+					<div	id="c_CommonSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/common.html'"
+							class="panel">
+					</div>
+					;end
+					<!--
+					if( !.fIsAdmin )
+					<div	id="c_DCSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/dc.html'"
+							class="panel">
+					</div>
+					end
+					-->
+					;if( .fIsAdmin )
+					<div	id="c_DCSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/dc.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_DBSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/db.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_MDRCreationStepsDataMapping"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/mapping.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_MDRCreationAgentSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/cragent.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_AttrExtensionSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/attrExt.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_LayerAttributesDependencies"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/attrDep.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_ExportToXLSXSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/exportToXLSX.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_XLSXUploaderSettings"
+							ng-include
+							src="'`img`kpodocextension/DigitalCatalog/Settings/PartialViews/xlsxUploaderSettings.html'"
+							class="panel hidden">
+					</div>
+					;end
+				</div>
+				</td></tr></table></td></tr></table>
+			</div>
+			<modal-message directive-scope="modalScope"></modal-message>
+			<modal-message-html directive-scope="modalScopeHtml"></modal-message-html>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gv = {
+		"urlPrefix" : "`.Url()`",
+		"imgPrefix" : "`img`",
+		"isAdmin" : `.fIsAdmin`,
+		"controllerInstances" : {},
+		"existsCategories" : `%LWeb.toJSON( existsCategories )`,
+		"existsDictionaries" : `%LWeb.toJSON( existsDictionaries )`,
+		"existsClassifications" : `%LWeb.ToJSON( existsClassifications )`,
+		"existsWFMaps" : `%LWeb.ToJSON( .fExistsWFMaps )`,
+		"tr": {
+			AgentSchedule:'`[KPOFIN.AgentSchedule]`',
+			Days				: "`[SSCOMMON.Days]`",
+			Sun					: "`[WebNotify_HTMLLabel.Sun]`",
+			Mon					: "`[WebNotify_HTMLLabel.Mon]`",
+			Tues				: "`[WebNotify_HTMLLabel.Tues]`",
+			Wed					: "`[WebNotify_HTMLLabel.Wed]`", 
+			Thurs				: "`[WebNotify_HTMLLabel.Thurs]`",
+			Fri					: "`[WebNotify_HTMLLabel.Fri]`",
+			Sat					: "`[WebNotify_HTMLLabel.Sat]`",
+			Hours				: "`[SSCOMMON.Hours]`",
+			Minutes				: "`[SSCOMMON.Minutes]`"
+		}
+	};
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/moment.js"></script>
+<script src="`img`sscommon/js/libs/datetimepicker-master/build/jquery.datetimepicker.full.js"></script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/colResizable.js"></script>
+<script>
+	var $x = jQuery.noConflict();
+</script>
+<script src="`img`sscommon/js/libs/jquery-3.1.1.min.js"></script>
+<script src="`img`sscommon/js/libs/jquery.resizable.min.js"></script>
+<script>
+	var jQ = jQuery.noConflict();
+	$ = $x;
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/CreationWF/directivesAttributes.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/CreationWF/directivesAttributes2.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/CreationWF/directivesAttributes3.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/CreationWF/directivesAttributesExt.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/initApp.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/CreationWF/model.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/model.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/directives.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/directives2.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/app.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/common.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/dc.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/db.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/mapping.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/cragent.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/attrExt.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/attrDep.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/exportToXLSX.js"></script>
+<script src="`img`kpodocextension/DigitalCatalog/Settings/PartialCtrls/xlsxUploader.js"></script>

@@ -1,0 +1,10 @@
+.content {
+	height: 100%;
+}
+.label-wrapper {
+	padding: 0 10px 0 20px;
+	display: inline-block;
+}
+.k-list>.k-state-focused.k-state-selected {
+	padding: 0 25px;
+}

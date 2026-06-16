@@ -1,0 +1,11 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_real_edit.html -->
+	
+	;Assoc		displayParams
+	;displayParams.colspanLblHorDvdr = 2
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: pawdattributes/pawdattributes_real_edit.html -->
+;;end

@@ -1,0 +1,199 @@
+<html>
+	;String	img = .Img()
+	;String	urlPrefix = .Url()
+	;String htmlPrefix = .HTMLPrefix()
+	;String	nextUrl = urlPrefix + "?func=admin.index"
+	;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;Dynamic data = .fResponse.data
+	;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+	;Object		usession = prgCtx.USession().fSession
+	<head>
+		`%L.Styles()`
+		<title>`[KPOCORRESPONDENCE.CorrSetupTitle]`</title>
+		
+		<script type="text/javascript">
+	
+			function browseFolder()
+			{
+				var w;
+				var windowWidth = 800,
+					windowHeight = 600,
+					dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left,
+					dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top,
+					screenwidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width,
+					screenheight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height,
+					leftpos = ( ( screenwidth / 2 ) - ( windowWidth / 2 ) ) + dualScreenLeft,
+					toppos = ( ( screenheight / 2 ) - ( windowHeight / 2 ) ) + dualScreenTop;
+				w = window.open("`.URL()`?func=ll&objAction=targetBrowse" + 
+				"&headerLabel=`[KPOCORRESPONDENCE.SelectFolder]`" +
+				"&formname=configForm" + 
+				"&fieldprefix=rootfolder" + 
+				"&selectScreen={0}" , //node subtypes, folders only
+				"SelectWidget",
+				'height=' + windowHeight + ',width=' + windowWidth + ',left=' + leftpos + ', top=' + toppos + ', resizable=yes, scrollbars=yes, menubar=no');
+				if ( w.focus )
+				{
+					w.focus();
+				}
+			}
+		
+		</script>  
+	</head>
+	
+	<body>
+		;;call <webAdminPrefix + 'masthead.html'>( [KPOCORRESPONDENCE.CorrSetupTitle] )
+		
+		<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+			<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpocorrespondence.CorrSetupUpdate">
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=kpocorrespondence.CorrSetup">
+			//for pretty view
+			<CENTER>
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+				<TR><TD class="tblBackground">	
+					<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+						<TR><TD class="tblForeground">	
+				//Data table		
+				<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">		
+					<TR class="adminBoxTitleBar"><TD colspan="3">`[KPOCORRESPONDENCE.AllFieldsRequired]`</TD></TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					// CategoryID
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.CategoryID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="categoryID" value="`data.categoryID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%">`[KPOCORRESPONDENCE.CategoryIDDescr]`</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					// Attrs for copy
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.AttrsForCopy]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="AttrsForCopy" value="`data.AttrsForCopy`" size="20">
+						</TD>
+						//Description
+						<TD width="80%">`[KPOCORRESPONDENCE.AttrsForCopyDescr]`</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//profileTypeAttrID
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ProfileTypeAttrID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="profileTypeAttrID" value="`data.profileTypeAttrID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%"></TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//ATSProcessAttrID
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ATSProcessAttrID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="ATSProcessAttrID" value="`data.ATSProcessAttrID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%"></TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//AttNumber
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.attNumID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="attNumID" value="`data.attNumID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%"></TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//ATSHost
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ATSHost]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="ATSHost" value="`data.ATSHost`" size="20">
+						</TD>
+						//Description
+						<TD width="80%"></TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//ATS Url for sending chenged documents
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ATSDocumentChanged]`
+						</TD>
+						<TD colspan="2">
+							<INPUT type="text" NAME="ATSDocumentChanged" value="`data.ATSDocumentChanged`" size="69">
+							//Description
+							`[KPOCORRESPONDENCE.ATSDocumentChangedDescr]`
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//ATS Service user
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ATSServiceUser]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="ATSServiceUserLogin" value="`data.ATSServiceUserLogin`" size="20" placeholder="`[KPOCORRESPONDENCE.Login]`">
+						</TD>
+						<TD width="80%">
+							<INPUT type="text" NAME="ATSServiceUserPass" value="`data.ATSServiceUserPass`" size="20" placeholder="`[KPOCORRESPONDENCE.Password]`">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//ATS logging
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.ATSLogging]`
+						</TD>
+						<TD>
+							<INPUT type="radio" NAME="ATSExtendedLogging" id="ATSLoggingErrorsOnly" value="false" `data.ATSExtendedLogging?'':'checked'`>
+							<label for="ATSLoggingErrorsOnly">`[KPOCORRESPONDENCE.ATSLoggingErrorsOnly]`</label>
+							
+							<INPUT type="radio" NAME="ATSExtendedLogging" id="ATSLoggingFull" value="true" style="margin-left:40px;" `data.ATSExtendedLogging?'checked':''`>
+							<label for="ATSLoggingFull">`[KPOCORRESPONDENCE.ATSLoggingFull]`</label>
+						</TD>
+						<TD width="80%">
+							C:\OPENTEXT\logs\ATSLog.txt
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//Correpondence root folder
+					<TR>
+						<TD class="label">
+						    &nbsp;`[KPOCORRESPONDENCE.CorrRootFolder]`
+						</TD>
+						<TD colspan="2">
+							<INPUT TYPE="HIDDEN" NAME="rootfolder_PathSaved" VALUE="`data.rootfolder_PathSaved`">
+							<INPUT TYPE="HIDDEN" NAME="rootfolder_ID" VALUE="`data.rootfolder_ID`">
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="rootfolder_Path" NAME="rootfolder_Path" VALUE="`data.rootfolder_Path`" SIZE="67" READONLY>									
+							<INPUT CLASS="button" TYPE="BUTTON" NAME="Button" VALUE="`[WebClassification_HTMLLabel.BrowseLivelinkDDD]`" ONCLICK="browseFolder();">
+						
+						//Description
+						`[KPOCORRESPONDENCE.CorrRootFolderDescr]`
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					//Update button
+					<TR class="adminBoxTitleBar"><TD colspan="3">
+						<INPUT TYPE="SUBMIT" class="saveButton" value="`[KPOCORRESPONDENCE.Update]`">
+					</TD></TR>
+				</TABLE>	
+				
+			</TD></TR></TABLE></TD></TR></TABLE></CENTER>				
+		</FORM>
+		;;call <webAdminPrefix + "adminfoot.html">
+	</body>
+</html>

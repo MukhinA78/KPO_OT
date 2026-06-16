@@ -1,0 +1,159 @@
+<div ng-app="dcApp" ng-controller="DCSettingsCtrl">
+	<div	style="width:100%;"
+			ng-style="styleDataContentWithoutTool()" 
+			maincontent>
+		<center>
+		<div ng-if="noPermissions"><br><h1>{{checkPermissionsStr}}</h1></div>
+		<div ng-if="!noPermissions">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr class="BoxTitleBar">
+					<td style="width:50%"></td>
+					<td>
+						<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/Pr.png"
+								width="32" height="32" style="float: left;">
+					</td>
+					<td>
+						<select name="projectType" id="projectType"
+							ng-options="option.Name for option in projectTypes track by option.DataID"
+							ng-model="projectType"
+							ng-change="changeProjectType( projectType )"
+							style="width:300px;">
+							<option value="" disabled selected>--Project Type--</option>
+						</select>
+					</td>
+					<td style="width:50%"></td>
+				</tr>
+			</table>
+		</div>
+		<div ng-if="!noPermissions" style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="dcContent()"
+						maincontent>
+			
+			<!--<div ng-if="rules.length <= 0"><br><h1>Please select project type.</h1></div>-->
+			
+			<div class="table div-table-striped files custom-fi-preview">
+				<div class="row BoxTitleBar">
+					<div class="row-cell" style="width:15%; height:30px;">
+						<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr>
+								<td>
+									<b>Project Type</b>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding:0px;">
+									<input type="text" ng-model="filters.projectType" ng-keypress="getFilteredContent($event)" style="width:80%;">
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="width:15%; height:30px;">
+						
+						<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr>
+								<td>
+									<b>Discipline</b>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding:0px;">
+									<input type="text" ng-model="filters.discipline" ng-keypress="getFilteredContent($event)" style="width:80%;">
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="width:15%; height:30px;">
+						
+						<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr>
+								<td>
+									<b>Document Type</b>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding:0px;">
+									<input type="text" ng-model="filters.documentType" ng-keypress="getFilteredContent($event)" style="width:80%;">
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="width:30%; height:30px;">
+						
+						<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr>
+								<td>
+									<b>Document</b>
+								</td>
+							</tr>
+							<tr>
+								<td style="padding:0px;">
+									<input type="text" ng-model="filters.document" ng-keypress="getFilteredContent($event)" style="width:80%;">
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="width:15%; height:30px;">
+						<b>Is WTM</b>
+					</div>
+					<div class="row-cell" style="width:15%; height:30px;">
+						<b>Disabled</b>
+					</div>
+					<div class="row-cell" style="height:30px;width:10%;">
+						
+					</div>
+				</div>
+<!--
+			</div>
+			<div class="table div-table-striped files custom-fi-preview" ng-if="rules.length > 0" style="overflow-y: scroll; overflow-y: auto;"  maincontent ng-style="filesContainer()">
+-->
+				<div class="row div-table-row-striped hovered" ng-repeat="x in rules">
+					<div class="row-cell" style="width:15%;">
+						
+						{{x.projectType}}
+					</div>
+					<div class="row-cell" style="width:15%;">
+						
+						{{x.discipline}}
+					</div>
+					<div class="row-cell" style="width:15%;">
+						
+						{{x.documentType}}
+					</div>
+					<div class="row-cell" style="width:30%;">
+						<input type="hidden" ng-model="x.documentID">
+						{{x.document}}
+					</div>
+					<div class="row-cell" style="width:15%;">
+						<input type="checkbox" ng-if="x.isWTM == 0" ng-model="x.isWTM" onclick="return false;">
+						<input type="checkbox" ng-if="x.isWTM == 1" ng-model="x.isWTM" checked onclick="return false;">
+					</div>
+					<div class="row-cell" style="width:15%;">
+						<input type="checkbox" ng-if="x.disabled == 0" ng-model="x.disabled" onclick="return false;">
+						<input type="checkbox" ng-if="x.disabled == 1" ng-model="x.disabled" checked onclick="return false;">
+					</div>
+					<div class="row-cell" style="width:10%;">
+						<button class="button" style="width:160px;" type="button"
+								ng-click="configureRule( x.$$hashKey, x.documentID )"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/config.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;" ng-if="x.isSettings==0">Configure (<b style="color:rgb(45, 174, 38);">New</b>)</div>
+							<div style="padding-top:1px;padding-left:0px;float: right;" ng-if="x.isSettings==1">Configure (<b style="color:rgb(84, 84, 241)n;">Edit</b>)</div>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		</center>
+	</div>
+	
+	<edit-rule
+		id="editRuleDialog"
+		header-text		=	"Edit Rule"
+		img-prefix		=	"{{gv.imgPrefix}}"
+		header-src		=	"{{gv.imgPrefix}}kpodocextension/DigitalCatalog/img/edit.png"
+		message-scope	=	"modalScope"
+		directive-scope	=	"editRuleDialog"
+		app-scope		=	"$parent">
+	</edit-rule>
+</div>

@@ -1,0 +1,465 @@
+
+;;webscript complexattributes( List attrList, Record request, Dynamic components, String key, Boolean empty = FALSE  )
+	
+	<!-- File: kpodictionaries/complexattributes.html -->
+	
+	// These pages are used by the Category and XML search components.
+	
+	;Assoc 		dataAssoc
+	;Assoc 		dataSetAssoc
+	;Dynamic 	child
+	;Integer	catId
+	;Integer	catVerNum
+	;Record		rootRec
+	;Object 	att
+	;String		catIdStr
+	;String		setName
+	;String		additionalSetAttrs
+	;String		s
+	
+	;Boolean	noJava = .fResponse.data.noJava
+	;Integer	AutomationTestTool = $Kernel.SystemPreferences.GetPrefInteger( 'QATestHooks', 'AutomationTestTool', 0 )
+	;Integer	indent = $WebSBroker.BrokerUtil.GetSearchCompIndent()
+	;List		modifiers = undefined
+	;String		modString = $Kernel.Systempreferences.GetPref( 'SearchOptions','modifiers' )
+	;Dynamic	modTest = Str.StringToValue( modString )
+	;String		img = .Img()
+	
+	;if ( Type( modTest ) == ListType )
+		
+		;modifiers = modTest
+	;end
+	
+	;if ( IsUndefined( modifiers ) )
+		
+		;modifiers = { 'defaultthesaurus', 'stem', 'phonetic', 'righttruncation', 'lefttruncation' }
+	;end
+	
+	<SCRIPT>
+		function chooseQueryUser(formname, fieldPrefix)
+		{
+			;String		title = [WebSBroker_HTMLLabel.SelectAUser]
+			window.open("`.URL()`?func=user.SelectUserDlg&formname=" + formname + "&fieldPrefix=" + fieldPrefix +"&title=`%Utitle`","","height=340,width=600,scrollbars=yes,resizable=yes,menubar=no")
+		}
+		
+		// markDirty is required by datefield.html
+		function markDirty()
+		{
+			isDirty = true
+		}
+		
+		function CheckLength( textField )
+		{
+			if ( textField.value.length > 32767 )
+			{
+				if ( confirm( "`%D[WebNode_JavaErrMsg.MultilineTextAttributesCannotExceed32767CharactersWouldYouLikeToTruncateTheText]`" ) )
+				{
+					textField.value = textField.value.substring( 0, 32767 )
+				}
+				textField.focus()
+			}
+		}
+	</SCRIPT>
+	
+	<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%" ID="complexattributes">
+
+		;if ( AutomationTestTool == 1 )
+				// Dummy row inserted at the request of QA - their automation tools discard the first table row
+				<TR>
+					<TD><FONT COLOR="RED">QA</FONT></TD><TD><FONT COLOR="RED">QA</FONT></TD>
+					<TD><FONT COLOR="RED">QA</FONT></TD><TD><FONT COLOR="RED">QA</FONT></TD>
+				</TR>
+		;end
+		
+		;catId = components.CatId
+		
+		// XML Attributes do not have a CatVerNum field.
+		;catVerNum = ( IsFeature( components, 'CatVerNum' ) ) ? components.CatVerNum : Undefined
+		;catIdStr = Str.String( catId )
+		;rootRec = components.RootAttrs
+		
+		;dataAssoc.dataRowCount = 0
+		;dataAssoc.empty = empty
+		;dataAssoc.img = img
+		;dataAssoc.indent = indent
+		
+		;for child in rootRec.Children
+			
+			;setName = undefined
+			
+			;if ( Type( child ) == Assoc.AssocType )
+				
+				;// regular attribute
+				;;call _attributeList( { child }, modifiers, request, key, catId, catVerNum, setName, dataAssoc )
+				
+			;elseif Type( child ) == RecArray.RecordType
+				
+				// Set attribute - render in own table
+				;setName = Str.String( child.Parent.ID )
+				;dataAssoc.dataRowCount = dataAssoc.dataRowCount + 1
+				
+				<TR>
+					// Spacer column
+					<TD NOWRAP WIDTH="1%"><IMG SRC="`img`spacer.gif" WIDTH="`indent`" HEIGHT="8" BORDER="0" ALT=""></TD>
+					<TD COLSPAN="3" NOWRAP>
+						
+						<TABLE CLASS="paddedSubTbl" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+							<TR>
+								<TD COLSPAN="4" STYLE="padding: 0px">
+									<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0" BACKGROUND="`img`fon-table-header-yellow.gif" STYLE="background-repeat: repeat-x;">
+										<TR>
+											<TH VALIGN="BOTTOM" ALIGN="left">`child.Parent.DisplayName`</TH>
+											
+											// Get additional searchable set attributes that are currently disabled
+											;additionalSetAttrs = $WebSBroker.AttributeUtil.GetAdditionalAttrsMenu( child.Children )
+											
+											;if ( Length( additionalSetAttrs ) > 0 )
+												
+												<TD ALIGN="right">
+													;s = Str.Format( "%1_add_%2_%3", key, catId, setName )
+													
+													;if ( noJava )	// section 508
+														
+														<SELECT TITLE="`[WebSBroker_HTMLLabel.ChooseAdditionalAttributes]`" NAME="`key + '_add_'+ catIdStr + '_' + setName`" ONBLUR="if ( selectedIndex != 0 ) { `key`jsaddattributes(`catIdStr`, '`setName`') }" ONKEYPRESS="if ( window.event.keyCode == 13 ) { `key`jsaddattributes(`catIdStr`, '`setName`') }">
+													;else
+														<SELECT TITLE="`[WebSBroker_HTMLLabel.ChooseAdditionalAttributes]`" NAME="`key + '_add_'+ catIdStr + '_' + setName`" ONCHANGE="`key`jsaddattributes(`catIdStr`, '`setName`')">
+													;end	// section 508
+													<OPTION VALUE="" SELECTED>`[WebSBroker_HTMLLabel.AdditionalAttributes]`
+														`%LadditionalSetAttrs`
+													</SELECT>
+												</TD>
+											;end
+											
+											;dataAssoc.empty = FALSE
+										</TR>
+									</TABLE>
+								</TD>
+							</TR>
+							
+							// Dark divider row
+							<TR CLASS="tblBackground" STYLE="font-size:0px;">
+								<TD COLSPAN="4" STYLE="padding: 0px"><IMG SRC="`img`spacer.gif" HEIGHT="1" WIDTH="1" ALT="" BORDER="0"></TD>
+							</TR>
+							
+							;if ( AutomationTestTool == 1 )
+								
+								<TR>
+									<TD><FONT COLOR="RED">QA</FONT></TD><TD><FONT COLOR="RED">QA</FONT></TD>
+									<TD><FONT COLOR="RED">QA</FONT></TD><TD><FONT COLOR="RED">QA</FONT></TD>
+								</TR>
+							;end
+							
+							;dataSetAssoc.dataRowCount = 0
+							;dataSetAssoc.img = img
+							
+							;;call _attributeList( child.Children, modifiers, request, key, catId, catVerNum, setName, dataSetAssoc )
+							
+						</TABLE>
+					</TD>
+				</TR>
+			;end // if..else
+		;end // for
+		
+		;if ( dataAssoc.empty )
+		
+			<TR>
+				<TD WIDTH="100%" ALIGN="CENTER">
+					<SPAN CLASS="explanatoryText">`[WEBSBROKER_HTMLLABEL.ThisCategoryDoesNotContainAnySearchableAttributes]`</SPAN>
+				</TD>
+			</TR>
+		;end
+		
+	</TABLE>
+	
+	<!-- End File: kpodictionaries/complexattributes.html -->
+	
+;;end
+
+;;webscript _attributeList( List attrList, List modifiers, Record request, String key, Integer catId, Integer catVerNum, String setName, Assoc dataAssoc )
+
+	;Assoc 		attr
+	;String		img = dataAssoc.img
+	;Integer 	count
+	;Integer 	dataCount
+	;Integer 	subCount
+	;Integer 	rownum
+	;Integer 	subRownum
+	;Integer	indent = dataAssoc.indent
+	;Boolean 	redoCount = FALSE
+	;Boolean 	clearRow
+	;Integer	dupCount
+	;Record		dupElment
+	
+	// we only re-count the count if we are in right set
+	;if ( IsDefined( setName ) )
+		
+		;if ( IsFeature( request, key + '_SetName' ) && Length( request.( key + '_SetName' ) ) && ( request.( key + '_SetName' ) == setName ) )
+		
+			;redoCount = true
+		;end
+	;else
+		;if ( ( !IsFeature( request, key + '_SetName' ) ) || ( Length( request.( key + '_SetName' ) ) == 0 ) )
+			
+			;redoCount = true
+		;end
+	;end
+	
+	;for attr in attrList
+		
+		;dataAssoc.dataRowCount += 1
+		
+		;if ( IsFeature( request, key + '_RowNum' ) && redoCount )
+		
+			;rownum = Str.StringToInteger( request.( key + '_Rownum') )
+			
+			;if ( IsDefined ( rownum ) )
+				
+				;if ( dataAssoc.dataRowCount < rownum )
+					
+					;count = dataAssoc.dataRowCount
+				;else
+					;if ( request.duplicateRow == 'TRUE' )
+					
+						;count = dataAssoc.dataRowCount
+					;else
+						;if ( IsFeature( request, key + '_SubRowNum' )  && ( Length( request.( key + '_SubRowNum' ) ) > 0 ) )
+						
+							;count = dataAssoc.dataRowCount
+						;else
+							;count = dataAssoc.dataRowCount
+						;end
+					;end
+				;end
+			;else
+				;count = dataAssoc.dataRowCount
+			;end
+		;else
+			;count = dataAssoc.dataRowCount
+			;rownum = 0
+		;end
+		
+		;if ( IsDefined( attr.duplicates ) && ( Type( attr.duplicates ) == RecArray.RecArrayType ) )
+			//need put a line to frame duplicate attributes
+			;;call _lineSep( img )
+			;dupCount = 0
+			
+			;if ( IsFeature( request, key + '_SubRowNum') )
+				
+				;subRownum = Str.StringToInteger( request.( key + '_SubRowNum' ) )
+			;else
+				;subRownum = 1
+			;end
+			
+			;for dupElment in attr.duplicates
+				
+				;dupCount = dupCount + 1
+				;clearRow = FALSE
+				
+				;if ( count == rownum )
+					
+					;if ( IsFeature( request, key + '_SubRowNum') )
+						
+						;if ( request.duplicateRow == 'TRUE' )
+							
+							;if ( dupCount > subRownum )
+								
+								;datacount = dupCount - 1
+								
+								;if ( dupCount == subRownum + 1 )
+									
+									;clearRow = TRUE
+								;end
+							;else
+								;datacount = dupCount
+							;end
+						;else
+							;if ( dupCount < subRownum )
+							
+								;datacount = dupCount
+							;else
+								;datacount = dupCount + 1
+							;end
+						;end
+					;else
+						;datacount = dupCount
+					;end
+				;else
+					;datacount = dupCount
+				;end
+				
+				<TR VALIGN="top">
+					;if ( dupCount > 1 )
+					
+						<TD STYLE="padding: 5px">
+						;;call _optionConnect( request, key, dupElment, catId, setName, count, datacount, clearRow, dupCount)
+						</TD>
+					;else
+						// Spacer column
+					  	<TD NOWRAP WIDTH="1%"><IMG SRC="`img`spacer.gif" WIDTH="`indent`" HEIGHT="8" BORDER="0" ALT=""></TD>
+					;end
+					;attr.Value = dupElment.Value
+					;;call _attribute( modifiers, attr, request, key, catId, catVerNum, setName, count, datacount, clearRow, dataAssoc.dataRowCount, dupCount )
+				</TR>
+				;dataAssoc.empty = FALSE
+			;end
+			;;call _lineSep( img )
+		;else
+			;if ( attr.ShowInSearch )
+				
+				<TR VALIGN="bottom">
+					// Spacer column
+					<TD NOWRAP WIDTH="1%"><IMG SRC="`img`spacer.gif" WIDTH="`indent`" HEIGHT="8" BORDER="0" ALT=""></TD>
+					;;call _attribute( modifiers, attr, request, key, catId, catVerNum, setName, count, 1, clearRow, dataAssoc.dataRowCount )
+				</TR>
+				;dataAssoc.empty = FALSE
+			;end
+		;end
+	;end
+;;end
+
+;;webscript _attribute( List modifiers, Assoc att, Record request, String key, Integer catId, Integer catVerNum, String setName, Integer count, Integer dataCount, Boolean clearRow, Integer dataRowCount, Integer subCount=Undefined )
+	
+	;List		attrList
+	;Assoc		checkVal
+	;Object		LLAttribute
+	
+	;Assoc		processedArgs =  $WebSBroker.AttributeUtil.ProcessCategoryArgs( request, key, att,  catId, setName, count, dataCount, subCount, catVerNum )
+	;String		brokerHtmlPrefix = .fResponse.data.htmlPrefix
+	;String		formName = 'searchFrm'
+	
+	;if ( request.objAction == 'info' )
+	
+		;formName = 'infoFrm'
+	;end
+	
+	;if ( count != dataRowCount )
+		
+		;processedArgs.nameStr = Str.Format( "%1_%2_%3_value%4%5", key, catId, setName, dataRowCount, IsDefined( subCount ) ? Str.Format( '_%1', subCount ) : "" )
+	;end
+	
+	;if ( att.DataType == DateType )
+		// VALIGN="TOP" for DateType attributes - otherwise date ranges will look goofy
+		<TD CLASS="valueStatic" ALIGN="LEFT" VALIGN="TOP" WIDTH="20%" STYLE="padding: 5px">
+	;else
+		<TD CLASS="valueStatic" ALIGN="LEFT" VALIGN="BOTTOM" WIDTH="20%" STYLE="padding: 5px">
+	;end
+	`att.DisplayName`:</TD>
+	
+	// Categories and XML Attributes share the same rendering code.
+	// If this is the XML search component, SearchDisplayType == 0, 
+	// use a String Field input type. See $XMLSEARCH.XMLSearchGUIComponent.New()
+	
+	;if ( key == 'XMLSearchGUIComponent' )
+		
+		;checkVal = $LLIApi.LLAttributeSubsystem.GetValidItem( $AttrTypeStringField )
+	;else
+		;checkVal = $LLIApi.LLAttributeSubsystem.GetValidItem( att.Type )
+	;end
+	
+	;if ( checkVal.ok )
+	
+		;LLAttribute = checkVal.item
+		;checkVal = LLAttribute.SearchGetHTMLComponent( .fPrgCtx, request )
+		
+		<!-- override start -->
+		;//scheduler.debugbreak() 
+		;switch ( att.SearchDisplayType )
+			;case 0
+				;if ( (att.Type in {600,620,601,621}) && isDefined( att.DictionaryID ) )
+					;Assoc		result =  $WebSBroker.AttributeUtil.ProcessCategoryArgs( request, key, att,  catId, setName, count, dataCount, subCount )
+					;String 	modifierStr = result.modifierStr
+					;String 	nameStr = result.nameStr
+					;String 	modifierNameStr = result.modifierNameStr
+					;String 	valueStr = result.valueStr
+					;String		brokerDictionariesHtmlPrefix = $Kernel.ModuleSubsystem.GetItem( "kpodictionaries" ).HTMLPrefix()
+					;Dynamic 	obj = result.obj
+					;;call <brokerDictionariesHtmlPrefix + 'pmedocs_dctionary_search_template_attr.html'>( att, modifiers,  obj, valueStr, nameStr,modifierStr, modifierNameStr, clearRow, subCount )
+				;else
+					;if ( checkVal.ok )
+						;;call <checkVal.HTMLComponent>( request, att, processedArgs, modifiers, subCount, clearRow, formName, FALSE )
+					;end	
+				;end
+			;end
+			;default
+				;if ( checkVal.ok )
+					;;call <checkVal.HTMLComponent>( request, att, processedArgs, modifiers, subCount, clearRow, formName, FALSE )
+				;end
+			;end
+		;end
+		<!-- override end -->
+	;else
+		<TD CLASS="valueStatic" NOWRAP><SPAN CLASS='statusTextBad'>`Str.Format( [WEBSBROKER_ERRMSG.InvalidAttributeTypeId1], ( IsDefined( att.Type ) ) ? Str.String( att.Type ) : [WEBSBROKER_ERRMSG.Undefined] )`</SPAN></TD>
+	;end
+	
+	;if ( att.DataType == DateType )
+		
+		<TD ALIGN="RIGHT" VALIGN="TOP" NOWRAP STYLE="padding: 5px">
+	;else
+		<TD ALIGN="RIGHT" NOWRAP STYLE="padding: 5px">
+	;end
+	
+	;;call _duplicateButton( key, catId, setName, dataRowCount, subcount )
+	;;call _removeButton( key, catId, setName, dataRowCount, subcount )
+	</TD>
+	
+;;end
+
+;;webscript _duplicateButton( String key, Integer catId, String setName, Integer count, Integer subCount = Undefined )
+	
+	;String		brokerSupportPrefix = .fResponse.data.supportPrefix
+	
+	<A HREF="javascript:`key + 'Duplicate'`( '`catId`','`setName`', '`count`','`subCount`')"><IMG SRC="`brokerSupportPrefix + 'add_row.gif'`" WIDTH="16" HEIGHT="16" ALT="`[WebSBroker_HTMLLabel.Duplicate]`" TITLE="`[WebSBroker_HTMLLabel.Duplicate]`" BORDER="0"></A>
+;;end
+
+;;webscript _removeButton( String key, Integer catId, String setName, Integer count, Integer subCount = Undefined )
+	
+	;String		brokerSupportPrefix = .fResponse.data.supportPrefix
+	
+	<A HREF="javascript:`key + 'Remove'`('`catId`','`setName`', '`count`','`subCount`')"><IMG SRC="`brokerSupportPrefix + 'delete_row.gif'`" WIDTH="16" HEIGHT="16" ALT="`[WebSBroker_HTMLLabel.Remove]`" TITLE="`[WebSBroker_HTMLLabel.Remove]`" BORDER="0"></A>
+;;end
+
+;;webscript _optionConnect( Record request, String pkey, Record item, Integer catId, String setName, Integer count, Integer dataCount, Boolean clearRow, Integer subCount = Undefined )
+	
+	;String		optionStr
+	;String		selectStrName
+	;Dynamic	obj
+	;String		key
+	
+	;obj = request
+	
+	;if ( IsDefined( subCount ) )
+		
+		;optionStr = str.Format ( "%1_%2_%3_option%4_%5", pkey, catId, IsDefined( setName ) ? setName : "", count, dataCount )
+		
+		;if ( !IsFeature( request, optionStr ) || ( clearRow ) )
+			
+			;obj = item
+			;optionStr = 'Option'
+		;end
+	;else
+		;optionStr = str.Format ( "%1_%2_%3_option%4", pkey, catId, IsDefined( setName ) ? setName : "", count )
+		
+		;if ( !IsFeature( request, optionStr ) )
+			
+			;obj = item
+			;optionStr = 'Option'
+		;end
+	;end
+	
+	;selectStrName = str.Format ( "%1_%2_%3_option%4%5", pkey, catId, IsDefined( setName ) ? setName : "", count, IsDefined( subCount ) ? Str.Format( '_%1', subCount ) : "" )
+	
+	// SELECT the value of OR if its undefined as well.
+	<SELECT NAME="`selectStrName`" TITLE="`[WebSBroker_HTMLLabel.BooleanOperator]`">
+		<OPTION VALUE="Or"  `( obj.(optionStr) == 'Or' || isUndefined( obj.(optionStr) ) ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Orop]`</OPTION>
+		<OPTION VALUE="And" `( obj.(optionStr) == 'And' ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Andop]`</OPTION>
+		<OPTION VALUE="And-Not" `( obj.(optionStr) == 'And-Not' ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Notop]`</OPTION>
+	</SELECT>
+
+;;end
+
+;;webscript _lineSep( String img )
+	// line to frame duplicate attributes
+	<TR CLASS="browseRowDivider">
+		<TD COLSPAN="4" STYLE="padding: 0px"><IMG SRC="`img`spacer.gif" HEIGHT="1" WIDTH="1" ALT="" BORDER="0"></TD>
+	</TR>
+;;end

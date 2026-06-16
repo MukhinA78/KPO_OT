@@ -1,0 +1,1043 @@
+<!-- File kpotransmittalextension::transmittal/edittransmittal3.html -->
+
+	;Record		rec
+	;Assoc		tbArgs
+	;String		objStr
+	;Integer	rowIndex
+	;Record		nodeRec
+	;Object		webNode
+	;Object		open
+	;Assoc		times
+	;Assoc		defAssoc
+	;Dynamic	value
+	;Integer	i
+	;Integer	j
+	;Record		fakeRequest
+	;String		fieldName
+	;Dynamic	status
+	;//Scheduler.DebugBreak()
+	;Object		request			= .fData.request
+	;Assoc		response		= .fData.response
+	;Object		prgCtx			= request.PrgCtx
+	;DAPINODE	node			= .fData.node
+	;Object		dbConnect		= prgCtx.fDbConnect
+	;Integer	rowFactor		= 1
+	;Object		webNodes		= $WebNode.WebNodes
+	;Assoc		data			= .fData.response.RecipientData
+	;Assoc		schema			= data.schema
+	;String		img				= .IMG()
+	;String		modImg			= .ModImg( 'transmittal' )
+	;Object		webNodeUtils	= $WebNode.WebNodeUtils
+	;Date		now				= dbConnect.Now()
+	;String			commonAttrHtml	= "commonattr.html"
+	;String    edit = 'false'
+	;if (IsFeature( request, "edit" ) && IsDefined( request.edit ) && request.edit =='true')  
+	;  edit = Str.String(request.edit)
+	;end
+	;String		nextURL			= Str.Format( '%1?func=transmittal.EditTransmittal&objId=%2&viewType=1&cacheID=%3&redirection=true&edit=%4', .URL(), request.objId, response.data.cacheID , edit)
+   
+	//TL
+	;DAPINODE parentNode = DAPI.GetNodeByID(prgCtx.fDSession.fSession, node.pParentID)
+	//TL
+	
+	;Boolean	MSIE = $WebLL.WebUtils.MSIEclient( request )
+	;String		style = ""
+	;Integer	refreshInterval = IsFeature( this, "fRefreshInterval" ) && IsDefined( .fRefreshInterval ) ? .fRefreshInterval : 180
+	;integer count =1
+	;if MSIE
+		;style = "width: 110px"
+	;end
+
+	;data.FormName = 'EditForm'
+
+	<!-- <META HTTP-EQUIV="Refresh" CONTENT="`refreshInterval`; URL=`nextUrl`" > -->
+	<script>
+		 function autoRefresh()
+		 {
+			  $("#this").on('load',"`nextUrl`");// a function which will load data from other file after x seconds
+		 } 
+		  setInterval('autoRefresh()', 60000); // refresh div after 60 secs
+	</script>
+	;//TL
+	<script>
+		$(document).ready(function() {
+			var html = $('select[name="recip_DeliveryMethod"]').first().html();
+			if ('`parentNode.pName`' == '0. Internal Transmittals') {
+				$('select[name="recip_Role"]').each(function() {
+					if ($(this).parent().prev().prev().prev().prev().prev().prev().children().html().indexOf('Distribution')>-1) {
+						$(this).html('<option selected="selected" value="D">D: DDM Distributor</option>');
+						$(this).parent().next().next().children().html('<option selected="selected" value="9">DDM Tasks</option>');
+					}
+					else {
+						$(this).find('option[value="D"]').remove();
+						$(this).parent().next().next().children().find('option[value="5"]').remove();
+						$(this).parent().next().next().children().find('option[value="9"]').remove();
+						$(this).parent().next().next().children().find('option[value="10"]').remove();
+						if ($(this).val() == 'I') 
+							$(this).parent().next().next().children().find('option[value="2"]').remove();
+						else {
+							$(this).parent().next().next().children().find('option[value="3"]').remove();
+							$(this).parent().next().next().children().find('option[value="4"]').remove();
+							$(this).parent().next().next().children().find('option[value="8"]').remove();
+						}
+					}
+					if ($(this).parent().next().next().children().val() == undefined)
+						$(this).parent().next().next().children().children().first().prop('selected', true);
+						
+				});
+			}
+			else if ('`parentNode.pName`' == '1. External Transmittals') {			
+				$('select[name="recip_Role"]').each(function() {
+					$(this).find('option[value="D"]').remove();
+					$(this).find('option[value="R"]').remove();
+					$(this).find('option[value="F"]').remove();
+					$(this).find('option[value="A"]').remove();
+					if ($(this).val() == undefined)
+						$(this).children().first().prop('selected', true);
+					$(this).parent().next().next().children().find('option[value="2"]').remove();
+					$(this).parent().next().next().children().find('option[value="4"]').remove();
+					$(this).parent().next().next().children().find('option[value="5"]').remove();
+					$(this).parent().next().next().children().find('option[value="8"]').remove();
+					$(this).parent().next().next().children().find('option[value="9"]').remove();
+					if ($(this).parent().next().next().children().val() == undefined)
+						$(this).parent().next().next().children().children().first().prop('selected', true);
+				});
+			}
+				
+			$('select[name="recip_Role"]').change(function() {
+				$(this).parent().next().next().children().html(html);
+				$(this).parent().next().next().children().find('option[value="5"]').remove();
+				$(this).parent().next().next().children().find('option[value="9"]').remove();
+				$(this).parent().next().next().children().find('option[value="10"]').remove();
+				if ($(this).val() == 'I') {
+					$(this).parent().next().next().children().find('option[value="2"]').remove();
+					$(this).parent().next().next().children().val('3');
+				}
+				else {
+					$(this).parent().next().next().children().find('option[value="3"]').remove();
+					$(this).parent().next().next().children().find('option[value="4"]').remove();
+					$(this).parent().next().next().children().find('option[value="8"]').remove();
+				}
+				if ($(this).parent().next().next().children().val() == undefined)
+					$(this).parent().next().next().children().children().first().prop('selected', true);
+			});
+			
+		});
+	</script>
+	;//TL End
+	<STYLE>
+	select {
+		width:120px; 
+		overflow:hidden; 
+		white-space:pre; 
+		text-overflow:ellipsis;
+		-webkit-appearance: none;
+	   }
+	   option {
+		 border: solid 1px #DDDDDD; 
+	   }
+	.hide {display:none;}
+	 
+	.select-modal-window {
+		display: none; 
+		position: fixed; 
+		z-index: 1; 
+		left: 0;
+		top: 0;
+		width: 100vw; 
+		height: 100vh; 
+		background-color: rgba(0,0,0,0.4); 
+	}
+	
+	.content-modal-window {
+		background-color: #f7f8f8;
+		margin: 100px auto; 
+		padding: 20px;
+		width: 65%; 
+		font-size: 20px;
+		display: flex;
+		justify-content: space-between;
+		border-radius: 15px;
+		border: 6px solid #eaf6fc;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2), 0 16px 20px rgba(0,0,0,0.2);
+	}
+	#selectedContacts tr td {
+		background: #eaf6fc;
+		border-top: 4px solid f7f8f8;
+		border-bottom: 4px solid f7f8f8;
+	}
+	#selectedContacts tr td:first-child {
+		border-radius: 8px 0px 0px 8px
+	}
+	#selectedContacts tr td:last-child {
+		border-radius: 0px 8px 8px 0px
+	}
+
+
+	</STYLE>
+	
+	<script type="text/javascript" src="`img`checkall.js"></script>
+	<script type="text/javascript">
+	<!--
+		String.prototype.trim = function() { return this.replace( /^\s+|\s+$/g, '' ); };
+		
+		function openModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			$("#SelectContactList").empty();
+			modal.style.display='block';
+		}
+		
+		function closeModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			var list = document.getElementById("SelectContactList");
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			var selectedList = document.getElementById("selectedContacts");
+			selectedList.innerHTML = "";
+			list.style.display='none';
+			modal.style.display='none';
+			
+		}
+		
+		function submitModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			var list = document.getElementById("SelectContactList");
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			var selectedList = document.getElementById("selectedContacts");
+			var listNodes = selectedList.childNodes
+			var responseRecip = '';
+			for ( let i=0; i < listNodes.length; i++ ) {
+					if ( listNodes[i].hasChildNodes() ) {
+					var childID = listNodes[i].id;
+					var recipID = childID.replace('selcon_','');
+					responseRecip += ( responseRecip !== "" ) ? ("," + recipID) : recipID;
+				}
+			}
+			selectedList.innerHTML = "";
+			list.style.display = 'none';
+			modal.style.display = 'none';
+			contact_DoSelection(responseRecip);
+			
+		}
+		
+		function delSelectContact( idContactsField )
+		{
+			var deleteContact = document.getElementById(idContactsField);
+			if ( deleteContact !== null ) {
+				deleteContact.remove();
+			}
+			
+			var selectedContacts = document.querySelectorAll("#selectedContacts")
+			console.log(selectedContacts);
+			if (selectedContacts[0].childElementCount == 0){
+				document.getElementById("submitButton").disabled = true
+			}
+		}
+		
+		
+		function addSelectContact()
+		{
+			//alert("Add Contact");
+			//add in table
+			var selectedList = document.getElementById("selectedContacts");
+			var addHTML = '';
+			var selectedValue = document.getElementById("SelectContactID").value
+			if (selectedValue == '')
+				{ alert("Please choose Value from dictionary"); }
+			else{
+				var idField = "selcon_" + selectedValue
+				if ( document.getElementById(idField) === null ) { //check added in list if exist
+					addHTML += '<tr id="selcon_' + selectedValue + '" >';
+					addHTML += '<td style="font-size:medium;">' + document.getElementById("SelectContactName").value ;
+					addHTML += '</td><td><button type="button" class="button" onclick="delSelectContact(';
+					addHTML += "'" + idField + "'";
+					addHTML += ');" style="padding-left:10px;font-size:15px;">Delete</button></td></tr>';
+					selectedList.innerHTML += addHTML;
+				} else { alert("This contact was added before!"); }
+			}
+			//reset fields after selecting
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			document.getElementById("submitButton").disabled = false
+		}
+		
+		function getContactsList()
+		{
+			var query = document.getElementById("SelectContactName").value;
+			document.getElementById("SelectContactID").value = "";
+			if (Boolean(query)) {
+					$.ajax({
+						type: "POST",
+						url: '`.URL()`',
+						data: {
+							"func"	:	"kpotransext.getContactsList",
+							"query" : 	query
+						},
+						success: function(data){
+							console.log(data)
+							if (data.ok)
+							{
+								var list = document.getElementById("SelectContactList");
+								$("#SelectContactList").empty();
+								
+								data.data.forEach(function(elem) { 
+									var option = document.createElement("option"); 
+									option.value = elem.recipID; 
+									option.text = elem.recipName; 
+									option.style.textWrap = "wrap";
+									option.style.fontSize = "medium";
+									option.style.padding = "5px";
+									list.append(option); 
+								});
+								list.style.display='block';
+							}
+						},
+					});
+			}
+		}
+		
+		function selectContactFromList()
+		{
+			var list = document.getElementById("SelectContactList");
+			var selContact = list.options[list.selectedIndex];
+			var selContactID = selContact.value;
+			var selContactName = selContact.text;
+			document.getElementById("SelectContactID").value = selContactID;
+			document.getElementById("SelectContactName").value = selContactName;
+			list.style.display='none';
+			$("#SelectContactList").empty();
+			document.getElementById("addButton").disabled = false
+			
+		}
+
+		var c;
+		function ReloadContent()
+		{
+			document.EditForm.submit();
+		}
+
+		function CreateHiddenInput( name, value )
+		{
+			var	input	= document.createElement( 'input' );
+			input.type = 'hidden';
+			input.value = value;
+			input.name = name;
+			return input;
+		}
+
+		;if ( IsDefined( response.TransListData.DistMatrix_id ) && response.TransListData.DistMatrix_ID != 0 )
+			;objStr = Str.Format( "objId=%1", response.TransListData.DistMatrix_ID )
+		;else
+			;objStr = Str.Format( "objType=%1", $TypeVolDistribution )
+		;end
+
+		;tbArgs.HeaderLabel = [TRANSMITTAL_HTMLLABEL.SelectDistributionCode]
+		;tbArgs.JavaFuncName = 'doSelectCode'
+		;tbArgs.ExtParams = '&multiSelect=documents'
+		;tbArgs.ObjStr = objStr
+		;tbArgs.ScreenStr = "selectScreen={" + Str.String( $TypeDistributionCode ) + "}"
+		;;call <.HTMLPrefix() + "targetbrowsedialog.html">( tbArgs )
+
+		function code_DoSelection( nodeList )
+		{
+			var	nodeArray;
+			
+			nodeList = decodeURI( nodeList );
+			nodeList = String( nodeList ).replace( /{/, '' ).replace( /}/, '' ).trim();
+
+			if ( nodeList.length == 0 )
+			{
+				return;
+			}
+
+			nodeArray = nodeList.split( ',' );
+
+
+			for ( var i = 0; i < nodeArray.length; i += 1 )
+			{
+				document.EditForm.appendChild( CreateHiddenInput( 'newCode', nodeArray[ i ] ) );
+			}
+
+			document.EditForm.submit();
+		}
+
+		//;tbArgs.HeaderLabel = [TRANSMITTAL_HTMLLABEL.SelectContact]
+		//;tbArgs.JavaFuncName = 'doSelectContact'
+		//;tbArgs.ExtParams = '&multiSelect=contacts'
+		//;tbArgs.ObjStr = objStr
+		//;tbArgs.ScreenStr = "selectScreen=" + Str.String( { $TypeDistributionCodeContact, $TypeDistributionMatrixContact } )
+		//;;call <.HTMLPrefix() + "targetbrowsedialog.html">( tbArgs )
+
+
+		function contact_DoSelection( nodeList )
+		{
+			var	nodeArray;
+			
+			nodeList = decodeURI( nodeList );
+			nodeList = nodeList.replace( /{/, '' ).replace( /}/, '' ).trim();
+
+			if ( nodeList.length == 0 )
+			{
+				return;
+			}
+
+
+			nodeArray	= nodeList.split( ',' );
+
+			for ( var i = 0; i < nodeArray.length; i += 1 )
+			{
+				document.EditForm.appendChild( CreateHiddenInput( 'newContact', nodeArray[ i ] ) );
+			}
+			
+			document.EditForm.submit();
+		}
+
+
+		function RecipDeleteRows( theForm, theName )
+		{
+			var	len		= theForm.elements.length;
+			var	count	= 0;
+
+			for ( var i = 0; i < len; i += 1 )
+			{
+				var e = theForm.elements[ i ];
+				if ( ( e.name == theName ) && e.checked )
+				{
+					theForm.appendChild( CreateHiddenInput( 'delContact', e.id.substr( theName.length + 1 ) ) );
+					count += 1;
+				}
+			}
+			if ( count == 0 )
+			{
+				alert( '`[WEBDSP_HTMLLABEL.PleaseSelectAtLeastOneItem]`' );
+			}
+			else
+			{
+				
+				theForm.submit();
+			}
+		}
+
+		function CreateCode( theForm, theName )
+		{
+			var	len		= theForm.elements.length;
+			var	count	= 0;
+
+			for ( var i = 0; i < len; i += 1 )
+			{
+				var e = theForm.elements[ i ];
+				if ( e.name == theName && e.checked )
+				{
+					count += 1;
+				}
+			}
+			if ( count == 0 )
+			{
+				alert( '`[WEBDSP_HTMLLABEL.PleaseSelectAtLeastOneItem]`' );
+			}
+			else
+			{
+				// IE doesn't handle this properly.
+				;if !MSIE
+					var	w	= window.open( "", "CreateDC", "width=900,height=600,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+					if ( w.focus )
+					{
+						w.focus();
+					}
+				;end
+
+				var funcElement = theForm.func;
+				
+				if(funcElement != null && funcElement.length > 0){
+				
+					for (var i=0;i<funcElement.length;i++){
+						funcElement[i].value = 'transmittal.CreateDistributionCode';
+					}
+				}
+				else{
+					theForm.func.value = 'transmittal.CreateDistributionCode';
+				}
+				
+				theForm.target = "CreateDC";
+				theForm.submit();
+				if(funcElement != null && funcElement.length > 0){
+				
+					for (var i=0;i<funcElement.length;i++){
+						funcElement[i].value = 'transmittal.EditTransmittal';
+					}
+				}
+				else{
+					theForm.func.value = 'transmittal.EditTransmittal';
+				}				
+				theForm.target = "";
+			}
+		}
+
+		function UpdateCode( theForm, theName )
+		{
+			var	len		= theForm.elements.length;
+			var	count	= 0;
+
+			for ( var i = 0; i < len; i += 1 )
+			{
+				var e = theForm.elements[ i ];
+				if ( e.name == theName && e.checked )
+				{
+					count += 1;
+				}
+			}
+			if ( count == 0 )
+			{
+				alert( '`[WEBDSP_HTMLLABEL.PleaseSelectAtLeastOneItem]`' );
+			}
+			else
+			{
+				// IE doesn't handle this properly.
+				;if !MSIE
+					var	w	= window.open( "", "UpdateDC", "width=900,height=600,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+					if ( w.focus )
+					{
+						w.focus();
+					}
+				;end
+
+				var funcElement = theForm.func;
+				
+				if(funcElement != null && funcElement.length > 0){
+				
+					for (var i=0;i<funcElement.length;i++){
+						funcElement[i].value = 'transmittal.UpdateDistributionCode';
+					}
+				}
+				else{
+					theForm.func.value = 'transmittal.UpdateDistributionCode';
+				}
+
+				theForm.target = "UpdateDC";
+				theForm.submit();
+				
+				if(funcElement != null && funcElement.length > 0){
+				
+					for (var i=0;i<funcElement.length;i++){
+						funcElement[i].value = 'transmittal.EditTransmittal';
+					}
+				}
+				else{
+					theForm.func.value = 'transmittal.EditTransmittal';
+				}		
+				
+				theForm.target = "";
+			}
+		}
+
+		function OpenResponses( recipientID )
+		{
+			var	url	= '`.URL()`?func=ll&objAction=respond&objId=`node.pID`&recipId=' + recipientID;
+			var	w	= window.open( url, "responses", "width=900,height=600,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+			if ( w.focus )
+			{
+				w.focus();
+			}
+		}
+
+		function DoAcknowledge( recipientID )
+		{
+			document.location.href = '`.URL()`?func=ll&objId=`node.pID`&objAction=acknowledge&recipientId=' + recipientID + '&nextUrl=' + escape( `%LStr.CString( nextUrl, "'" )` );
+		}
+		
+		
+	%//-->
+	</script>
+
+	<input type="hidden" name="transListID" value="`node.pParentID`" />
+	
+		<tr id="hiddenSelectTR">
+			<td id="hiddenSelectTD">
+			
+			<!-- TEM modal window start-->
+				<div class="select-modal-window">
+					<div class="content-modal-window">
+						<table class="table-modal-window" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+							<tbody>
+								<tr>
+									<td style="padding-right:10px;">
+										<b>
+											<font size="1" face="Arial,Helvetica,sans-serif" color="#000000" style="font-family:Arial;font-size:20px;">Select Recipients</font>
+										</b>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-header" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+											<tbody>
+												<tr>
+													<td style="padding-right:10px;">
+														<b>
+															<font size="2" face="Arial,Helvetica,sans-serif" color="#000000">Contact:</font>
+														</b>
+													</td>
+													<td>
+														<input id="SelectContactName" autocomplete="off" style="width:90%;padding-right:3px;font-size:medium;" oninput="getContactsList();">
+														<input id="SelectContactID" type="hidden" value>
+														<br>
+														<select id="SelectContactList" class="optContactsList" size="20" style="width:28%;display:none;position:fixed;" onchange="selectContactFromList();"></select>
+													</td>
+													<td>
+														<button id="addButton" type="button" class="button" onclick="addSelectContact();" style="padding-left:10px;font-size:15px;" disabled>Add</button>
+													</td>
+												</tr>
+												
+											</tbody>
+										</table>
+									</td>	
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-content" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+											<tbody id="selectedContacts">
+
+											</tbody>
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-footer" border="0" cellspacing="0" cellpadding="0" style="padding:20px;width:fit-content;">
+											<tbody>
+												<tr>
+													<td>
+														<div>
+															<button id="submitButton" type="button" class="button" onclick="submitModalSelect();" style="font-size:15px;" disabled>Submit</button>
+														</div>
+														
+													</td>
+													<td>
+														<div>
+															<button type="button" class="button" onclick="closeModalSelect();" style="font-size:15px;">Close</button>
+														</div>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+							</tbody>
+						
+						</table>
+
+					</div>
+					
+				</div>
+			<!-- TEM modal window end-->
+			
+			</td>
+		</tr>
+
+		<tr id = "recip_tabbar_heading">
+		<td class = "transheading">				
+			<B>`[TRANSMITTAL_HTMLLABEL.TransmittalRecipients]`</B>
+			<div style="padding: 0 1.0em;width: auto;overflow:visible;float: right;">
+				<a class="toolbar-menu-seperator" href="#" title="`[TRANSMITTAL_HTMLLABEL.ShowAll]`" onclick="javascript:hideOrShowAllRows(event,'recip_tabbar');">
+					<span id="recip_showAllRowsID">`[TRANSMITTAL_HTMLLABEL.ShowAll]`</span>
+				</a>
+				<img src="`img`style/images/sidebarpanel_collapse.png" Class="recipbutton" NAME="Search123" DEFAULT="true" ONCLICK="hideOrShow(event,'recip_tabbar');" >
+			</div>
+		</td>
+	</tr>
+	;if ( response.modifyable )
+		<tr id="recip_tabbar0">
+			<td>
+			<div id="MultiOperationBar1" class="browseMultiSelectColor">
+				<div id="MultiDetailOperations" class="MultiDetailOperations">
+					<div class="toolbar-menu-seperator">
+					    <input class="multiButton remove-button" onmouseup="this.style.backgroundImage='url( `img`del.gif )';" onmousedown="this.style.backgroundImage='url( `img`del2.gif )'; c=true;" onmouseover="if(c)this.style.backgroundImage='url( `img`del2.gif )';" onmouseout="this.style.backgroundImage='url( `img`del.gif )';" type="button" name="Delete" value="`[TRANSMITTAL_HTMLLABEL.RemoveButtonLabel]`" onclick="javascript:RecipDeleteRows( this.form, 'recipnodeID' );"/>
+					</div>
+					<div class="toolbar-menu-seperator">
+					    <input class="multiButton create-code-button" onmouseup="this.style.backgroundImage='url( `modImg`createdc.gif )';" onmousedown="this.style.backgroundImage='url( `modImg`createdc2.gif )'; c=true;" onmouseover="if(c)this.style.backgroundImage='url( `modImg`createdc2.gif )';" onmouseout="this.style.backgroundImage='url( `modImg`createdc.gif )';" type="button" name="CreateDistributionCode" value="`[TRANSMITTAL_HTMLLABEL.CreateCode]`" onclick="javascript:CreateCode( this.form, 'recipnodeID' );"/>
+					</div>
+					<input class="multiButton update-code-button" onmouseup="this.style.backgroundImage='url( `modImg`updatedc.gif )';" onmousedown="this.style.backgroundImage='url( `modImg`updatedc2.gif )'; c=true;" onmouseover="if(c)this.style.backgroundImage='url( `modImg`updatedc2.gif )';" onmouseout="this.style.backgroundImage='url( `modImg`updatedc.gif )';" type="button" name="UpdateDistributionCode" value="`[TRANSMITTAL_HTMLLABEL.UpdateCode]`" onclick="javascript:UpdateCode( this.form, 'recipnodeID' );"/>
+				</div>
+				<div id="tAddItemPane">
+					<div class="toolbar-additem-label-button">
+						<a class="toolbar-menu-seperator" href="#" title="`[TRANSMITTAL_HTMLLABEL.AddCode]`" onclick="javascript:doSelectCode( 'EditForm', 'code' );">
+						    <span class="ico-contact-add">`[TRANSMITTAL_HTMLLABEL.AddCode]`</span>
+						</a>
+					</div>
+					
+					<div class="toolbar-additem-label-button">
+						<a href="#" class="select-modal" title="`[TRANSMITTAL_HTMLLABEL.AddContact]`" onclick="openModalSelect();">
+						    <span class="ico-contact-add">`[TRANSMITTAL_HTMLLABEL.AddContact]`</span>
+						</a>
+					</div>
+
+					<!-- TEM 
+					<div class="toolbar-additem-label-button">
+						<a href="#" title="`[TRANSMITTAL_HTMLLABEL.AddContact]`" onclick="javascript:doSelectContact( 'EditForm', 'contact');">
+						    <span class="ico-contact-add">`[TRANSMITTAL_HTMLLABEL.AddContact]`</span>
+						</a>
+					</div>
+					-->
+				</div>
+			</div>
+			</td>
+		</tr>
+
+	;end
+
+	<tr id="recip_tabbar1">
+		<td>
+		<DIV id = "recip_tabbar_div">
+			<table id="recipientsTable" width="100%" cellspacing="0" cellpadding="0" border="0">
+			<tr class="browseListHeader">
+				;if ( response.modifyable )
+					<td class="browseListHeaderCheck" scope="colgroup" style="white-space: nowrap;">
+						<input type="checkbox" name="top_recip_checkbox" value="checkbox" title="`[WEBDOC_HTMLLABEL.SelectDeselectAll]`" onClick="javascript:ToggleAll( this, 'recipnodeID' );" />
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				;end
+				<td class="browseListHeaderName" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[WEBDOC_HTMLLABEL.Name]`&nbsp;<img src="`img`sort-up.gif" alt="`[WEBLL_HTMLLABEL.AscendingSort]`" />&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderStatus" scope="colgroup" style="width: 1%; white-space: nowrap;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.Primary]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+
+				;if ( IsDefined( schema ) )
+					;for i = 1 to Length( schema.Children )
+						<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+							&nbsp;`schema.Children[ i ].DisplayName`
+							;if ( schema.Children[ i ].Required )
+								<img style="height: 12px; width: 12px; border: none;" alt="`[WEBATTRIBUTE_ALTTEXTLABEL.Required]`" src="`img`required.gif" />
+							;end
+							&nbsp;
+						</td>
+						<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					;end
+				;end
+
+				<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.Role]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.DeliveryMethod]`&nbsp;
+				</td>
+				<td class=""><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.Acknowledgement]`&nbsp;
+				</td>
+				;if ( response.TransData.status == $TransmittalStatusSent )
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+						&nbsp;`[TRANSMITTAL_HTMLLABEL.Responses]`&nbsp;
+					</td>
+				;end
+			</tr>
+
+
+			;if ( IsUndefined( data.Recipients ) || Length( data.Recipients ) == 0 )
+				<tr id="RecipNoItemTR">
+					<td colspan="100">
+						<div class="transbrowseNoItems">`[WEBNODE_HTMLLABEL.ThereAreNoItemsToDisplay_]`</div>
+					</td>
+				</tr>
+			;end
+
+			;rowIndex = 1
+			;for rec in data.Recipients
+				;nodeRec = rec.NodeRec
+				;webNode = webNodes.GetItem( nodeRec.subtype )
+				;open = webNode.Cmd( "open" )
+
+				;rowFactor ^= 1
+				;if ( IsDefined( rec.Error ) )
+					<tr style="background: #fff000;" title="`rec.Error`">
+				;elseif ( rec.New )
+					<tr style="background: #d5fff3;">
+				;else
+					<tr class="browseRow`rowFactor + 1`">
+				;end
+
+					;if ( response.modifyable )
+						<td class="browseItemCheck">
+							<input type="checkbox" name="recipnodeID" id="recipnodeID_`rowIndex`" value="`nodeRec.DataID`" title="`%LStr.Format( [WEBDOC_HTMLLABEL.SelectDeselect1], nodeRec.name )`" onclick="javascript:Toggle( 'top_recip_checkbox', this, 'recipnodeID' );" />
+							<input type="hidden" name="recip_FormID" value="`rec.FormID`" />
+							<input type="hidden" name="recip_DataID" id="recip_DataID" value="`nodeRec.DataID`" />
+							<input type="hidden" name="recip_RowID" value="`rec.RowID`" />
+							<input type="hidden" name="recip_ContactID" value="`rec.ContactID`" />
+							<input type="hidden" name="recip_FullName" value="`rec.FullName`" />
+							<input type="hidden" name="recip_cfgID" id="recip_cfgID" value="`rec.configID`" />
+							;if isUnDefined(rec.lluserId)
+								<input type="hidden" name="recip_lluserid" id="recip_lluserid" value="0" />
+							;else
+								<input type="hidden" name="recip_lluserid" id="recip_lluserid" value="`rec.lluserid`" />
+							;end
+						</td>
+						<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					;end
+
+					<td class="browseItemName" style="white-space: nowrap;">
+						&nbsp;`%Lopen.DisabledLink( prgCtx, request, nodeRec, rec.FullName )`
+						;;call <.HTMLPrefix() + "functionmenusnip.html">( nodeRec.dataID, "nextUrl=" + Web.Escape( nextUrl ) )
+						;times.PrgCtx = prgCtx
+						`%LwebNodeUtils.ModifiedIMG( now, nodeRec, times )`
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemStatus" style="white-space: nowrap;">
+						&nbsp;
+						;if ( response.modifyable )
+							<input type="radio" name="recip_Primary" value="`nodeRec.DataID`" `%Lrec.Primary ? 'checked="checked"' : ''`/>
+						;elseif( rec.Primary )
+							<img style="height: 16px; width: 16px; border: none;" alt="`[TRANSMITTAL_HTMLLABEL.Primary]`" src="`img`check.gif" />
+						;end
+						&nbsp;
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+
+					;if ( IsDefined( schema ) )
+						// ADN does some stuff with the request to figure out what we are editing.
+						// Since we are not actually editing the Transmittal, just use the template ID
+
+						;Assoc	tmp
+						;tmp = Assoc.FromRecord( request )
+						;tmp.CacheID = data.SchemaCacheID
+						;tmp.ObjId = response.transListData.recip_template_id
+						;fakeRequest = Assoc.ToRecord( tmp )
+
+						;for i = 1 to Length( schema.Children )
+							<td class="browseItemText" style="white-space: nowrap;">
+								;if ( schema.Children[ i ].Type == $AttrTypeSet )
+									<table cellspacing="0" cellpadding="0" border="0" style="margin: 2px 0px;">
+										;for j = 1 to Length( schema.Children[ i ].Children )
+											<tr>
+												<td  style="white-space: nowrap;">
+													&nbsp;`schema.Children[ i ].Children[ j ].DisplayName`:
+													;if ( schema.Children[ i ].Children[ j ].Required )
+														<img style="height: 12px; width: 12px; border: none;" alt="`[WEBATTRIBUTE_ALTTEXTLABEL.Required]`" src="`img`required.gif" />
+													;end
+													&nbsp;
+												</td>
+												<td style="white-space: nowrap;">
+													;value = rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values[ 1 ].( schema.Children[ i ].Children[ j ].ID ).Values[ 1 ]
+													;fieldName = Str.Format( "recip_1_1_%1_%2_%3_1", schema.Children[ i ].ID, rowIndex, schema.Children[ i ].Children[ j ].ID )
+													;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, !response.modifyable )
+												</td>
+											</tr>
+										;end
+									</table>
+								;else
+									;webAttribute = $WebAttribute.WebAttributeSubsystem.GetItem( schema.Children[ i ].type )
+									;//TL if field is instructions and is DDM Distribution
+									;if (schema.Children[ i ].DisplayName == [TRANSMITTALEXTENSION_ATTRNAMEFORM.Instructions] && (rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName] || rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName1]))
+										;value = 'All documents'
+									;else
+									;value = rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values[ 1 ]
+									;end
+									;//TL if field is instructions
+									;if (schema.Children[ i ].DisplayName == [TRANSMITTALEXTENSION_ATTRNAMEFORM.Instructions] && rec.FullName != [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName] && rec.FullName != [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName1])
+										<script>
+											$(document).ready( function () {
+												$('#`Str.Format( "recip_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )`').click( function() {
+													var dlg=$('<div>');
+													var html = '<li><input type="checkbox" id="selectAll" onclick="selectAll(this)">&nbsp&nbspSelect All</li>';
+													$('input[name="nodeID"]').each( function () {
+														var s = $(this).attr('title');
+														var docName = s.split(' ').slice(1, s.split(' ').length).join(' ');
+														if ($('#`Str.Format( "recip_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )`').html().indexOf(docName) > -1)
+															html += '<li><input type="checkbox" name="doc" dn="' + docName + '" checked>&nbsp&nbsp' + docName + '</li>'
+														else
+															html += '<li><input type="checkbox" name="doc" dn="' + docName + '">&nbsp&nbsp' + docName + '</li>'	
+														console.log($(this).attr('title'));
+													});
+													$("<ul/>").html(html).appendTo(dlg);
+													
+													dlg.dialog( {
+													    buttons: { "Add": function(){
+													    	addSelected`rowIndex`();
+													    	$(this).dialog("close"); 	    	
+													    	
+													    } ,"Cancel": function(){
+													    	$(this).dialog("close");
+													    	}
+													    },
+													    close: function (event, ui) {
+													    	$(this).remove(); 
+													    },
+													    width:400,
+													    maxHeight:800,
+													    resizable: false,
+													    title: "Select documents",
+													    modal: true
+													})
+												})	
+											});
+											
+											function selectAll(obj) {
+												var checked = $(obj).prop('checked');
+												$('input[name="doc"]').each( function () {
+													if (checked)
+														$(this).prop('checked', true);
+													else
+														$(this).prop('checked', false);
+												});
+											}
+											
+											function addSelected`rowIndex`() {
+												var docList = ''
+												$('input[name="doc"]').each( function () {
+													if ($(this).prop('checked')) {
+														docList += $(this).attr('dn') + '\n';
+													}
+												});
+												$('#`Str.Format( "recip_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )`').html(docList)
+											}
+										</script>
+									;end
+									;fieldName = Str.Format( "recip_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )
+									;//TL if field is instructions and is DDM Distribution
+									;if (schema.Children[ i ].DisplayName == [TRANSMITTALEXTENSION_ATTRNAMEFORM.Instructions] && rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName])
+										;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, response.modifyable )
+									;else
+										;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )
+									;end
+								</td>
+							;end
+							<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+						;end
+					;end
+
+					<td class="browseItemText" style="white-space: nowrap;">
+						;if ( response.modifyable )
+							<select name="recip_Role" id="recip_Role_`rec.RowID`" onchange="updateNodeList(this.id);">
+								;//TL change Role Key for DDM Distribution
+								;if rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName] 
+									;rec.Role = [TRANSMITTALEXTENSION_ATTRNAME.DDMRoleCode]
+								;end
+								;//TL leave only I Role
+								;if IsDefined(Str.LocateI(parentNode.pName, 'external'))
+									;rec.Role = [TRANSMITTALEXTENSION_ATTRNAME.IRoleCode]
+								;end
+								;for i = 1 to Length( data.Roles )
+									//TL condition for displaying only one Role
+									;if (rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName] || IsDefined(Str.LocateI(parentNode.pName, 'external')))	&& (data.roles[ i ].role_key != rec.Role)
+										;continue
+									;end
+									<option value="`data.roles[ i ].role_key`" `%L( data.roles[ i ].role_key == rec.Role ) ? 'selected="selected"' : ''`>`data.roles[ i ].role_key`: `data.roles[ i ].role_name`</option>
+								;end
+							</select>
+						;else
+							;for i = 1 to Length( data.Roles )
+								;if ( data.Roles[ i ].role_key == rec.Role )
+									`data.roles[ i ].role_key`: `data.roles[ i ].role_name`
+									;break
+								;end
+							;end
+						;end
+					</td>
+					
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemText" style="white-space: nowrap;">
+						;if ( response.modifyable )
+							<select  id="recip_DeliveryMethod_`rec.RowID`" name="recip_DeliveryMethod" onChange="onSelChangeDelieryMethod(this, `rec.ContactID`);">
+								;//TL modify for discipline contacts, DDM and To Conractor
+
+								//it is never user but forming some errors in logs
+								//;Dynamic res = CAPI.Exec(prgCtx.fDBConnect.fConnection, 'select 1 from KPO_EDPM_DisciplineEngineers where Attr_Description = :A1', rec.NodeRec.Name)
+								;for i = 1 to Length( data.DeliveryMethods )
+									;if(data.DeliveryMethods[ i ].ID == 2  && (isUnDefined(rec.lluserId) && (IsNotError(rec) && Length(rec)==0))) || (rec.FullName == [TRANSMITTALEXTENSION_ATTRNAME.DDMContactName] && data.DeliveryMethods[ i ].ID != 9) || (IsDefined(Str.LocateI(parentNode.pName, 'external')) && data.DeliveryMethods[ i ].ID != 10)
+										;continue
+									;end
+									;if(data.DeliveryMethods[ i ].ID == 6)
+										;Assoc rv = $Transmittal.TableUtils.GetMFTConfig(prgCtx, undefined)
+										;if (isFeature(rv, 'isSMFT') && rv.isSMFT == true)
+											<option value="`data.DeliveryMethods[ i ].ID`" `%L( rec.DeliveryMethod == data.DeliveryMethods[ i ].ID ) ? 'selected="selected"' : ''`>`data.DeliveryMethods[ i ].Name`</option>
+										;end
+									;else 
+										<option value="`data.DeliveryMethods[ i ].ID`" `%L( rec.DeliveryMethod == data.DeliveryMethods[ i ].ID ) ? 'selected="selected"' : ''`>`data.DeliveryMethods[ i ].Name`</option>
+									;end
+								;end
+							</select>
+						;elseif ( $TRANSMITTAL.DeliveryMethodSubsystem.IsRegisteredItem( rec.DeliveryMethod ) )
+							<span id="recip_DeliveryMethod" value="`data.DeliveryMethods[ i ].ID`">
+								`$TRANSMITTAL.DeliveryMethodSubsystem.GetItem( rec.DeliveryMethod ).fName`
+								<input type="hidden" name="recip_DataID" id="recip_DataID" value="`nodeRec.DataID`" />
+								<input type="hidden" name="recip_cfgID" id="recip_cfgID" value="`rec.configID`" />
+							</span>
+						;else
+							`[TRANSMITTAL_HTMLLABEL.Unknown]`
+						;end
+
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>		
+
+					<td class="browseItemText" style="white-space: nowrap;">
+						;if ( response.TransData.status != $TransmittalStatusDraft )
+							;if ( IsUndefined( rec.AckType ) )
+								;if ( response.modifyable && (response.transListData.acknowledgement == 1))
+									<select name="recip_AckType" id="recip_AckType_`rec.RowID`">
+								;else
+									<select name="recip_AckType" disabled=true >
+								;end
+								<option value="0"  selected= "selected" >`[TRANSMITTAL_HTMLLABEL.AckNotRequired]`</option>
+								<option value="1" >`[TRANSMITTAL_HTMLLABEL.AckRequired]`</option>
+							</select>
+							;elseif ( rec.Acknowledged )
+								`rec.AckTime`
+							;else
+								;status = $LLIAPI.LLNodeSubsystem.GetItem( node.pSubType ).CheckAcknowledge( node, rec.ContactID )
+								;if ( status.OK )
+									<input type="button" class="button" value="Acknowledge" onclick="javascript:DoAcknowledge( `rec.DataID` );" />
+								;else
+									;if ( response.modifyable  && (response.transListData.acknowledgement == 1))
+										<select name="recip_AckType" id="recip_AckType_`rec.RowID`">
+									;else
+										<select name="recip_AckType" disabled=true>
+									;end
+										<option value="0"  >`[TRANSMITTAL_HTMLLABEL.AckNotRequired]`</option>
+										<option value="1" selected= TRUE >`[TRANSMITTAL_HTMLLABEL.AckRequired]`</option>
+									</select>
+								;end
+							;end
+						;else
+							;if ( response.modifyable && (response.transListData.acknowledgement == 1) )
+								<select name="recip_AckType" id="recip_AckType_`rec.RowID`" >
+							;else
+								<select name="recip_AckType" disabled=true>
+							;end
+							;if ( IsUndefined( rec.AckType ) )
+								<option value="0" selected="selected">`[TRANSMITTAL_HTMLLABEL.AckNotRequired]`</option>
+								<option value="1" >`[TRANSMITTAL_HTMLLABEL.AckRequired]`</option>
+							;else
+								<option value="0" `%L( IsDefined( rec.AckType ) && rec.AckType ==0 ) ? 'selected="selected"' : ''`>`[TRANSMITTAL_HTMLLABEL.AckNotRequired]`</option>
+								<option value="1" `%L( IsDefined( rec.AckType ) && rec.AckType ==1 ) ? 'selected="selected"' : ''`>`[TRANSMITTAL_HTMLLABEL.AckRequired]`</option>
+							;end
+								
+							</select>
+						;end
+					</td>
+					;if ( response.TransData.status == $TransmittalStatusSent )
+						<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+						<td class="browseItemText">
+							<input type="button" class="button" value="Responses (`rec.responseCount`)" onclick="javascript:OpenResponses( `rec.DataID` );" />
+						</td>
+					;end
+				</tr>
+				;;call <.HTMLPrefix() + "list.html">( "Thin_Line" )
+
+				;rowIndex += 1
+			;end
+
+			</table>
+		</DIV>
+		</td>
+	</tr>
+	
+	
+
+<!-- End File kpotransmittalextension::transmittal/edittransmittal3.html -->

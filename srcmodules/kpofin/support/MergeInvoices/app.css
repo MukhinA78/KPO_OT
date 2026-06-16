@@ -1,0 +1,21 @@
+.processButton{
+	background-color: white; 
+	border: 1px solid #b3cbdc;
+	border-radius: 4px;
+	color: black; 
+	padding: 8px 8px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 24px;
+	margin: 4px 2px;
+	transition-duration: 0.2s;
+	cursor: pointer;
+}
+.processButton:hover{
+	background-color: #dfe8f6;
+	border: 1px solid #789bb3;
+}
+.shadow:hover{
+	box-shadow: 0 0 4px #1396e2;
+}

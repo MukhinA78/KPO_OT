@@ -1,0 +1,135 @@
+;Dynamic 	logDatArray = .fLogDatArray;
+;string img = .Img()
+<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/procurementContractsProfileCatSettings/MailContractLog/app.css" />
+<center>
+	<div ng-app="logApp" ng-controller="logCtrl" style="width:90%;">
+		<div  style="overflow:hidden; overflow-y:auto;" ng-style="style()" maincontent>
+			
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">
+						<tr><td class="tblForeground">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td>
+						<input type="text" class="valueEditable" ng-model="messageFilter" placeholder="`[PAWDATTRIBUTES_HTML_LABEL.MessageXLATEMsg]`">
+					</td>
+					<td>
+						<input type="text" class="valueEditable" ng-model="typeFilter" placeholder="`[PAWDATTRIBUTES_HTML_LABEL.Type]`">
+					</td>
+					<td>
+						<input	class="valueEditable" readonly 
+								type="text" 
+								id="DateFromSelector" 
+								name="DateFromSelector"
+								ng-model="dateFrom" 
+								placeholder="`[PAWDATTRIBUTES_HTML_LABEL.DateFrom]`" size="17">
+					</td>
+					<td>
+						<input	class="valueEditable" readonly
+								type="text" 
+								id="DateToSelector" 
+								name="DateToSelector" 
+								ng-model="dateTo" 
+								placeholder="`[PAWDATTRIBUTES_HTML_LABEL.DateTo]`" size="17">
+					</td>
+					<td><input class="button" type="button" ng-click="getFilteredDocData()" value="`[PAWDATTRIBUTES_HTML_LABEL.findXLATEMsg]`"></td>
+					<td><input class="button" type="button" ng-click="clearFiltered()" value="`[PAWDATTRIBUTES_HTML_LABEL.ClearXLATEMsg]`"></td>
+					<td style="width:100%;">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+			<div class="contentDiv" id="contentDiv">
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">
+							<tr><td class="tblForeground">
+				<table class="Content"  border="0" cellspacing="0" cellpadding="0" width="100%">
+					<thead align="center">
+						<tr class="adminBoxTitleBar">
+							<td align="center">`[PAWDATTRIBUTES_HTML_LABEL.Date]`</td>
+							<td align="center">`[PAWDATTRIBUTES_HTML_LABEL.Type]`</td>
+							<td align="center">`[PAWDATTRIBUTES_HTML_LABEL.MessageXLATEMsg]`</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</thead>
+					<tbody ng-repeat="x in logRecords">
+						<tr>
+						    <td align="center" nowrap style="width:200px;">
+						    	{{ x.LogDate }}
+						    </td>
+						    <td align="center" nowrap style="width:100px;">
+						    	{{ x.Type }}
+						    </td>
+						    <td align="center" nowrap style="width:100%;word-wrap:break-word;white-space: normal;">
+						    	{{ x.Message }}
+						    </td>
+						</tr> 
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+				</td></tr></table></td></tr></table>
+			</div>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+			
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr class="adminBoxTitleBar">
+				<td style="width:100%">&nbsp&nbsp`[PAWDATTRIBUTES_HTML_LABEL.totalRecords]`:&nbsp;&nbsp;<b>{{countRecords}}</b></td>
+				<td ><img class="margin5" src="`.Img()`pawdattributes/img/2_left_20.png" ng-click="firstPage();"></td>
+				<td ><img class="margin5" id="prevPage" src="`.Img()`pawdattributes/img/left_20.png" ng-click="prevPage();"></td>
+				<td ><input size="3" readonly value="{{currentPage}}" style="text-align:center;"></input></span></td>
+				<td ><input readonly value="{{pageOfStr}}" style="text-align:center;"></input></td>
+				<td ><img class="margin5" src="`.Img()`pawdattributes/img/right_20.png" ng-click="nextPage();"></td> 
+				<td ><img class="margin5" src="`.Img()`pawdattributes/img/2_right_20.png" ng-click="lastPage();"></td>
+				<td ><img class="margin5" src="`.Img()`pawdattributes/img/refresh_20.png" ng-click="refresh();"></td>
+				<td ><img class="margin5" src="`.Img()`pawdattributes/img/delete_all_20.png" ng-click="deleteAll();"></td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+</center>
+<!-- Loading -->
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`.Img()`pawdattributes/img/loading-img.gif">
+	</div>
+</div>
+<script src="`.Img()`sscommon/js/libs/jquery.ui.datepicker-ru.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery-ui-timepicker-addon.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery.mask.js"></script>
+<script src="`.Img()`sscommon/js/libs/moment.js"></script>
+<script> 
+	var urlPrefix = '`.Url()`';
+	var dataRecords		= `%LWeb.ToJSON(logDatArray)`;
+	var currentPage		= `.fCurrentPage`;
+	var countRecords	= `.fCountRecords`;
+	var pageCount		= `.fPageCount`;
+	var	tr = {
+		incorrectFilterInterval: "`[PAWDATTRIBUTES_HTML_LABEL.incorrectFilterInterval]`",
+		AreYouShure: "`[PAWDATTRIBUTES_HTML_LABEL.AreYouShure]`",
+		caledar: {
+			monthNamesShort:[ '`[WebDsp_HTMLLabel.Jan]`', '`[WebDsp_HTMLLabel.Feb]`', '`[WebDsp_HTMLLabel.Mar]`', '`[WebDsp_HTMLLabel.Apr]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.Jun]`', '`[WebDsp_HTMLLabel.Jul]`', '`[WebDsp_HTMLLabel.Aug]`', '`[WebDsp_HTMLLabel.Sep]`', '`[WebDsp_HTMLLabel.Oct]`', '`[WebDsp_HTMLLabel.Nov]`', '`[WebDsp_HTMLLabel.Dec]`' ],
+			monthNames:[ '`[WebDsp_HTMLLabel.January]`', '`[WebDsp_HTMLLabel.February]`', '`[WebDsp_HTMLLabel.March]`', '`[WebDsp_HTMLLabel.April]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.June]`', '`[WebDsp_HTMLLabel.July]`', '`[WebDsp_HTMLLabel.August]`', '`[WebDsp_HTMLLabel.September]`', '`[WebDsp_HTMLLabel.October]`', '`[WebDsp_HTMLLabel.November]`', '`[WebDsp_HTMLLabel.December]`' ],
+			dayNamesMin:[ '`[WebDsp_HTMLLabel.Su]`', '`[WebDsp_HTMLLabel.Mo]`', '`[WebDsp_HTMLLabel.Tu]`', '`[WebDsp_HTMLLabel.We]`', '`[WebDsp_HTMLLabel.Th]`', '`[WebDsp_HTMLLabel.Fr]`', '`[WebDsp_HTMLLabel.Sa]`' ],
+			dayNamesShort:[ '`[WebDsp_HTMLLabel.Sun]`', '`[WebDsp_HTMLLabel.Mon]`', '`[WebDsp_HTMLLabel.Tue]`', '`[WebDsp_HTMLLabel.Wed]`', '`[WebDsp_HTMLLabel.Thu]`', '`[WebDsp_HTMLLabel.Fri]`', '`[WebDsp_HTMLLabel.Sat]`' ],
+			dayNames:[ '`[WebDsp_HTMLLabel.Sunday]`', '`[WebDsp_HTMLLabel.Monday]`', '`[WebDsp_HTMLLabel.Tuesday]`', '`[WebDsp_HTMLLabel.Wednesday]`', '`[WebDsp_HTMLLabel.Thursday]`', '`[WebDsp_HTMLLabel.Friday]`', '`[WebDsp_HTMLLabel.Saturday]`' ],
+			prevText: "`[WEBNODE_HTMLLABEL.Previous]`",
+			nextText: "`[WEBNODE_HTMLLABEL.Next]`",
+			closeText: "`[PAWDATTRIBUTES_HTML_LABEL.Close]`",
+			nowText: "`[PAWDATTRIBUTES_HTML_LABEL.Now]`",
+			timeText:  "`[PAWDATTRIBUTES_HTML_LABEL.timeText]`",
+			hourText: "`[PAWDATTRIBUTES_HTML_LABEL.hourText]`",
+			minuteText:  "`[PAWDATTRIBUTES_HTML_LABEL.minuteText]`"
+		}
+	}
+</script>
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/lodash.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`pawdattributes/procurementContractsProfileCatSettings/MailContractLog/app.js"></script>

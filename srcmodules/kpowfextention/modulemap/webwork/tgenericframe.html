@@ -1,0 +1,355 @@
+;;webscript tgenericframe( Assoc taskData )
+
+	<!-- File: webwork/tgenericframe.html -->
+
+	;;oscript{
+
+		//Terralink Begin: KPO WF Extension module
+		String		templateUrl = $KERNEL.SystemPreferences.GetPref ("sapdmwfextension", "OnBeforeFinishTaskUrl")
+		String		GuiServerUrl = $SAPDMUTILS.ParamUtils.GetSetting('GuiServerUrl')
+		String 		OnBeforeFinishTaskUrl
+		//Terralink End
+		
+		Assoc		buttonInfo
+		Assoc		section
+		Dynamic		s
+		List		buttonList
+		String		checked
+		String		key
+
+		Boolean		delegate = False
+		Boolean		review = False
+		Integer		pDelegate = $WFPDelegate
+		Integer		pReview = $WFPReview
+		Integer		pDisposition = $WFPDisposition
+		Integer		pSignature = $WFPSignature
+		Record		taskInfo = taskData.TaskInfo
+		Assoc		permData
+		Boolean		confirm
+		String		img = .Img()
+		String		url = .url()
+		String		myURL = $WEBDSP.HTMLPkg.ArgsToURL( .fArgs )
+		String		delReviewURL = Str.Format( '%1?func=work.DelegateReview&xAction=%%1' + \
+												'&WorkID=%2&SubWorkID=%3&TaskID=%4&NextURL=%%2', \
+											url, \
+											taskInfo.SUBWORKTASK_WORKID, \
+											taskInfo.SUBWORKTASK_SUBWORKID, \
+											taskInfo.SUBWORKTASK_TASKID )
+		String		editTaskURL = Str.Format( '%1?func=work.edittask&WorkID=%2&SubWorkID=%3&TaskID=%4&NextURL=%5', \
+											url, \
+											taskInfo.SUBWORKTASK_WORKID, \
+											taskInfo.SUBWORKTASK_SUBWORKID, \
+											taskInfo.SUBWORKTASK_TASKID, \
+											Web.Escape( .fArgs.NextURL ) )
+
+		if ( IsFeature( taskInfo, "SubWorkTask_UserData" ) )
+			permData = taskInfo.SubWorkTask_UserData.PERMFLAGS
+		end
+
+		confirm = ( IsDefined( permData ) ) && ( ( permData.PERMISSIONS & pSignature ) == pSignature )
+
+		if ( taskData.GroupStep )
+			delegate = review = False
+
+			buttonInfo.Value = [WebWork_HTMLLabel.AcceptThisAssignmentButtonLabel]
+			buttonInfo.Name = 'IgnoreMe'
+			buttonInfo.ONCLICK = Str.Format( "document.myForm.xAction.value='Accept'; document.myForm.NextURL.value='%1'; document.myForm.submit();", editTaskURL )
+			buttonList = { @buttonList, buttonInfo }
+
+			buttonInfo = Assoc.CreateAssoc()
+
+			buttonInfo.Value = [WebWork_HTMLLabel.DonTAcceptButtonLabel]
+			buttonInfo.Name = 'IgnoreMe'
+			buttonInfo.ONCLICK = Str.Format( "document.myForm.xAction.value='NoAccept';document.myForm.NextURL.value='%1';document.myForm.submit();", .fArgs.NextURL )
+
+			buttonList = { @buttonList, buttonInfo }
+		else
+			if ( IsDefined( permData ) )
+				delegate = ( ( permData.PERMISSIONS & pDelegate ) == pDelegate )
+				review = ( ( permData.PERMISSIONS & pReview ) == pReview )
+			end
+
+			if ( IsDefined( permData ) ) &&( ( permData.PERMISSIONS & pDisposition ) == pDisposition )
+				for s in permData.Dispositions
+					buttonInfo = Assoc.CreateAssoc()
+
+					buttonInfo.Value = s
+					buttonInfo.Name = 'IgnoreMe'
+					//Terralink Begin:
+					if (IsDefined(taskInfo.MapTask_Form) && taskInfo.MapTask_Form.SAPDMVIEW_USE_STEP_DONE_CUSTOM)
+						OnBeforeFinishTaskUrl = Str.Format(templateUrl, GuiServerUrl, s, taskInfo.SubWork_WorkID, taskInfo.SubWork_SubWorkID, taskInfo.SubWorkTask_TaskID, taskInfo.SubWorkTask_IterNum)
+						buttonInfo.ONCLICK = Str.Format( "document.myForm.Disposition.value=%1; DispositionClick('%2', %1, '%3');", Str.JString( s ), OnBeforeFinishTaskUrl, .fArgs.NextURL)  
+					else
+						buttonInfo.ONCLICK = Str.Format( "document.myForm.Disposition.value=%1;SubmitMyPage('%2');", Str.JString( s ), .fArgs.NextURL )
+					end
+					
+					
+					if IsFeature( permData, 'addDispositionInfo' ) 
+						if 	IsDefined( permData.addDispositionInfo ) && IsDefined( permData.addDispositionInfo.(s) ) && permData.addDispositionInfo.(s)
+							buttonInfo.show = false
+						else
+							buttonInfo.show = true
+						end
+					end	
+					
+					//Terralink End
+					buttonList = { @buttonList, buttonInfo }
+				end
+			else
+				buttonInfo.Value = [WebWork_HTMLLabel.SendOnButtonLabel]
+				buttonInfo.Name = 'IgnoreMe'
+				//Terralink Begin: 
+				if (IsDefined(taskInfo.MapTask_Form) && taskInfo.MapTask_Form.SAPDMVIEW_USE_STEP_DONE_CUSTOM)
+					OnBeforeFinishTaskUrl = Str.Format(templateUrl, GuiServerUrl, 'Send On', taskInfo.SubWork_WorkID, taskInfo.SubWork_SubWorkID, taskInfo.SubWorkTask_TaskID, taskInfo.SubWorkTask_IterNum)
+					buttonInfo.ONCLICK = Str.Format( "document.myForm.xAction.value='SendOn'; DispositionClick('%1');", OnBeforeFinishTaskUrl)
+				else
+					buttonInfo.ONCLICK = Str.Format( "document.myForm.xAction.value='SendOn';SubmitMyPage('%1');", .fArgs.NextURL )
+				end
+				//Terralink End
+				buttonList = { @buttonList, buttonInfo }
+			end
+		end
+	;;}
+	
+	<script type="text/javascript" src="`img`sapdmwfextension/js/sapdm.step.js" language="javascript"></script><!-- Terralink: Ð ÐŽÐ Ñ”Ð¡Ð‚Ð Ñ‘Ð Ñ—Ð¡â€š Ð¡ÐƒÐ Ñ•Ð Ò‘Ð ÂµÐ¡Ð‚Ð Â¶Ð Ñ‘Ð¡â€š Ð¡â€žÐ¡Ñ“Ð Ð…Ð Ñ”Ð¡â€ Ð Ñ‘Ð¡Ð‹ DispositionClick-->
+	<SCRIPT LANGUAGE="JavaScript">
+
+
+		;if ( taskData.GroupStep )
+			alert( `%LStr.CString( Str.Format( "%1 %2", [WebWork_HTMLLabel.ThisStepAssignmentHasBeenOfferedToMoreThanOnePerson], [WebWork_HTMLLabel.ItMustBeAcceptedBeforeWorkCanBeDone] ), "'" )` );
+		;end
+		
+		var NextURL = '`.fArgs.NextURL`';
+		
+		function SubmitMyPage( s )
+		{
+			document.myForm.NextURL.value = s;
+
+			if ( leaveTaskEdit() )
+			{
+				if ( `confirm` )
+				{
+					doConfirmUser();
+				}
+				else
+				{
+					for ( i = 0; i < document.myForm.length; i++ )
+					{
+						var tempobj = document.myForm.elements[ i ];
+
+
+						if ( tempobj.type.toLowerCase() == "button" )
+						{
+							tempobj.disabled = true;
+						}
+					}
+					document.myForm.submit();
+				}
+			}
+		}
+
+		function userConfirmation( confirm, authenticate )
+		{
+			if ( confirm )
+			{
+				document.myForm.authenticateValue.value = authenticate;
+				document.myForm.submit();
+			}
+			else
+			{
+				alert( `%LStr.CString( [WebWork_Message.InvalidPassword] )` )
+			}
+		}
+
+		function leaveTaskEdit()
+		{
+			parent.IFrameRight.focus();
+
+			if ( parent.istedirty )
+			{
+				if ( !confirm( "`%D[WebWork_HTMLLabel.PageDirtyMsg]`" ) )
+				{
+					return false;
+				}
+			}
+
+			return true
+		}
+
+		function taskEditGo( s )
+		{
+			parent.istedirty = false;
+			setWFLocation( parent.IFrameRight.location, s );
+		}
+
+		function taskEditShow( s )
+		{
+			if ( leaveTaskEdit() ) taskEditGo( s )
+		}
+
+		;Assoc	ucargs
+		;ucargs.javaFuncName = "doConfirmUser"
+		;ucargs.javaReturnFuncName = "userConfirmation"
+		;;call < .HTMLPrefix() + 'userconfirm.html'>( ucargs )
+
+
+	</SCRIPT>
+
+	<TABLE HEIGHT="100%" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+		<TR>
+			<TD VALIGN="TOP" HEIGHT="100%" CLASS="pageBody">
+
+	<TABLE WIDTH="100%" ALIGN="CENTER" CELLPADDING="0" CELLSPACING="15">
+		<TR>
+			<TD>
+				<TABLE WIDTH="100%" ALIGN="CENTER" CELLPADDING="0" CELLSPACING="0">
+					<TR>
+						<TD CLASS="tblBackground">
+							<TABLE CELLSPACING="1" CELLPADDING="0" WIDTH="100%">
+								<FORM NAME="saveCB" ACTION="`url`" ENCTYPE="multipart/form-data" METHOD="POST" TARGET="IFrameLeft">
+									<INPUT TYPE="HIDDEN" NAME="func" VALUE="work.checklistsave">
+									<INPUT TYPE="HIDDEN" NAME="workid" VALUE="`taskInfo.WORK_WORKID`">
+									<INPUT TYPE="HIDDEN" NAME="subworkid" VALUE="`taskInfo.SUBWORK_SUBWORKID`">
+									<INPUT TYPE="HIDDEN" NAME="taskid" VALUE="`taskInfo.SUBWORKTASK_TASKID`">
+									<INPUT TYPE="HIDDEN" NAME="NextURL" VALUE="`myURL`">
+									<TR>
+										<TD CLASS="browseBoxHeader" COLSPAN="3">
+											<TABLE STYLE="background-repeat: repeat-x; background-color: #FFFFFF;" BACKGROUND="`img`fon-table-header-gray.gif" BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+												<TR>
+													<TD WIDTH="1%"><IMG SRC="`img`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+													<TD ALIGN="CENTER"><B>`taskInfo.SubWork_Title`</B></TD>
+												</TR>
+											</TABLE>
+										</TD>
+									</TR>
+									<TR>
+										<TD>
+											<TABLE STYLE="background-repeat: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" BORDER="0" CELLSPACING="0" CELLPADDING="3" WIDTH="100%">
+												<TR>
+													<TD CLASS="groupPaneTitles">&nbsp;`[WebWork_HTMLLabel.WorkItem]`</TD>
+												</TR>
+											</TABLE>
+										</TD>
+									</TR>
+									<TR>
+										<TD CLASS="tblForeground">
+											<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0">
+
+	//	Display the workflow packages.
+
+	;Assoc		right
+	;String		iconStr
+	;Boolean	first = TRUE
+
+	;for section in taskData.Sections
+		;if( !first )
+												<TR>
+													<TD CLASS="valueHorizontalDivider" COLSPAN="2"><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="1"></TD>
+												</TR>
+		;end
+		;first = FALSE
+												<TR>
+													<TD SCOPE="rowgroup" ALIGN="LEFT" VALIGN="TOP"><IMG SRC="`.ModImg( section.Module )``section.gif`" ALT="`section.AltTag`">
+
+		;key = Str.Format( '%1_%2', section.Type, section.SubType )
+
+														&nbsp;<A HREF="#" onClick="taskEditShow( '`section.URL`')">`section.Name`</A></TD>
+
+												</TR>
+	;end
+
+											</TABLE>
+										</TD>
+									</TR>
+								</FORM>
+								<FORM NAME="myForm" ACTION="`url`" ENCTYPE="multipart/form-data" METHOD="POST" TARGET="_parent">
+									<INPUT TYPE="HIDDEN" NAME="func" VALUE="work.taskdone">
+									<INPUT TYPE="HIDDEN" NAME="workid" VALUE="`taskInfo.WORK_WORKID`">
+									<INPUT TYPE="HIDDEN" NAME="subworkid" VALUE="`taskInfo.SUBWORK_SUBWORKID`">
+									<INPUT TYPE="HIDDEN" NAME="taskid" VALUE="`taskInfo.SUBWORKTASK_TASKID`">
+									<INPUT TYPE="HIDDEN" NAME="xAction" VALUE="Custom">
+									<INPUT TYPE="HIDDEN" NAME="Disposition" VALUE="">
+									<INPUT TYPE="HIDDEN" NAME="NextURL" VALUE="`.fArgs.NextURL`">
+									<!-- 	"authenticateValue" defaults to zero (no authentication for this WF).		--
+									  --	If authentication is required, the popup window (llconfirmuser.html)	--
+									  --	will fill in this value with the necessary integer value.				-->
+									<INPUT TYPE="HIDDEN" NAME="authenticateValue" VALUE="0">
+
+	;if ( delegate || review )
+									<TR>
+										<TD>
+											<TABLE STYLE="background-repeat: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" BORDER="0" CELLSPACING="0" CELLPADDING="3" WIDTH="100%">
+												<TR>
+													<TD CLASS="groupPaneTitles">&nbsp;</TD>
+												</TR>
+											</TABLE>
+										</TD>
+									</TR>
+									<TR>
+										<TD CLASS="tblForeground">
+											<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0">
+
+		;if ( delegate )
+												<TR>
+													<TD SCOPE="rowgroup" ALIGN="LEFT" VALIGN="TOP"><IMG SRC="`.ModImg()`16_delegate.gif" WIDTH="16" HEIGHT="16" ALT="`[WebWork_HTMLLabel.Delegate]`">
+														&nbsp;<A HREF="`Str.Format( delReviewURL, 'Delegate', Web.Escape( myURL ) )`" target="IFrameRight"><I>`[WebWork_HTMLLabel.DelegateTo__]`</I></A>
+													</TD>
+												</TR>
+		;end
+
+		;if ( review )
+												<TR>
+													<TD SCOPE="rowgroup" ALIGN="LEFT" VALIGN="TOP"><IMG SRC="`.ModImg()`16_sendforreview.gif" WIDTH="16" HEIGHT="16" ALT="`[WebWork_HTMLLabel.Review]`">
+														&nbsp;<A HREF="`Str.Format( delReviewURL, 'Review', Web.Escape( myURL ) )`" target="IFrameRight"><I>`[WebWork_HTMLLabel.SendForReview__]`</I></A>
+													</TD>
+												</TR>
+		;end
+											</TABLE>
+										</TD>
+									</TR>
+
+	;end
+	;if ( Length( buttonList ) )
+									<TR>
+										<TD>
+											<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER" STYLE="background-repeat: repeat-x; background-color: white;" BACKGROUND="`img`fon-table-header-gray.gif">
+												<TR>
+													<TD ALIGN="CENTER">
+		;for buttonInfo in buttonList
+			;if IsFeature( buttonInfo, 'show' ) 
+				;if buttonInfo.show
+						<INPUT TYPE="BUTTON" VALUE="`buttonInfo.Value`" NAME="`buttonInfo.Name`" ONCLICK="`buttonInfo.ONCLICK`">
+				;else
+						<INPUT TYPE="BUTTON" VALUE="`buttonInfo.Value`" NAME="`buttonInfo.Name`" ONCLICK="`buttonInfo.ONCLICK`" disabled>
+				;end	
+			;else
+						<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`buttonInfo.Value`" NAME="`buttonInfo.Name`" ONCLICK="`buttonInfo.ONCLICK`">
+			;end			
+														
+		;end
+													</TD>
+												</TR>
+											</TABLE>
+										</TD>
+									</TR>
+	;end
+
+								</FORM>
+							</TABLE>
+						</TD>
+						<TD STYLE="BACKGROUND-REPEAT: repeat-y" WIDTH="2"  BACKGROUND="`img`form-shadow-right.gif"><IMG HEIGHT="2" ALT="" SRC="`img`form-shadow-right.gif" WIDTH="2" BORDER="0"></TD>
+					</TR>
+					<TR>
+						<TD WIDTH="100%" BACKGROUND="`img`form-shadow-bottom.gif"><IMG HEIGHT="2" ALT="" SRC="`img`block-shadow-bottom-left.gif" WIDTH="2" BORDER="0"></TD>
+						<TD VALIGN="top" WIDTH="2"><IMG HEIGHT="2" ALT="" SRC="`img`block-shadow-bottom-right.gif" WIDTH="2" BORDER="0"></TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+	</TABLE>
+
+	</TD></TR></TABLE>
+
+	<!-- End File: webwork/tgenericframe.html -->
+
+;;end

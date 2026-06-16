@@ -1,0 +1,20 @@
+<div id="{{prefix}}_PopUp_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}" ng-show='visible'
+	ng-style="{'top':top,'left':left}"
+	class='searchresultspopup'  tabindex="-1"
+	style="display: table;align-items: center;text-align: center;">
+	<div style="height:100%; width:inherit;display:block">
+		<div class="searchresultspopup_container">
+			<div ng-if="!loadingHide" style="width:100%;height:100%;display: table-cell; vertical-align: middle;">
+				<img alt='' id='{{id}}_close' width='60' height='60' ng-src='{{imgPrefix}}kpodocextension/DigitalCatalog/img/loading.png' style='margin-right:5px;'/>
+				<h1 style="color:gray;">Data loading...</h1>
+			</div>
+			<div	style="overflow-x:hidden;overflow-y:hidden;width:100%;height:296px;">
+				<div style="height:100%;">
+					<div id="{{prefix}}_Grid_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}">
+				
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

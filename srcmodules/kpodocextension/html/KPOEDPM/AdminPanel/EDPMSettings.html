@@ -1,0 +1,179 @@
+`%L.DocType()`
+`%L.HTMLTag()`
+	<!-- File: kpodocextension/KPOEDPM/EDPMSettings.html -->
+	<!-- RequestHandler: kpoedpm.EDPMSettings -->
+
+	;String		webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;Assoc		options
+	;String		url = .URL()
+	;String		img = .IMG()
+	;Object		prgCtx = .fPrgCtx
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		nextUrl = Str.Format( "%1?func=admin.index", url )
+	;Dynamic	result
+	;Assoc		data = isDefined(.fSettings)? .fSettings : Assoc.CreateAssoc()
+
+	<script>
+
+
+	</script>
+
+	<HEAD>
+		`%L.Styles()`
+
+		<TITLE>EDPM Settings</TITLE>
+	</HEAD>
+
+	<BODY BACKGROUND="`.Img()`pattern.gif">
+		;;call <webAdminPrefix + 'masthead.html'>( '[KPOEDPM_HTML_LABEL.EDPMSettings]' )
+
+		;options = Assoc{
+		;	"type":"GridStart"
+		;}
+		`%L.HTMLControl( options )`
+
+		;options = Assoc{
+		;			"id":"FormSettings",
+		;			"name":"FormSettings",
+		;			"submit":true,
+		;			"type":"FormStart",
+		;			"nexturl": nextUrl,
+		;			"func":"kpoedpm.EDPMSettingsSave"
+		;			}
+		`%L.HTMLControl( options )`
+
+			;options = Assoc{
+			;					'type': 'GridSectionStart',
+			;					'numColumns': 1}
+			`%L.HTMLControl( options )`
+			
+				;options = Assoc{
+				;					'type': 'GridSectionTitleBar',
+				;					'label': [KPOEDPM_HTML_LABEL.DPGSettings] }
+				
+				`%L.HTMLControl( options )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE, "hasHeading" : TRUE } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridLabelCell", "label": [KPOEDPM_HTML_LABEL.DPGUsers] } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart" } )`
+
+						
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE, "hasHeading" : TRUE } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridLabelCell", "label": [KPOEDPM_HTML_LABEL.DPGFolders] } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart" } )`
+					
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE, "hasHeading" : TRUE } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridLabelCell", "label": [KPOEDPM_HTML_LABEL.DPGCategory] } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart" } )`
+
+						;options = Assoc{
+						;	"type" : "TargetBrowse",
+						;	"id" : "selectCat",
+						;	"name" : "selectCat",
+						;	"objStr" : Str.Format( "objType=%1", $TypeVolCategories ),
+						;	"headerLabel" : [WEBADMIN_HTMLLABEL.SelectCategory],
+						;	"screenStr" : Str.Format( "selectScreen={%1}", $TypeCategory ),
+						;	"fieldprefix" : "selectCat",
+						;	"formname" : "FormSettings",
+						;	"label" : "Category"
+						;}
+						
+						;if isFeature(data, "selectCat_ID") && isDefined(data.selectCat_ID)
+						;	options.value_ID = Str.String(data.selectCat_ID)
+						;end
+						;if isFeature(data, "selectCat_Path") && isDefined(data.selectCat_Path)
+						;	options.value = Str.String(data.selectCat_Path)
+						;	options.value_PathSaved = Str.String(data.selectCat_Path)
+						;end
+
+
+						`%L.HTMLControl( options )`
+
+						;options = Assoc{
+						;			"type" : "Number",
+						;			"id" : "CatAttr",
+						;			"name" : "CatAttr",
+						;			"label" : "Status Attribute ID",
+						;			"size" : 3,
+						;			"min" : 0,
+						;			"formname" : "FormSettings"
+						;}
+
+						;if isFeature(data, "CatAttr") && isDefined(data.CatAttr) && data.CatAttr != ''
+						;	options.value = data.CatAttr
+						;end
+						
+						`%L.HTMLControl( options )`
+
+						;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"StatusInitial",
+						;	"name":"StatusInitial",
+						;	"label" : "Status Initial",
+						;	"size":15,
+						;	"value" : "",
+						;	"formname" : "FormSettings"
+						;}
+
+						;if isFeature(data, "StatusInitial") && isDefined(data.StatusInitial)
+						;	options.value = data.StatusInitial
+						;end
+
+						`%L.HTMLControl( options )`
+
+						;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"StatusUploaded",
+						;	"name":"StatusUploaded",
+						;	"label" : "Status Uploaded",
+						;	"size":15,
+						;	"value" : "",
+						;	"formname" : "FormSettings"
+						;}
+
+						;if isFeature(data, "StatusUploaded") && isDefined(data.StatusUploaded)
+						;	options.value = data.StatusUploaded
+						;end
+
+						`%L.HTMLControl( options )`
+					
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+			`%L.HTMLControl( Assoc{ 'type': 'GridSectionEnd' } )`
+
+		;options = Assoc{
+		;			"id":"BottomSectionButtons",
+		;			"type":"FormSaveButtonBar",
+		;			"grid":true
+		;			}
+		`%L.HTMLControl( options )`
+			
+		`%L.HTMLControl( Assoc{ "type":"FormEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridEnd" } )`
+
+		;;call <webAdminPrefix + "adminfoot.html">
+	</BODY>
+
+</HTML>
+
+	<!-- End File: kpodocextension/KPOEDPM/EDPMSettings.html -->

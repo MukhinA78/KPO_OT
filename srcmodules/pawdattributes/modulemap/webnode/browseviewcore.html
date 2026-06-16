@@ -1,0 +1,400 @@
+;;webscript BrowseViewCore( Object prgCtx, Dynamic currentViewObj, Record request, Assoc response )
+
+	<!-- File: webnode/browseviewcore.html -->
+
+	;Assoc 		checkVal
+	;Assoc		buttonType
+	;Assoc		buttonTypes
+	;Assoc		times
+	;Boolean	itemDescription
+	;Dynamic	order
+	;Integer 	subType
+	;Integer	currentPageNumber
+	;Integer	idx
+	;Object 	buttonObj
+	;Object		dataType
+	;String 	img1
+	;String 	img2
+	;String 	outString
+	;String		aryValues
+	;String		nextUrl
+
+	;Assoc		data = response.data
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		imgMap = Undefined
+	;Integer	xpos = Undefined;
+	;Integer	ypos = Undefined;
+	;Integer	xpos2 = Undefined;
+	;Integer	ypos2 = Undefined;
+	;Integer	toolbarButtonCount = 0;
+	;Integer	lastMenuItem = 0;
+	;Date		now = prgCtx.fDBConnect.Now()
+	;Dynamic	contents = data.contents
+	;Frame		modifiedImageCallbackRegistry = $WebNode.ModifiedImageCallbackRegistry
+	;String 	sortStr = "name"
+	;String		url = .Url()
+
+	;Integer	currentViewType = currentViewObj.fViewType
+	;Object		webNode = $Webnode.WebNodes.GetItem( data.nodeRec.SubType )
+	;Assoc		styles = $WebLL.WebUtils.DisplayStylesGet( prgCtx )
+	;Integer	rowfactor = 1
+	;Integer	locIndex = Str.RChr( request.SCRIPT_NAME, "/" )
+	;String		cookieString = request.SCRIPT_NAME
+	;String		cookiePath = cookieString[ :locIndex ]
+	;List		dataTypes = webNode.GetMultiSelectButtons( prgCtx, request, response )
+	;Boolean	noMultiSelectButtons = FALSE
+	;Assoc		guiComponents = .fGUIComponents
+	;Object		additemcomponent = guiComponents.additemtoolbar
+	;Assoc		KiniSettings = $AdminUtils.GetNavConfigSettings( prgCtx, .fCookieData )
+	;Integer	listLength = Length( KiniSettings.defaultPageSizeChoices )
+
+	;if ( Isdefined( data.noMultiSelectButtons ) && data.noMultiSelectButtons )
+		;noMultiSelectButtons = TRUE
+	;end
+
+	;itemDescription = False
+	;if IsFeature( styles, "ItemDescription" )
+		;itemDescription = styles.itemDescription
+	;end
+
+	;if ( IsFeature( request, 'nextURL' ) )
+	;	nextUrl = request.nextURL
+	;else
+
+		;if ( RecArray.IsColumn( request, "sort" ) )
+
+			;sortStr = request.sort
+		;end
+
+		;nextUrl = Str.Format( "%1?func=ll&objid=%2&objAction=browse&sort=%3", url , data.nodeRec.DataID, Web.Escape( sortStr ) )
+	;end
+
+	;for dataType in dataTypes
+ 		;buttonTypes.( dataType.fOrder )= Assoc.CreateAssoc()
+ 		;buttonTypes.( dataType.fOrder ).dataType = dataType
+ 	;end
+
+	;dataTypes = Assoc.Keys( buttonTypes )
+
+	// -----------------------------------------------------
+
+	//Additional JS language files
+	//Loading these files first so that translations will work correctly.
+	;for outString in webNode.fAdditionalObjJSLangFiles
+		<script src="`img``outString``System.CurrentLocaleSuffix()`.js`.fResourceVersion`"></script>
+	;end
+
+	//Additional JS files
+	;for outString in webNode.fAdditionalObjJSFiles
+		<script src="`img``outString`.js`.fResourceVersion`"></script>
+	;end
+
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", Assoc{ 'class': '', 'rowid': 'MultiOperationBar1Row' } )
+
+	<div id="MultiOperationBar1" class="browseMultiSelectColor">
+		<div id="MultiDetailOperations" class="MultiDetailOperations">
+
+		;for order in dataTypes
+			;toolbarButtonCount += 1
+			;buttonType = buttonTypes.( order )
+
+			;buttonObj = buttonType.dataType
+			;if ( buttonObj.fExecutesOnClient )
+				;if ( IsDefined( buttonObj.fJavascriptFile ) && Length( buttonObj.fJavascriptFile ) > 0 )
+					<script src="`img``buttonObj.fJavascriptFile``.fResourceVersion`"></script>
+				;end
+			;end
+		;end
+
+		<script>
+
+		;;oscript{
+
+			for order in dataTypes
+				toolbarButtonCount += 1
+				buttonType = buttonTypes.( order )
+
+				buttonObj = buttonType.dataType
+
+				continueif ( buttonObj.fSingleSprite != TRUE )
+
+				img1 = Str.Format( "%1%2", img, buttonObj.fImage )
+				img2 = Str.Format( "%1%2", img, buttonObj.fImage2 )
+
+				if ( IsDefined( buttonObj.fImageXPos ) )
+
+					imgMap = Str.Format( "%1%2", img, buttonObj.fImageMap )
+					xpos = buttonObj.fImageXPos
+					ypos = buttonObj.fImageYPos
+					xpos2 = buttonObj.fImageXPos2
+					ypos2 = buttonObj.fImageYPos2
+				end
+
+				if ( toolbarButtonCount == Length(dataTypes) )
+					lastMenuItem = 1
+				end
+
+				if ( buttonObj.fExecutesOnClient )
+					if ( IsUndefined( xpos ) )
+						%fn_MultiButtonClient('`img1`', '`img2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fJavascriptFunctionName`', '`lastMenuItem`', `buttonObj.fSingleGradient`, '`buttonObj.fSingleCSSClass`');
+					else
+						%fn_MultiButtonPositionClient( '`imgMap`', '`xpos`', '`ypos`', '`xpos2`', '`ypos2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fJavascriptFunctionName`', '`lastMenuItem`', `buttonObj.fSpriteGradient`, '`buttonObj.fSpriteCSSClass`');
+					end
+				else
+					if ( IsUndefined( xpos ) )
+
+						%fn_MultiButton('`img1`', '`img2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fAction`', '`buttonObj.fType`', '`lastMenuItem`', `buttonObj.fSingleGradient`, '`buttonObj.fSingleCSSClass`');
+					else
+						%fn_MultiButtonPosition('`imgMap`', '`xpos`', '`ypos`', '`xpos2`', '`ypos2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fAction`', '`buttonObj.fType`', '`lastMenuItem`', `buttonObj.fSpriteGradient`, '`buttonObj.fSpriteCSSClass`');
+					end
+				end
+
+				xpos = Undefined
+			end
+
+		;;}
+
+		</script>
+		// Need to generate the more menu for the hidden buttons
+
+		;;call <htmlPrefix + "moremenu.html">( prgCtx, request, response, dataTypes, buttonTypes, nextUrl )
+			// This is an invisible iframe that is used to open the mailto link.  This is required to prevent
+			// Internet Explorer from opening a blank popup window when the mailto is in a different security
+			// zone from the intranet application.
+
+			<iframe id="emailFrame" aria-hidden="true" class="hiddenIFrame"></iframe>
+		</div>
+
+		;if ( addItemComponent.IsEnabled() )
+
+			;;call <additemComponent.fHTMLPath>( guicomponents )
+		;end
+	</div>
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", Assoc{ 'class': 'tblForeground', 'rowid': 'BrowseCoreRow' } )
+
+	;times.PrgCtx = prgCtx
+	
+	<DIV ID="browseCoreDiv"></DIV>
+
+	<script>
+		// OVERRIDE browse.js start 
+		this.arbitraryColumn = function( title, colID, sortable, width, alignment, wrapping, dataRowElementName)
+		{
+			var classes = "browseItem";
+			var headerClass = "browseListHeaderCenterText";
+
+			this.nowrap = ( wrapping == 1 || wrapping == 2 );
+			this.identifier = colID ;
+			this.getCellValue = function( dataRow, rowNo )
+			{
+				var val = dataRow[ dataRowElementName ];
+				if ( val == undefined )
+				{
+					val = "";
+				}
+				
+				if( dataRowElementName === "WND_PAWDXRef" ) {
+					
+					try {	
+						var values = JSON.parse( val );						
+						if( values && values.length ) {
+							retV = "<a href='`.Url()`?func=ll&objid=" + dataRow.dataId + "&objaction=XReference&nextUrl=" + "`Web.Escape( nextUrl )`'>Link</a>";
+						} else {
+							retV = "";
+						}
+						return retV;
+					} catch ( e ) {
+						return ""
+					}
+					
+				} else {
+					return val;//.EscapeHTML();
+				}
+			};
+
+			if ( alignment == "left" ) {
+				classes += " browseItemLeft";
+				headerClass = "browseListHeaderLeftText";
+			}
+			else if ( alignment == "right" ) {
+				classes += " browseItemRight";
+				headerClass = "browseListHeaderRightText";
+			}
+
+			this.SetHeaderParams( title, headerClass );
+			this.SetCellParams( classes );
+
+			// Need to bypass the automatic setters for these variables, since the
+			// setters apply to the prototype of arbitraryColumn and not the specific
+			// instances of arbitraryColumn.
+			this.sort = sortable;
+			this.colName = colID ;
+			this.cellWidth = width ;
+			this.shimWidth = width;
+
+			this.SortComparitor = function(a, b)
+			{
+				if (a[ dataRowElementName ] == undefined && b[ dataRowElementName ] == undefined) {return 0;}
+				if (a[ dataRowElementName ] == undefined || a[ dataRowElementName ] < b[ dataRowElementName ]) {return -1;}
+				if (b[ dataRowElementName ] == undefined || a[ dataRowElementName ] > b[ dataRowElementName ]) {return 1;}
+				return 0;
+			};
+		}
+		this.arbitraryColumn.prototype = new BrowseViewColumn();
+		// OVERRIDE browse.js end
+		
+		var ds = new Date();		
+		setMultiSelectButtons( `noMultiSelectButtons ? 'true' : 'false'` );
+		setMoreParam( '`"nextUrl=" + Web.Escape( nextUrl )`' );
+		setNextURL( decodeURIComponent( '`Web.EncodeForURL( nextUrl )`' ) );
+		setContainerId( "`data.nodeRec.DataID`" );
+		setContainerSubType( "`data.nodeRec.SubType`" );
+		setCurrentViewType( "`currentViewType`" );
+		setIsPaged( `str.String( webNode.Paging( prgCtx ) )` );
+		setHideSize( `webNode.ShouldHideSize()` );
+		setCookiePath( "`cookiePath`" );
+		setajaxBaseUrl( "`url`" );
+		setPartialBrowse( `data.partialBrowse` );
+
+		;if ( RecArray.IsColumn( request, "filterValue" ) && IsDefined( request.filterValue ) && request.filterValue != "" )
+			setFilterValue( "`request.filterValue`" );
+		;end
+
+		;if ( RecArray.IsColumn( request, "objFilter" ) && IsDefined( request.objFilter ) )
+			setObjFilter( "`request.objFilter`" );
+		;end
+
+		;if ( RecArray.IsColumn( request, "tab" ) && IsDefined( request.tab ) )
+			setTab( "`request.tab`" );
+		;end
+
+		initPopup();
+
+		;;oscript{
+
+			// Going to add the multi function button data so the bottom row can render correctly
+			for order in dataTypes
+
+				buttonType = buttonTypes.( order )
+				buttonObj = buttonType.dataType
+				continueif ( buttonObj.fSingleSprite != TRUE )
+				img1 = Str.Format( "%1%2", img, buttonObj.fImage )
+				img2 = Str.Format( "%1%2", img, buttonObj.fImage2 )
+
+				if ( IsDefined( buttonObj.fImageXPos ) )
+
+					imgMap = Str.Format( "%1%2", img, buttonObj.fImageMap )
+					xpos = buttonObj.fImageXPos
+					ypos = buttonObj.fImageYPos
+					xpos2 = buttonObj.fImageXPos2
+					ypos2 = buttonObj.fImageYPos2
+				end
+
+				if ( buttonObj.fExecutesOnClient )
+					if ( IsUndefined( xpos ) )
+
+						%AddMultiButtonClient( '`img1`', '`img2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fJavascriptFunctionName`', `buttonObj.fSingleGradient`, '`buttonObj.fSingleCSSClass`' )
+					else
+						%AddMultiButton2Client( '`imgMap`', '`xpos`', '`ypos`', '`xpos2`', '`ypos2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fJavascriptFunctionName`', `buttonObj.fSpriteGradient`, '`buttonObj.fSpriteCSSClass`' )
+					end
+				else
+					if ( IsUndefined( xpos ) )
+
+						%AddMultiButton( '`img1`', '`img2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fAction`', '`buttonObj.fType`', `buttonObj.fSingleGradient`, '`buttonObj.fSingleCSSClass`' )
+					else
+						%AddMultiButton2( '`imgMap`', '`xpos`', '`ypos`', '`xpos2`', '`ypos2`', `Str.JString( buttonObj.fName )`, `Str.JString( buttonObj.fDisplayName )`, '`buttonObj.fAction`', '`buttonObj.fType`', `buttonObj.fSpriteGradient`, '`buttonObj.fSpriteCSSClass`' )
+					end
+				end
+				xpos = Undefined
+			end
+		;;}
+		// **** Note this will come from the system settings in nav.config
+		;for idx = 1 to listLength
+			;if( idx == listLength )
+				;aryValues += Str.ValueToString( KiniSettings.defaultPageSizeChoices[ idx ] )
+			;else
+				;aryValues += Str.ValueToString( KiniSettings.defaultPageSizeChoices[ idx ] ) + ","
+			;end
+		;end
+
+		setPageDropDownValues( '[ `aryValues` ]' );
+
+		;if ( $Kernel.SystemPreferences.GetPrefInteger( 'General', 'Debug', 0 ) > 11 )
+			setDebugPagingInformation( true );
+		;end
+
+		// send out the column definition for this page.
+		setBrowseColumnDefinition( `%LStr.CString( webNode.GetBrowseColumnDefinition( prgCtx, request.node ), "'" )` );
+
+		// Set the menu parameters for the page size selector
+		// need to set the size of the page.  We are setting this to 25
+		// if there is no value but it should be defined by the user's settings
+		;if ( RecArray.IsColumn( request, "pageSize" ) )
+ 			setPageSize( "`request.pageSize`" );
+ 		;else
+ 			// **** Note this will come from the system settings in nav.config
+			setPageSize( `KiniSettings.defaultPageSize` );
+ 		;end
+
+		bc_setupMenu( "`url`"  , "`img`" );
+
+		;if ( RecArray.IsColumn( request, "sort" ) )
+			setSortColumn( "`request.sort`" )
+
+			//nullify the sort if it exists since the js will deal with it
+			;if ( RecArray.IsColumn( request, "sort" ) && isDefined( request.sort ) )
+				;request.sort = undefined
+			;end
+		;end
+
+		// convert the data to JSON to be added to the page
+		;checkVal = webNode._ConvertToJSON( prgCtx, request, contents, data.types )
+
+		;if ( IsDefined( data.page ) && IsDefined( data.pages ) )
+			;currentPageNumber = Math.min(  data.page - 1, data.pages - 1 )
+		;end
+
+		;outString = "{"
+		;outString += str.format( '"currentPageNum":%1', currentPageNumber ) + ','
+		;if isDefined( data.pages )
+			;outString += str.format( '"totalPages":%1', data.pages ) + ','
+		;else
+			;outString += str.format( '"totalPages":%1', 1 ) + ','
+		;end
+		;if isDefined( data.totalcount )
+			;outString += str.format( '"totalCount":%1', data.totalCount ) + ','
+		;else
+			;outString += str.format( '"totalCount":%1', 1 ) + ','
+		;end
+
+		;outString += str.format( '"dbTimeTaken":0' ) + ','
+		;outString += str.format( '"timeTaken":0' ) + ','
+		;outString += str.format( '"haveBigImages":"%1"', checkVal.haveBigImages ) + ','
+		;outString += str.format( '"myRows":%1', checkVal.outString ) + ','
+
+		;if ( IsDefined( data.hasStagedContent ) )
+
+			;outString += Str.Format( '"hasStagedContent":"%1","pstageID":%2', data.hasStagedContent, data.pStageID )
+		;else
+			;outString += Str.Format( '"hasStagedContent":"%1","pstageID":%2', FALSE, 0 )
+		;end
+
+		;outString += '}'
+
+		DataStringToVariables( `%LStr.CString( outString, "'" )` );
+
+		// Need to setup the subtype for the filter suggestions
+		;for subtype in data.types
+			;webNode = $WebNode.WebNodes.GetItem( subtype )
+			AddTypeReference( '`subtype`', '`%SwebNode.Name()`'  );
+		;end
+	</script>
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+	<!-- End File: webnode/browseviewcore.html -->
+;;end

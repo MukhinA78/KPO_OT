@@ -1,0 +1,735 @@
+	<!-- File: transmittal/edit.html (!!overriden!!)-->
+	<!-- RequestHandler: ll -->
+
+	;Boolean	attrUsage
+	;Boolean	inheritFromParent
+	;Dynamic	parentID
+	;Dynamic	nodeRec
+	;Assoc		displayParams
+
+	//;Boolean	adminHelp = .fData.adminHelp
+	;Assoc		response = .fData.response
+	;Assoc		data = .fData.response.data
+	;Boolean	attrsUseOld = $LLIApi.AttrsUseOld
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		imgPrefix = .IMG()
+	;String     modulePrefix = .ModHTMLPrefix( 'transmittal' )
+	;Record		request = .fData.request
+	;String		urlPrefix = .URL()
+	;String		nextUrl = data.nextUrl
+	//;String		wantIcons = $Kernel.SystemPreferences.GetPref( 'options', 'wantIcons', 'FALSE' )
+	;Integer	stepID = data.StepID
+
+
+//	;attrUsage = request.WebNode.LLNode().fAttrUsage
+//	;inheritFromParent = Length( data.InheritIDPrefix ) <= 0
+
+//	;if IsDefined( request.parentID )
+//		;parentID = request.parentID
+//	;else
+//		;parentID = 0
+//	;end
+
+	<link rel='stylesheet' type="text/css" href='`imgPrefix`style/screen.css'>
+	<link rel='stylesheet' type="text/css" href='`imgPrefix`transmittal/transmittal.css'>
+	
+	<style type="text/css">
+    body
+    {
+        font-family: Arial;
+        font-size: 10pt;
+    }
+    .modal
+    {
+        position: fixed;
+        z-index: 999;
+        height: 100%;
+        width: 100%;
+        top: 0;
+        left: 0;
+        background-color: Black;
+        filter: alpha(opacity=60);
+        opacity: 0.6;
+        -moz-opacity: 0.8;
+    }
+    .center
+    {
+        z-index: 1000;
+        margin: 300px auto;
+        padding: 10px;
+        width: 50px;
+        background-color: White;
+        border-radius: 10px;
+        filter: alpha(opacity=100);
+        opacity: 1;
+        -moz-opacity: 1;
+    }
+    .center img
+    {
+        height: 50px;
+        width: 50px;
+    }
+</style>
+	
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--
+		var	createInPopup = false
+		var	isDirty = false
+		var	needSubmitActions = false
+		var needName = true
+		var	needCheckCTTID = true
+		var	checkSwitchParent = false
+		
+		var header_tab_status = "Expanded";
+		var recip_tab_status = "Expanded";
+		var doc_tab_status = "Expanded";
+		var doc_tab_AllRowStatus = "Hidden";
+		var recip_tab_AllRowStatus = "Hidden";
+		var header_tab_AllRowStatus = "Hidden";
+		
+		function KeepFieldSet( field, originalValue, id )
+		{
+			if ( field.value != '' )
+			{
+				alert( "`%D[WebNode_JavaErrMsg.YouCanTEnterTextInByHandUseTheButtonToTheRight_]`" )
+				field.value = originalValue.value
+			}
+		}
+
+		function markDirty()
+		{
+			isDirty = true
+		}
+
+		function anyChanged()
+		{
+			if ( isDirty )
+			{
+				if (confirm("`%D[WebDoc_HTMLLabel.ConfirmDiscard]`"))
+				{
+					return true
+				}
+				else
+				{
+					return false
+				}
+			}
+
+			return true
+		}
+
+
+		function iconPicker()
+		{
+				var		gif = this.EditForm.nodeGIF.value
+				var		name = this.EditForm.name.value
+				var		w = window.open('`.URL()`?func=ll.iconpicker&form=EditForm&defIcon=' + gif+"&docName=" + name, 'IconPicker','width=460,height=460,resizable=yes,scrollbars=yes,menubar=no');
+		}
+
+
+
+		function onLoadWizardPage()
+		{
+			;if data.pageError
+				alert( "`%Ddata.pageError`" )
+			;end
+
+			if ( typeof LoadWizardPage == 'function' )
+			{
+				LoadWizardPage()
+			}
+		}
+		/*
+		function doSubmitTrans( requestType )
+		{	
+			if(requestType != '0' && requestType != '4')		
+			{	
+				if($("#RecipNoItemTR").length)
+				{
+					alert("`[TRANSMITTAL_ERRMSG.TransmittalMustContainRecips]`");
+					return false;
+				}
+				if($("#docNoItemTR").length)
+				{
+					alert("`[TRANSMITTAL_ERRMSG.TransmittalMustContainDocs]`");
+					return false;
+				}
+			}
+			var theForm = window.document.EditForm;
+			
+			//TRANS-1618 Checking func values when view is attached to Header form
+					
+			if(window.document.EditForm.func[0] != undefined) {
+			   theForm.func[0].value= 'transmittal.EditTransmittal2';	
+			}
+			else {
+			   theForm.func.value= 'transmittal.EditTransmittal2';	
+			}
+			
+			theForm.requestType.value = requestType;
+			theForm.submit()
+			 $(".modal").show();
+			return true;
+		}
+		*/
+		//Code for calendar control
+		
+		var fieldname;
+		var CalWidth=180;		
+		var format;
+		var NN4 = (navigator.appName.indexOf("Netscape")>=0 && !document.getElementById)? true : false;
+		var NN6 = (document.getElementById && navigator.appName.indexOf("Netscape")>=0 )? true: false;
+		var TOP;
+		var LEFT;
+
+		if(NN4)document.captureEvents(Event.MOUSEMOVE);
+
+		document.onmousemove = LogPosition;
+
+		function LogPosition(evt){
+
+			if (NN4||NN6){
+				LEFT=evt.screenX;
+				TOP=evt.screenY-10;
+			}
+			else{
+				LEFT=event.screenX;
+				TOP=event.screenY-10;
+			}
+
+		}
+
+		function SetDate(DATE, fieldname){
+			//alert(fieldname)
+			if(fieldname instanceof Array){
+			    $.each( fieldname, function( i, field ) {
+				  $( 'input[name =' + field + ']' ).val(DATE);
+				  $($.find('#_datepicker_'+ field)[0]).val(DATE);
+				})
+				var Url = "`.URL()`",
+				    args='';
+					
+				args = args + "func=transmittal.UpdateDueDate";
+				args = args + "&ModifiedDate="+ DATE;
+				args = args + "&cacheID=`data.CacheID`";
+				
+				$.ajax({
+				'url': Url, 
+				data: args,
+				dataType: "json",
+				type: "POST", 				
+				success: function(data){
+					//set the header form due date if selected date is higher than current due date
+					if(data.success){
+						$( 'input[name=DueDate]' ).val(DATE);
+					}
+				}
+				});	
+			}
+			else{
+				fieldname.value = DATE;
+			}
+			//fieldname = null;
+			startyear = null;
+			endyear = null;
+			format = null;
+		}
+		function ShowCalendar(formname, FIELD_NAME, FORMAT_STR){
+
+			fieldname = FIELD_NAME;
+			var Today = new Date();        
+			var startyear = Today.getFullYear();			
+			var endyear = Today.getFullYear()+1;
+			format = FORMAT_STR
+
+			var  url;
+			url = "`.URL()`?func=transmittal.Calendar";
+			url = url + "&FormName=" + formname;
+			url = url + "&FieldName=" + fieldname;
+			url = url + "&StartYear=" + startyear;
+			url = url + "&EndYear=" + endyear;
+			url = url + "&Format=" + format;
+			var strFeatures = "width=" + CalWidth + ",height=140" + ",left=" + LEFT + ",top=" + TOP;
+			w = window.open( url ,"Calendar" , strFeatures );
+			if ( w.focus ) {w.focus()}
+
+		}
+		
+		function configureHeaderHeight(heightToConfigure){			
+			var header_headingHeight = $("#header_tabbar_heading").height();			
+			heightToConfigure = heightToConfigure - header_headingHeight;
+			$("#header_tabbar_div").css({"max-height":heightToConfigure,"overflow-y":"scroll"});
+		}
+		
+		function configureRecipHeight(heightToConfigure){			
+			var recip_headingHeight = $("#recip_tabbar_heading").height();
+			var recip_tabbar_0_height = $("#recip_tabbar0").height();
+			if(recip_tabbar_0_height){
+				heightToConfigure = heightToConfigure - (recip_headingHeight+recip_tabbar_0_height);
+			}
+			else{
+				heightToConfigure = heightToConfigure - (recip_headingHeight);
+			}
+			$("#recip_tabbar_div").css({"max-height":heightToConfigure,"overflow-y":"scroll"});
+		}
+		
+		function configureDocHeight(heightToConfigure){			
+			var doc_headingHeight = $("#doc_tabbar_heading").height();
+			var doc_tabbar_0_height = $("#doc_tabbar0").height();
+			var doc_tabbar_2_height = $("#doc_tabbar2").height();
+			if(doc_tabbar_0_height && doc_tabbar_2_height ){
+				heightToConfigure = heightToConfigure - (doc_headingHeight+doc_tabbar_0_height+doc_tabbar_2_height);
+			}
+			else{
+				heightToConfigure = heightToConfigure - (doc_headingHeight);
+			}
+			$("#doc_tabbar_div").css({"max-height":heightToConfigure,"overflow-y":"scroll"});
+		}
+		
+		function adjustHeight1()
+		{
+			tr1Height = $("#transContainer > table > tbody > tr:nth-child(1)").height();
+			tr2Height = $("#transContainer > table > tbody > tr:nth-child(2)").height();
+			tr3Height = $("#transContainer > table > tbody > tr:nth-child(3)").height();			
+			tr4Height = $("#transContainer > table > tbody > tr:nth-child(4)").height();
+			var total = tr1Height+tr2Height+tr3Height+tr4Height;
+			var noOfTabExpanded = 0;
+			if(header_tab_status == "Expanded")
+			{
+				noOfTabExpanded = noOfTabExpanded +1;
+			}
+			if(recip_tab_status == "Expanded")
+			{
+				noOfTabExpanded = noOfTabExpanded +1;
+			}
+			if(doc_tab_status == "Expanded")
+			{
+				noOfTabExpanded = noOfTabExpanded +1;
+			}
+			if(contentAreaHeight < total )
+			{
+				if(noOfTabExpanded == 0)
+				{
+					return;
+				}
+				if(noOfTabExpanded == 1)
+				{					
+					if(header_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr1Height-(total-contentAreaHeight));
+						configureHeaderHeight(heightToConfigure);
+					}
+					if(recip_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr2Height-(total-contentAreaHeight));
+						configureRecipHeight(heightToConfigure);
+					}
+					if(doc_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr3Height-(total-contentAreaHeight));
+						configureDocHeight(heightToConfigure);
+					}
+				}
+				if(noOfTabExpanded == 2)
+				{				
+					if(header_tab_status == "Expanded" && recip_tab_status == "Expanded")
+					{
+						var heightToConfigureForHeader = tr1Height;
+						var heightToConfigureForRecip = tr2Height;
+						var diff = total-contentAreaHeight;	
+						if(tr1Height > tr2Height)
+						{
+							heightToConfigureForHeader = tr1Height - diff;
+						}
+						else
+						{
+							heightToConfigureForRecip = tr2Height - diff;
+						}
+						configureHeaderHeight(heightToConfigureForHeader);
+						configureRecipHeight(heightToConfigureForRecip);
+						return;
+					}
+					if(recip_tab_status == "Expanded" && doc_tab_status == "Expanded")
+					{						
+						var heightToConfigureForRecip = tr2Height;
+						var heightToConfigureForDoc = tr3Height;	
+						var diff = total-contentAreaHeight;			
+						if(tr2Height > tr3Height)
+						{
+							heightToConfigureForRecip = tr2Height - diff;
+						}
+						else
+						{
+							heightToConfigureForDoc = tr3Height -diff;
+						}
+						configureRecipHeight(heightToConfigureForRecip);
+						configureDocHeight(heightToConfigureForDoc);
+						return;
+					}
+					if(header_tab_status == "Expanded" && doc_tab_status == "Expanded")
+					{	
+						var diff = total-contentAreaHeight;
+						var heightToConfigureForHeader = tr1Height;
+						var heightToConfigureForDoc = tr3Height;
+						if(tr1Height > tr3Height)
+						{
+							heightToConfigureForHeader = tr1Height-diff;
+						}
+						else
+						{
+							heightToConfigureForDoc = tr3Height-diff;
+						}						 	
+						configureHeaderHeight(heightToConfigureForHeader);
+						configureDocHeight(heightToConfigureForDoc);
+						return;
+					}
+				}
+				if(noOfTabExpanded == 3)
+				{
+					var heightToConfigure = contentAreaHeight/3;
+					configureHeaderHeight(heightToConfigure);
+					configureRecipHeight(heightToConfigure);
+					configureDocHeight(heightToConfigure);
+				}
+			}
+			else
+			{
+				if(noOfTabExpanded == 1)
+				{				
+					if(header_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr1Height+(contentAreaHeight-total));
+						configureHeaderHeight(heightToConfigure);
+						return;
+					}
+					if(recip_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr2Height+(contentAreaHeight-total));
+						configureRecipHeight(heightToConfigure);
+						return;
+					}
+					if(doc_tab_status == "Expanded")
+					{
+						var heightToConfigure = (tr3Height+(contentAreaHeight-total));
+						configureDocHeight(heightToConfigure);
+						return;
+					}
+				}
+				if(noOfTabExpanded == 2)
+				{				
+					if(header_tab_status == "Expanded" && recip_tab_status == "Expanded")
+					{
+						var heightToConfigureForHeader = (tr1Height+((contentAreaHeight-total)/2));
+						var heightToConfigureForRecip = (tr2Height+((contentAreaHeight-total)/2));
+						configureHeaderHeight(heightToConfigureForHeader);
+						configureRecipHeight(heightToConfigureForRecip);
+						return;
+					}
+					if(recip_tab_status == "Expanded" && doc_tab_status == "Expanded")
+					{						
+						var heightToConfigureForRecip = (tr2Height+((contentAreaHeight-total)/2));
+						var heightToConfigureForDoc = (tr3Height+((contentAreaHeight-total)/2));						
+						configureRecipHeight(heightToConfigureForRecip);
+						configureDocHeight(heightToConfigureForDoc);
+						return;
+					}
+					if(header_tab_status == "Expanded" && doc_tab_status == "Expanded")
+					{						
+						var heightToConfigureForHeader = (tr1Height+((contentAreaHeight-total)/2));
+						var heightToConfigureForDoc = (tr3Height+((contentAreaHeight-total)/2));						
+						configureHeaderHeight(heightToConfigureForHeader);
+						configureDocHeight(heightToConfigureForDoc);
+						return;
+					}
+				}
+				if(noOfTabExpanded == 3)
+				{
+					var heightToConfigure = contentAreaHeight/3;
+					configureHeaderHeight(heightToConfigure);
+					configureRecipHeight(heightToConfigure);
+					configureDocHeight(heightToConfigure);
+				}
+			}
+		}
+		
+		function hideOrShow(e,tab){
+			if(tab == "header_tabbar")
+			{
+				var tabsdiv = document.getElementById(tab);
+				if(header_tab_status == "Expanded")
+				{// collapse Header tab
+					header_tab_status = "Collapsed";
+					tabsdiv.style.display="none";				
+					e.target.src="`imgPrefix`style/images/sidebarpanel_expand.png";					
+				}
+				else // Expand Header Tab
+				{
+					header_tab_status = "Expanded";
+					document.getElementById(tab).removeAttribute("style");								
+					e.target.src="`imgPrefix`style/images/sidebarpanel_collapse.png";					
+				}
+			}
+			else if(tab == "recip_tabbar")
+			{				
+				var tabsdiv0 = document.getElementById(tab+"0");
+				var tabsdiv1 = document.getElementById(tab+"1");
+				//var tabsdiv2 = document.getElementById(tab+"2");
+				if(recip_tab_status == "Expanded")
+				{
+					recip_tab_status = "Collapsed";					
+					tabsdiv0.style.display="none";
+					tabsdiv1.style.display="none";
+					//tabsdiv2.style.display="none";		
+					e.target.src="`imgPrefix`style/images/sidebarpanel_expand.png";					
+				}
+				else
+				{
+					recip_tab_status = "Expanded";
+					document.getElementById(tab+"0").removeAttribute("style");
+					document.getElementById(tab+"1").removeAttribute("style");
+					//document.getElementById(tab+"2").removeAttribute("style");													
+					e.target.src="`imgPrefix`style/images/sidebarpanel_collapse.png";
+				}
+			}
+			else if(tab == "doc_tabbar")
+			{				
+				var tabsdiv0 = document.getElementById(tab+"0");
+				var tabsdiv1 = document.getElementById(tab+"1");
+				var tabsdiv2 = document.getElementById(tab+"2");
+				if(doc_tab_status == "Expanded")
+				{
+					doc_tab_status = "Collapsed";					
+					tabsdiv0.style.display="none";
+					tabsdiv1.style.display="none";
+					tabsdiv2.style.display="none";		
+					e.target.src="`imgPrefix`style/images/sidebarpanel_expand.png";
+				}
+				else
+				{
+					doc_tab_status = "Expanded";
+					document.getElementById(tab+"0").removeAttribute("style");
+					document.getElementById(tab+"1").removeAttribute("style");
+					document.getElementById(tab+"2").removeAttribute("style");
+					e.target.src="`imgPrefix`style/images/sidebarpanel_collapse.png";
+				}
+			}
+			adjustHeight1();
+			changeText_to_showAll();
+		}
+		
+		function hideOrShowAllRows(e,tab){
+			if(tab == "recip_tabbar")
+			{				
+				var tabsdiv0 = document.getElementById(tab+"0");
+				var tabsdiv1 = document.getElementById(tab+"1");
+				var tabsdiv2 = document.getElementById(tab+"2");
+				if(recip_tab_AllRowStatus == "Hidden")
+				{
+					recip_tab_AllRowStatus = "Showed";
+					$("#recip_tabbar_div").css({"max-height":"none","overflow-y":"visible"});
+					$("#transContainer").css({"max-height":"none"});					
+					$("#recip_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.Restore]`");	
+				}
+				else
+				{
+					recip_tab_AllRowStatus = "Hidden";
+					$("#transContainer").css({"max-height":contentAreaHeight});
+					adjustHeight1();					
+					changeText_to_showAll();
+				}
+			}
+			else if(tab == "header_tabbar")
+			{	
+
+										
+					if(header_tab_AllRowStatus == "Hidden")
+					{
+						header_tab_AllRowStatus = "Showed";		
+
+						$("#header_tabbar_div").css({"max-height":"none","overflow-y":"visible"});
+						$("#transContainer").css({"max-height":"none"});					
+						$("#header_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.Restore]`");				
+					}
+					else
+					{
+						header_tab_AllRowStatus = "Hidden";
+						$("#transContainer").css({"max-height":contentAreaHeight});
+						adjustHeight1();
+						changeText_to_showAll();
+					}
+			}
+			else if(tab == "doc_tabbar")
+			{
+				if(doc_tab_AllRowStatus == "Hidden")
+				{
+					doc_tab_AllRowStatus = "Showed";		
+
+					$("#doc_tabbar_div").css({"max-height":"none","overflow-y":"visible"});
+					$("#transContainer").css({"max-height":"none"});					
+					$("#doc_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.Restore]`");					
+				}
+				else
+				{
+					doc_tab_AllRowStatus = "Hidden";
+					$("#transContainer").css({"max-height":contentAreaHeight});
+					adjustHeight1();
+					changeText_to_showAll();
+				}
+			}
+		}
+		function changeText_to_showAll(){
+			doc_tab_AllRowStatus = "Hidden";
+			recip_tab_AllRowStatus = "Hidden";
+			header_tab_AllRowStatus = "Hidden";
+			$("#recip_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.ShowAll]`");
+			$("#doc_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.ShowAll]`");
+			$("#header_showAllRowsID").text("`[TRANSMITTAL_HTMLLABEL.ShowAll]`");
+		}
+		
+		var bodyHeight = 0;
+		var headerHeight = 0;
+		var footerHeight = 0;
+		var contentAreaHeight = 0;
+		var tr1Height = 0;
+		var tr2Height = 0;
+		var tr3Height = 0;
+		var tr4Height = 0;
+		var tr1Height_initial = 0;
+		var tr2Height_initial = 0;
+		var tr3Height_initial = 0;
+		var tr4Height_initial = 0;
+
+		$(document).ready(function () {
+
+			bodyHeight = $("body").height();
+			headerHeight = $("#LLInnerContainer > tbody >tr:first").height();
+			footerHeight = $("#LLInnerContainer > tbody >tr:last").height();
+			contentAreaHeight = bodyHeight - (headerHeight + footerHeight+30);
+			tr4Height_initial = $("#transContainer > table > tbody > tr:nth-child(4)").height();
+			contentAreaHeight = contentAreaHeight - tr4Height_initial;
+			$("#transContainer").css({"max-height":contentAreaHeight});
+
+			adjustHeight1();
+			
+			tr1Height_initial = $("#transContainer > table > tbody > tr:nth-child(1)").height();
+			tr2Height_initial = $("#transContainer > table > tbody > tr:nth-child(2)").height();
+			tr3Height_initial = $("#transContainer > table > tbody > tr:nth-child(3)").height();			
+			tr4Height_initial = $("#transContainer > table > tbody > tr:nth-child(4)").height();
+
+			onLoadWizardPage();
+		});
+		
+		
+	%//-->
+	</SCRIPT>
+
+
+	// these object types can upload a file during creation, so we need to make sure
+	// the request is directed to the primary Content Server
+		
+	;String transListID = ""
+	;String transListURL = ""
+	;Integer  coversheetID
+	;Integer  packageandsendflag = 1
+	;if IsFeature(response,"TransListData") AND IsDefined(response.TransListData) AND IsFeature(response.TransListData,"trans_list_id")
+	;   coversheetID = response.TransListData.coversheet_id
+	;	transListID = Str.String(response.TransListData.trans_list_id)
+	;	packageandsendflag = response.TransListData.packageandsendflag
+	;	transListURL = .URL()+"?func=ll&objId="+transListID+"&objAction=browse&viewType=1"
+	;end	
+	;if ( .RemoteClient() )
+		;urlPrefix = .UploadURL()
+		;nextUrl = .RemoteClientNextUrl( nextUrl )
+		;transListURL = .RemoteClientNextUrl( transListURL )
+	;end
+
+	<FORM NAME="EditForm" ACTION="`urlPrefix`" METHOD="post" ENCTYPE="multipart/form-data">
+	<INPUT TYPE="hidden" NAME="func" VALUE="transmittal.EditTransmittal">
+	<INPUT TYPE="hidden" NAME="objId" VALUE="`request.objId`">
+	<INPUT TYPE="hidden" NAME="nextURL" ID="nextURL" VALUE="`transListURL`">
+	<INPUT TYPE="hidden" NAME="cacheID" VALUE="`data.cacheID`">
+	<INPUT TYPE="hidden" NAME="requestType" VALUE="-1">
+
+	<TABLE ALIGN="CENTER" WIDTH="100%" height="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+		
+    		;displayParams.class = "tblBackground-BrowseView"
+			;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams)
+			<div id="transContainer">
+			<TABLE WIDTH="100%" height="100%" CELLSPACING="1" CELLPADDING="0" BORDER="0">
+
+				//	Specific node type data	input area.
+				;;call <htmlPrefix + "box.html">( "BEGIN_TAB")
+					;;call <modulePrefix + "edittransmittal1.html">
+				;;call <htmlPrefix + "box.html">( "END_TAB")
+				
+				;;call <htmlPrefix + "box.html">( "BEGIN_TAB")
+					;;call <modulePrefix + "edittransmittal3.html">
+				;;call <htmlPrefix + "box.html">( "END_TAB")
+				
+						
+				;;call <htmlPrefix + "box.html">( "BEGIN_TAB")
+					;;call <modulePrefix + "edittransmittal2.html">
+				;;call <htmlPrefix + "box.html">( "END_TAB")
+						
+				<TR>
+				  <TD class="actionBar" COLSPAN="2" nowrap> 
+					<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`imgPrefix`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+						<TR>
+							<TD><IMG SRC="`imgPrefix`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+							<TD ALIGN="CENTER">
+							<INPUT id ="saveBtn" TYPE="BUTTON" NAME="Close" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.SaveANDClose]`" ONCLICK="doSubmitTrans('0')">							
+							;if( coversheetID == 0 )
+								;if ( response.Status ==  $TransmittalStatusDraft )
+									<INPUT id ="SendBtn" TYPE="BUTTON" NAME="Submit" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.AddCoverSheetANDSend]`" ONCLICK="return doSubmitTrans('3')">
+									<INPUT id ="cancelBtn" TYPE="BUTTON" NAME="Cancel" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.Cancel]`" ONCLICK="doSubmitTrans('4')">
+								;end
+							;else
+								;if ( response.Status ==  $TransmittalStatusDraft )
+									<INPUT id ="AddCoverSheetANDSaveBtn" TYPE="BUTTON" NAME="Submit" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.AddCoverSheetANDSave]`" ONCLICK="return doSubmitTrans('1')">
+									;if(packageandsendflag == 1)
+										<INPUT id ="AddCoverSheetANDSendBtn" TYPE="BUTTON" NAME="Submit" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.AddCoverSheetANDSend]`" ONCLICK="return doSubmitTrans('2')">
+									;end
+									<INPUT id ="cancelBtn" TYPE="BUTTON" NAME="Cancel" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.Cancel]`" ONCLICK="doSubmitTrans('4')">
+								;elseif ( response.Status ==  $TransmittalStatusPackaged )
+									<INPUT id ="ReplaceCoverSheetANDCloseBtn" TYPE="BUTTON" NAME="Submit" CLASS="button" VALUE="`[TRANSMITTAL_HTMLLABEL.ReplaceCoverSheetANDClose]`" ONCLICK="doSubmitTrans('1')">
+								;end
+ 							;end
+ 												
+							</TD>
+						</TR>
+					</TABLE>
+				  </TD>
+				</TR>
+
+			</TABLE>
+			</div>
+			;;call <htmlPrefix + "box.html">( "END_SECTION")
+			
+			;if ( .RemoteClient() )
+				<INPUT TYPE="HIDDEN" NAME="HTTP_COOKIE" VALUE="`.fArgs.HTTP_COOKIE`">
+			;end
+			
+	</TABLE>
+	
+	</FORM>
+
+<div class="modal" style="display: none">
+    <div class="center">
+        <img alt="" src="`imgPrefix`circleecm_progmeter40x40.gif" />
+    </div>
+</div>
+	<script>
+		console.log("load actions...");
+		$("#AddCoverSheetANDSaveBtn").prop("disabled",true);
+		setTimeout(() => {
+			
+			let script = document.createElement('script');
+			script.src = '/img/kpotransmittalextension/js/edit_transmittal.js';
+			script.async = true;
+			
+			document.head.appendChild(script);
+			console.log("overrided acctions has been added.")
+			$("#AddCoverSheetANDSaveBtn").prop("disabled",false);
+		}, 2000);
+	</script>
+	<!-- End File: transmittal/edit.html -->

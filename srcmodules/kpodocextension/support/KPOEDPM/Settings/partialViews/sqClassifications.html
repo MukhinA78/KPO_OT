@@ -1,0 +1,55 @@
+<div ng-app="EDPMApp" ng-controller="sqClassificationsSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()" 
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr valign="center">
+					<td align="left"" class="label">
+						&nbsp;&nbsp;{{gv.tr.IncludeClassifications}}&nbsp;&nbsp;
+					</td>
+					<td style="padding:0px;">
+						<table width="100%" border="0" cellspacing="0" cellpadding="0">
+							<thead>
+								<tr align="center" class="adminBoxTitleBar">
+									<td style="width:100%">
+									</td>
+									<td>
+										<input type="button" class="button" value="Add classification" ng-click="addClassification()">
+									</td>
+								</tr>
+							</thead>
+							<tbody ng-repeat="x in settings.classifications">
+								<tr align="center" >
+									<td style="width:100%">
+										<select style="width:100%;" 
+											name="ClassifID"
+											ng-model="x.ID"
+											ng-options="option.value as option.name for option in existsClassifications">
+											<option value="">...</option>
+										</select>
+									</td>
+									<td style="width:100%">
+										<input type="button" class="button" value="Del classification" ng-click="delClassification( $index )">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" value={{tr.Save}} ng-click="saveSettings()">
+		</td></tr>
+	</table>
+	
+</div>

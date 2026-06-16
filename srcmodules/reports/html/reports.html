@@ -1,0 +1,258 @@
+;String lang = "en_US"
+;String mlang = "en-US"
+;String rtl = ""
+;String krtl = ""
+;Assoc result
+;if IsDefined(.fPrgCtx)
+	;result=.fPrgCtx.GetUserLanguage()
+	;if result.ok
+		;lang = result.userLanguage
+		;if lang == 'iw_IL'
+			;mlang = 'he-IL'
+			;rtl = 'class="k-rtl"'
+			;krtl = ' k-rtl'
+		;elseif lang == 'en'
+			;mlang = 'en-GB'
+		;else
+			;mlang = Str.Replace(lang, '_', '-')
+		;end
+	;end
+;end
+
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common-material.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.blueopal.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.blueopal.mobile.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.rtl.min.css" />
+<link rel="stylesheet" href="/img/reports/css/reports.css" />
+<div id="reportsMainContent">
+;if lang == 'iw_IL'
+	<div>
+		<div id="reportsListWrapperRTL" `%Lrtl`>
+			<div id="reportsList"></div>
+			<div id="reportsListLabel" class="r-label">`[REPORTS.SelectReport]`</div>
+		</div>
+		<div id="columnCountWrapperRTL" `%Lrtl`>
+			<div id="columnCount"></div>
+			<div id="columnCountLabel" class="r-label">`[REPORTS.SelectParametersColumnsCount]`</div>
+		</div>
+	</div>
+;else
+	
+	<div id="columnCountWrapper">
+		<div id="columnCountLabel" class="r-label">`[REPORTS.SelectParametersColumnsCount]`</div>
+		<div id="columnCount"></div>
+	</div>
+	
+	<div id="reportsListWrapper">
+		<div id="reportsListLabel" class="r-label">`[REPORTS.SelectReport]`</div>
+		<div id="reportsList"></div>
+	</div>
+	
+	<div id="columnsOrderWrapper">
+		<div class="button-group">
+			<button id="columnsConfig" class="k-primary k-button" data-role="button" role="button" aria-disabled="false" tabindex="0">Columns config</button>
+		</div>
+	</div>
+;end
+
+<div id="parameters" `%Lrtl`>
+	<div class="parameters-box" style="max-height: 155px; max-width: 1300px; overflow: auto; border: 1px solid #d5d5d5; border-radius: 3px; margin-top: 5px; margin-bottom: 5px; padding-bottom: 5px;">
+		<ul data-template="fieldsTemplate" data-bind="source: fields" class="data-template"></ul>
+	</div>
+</div>
+<!-- Kendo Template binds properties from model to input fields -->
+<script id="fieldsTemplate" type="text/x-kendo-template">
+	;if lang == 'iw_IL'
+		<li class="form-field">
+	;else
+		<li>
+	;end
+		;if lang != 'iw_IL'
+			<label data-bind="attr: { for: name}, text: label" style="float:left; padding-top:7px"></label>
+		;end
+		# if (get("date")) { #
+			<input data-role="datepicker" data-bind="value: value" class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } else if (get("dateRange")) { #
+			from &nbsp
+			<input data-role="datepicker" data-bind="value: value" class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+			&nbsp&nbsp&nbsp to &nbsp
+			<input data-role="datepicker" data-bind="value: value" class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } else if (get("number")) { #
+			<input data-role="numerictextbox" data-format="n0" data-bind="value: value" class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } else if (get("boolean")) { #
+			<div data-bind="attr:{class: css}"><input data-bind="attr: { type: type, name: name, id: id }" class="field`%Lkrtl`" # if (get("value")) {# checked #} #/></div>
+		# } else if (get("sqlDataList")) { #
+			<input data-role="combobox" data-text-field="text" data-value-field="value" data-bind="source: dataList", class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } else if (get("sqlDataListByID")) { #
+			<input data-role="combobox" data-text-field="text" data-value-field="value" data-bind="source: dataList", class="field`%Lkrtl`" # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } else {#
+			<input data-bind="attr: { type: type, name: name, class: css, id: id, value: value}" `%Lrtl` # if (get("required")) {# required #} # # if (get("disabled")) {# disabled #} # />
+		# } #
+		;if lang == 'iw_IL'
+			<label data-bind="attr: { for: name}, text: label" style="padding-top:7px"></label>
+		;end
+	</li>
+</script>
+
+<!-- Some template for PDF -->
+<script type="x/kendo-template" id="page-template">
+	<div>
+		<div class="page-template">
+			<div class="header">
+				<div style="float: right">`%L[REPORTS.Page]` #: pageNum #</div>
+				<div style="float: left; font-size: 18px; font-weight: bold" id="pdf-title">{title}</div>
+			</div>
+			<div class="watermark"><img src="/img/reports/img/logo.png"></div>
+			<div class="footer">
+				`%L[REPORTS.Page]` #: pageNum # `%L[REPORTS.Of]` #: totalPages #
+			</div>
+		</div>
+	</div>
+</script>
+
+<script id="template-columns-config-dialog" type="text/x-kendo-template">
+	<div class="form-group" id="columnsConfigApp" ng-app="columnsConfigApp" ng-controller="columnsConfigCtrl as columnsConfigCtrl">
+		<table style="width:100%" cellpadding="0" cellspacing="0" class="columnsTableStripped">
+			<tr ng-repeat="row in columnsData track by $index" class="columnsRowStripped">
+				<td style="text-align:center;">{{row.Title}}</td>
+				<td style="text-align:center;">Hidden: <input type="checkbox" ng-model="row.isHidden"></td>
+				<td style="text-align:center;">
+					<img
+						class="hoveredImg"
+						ng-click="up($index)"
+						style="margin-top:10px;"
+						title="change order"
+						img-type="up"
+						width="20" height="20"
+						src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAD/h4/MvwAAAAd0SU1FB+oEAwg1H70UBZEAAAEwSURBVEjH7dSxSsNQFMbxf9JC1Q6d2klxqmtHoTjrA+gLFEHcdPJJOjnpC/QF+gBB3LpWlEInO0igaVIh/Ry0wdTcJI0IIp5syf2dc0+458KfjzLl9AWlDH7FAQ6LYtUtLvDxucQqlqCDixAunSL8mAn6eCacrMsPGUdciDFH6/A2wxgX4oF2Xt5i8IULMaCVhzdxErkQDs0svk3fyIXos5PG6/RSuRA96iZe4yaTC3FLLYlX6ebiQnSpLtlyFmzOOSVgiofHlFc2YgdYvODi4eExYw+fewREi0rsUnl/BYTsc83mpwQ+Z9xF5SzmjAiBaFhDHmMNNVYmcMETw6TObcMPtfOuNCXIHf8JfjCBtfLFNl2spls/YMRWdDItZgSmSslRoRHbw4Jn5t9t95fGG9igrAnb9JLzAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTA0LTAzVDA4OjUzOjIxKzAwOjAwmvxNhwAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wNC0wM1QwODo1MzoyMSswMDowMOuh9TsAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMDQtMDNUMDg6NTM6MzErMDA6MDBwHtR6AAAAAElFTkSuQmCC'/>
+				</td>
+				<td style="text-align:center;">
+					<img
+						class="hoveredImg"
+						ng-click="down($index)"
+						style="margin-top:10px;"
+						title="change order"
+						img-type="down"
+						width="20" height="20"
+						src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAD/h4/MvwAAAAd0SU1FB+oEAwkAHmngnYYAAAEhSURBVEjH7ZQ7bsJAEIY/m2dCgSigSoQoqN1zgHCApEf0kaDiEKlNHy7ABTgAEiVt0kSiggLRxCIILwWOweA1YyQKELONZzTfv48ZD1y9GZp4hhLmnu8yZRmWmNQIWPR4RPnb/NJgFEcgS5mHPd8hG55oagQUbsB3/dMIBcR2F7iggCuIALtGSlAm49d6TeVA2qTClITnGSz5Yb39/E94p0PKk1CkKQT+E8WcPy9isOID+/BMOWyUcNnkwq6TpyfCP8nrnrRI/yTepxhVlWcGkfiAp1OFrTLU4kOqkt6wGIfiYywJDlDj+wj/oibFAepMAviElzg4wBszH5/xGhcHaLJAoVjQPAcHgzYODi3t8Ec/lQGvZRVd3UCVWDJyi9uwDcWRpVjIXmRdAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTA0LTAzVDA4OjU5OjQwKzAwOjAw7cbffQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0wNC0wM1QwODo1OTo0MCswMDowMJybZ8EAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMDQtMDNUMDk6MDA6MzArMDA6MDCRnxEKAAAAAElFTkSuQmCC'/>
+				</td>
+			</tr>
+		</table>
+	</div>
+</script>
+
+<script id="template-save-as-dialog" type="text/x-kendo-template">
+	<div class="form-group">
+		<label>Save as:</label>
+		<input id="saveCurrentConfigAs" style="width:100%;"/>
+	</div>
+</script>
+
+<div class="report-modal">
+	<div id="columnsConfigDialogAs"></div>
+</div>
+<div class="report-modal">
+	<div id="dialogSaveConfigAs"></div>
+</div>
+<div class="report-modal">
+	<div id="dialogDeleteCurrentConfig"></div>
+</div>
+<div class="report-modal">
+	<div id="dialogReport">Please wait...</div>
+</div>
+
+<div id="errorDialog"></div>
+<div `%Lrtl`>
+	<div class="button-group">
+		<button id="runReport" class="k-primary">`[REPORTS.runReport]`</button>
+		<button id="saveReportConfig" class="k-primary">`[REPORTS.saveReportConfig]`</button>
+		<button id="deleteReportConfig" class="k-primary">Delete Config</button>
+		<div id="savedConfigsListWrapperRTL" style="width:500px;float:left;">
+			<div id="savedConfigsList" style="width:300px;"></div>
+			<div id="savedConfigsListLabel" class="r-label">Select Saved Config</div>
+		</div>
+	</div>
+</div>
+
+<div `%Lrtl`>
+	<div id="reportData"></div>
+</div>
+
+<div `%Lrtl`>
+	<div id="hiddenImg" hidden>
+		<img id="hiddenImgLogo" class="hiddenImgLogo" height="70" width="auto" src="`.fLogoFile`">
+	</div>
+</div>
+</div>
+<script>
+	
+	var gReportsVars = {
+		reportConfigs:`%Lweb.ToJSON(.fCurrentUserConfig)`,
+		imgPrefix:"`.img()`",
+		currentUserID:`.fCurrentUserID`,
+		replacedTags: {
+			replacedTagCurrentUserLogin:'`.fCurrentUserName`',
+			replacedTagCurrentUserID:`.fCurrentUserID`
+		}
+	}
+	for (let config of gReportsVars.reportConfigs) {
+		config.Config = JSON.parse(config.Config);
+	}
+</script>
+
+<script src="/img/reports/js/language.`%Llang`.js"></script>
+<script src="/img/sscommon/js/libs/lodash.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.core.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.data.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.columnsorter.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.userevents.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.draganddrop.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.sortable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.pager.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.button.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.popup.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.dialog.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.editable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.validator.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.binder.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.list.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.dropdownlist.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.numerictextbox.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.combobox.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.calendar.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.datepicker.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.timepicker.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.datetimepicker.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.validator.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.filtermenu.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.menu.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.columnmenu.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.resizable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.reorderable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.groupable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.ooxml.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.excel.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.color.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.drawing.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.pdf.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.progressbar.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.grid.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/pako_deflate.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/messages/kendo.messages.`%Lmlang`.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/cultures/kendo.culture.`%Lmlang`.min.js"></script>
+<script src="/img/reports/js/html2canvas.js"></script>
+<script src="/img/reports/pdfmake/build/pdfmake.min.js"></script>
+<script src="/img/reports/pdfmake/build/vfs_fonts.js"></script>
+<script src="/img/sscommon/js/libs/angular.min.js"></script>
+<script src="/img/reports/js/reports/models/datasources_model.js"></script>
+<script src="/img/reports/js/reports/controllers/rest_controller.js"></script>
+<script src="/img/reports/js/reports/reports_init.js"></script>
+<script src="/img/reports/js/reports/reports.js"></script>
+
+<script src="/img/sscommon/js/libs/bluebird.js"></script>
+
+
+<!--script src="/img/sscommon/js/libs/kendoui/js/kendo.selectable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.window.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.columnsorter.min.js"></script-->

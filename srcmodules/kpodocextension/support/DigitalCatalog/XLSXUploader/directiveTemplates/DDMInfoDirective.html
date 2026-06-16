@@ -1,0 +1,101 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%; overflow:hidden;' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<div style="height: 20px; overflow: hidden; position: relative; float: right; width: 430px; text-align: left;">
+							<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+						</div>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<div class="matchinhDdmBlock div-table">
+				<div class="row matchinhDdmRow">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbsp;Contract:
+					</div>
+					<div class="row-cell">
+						
+						&nbsp;<input type="text" readonly ng-model="ddmInfo.ContractName.value" style="width:{{eWidth - 170}}px;">
+					</div>
+				</div>
+				<div class="row matchinhDdmRow">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbspContractor:
+					</div>
+					<div class="row-cell">
+						
+						&nbsp;<input type="text" readonly ng-model="ddmInfo.ContractorName.value" style="width:{{eWidth - 170}}px;">
+					</div>
+				</div>
+				<div class="row matchinhDdmRow">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbsp;Project:
+					</div>
+					<div class="row-cell">
+						
+						&nbsp<textarea  rows="5" readonly ng-model="ddmInfo.ProjectName.value" style="width:{{eWidth - 170}}px;"></textarea>
+					</div>
+				</div>
+				<div class="row matchinhDdmRow">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbsp;Create Date:
+					</div>
+					<div class="row-cell">
+						
+						&nbsp;<input type="text" readonly ng-model="ddmInfo.CreateDate.value" style="width:{{eWidth - 170}}px;">
+					</div>
+				</div>
+				<div class="row matchinhDdmRow">
+					<div class="row-cell cell-label-text" style="width:120px;">
+						
+						&nbsp;Modify Date:
+					</div>
+					<div class="row-cell">
+						
+						&nbsp;<input type="text" readonly ng-model="ddmInfo.ModifyDate.value" style="width:{{eWidth - 170}}px;">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button class="button" type="button"
+								class="button" id='{{id}}_CancelButton'
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px; width:80px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/icon-close.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

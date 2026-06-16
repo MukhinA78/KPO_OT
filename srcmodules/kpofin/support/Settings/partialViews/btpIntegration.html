@@ -1,0 +1,36 @@
+<div ng-app="finApp" ng-controller="BTPIntegrationCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			id="DataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;Attributes mapping:&nbsp;&nbsp;
+					</td>
+					<td>
+						<textarea	id='json-input' style="width:100%; height:500px; font-family: 'Courier New', Courier, monospace;"
+								ng-model="settings.attrsMapping"
+								type="text"/>
+						</textarea>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+			</table>
+			
+		</td></tr></table></td></tr></table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar"><td>
+				<input type="button" class="button" value="Pretty print" ng-click="prettyPrint()">
+				<input class="button" type="button" value={{tr.Save}} ng-click="saveSettings()">
+			</td></tr>
+	</table>
+</div>

@@ -1,0 +1,279 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		calHTML				= $Kernel.ModuleSubsystem.GetItem("kpointegrations").HTMLPrefix()
+
+<link rel="stylesheet" type="text/css" href="`img`kpointegrations/folderOrganize/app.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpointegrations/folderOrganize/directives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+<div ng-app="App" ng-controller="mainCtrl" ng-style="style()" id="mCont" maincontent>	
+	<form name="permTemplForm">
+		<input 	type="hidden" id="SelectFolderInput_ID">
+		<input 	type="hidden" id="SelectFolderInput_Name">
+		<input 	type="hidden" id="SelectFolderInput_Path">
+		<input 	type="hidden" id="SelectFolderInput_PathSaved">
+		<div class="panel-container" id="mainLayout">
+			<div class="panel-left" id="panel-left">
+				<!--left panel-->
+				<div ng-style="leftPanel()">
+					<div class="description-header">
+						<table style="width:100%; height:100%;"><tr> 
+							<td valign="middle"><b>Folders</b></td>
+						</tr></table>
+					</div>
+					<div ng-style="leftBlocksContent()">
+						<table>
+							<tr ng-repeat="f in folders"  valign="middle">
+								<td>
+									<table>
+										<tr>
+											<td>
+												<div ng-if="f.$$hashKey == currentFolderRow.$$hashKey">
+												<img 	
+														width="15" 
+														height="15" 
+														ng-src="{{model.icons.checkIcon}}"/>
+												</div>
+											</td>
+											<td>
+												<b>{{f.ID}}</b>
+												<span style="display:inline-block">
+													<label for="Root_{{f.$$hashKey}}_ID" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.root}}</b></label>
+														<input 	type="text"
+															readonly
+															ng-click="selectFolderRow(  f.$$hashKey  )"
+															ng-model='f.rootName' style='width:610px;'/>
+														<input 	type="hidden"
+															ng-model='f.rootID' style='width:610px;'/>
+												</span>
+											</td>
+											<td>
+												<img 
+													alt="" 
+													id="Root_{{f.$$hashKey}}_ID"
+													ng-src="{{model.icons.folderIcon}}"  
+													ng-click="selectFolder( f.$$hashKey )"
+													width="16"
+													height="16"
+												/>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="tools" align="right">
+					<table border="0" cellspacing="0" cellpadding="0" style="height:100%;">
+						<tr>
+							<td>
+								<table border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td>
+											<div class="menuIcon">
+											<img 	width="20" 
+													height="20"
+													ng-click="addNewRootFolder()" 
+													title="Add new folder"
+													ng-src="{{model.icons.addConditionIcon}}"/>&nbsp;
+											</div>
+										</td>
+										<td>
+											<div class="menuIcon">
+											<img 	width="20" 
+													height="20"
+													ng-click="delSelectedFolder()" 
+													title="Delete selected folder"
+													ng-disabled="!roleSelected"
+													ng-src="{{model.icons.trashIcon}}"/>
+											</div>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div class="splitter-v" id="splitter-center"></div>
+			<div class="panel-right well well-sm" id="panel-right" ng-style="rightPanel()" ng-class="{disableBlock: !levelsEnable}">
+				<!--right panel-->
+				<div class="description-header">
+					<table style="width:100%;height:100%"><tr> 
+						<td valign="middle"><b>Parameters</b></td>
+					</tr></table>
+				</div>
+				<div class="parameters">
+					<table style="width:100%;height:100%"><tr>
+						<td valign="middle">
+							<b>Classification:</b>
+						</td> 
+						<td valign="middle" align="left">
+							<select ng-model='currentFolderRow.ClassificationID'
+									ng-options='t.value as t.name for t in availableClassifications'
+									style='width:450px;' required>
+								<option value=''>...</option>
+							</select>
+						</td>
+					</tr></table>
+				</div>
+				<div class="description-header">
+					<table style="width:100%;"><tr> 
+						<td valign="middle"><b>Levels</b></td>
+						<td align="right" style="padding-right:5px;">
+							<table>
+								<tr>
+									<td>
+										<div class="menuIcon">
+										<img 
+											height="20" 
+											width="20"
+											ng-click="addLevel()"
+											title="Add level" 
+											ng-src="{{model.icons.addConditionIcon}}">
+										</div>
+									</td>
+							</table>
+						</td>
+					</tr></table>
+				</div>
+				<div ng-style="rightsBlocksContent()">
+					<table>
+						<thead>
+							<tr>
+								<td style="padding-right:3px;">
+									<b>Level</b>
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<b>Category</b>
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<b>Attribute</b>
+								</td>
+								<td style="width:50px;padding-right:3px;">
+									<b>Type</b>
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<b>Template</b>
+								</td>
+								<td>
+									
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="f in currentFolderRow.levels"  valign="middle">
+							<tr>		
+								<td style="padding-right:3px;">
+									{{f.level}}
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<select ng-model='f.catID'
+											ng-options='t.id as t.name for t in currentFolderRow.categories'
+											ng-change='changeCategory( f.$$hashKey )'
+											style='width:100%;' required>
+											<option value=''>...</option>
+									</select>
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<select ng-model='f.attrID'
+											ng-options='t.ID as t.DisplayName for t in f.attributes'
+											ng-change='changeAttribute( f.$$hashKey )'
+											style='width:100%;' required>
+											<option value=''>...</option>
+									</select>
+								</td>
+								<td style="width:50px;padding-right:3px;">
+									{{f.attrType}}
+								</td>
+								<td style="width:33%;padding-right:3px;">
+									<select ng-model='f.dictField'
+											ng-options='t.ID as t.DisplayAttrName for t in f.dictFields'
+											style='width:100%;' required>
+											<option value=''>...</option>
+									</select>
+								</td>
+								<td align="center" nowrap>
+									<table>
+										<tr>
+											<td>
+												<img 	alt=""
+														width="16"
+														height="16" 
+														ng-src="{{model.icons.arrowUpIcon}}" 
+														ng-click="rowUp( f.$$hashKey )" 
+														style="margin-left:3px;"/>
+											</td>
+											<td>
+												<img 	alt=""
+														width="16"
+														height="16" 
+														ng-src="{{model.icons.arrowDownIcon}}" 
+														ng-click="rowDown( f.$$hashKey )" 
+														style="margin-left:3px;"/>
+											</td>
+											<td>
+												<img 	alt=""
+														width="18"
+														height="18" 
+														ng-src="{{model.icons.delConditionIcon}}" 
+														ng-click="deleteLevelRow( f.$$hashKey )" 
+														style="margin-left:3px;"/>
+											</td>
+										</tr>
+									</table>
+								</td>
+								
+							</tr>
+						</tbody>
+					</table>
+				</div>	
+				<div class="description-footer">
+					<table style="width:100%;"><tr> 
+						
+						<td align="right" style="padding-right:5px;">
+							<table>
+								<tr>
+									<td>
+										<div class="menuIcon">
+										<img 
+											height="16" 
+											width="16"
+											ng-click="saveCurrentData()"
+											title="Save current data" 
+											ng-src="{{model.icons.saveIcon}}">
+										</div>
+									</td>
+							</table>
+						</td>
+					</tr></table>
+				</div>
+			</div>
+		</div>
+		<input type="hidden" name="addUserField_ID">
+		<input type="hidden" name="addUserField_Name">
+		<input type="hidden" name="addUserField_SavedName">
+	</form>
+	<modal-message directive-scope="modalScope"></modal-message>
+</div>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/handlebars-v3.0.3.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`sscommon/js/libs/jquery.mask.js"></script>
+<script src="`img`sscommon/js/libs/moment.js"></script>
+<script src="`img`kpointegrations/folderOrganize/directives.js"></script>
+<script src="`img`kpointegrations/folderOrganize/model.js"></script>
+<script src="`img`kpointegrations/folderOrganize/app.js"></script>
+
+<script>
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		imgPrefix:"`img`",
+		translates: {
+		}
+	};
+</script>

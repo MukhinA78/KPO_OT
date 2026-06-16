@@ -1,0 +1,67 @@
+;;webscript TBHeaderInclude( Object prgCtx, Record request, Assoc data )
+	<!-- File cmbase/tbcfheaderinclude.html -->
+	<!-- Section 508 compliant -->
+	;;oscript{
+		Integer		count
+		Record		rec
+		String		height
+		
+		String		img = .IMG()
+	;;}
+	<table class="boxBorder" width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr valign="top" height="19" width="100%">
+			<td valign="top" width="100%" colspan="2">
+				<div class="cmbase-boxTitleBar">
+					<table class="tightTable" border="0" width="100%">
+						<tr width="">
+							<td class="browseBoxHeader">`[CMBASE_HTML.Attributes]`</td>
+							<td><img src="`img`spacer.gif" height="19" border="0" alt=""></td>
+							<td align="RIGHT">
+								<a href="`%Ldata.catUrl`"><img src="`img`ico-pencil.gif" border="0" alt="`[WEBDOC_HTMLLABEL.Edit]`" title="`[WEBDOC_HTMLLABEL.Edit]`"></a>
+								&nbsp;&nbsp;&nbsp;
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+		</tr>
+		<tr class="horizontalCellDivider" height="1" id="clmheader3">
+			<td colspan="2" class="boxDivider"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td>
+		</tr>
+		<tr valign="top" id="clmheader4">
+			<td class=""  >
+				<div class="cmbase_header" >
+				<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+					;count = 1
+					;for rec in data.attrs
+						;if ( count > 1 )
+							<tr class="horizontalCellDivider">
+								<td class="valueHorizontalDivider" colspan="1" height="1"><img height="1" alt="" src="`img`tbl-divider-hor.gif" width="3" border="0"></td>
+								<td class="valueHorizontalDivider" colspan="2" height="1"><img height="1" alt="" src="`img`tbl-divider-hor.gif" width="3" border="0"></td>
+							</tr>
+						;end
+						<tr class="browseRow1">
+							;height = ( count == Length( data.attrs ) && count < 4 ? 'height:80%;' : 'height:30px;' )
+							<td width="28%" class="cmbase-browseListHeader" style="`height`;padding-left: 3px">&nbsp;`%Lrec.name`:&nbsp;</td>
+							<td width="3%" height="`height`" class="labelVerticalDividerRight"><img height="`height`" alt="" src="`img`spacer.gif" width="3" border="0"></td>
+							<td width="68%" align="left" class="valueStatic">
+								; if rec.value==false
+								     `[CMBASE_HTML.No]`
+								; elseif rec.value==true
+								     `[CMBASE_HTML.Yes]`
+								; else
+									 `%Lrec.value` 
+								     <!-- before override: without %L' -->   
+								; end
+								
+							</td>
+						</tr>
+						;count += 1
+					;end
+				</table>
+				</div>
+			</td>
+			</tr>
+		</table>
+<!-- End-File cmbase/tbcfheaderinclude.html -->
+;;end

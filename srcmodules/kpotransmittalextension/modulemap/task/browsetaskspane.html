@@ -1,0 +1,406 @@
+;;webscript BrowseTasksPane( Object prgCtx, Record request, Assoc data,  Boolean headerRequired = FALSE )
+
+	<!-- File: kpotransmittalextension::task/browsetaskspane.html -->
+
+	//	Options can be set in the data assoc:
+	//
+	//	HideMilestoneColumn	-	TRUE to hide milestone column.
+	//	HideAssigneeColumn	-	TRUE to hide assignee column.
+	//	NameColumnLabel		-	Optional label for the name column.  The default is [Task_HTMLLabel.Name].
+	//	EditItems			-	TRUE if the pane is to be displayed as an edit items page.
+
+	;Assoc		displayParams
+	;Assoc		times, res
+	;Boolean	taskGroupType, isEDPMAdmin
+	;Integer	numAttachs
+	;Integer	size
+	;Object		cb
+	;Object		open
+	;Object		info
+	;Object		webnode
+	;Record		milestoneRec
+	;Record		rec
+	;String		nextUrl
+	;//Scheduler.DebugBreak()
+	;Boolean	assigneeJavascript = FALSE
+	;Assoc		numAttached = data.NumAttached
+	;Boolean	editItems = FALSE
+	;Boolean	hideAssigneeColumn = FALSE
+	;Boolean	hideMilestoneColumn = FALSE
+	;Boolean	IamMac = $WebLL.WebUtils.NoFunctionPopup( .fArgs, .fPrgCtx )
+	;Date		now = prgCtx.fDBConnect.Now()
+	:Date		completeDate
+	;Frame		modifiedImageCallbackRegistry = $WebNode.ModifiedImageCallbackRegistry
+	;Integer	nextMilestoneID = data.NextMilestoneID
+	;Object		factory = $Kernel.Factory
+	;Object		webNodes = $WebNode.WebNodes
+	;Object		webNodeUtils = $WebNode.WebNodeUtils
+	;RecArray	contents = data.contenttasks
+	;String		htmlPrefix = .HtmlPrefix()
+	;String		img = .IMG()
+	;String		nameColumnLabel = [Task_HTMLLabel.Name]
+	;String     url = .URL()
+	;String 	webdocSupport = $Kernel.ModuleSubsystem.GetItem( "webdoc" ).SupportPrefix()
+
+	// variables for the color settings
+
+	;Object		webUtils = $WebLL.WebUtils
+	;Assoc		styles = webUtils.DisplayStylesGet( prgCtx )
+	;Integer	rowfactor = 1
+	;Integer	cnt = 1
+
+	;Assoc		guiComponents = .fGUIComponents
+	;Object		additemcomponent = guiComponents.additemtoolbar
+<script>
+		function openTasksUpd ( transId )
+			{
+				var	url2	= '`url`?func=kpotransext.transmittalExtData&transID='+transId;
+				var	w2	= window.open( url2, "responses", "width=1250,height=900,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+				if ( w2.focus )
+				{
+					w2.focus();
+				}
+			}
+</script>
+	//	Set name column label.
+
+	;//scheduler.debugbreak() 
+	//is Admin PM by  current user?
+	;res = $KPOTRANSMITTALEXTENSION.Utils.CheckUserOnEDPMAdmin (.fPrgCtx)
+	;if res.ok
+		;isEDPMAdmin = true 
+	;end
+
+	;if IsDefined( data.NameColumnLabel )
+		;nameColumnLabel = data.NameColumnLabel
+	;end
+
+	//	Set hidden column flags.
+
+	;if IsDefined( data.HideAssigneeColumn )
+		;hideAssigneeColumn = data.HideAssigneeColumn
+	;end
+
+	;if IsDefined( data.HideMilestoneColumn )
+		;hideMilestoneColumn = data.HideMilestoneColumn
+	;end
+
+	//	Set the Edit Items Flag.
+
+	;if IsDefined( data.EditItems )
+		;editItems = data.EditItems
+	;end
+
+	;;call <htmlPrefix + "box.html">( "BEGIN" )
+
+	;if headerRequired
+
+	;displayParams.class = ''
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+	
+
+		<TABLE CLASS="tightTable cs-fon-table-header-divider" ID="browseheader">
+			<TR>
+				<TD STYLE="width: 1%;"><IMG SRC="`img`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+				<TD COLSPAN="9" class="browseBoxHeader">
+					<div id="MultiOperationBar1">
+						<h2>`[Task_HTMLLabel.Tasks]`
+							;if isEDPMAdmin
+								<input style="margin-left: 80%" type="button" class="button" value="Task Update Interface" onclick="openTasksUpd(`request.node.pPARENTID`)" />
+							;end
+						</h2>
+								;if ( addItemComponent.IsEnabled() )
+									;;call <additemComponent.fHTMLPath>( guicomponents )
+								;end
+					</div>
+				</TD>
+			</TR>
+		</TABLE>
+	;end
+
+	;displayParams.class = ''
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+	;if ( Length( data.contents ) <= 0 )
+
+		<DIV class="browseNoItems">`[WEBNODE_HTMLLABEL.ThereAreNoItemsToDisplay_]`</DIV>
+	;else
+		<TABLE CLASS="tightTable" ID="columnheader">
+	//	The column header.
+
+	<TR CLASS="browseListHeader">
+		<TD STYLE="width: 1%;"> &nbsp;</TD>
+
+		;if editItems
+			<TD  CLASS="browseListHeaderCheck nowrap" SCOPE="colgroup">`[Task_HTMLLabel.ApplyTo]`</TD>
+			<TD STYLE="width: 1%;"></TD>
+			;if !data.walk
+				<TD  CLASS="browseListHeaderType nowrap" SCOPE="colgroup">`[Task_HTMLLabel.Type]`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`nameColumnLabel``%LStr.Format( '&nbsp;<IMG SRC="%1%2" ALT="%3" WIDTH="9" HEIGHT="5" BORDER="0">', img, 'sort-up.gif', [WebLL_HTMLLabel.DescendingSort] )`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			;if !hideAssigneeColumn
+				<TD  CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">`[Task_HTMLLabel.AssignedTo]`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD STYLE="color: #00609e;" CLASS="browseListHeaderDate nowrap" SCOPE="colgroup">`[TRANSMITTALEXTENSION_HTMLLABEL.completeDate]`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`[Task_HTMLLabel.Priority]`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`[Task_HTMLLabel.Status]`</TD>
+			<TD STYLE="width: 1%;"></TD>
+			;if !hideMilestoneColumn
+				<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`[Task_HTMLLabel.Milestone]`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD  CLASS="browseListHeaderUser nowrap" SCOPE="colgroup">`[Task_HTMLLabel.Creator]`</TD>
+		;else
+			;if !data.walk
+				<TD  CLASS="browseListHeaderType nowrap" SCOPE="colgroup"><A HREF="`data.sortURLSubType`">`[Task_HTMLLabel.Type]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'subtype', 'sortTasks' )`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup"><A HREF="`data.sortURLName`">`nameColumnLabel`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'name', 'sortTasks' )`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			;if !hideAssigneeColumn
+				<TD  CLASS="browseListHeaderUser nowrap" SCOPE="colgroup"><A HREF="`data.sortURLAssignedTo`">`[Task_HTMLLabel.AssignedTo]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'assignedto', 'sortTasks' )`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD STYLE="color: #00609e;" CLASS="browseListHeaderDate nowrap" SCOPE="colgroup">`[TRANSMITTALEXTENSION_HTMLLABEL.completeDate]`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup"><A HREF="`data.sortURLPriority`">`[Task_HTMLLabel.Priority]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'priority', 'sortTasks' )`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+			<TD  CLASS="browseListHeaderName nowrap" SCOPE="colgroup"><A HREF="`data.sortURLStatus`">`[Task_HTMLLabel.Status]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'status', 'sortTasks' )`</TD>
+			<TD STYLE="width: 1%;"></TD>
+
+
+			;if !hideMilestoneColumn
+				<TD  CLASS="browseListHeaderDate nowrap" SCOPE="colgroup"><A HREF="`data.sortURLMilestone`">`[Task_HTMLLabel.Milestone]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'milestone', 'sortTasks' )`</TD>
+				<TD STYLE="width: 1%;"></TD>
+			;end
+			<TD  CLASS="browseListHeaderUser nowrap" SCOPE="colgroup"><A HREF="`data.sortURLCreator`">`[Task_HTMLLabel.Creator]`</A>`%LwebUtils.SortIndicatorGet( .fArgs, 'creator', 'sortTasks' )`</TD>
+		;end
+	</TR>
+
+	;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+	//	The list of tasks.
+
+	;times.PrgCtx = prgCtx
+
+	;size = Length( data.contents )
+
+	;nextUrl = $WebDsp.HTMLPkg.ArgsToURL( .fArgs )
+
+	;for rec in data.contents
+
+		;webNode = webNodes.GetItem( rec.SubType )
+		;open = webNode.Cmd( "open" )
+		;info = webNode.Cmd( "properties" )
+
+		;taskGroupType = $ApplTypeTaskGroup in webNode.ApplTypes()
+
+		;rowfactor ^= 1
+
+		;res = $KPOTRANSMITTALEXTENSION.Utils.GetCompletedDate (.fPrgCtx, rec.DataID)
+		;if res.ok
+			;completeDate = res.completeDate
+		;else
+			;completeDate = undefined
+		;end
+
+		<TR ID="row_`cnt`" CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+			<TD><IMG HEIGHT="24" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+			;if editItems
+				<TD COLSPAN="2" CLASS="browseItemCheck nowrap">
+					<LABEL FOR="ApplyTo_`rec.DataID`"></LABEL>
+					<INPUT TYPE="CHECKBOX" ID="ApplyTo_`rec.DataID`" NAME="ApplyTo_`rec.DataID`" TITLE="`Str.Format( "%1 %2", [Task_HTMLLabel.ApplyTo], rec.name )`">
+				</TD>
+			;end
+
+			;if !data.walk
+				<TD COLSPAN="2" CLASS="browseItemType nowrap">`%Lopen.DisabledUnescapedLink( prgCtx, request, rec, webNode.IMG( rec ) )`</TD>
+			;end
+
+			<TD CLASS="browseItemName" SCOPE="rowgroup">
+
+				;if data.walk
+
+					;if rec._level != 0
+						<IMG SRC="`img`spacer.gif" WIDTH="`16*rec._level`" HEIGHT="9" ALT="">
+					;end
+
+					<SPAN ID="typeImg_`cnt`" CLASS="browseInlineIcon">
+					;if editItems
+						`%LwebNode.IMG( rec )`
+					;else
+						`%Lopen.DisabledUnescapedLink( prgCtx, request, rec, webNode.IMG( rec ) )`
+					;end
+					</SPAN>
+				;end
+
+				;if editItems
+					`rec.name`
+				;else
+					`%Lopen.DisabledLink( prgCtx, request, rec, rec.name )`
+				;end
+
+				;;call <.HTMLPrefix() + "functionmenusnip.html">( rec.dataID, "nextUrl=" + Web.Escape( nextUrl ) )
+
+				`%LwebNodeUtils.ModifiedIMG( now, rec, times )`
+
+				;for cb in modifiedImageCallbackRegistry.Get( rec.subtype )
+
+					`%Lfactory.Instance( cb ).Execute( prgCtx, request, rec )`
+				;end
+
+				;if IsDefined( numAttached )
+
+					;numAttachs = numAttached.( rec.dataID )
+
+					;if numAttachs > 0
+						<img ID="numAttachsImg_`cnt`" src="`img`clip.gif" ALT="`numAttachs` `numAttachs == 1 ? [Task_HTMLLabel.AttachmentAltImage] : [Task_HTMLLabel.AttachmentsAltImage] `" TITLE="`numAttachs` `numAttachs == 1 ? [Task_HTMLLabel.AttachmentAltImage] : [Task_HTMLLabel.AttachmentsAltImage] `">
+					;end
+				;end
+			</TD>
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			;if !hideAssigneeColumn
+
+					;if taskGroupType
+						<TD CLASS="browseItemUser">&nbsp;</TD>
+					;else
+						;if ( rec._AssignedNum < 1 )
+							<TD  ID="assignTo_`cnt`" CLASS="browseItemUser">`%H[Task_HTMLLabel._NotAssigned_]`</TD>
+						;elseif ( rec._AssignedNum == 1 )
+							<TD  ID="assignTo_`cnt`" CLASS="browseItemUser">
+							;;call <htmlPrefix + 'douserdialog.html'>( rec._AssignedTo[1].ID, rec._AssignedTo[1].DisplayName, UNDEFINED, TRUE )
+							</TD>
+						;else
+							;if ( rec.ExAtt1 == '1' )
+						 		<TD CLASS="browseItemUser"><A ID="assignees_`cnt`" HREF="#" onClick="doAssigneeDialog( '`rec.DataID`' )">`%H[Task_HTMLLabel._CandidateList_]`</A></TD>
+							;else
+								;//TL Display all Assigned users
+								<TD CLASS="browseItemUser">
+									<ul style="list-style:none;padding:0">
+									;Integer i
+									;for i = 1 to Length(rec._AssignedTo)
+										<li>
+											;;call <htmlPrefix + 'douserdialog.html'>( rec._AssignedTo[i].ID, rec._AssignedTo[i].DisplayName, UNDEFINED, TRUE )
+										</li>
+									;end
+									</ul>
+								</TD>
+								<!--TD CLASS="browseItemUser"><A ID="assignees_`cnt`" HREF="#" onClick="doAssigneeDialog( '`rec.DataID`' )">`%H[Task_HTMLLabel._MultipleAssignees_]`</A></TD-->
+							;end
+
+							;if !assigneeJavascript
+								;//TL Bug - It shows one more empty cell
+								<!--TD CLASS="browseItemUser"--><SCRIPT>
+
+									function doAssigneeDialog( dataID )
+									{
+										;Integer	windowHeight = $LLIAPI.UserCallbacksSubsystem.fTabHeightMax + $LLIAPI.UserCallbacksSubsystem.fBaseTabAddOn
+
+										;if .MSIEClient()
+											;windowHeight += 20
+										;end
+
+										var		w = window.open('`url`?func=ll&objId=' + dataID + '&objAction=AssigneeDialog','AssigneeDialog','width=800,height=`windowHeight`,resizable=yes,scrollbars=yes,menubar=no');
+
+										if ( w.focus )
+										{
+											w.focus();
+										}
+									}
+
+
+
+								</SCRIPT><!--/TD-->
+
+								;assigneeJavascript = TRUE
+							;end
+						;end
+					;end
+
+				<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+			;end
+
+
+				;if taskGroupType
+					<TD ID="dueDate_`cnt`" CLASS="browseItemDate nowrap">&nbsp;</TD>
+				;else
+					<TD CLASS="browseItemDate nowrap"><FONT COLOR="`rec._DateDueColor`"><span ID="dueDate_`cnt`">`.FmtDate( completeDate, TRUE )`</span></FONT></TD>
+				;end
+
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+
+				;if taskGroupType
+					<TD ID="priority_`cnt`" CLASS="browseItemName nowrap">&nbsp;</TD>
+				;else
+					<TD CLASS="browseItemName nowrap"><FONT COLOR="`rec._PriorityColor`"><span ID="priority_`cnt`">`%Lrec._PriorityStr`</span></FONT></TD>
+				;end
+
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+
+				;if taskGroupType
+					<TD ID="status_`cnt`" CLASS="browseItemName nowrap">&nbsp;</TD>
+				;else
+					<TD CLASS="browseItemName nowrap"><FONT COLOR="`rec._StatusColor`"><span ID="status_`cnt`">`%Lrec._StatusStr`</span></FONT></TD>
+				;end
+
+			<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+			;if !hideMilestoneColumn
+					;if IsDefined( data.MilestonesAssoc.( rec.Major ) )
+						;milestoneRec = data.MilestonesAssoc.( rec.Major )
+						;webNode = webNodes.GetItem( milestoneRec.SubType )
+						;open = webNode.Cmd( "open" )
+						;if nextMilestoneID == rec.Major
+							;if editItems
+								<TD CLASS="browseItemDate"><B><span ID="milestone_`cnt`">`%LmilestoneRec.Name`</span></B></TD>
+							;else
+								<TD CLASS="browseItemDate"><B><span ID="milestone_`cnt`">`%Lopen.DisabledLink( prgCtx, request, milestoneRec, milestoneRec.Name )`</span></B></TD>
+							;end
+						;else
+							;if editItems
+								<TD ID="milestone_`cnt`" CLASS="browseItemDate">`%LmilestoneRec.Name`</TD>
+							;else
+								<TD ID="milestone_`cnt`" CLASS="browseItemDate">`%Lopen.DisabledLink( prgCtx, request, milestoneRec, milestoneRec.Name )`</TD>
+							;end
+						;end
+					;else
+						<TD ID="milestone_`cnt`" CLASS="browseItemDate">`[Task_HTMLLabel.None]`</TD>
+					;end
+
+				<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+			;end
+
+			<TD ID="creator_`cnt`" COLSPAN="2" CLASS="browseItemUser nowrap">
+				;;call <htmlPrefix + 'douserdialog.html'>( rec.CreatedBy, rec._CreatedBy_DisplayName, UNDEFINED, TRUE )
+			</TD>
+		</TR>
+
+		;if cnt < size
+			;;call <htmlPrefix + "list.html">( "Thin_Line" )
+		;end
+		;cnt += 1
+	;end
+
+	</TABLE>
+	;end
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+	;;call <htmlPrefix + "box.html">( "END" )
+
+	<!-- End File: kpotransmittalextension::task/browsetaskspane.html -->
+;;end

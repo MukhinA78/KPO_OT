@@ -1,0 +1,8 @@
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'FOR APPROVAL', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'FOR INFORMATION', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'FOR LEGAL REVIEW', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'FOR REVISION', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'FULLY APPROVED', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'INFO REQUEST', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'REMINDER', 1,1 )
+INSERT INTO [KPO_OpCom_EMail_Subjects] ([Attr_TemplatePrefix], [showInAttr], [showInSearch]) VALUES ( N'WITHDRAWN', 1,1 )

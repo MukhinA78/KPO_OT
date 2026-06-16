@@ -1,0 +1,384 @@
+`%L.DocType()`
+`%L.HTMLTag()`
+
+	<!-- File: kpomarketing.CDTSIntegration/settings.html -->
+	<!-- RequestHandler: kpomarketing.CDTSIntegrationSettings -->
+
+	;String		webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;String		htmlPrefix		= .HTMLPrefix()
+	;String		img				= .Img()
+	;Object		prgCtx = .PrgSession()
+	;Dynamic	valDate = ''
+	;Dynamic	valBaseUrl = ''
+	;Dynamic	valLastIdSuccess = 'None'
+	;Assoc		options
+
+	;String		valCDTSUserName = ''
+	;String		valCDTSPassword = ''
+	;Boolean	valCDTSIntLogOn = false
+	;Integer	valCDTSIntRepeatPeriod
+	;String		valRecipientEmail = ''
+	;Assoc     data
+
+	;if ( isDefined( .fIntDate ) )
+		;valDate = .fIntDate
+	;end
+
+	;if ( isDefined( .fBaseUrl ) )
+		;valBaseUrl = .fBaseUrl
+	;end
+
+	;if ( isDefined( .fLastIdSuccess ) )
+		;valLastIdSuccess = str.Format("%1", .fLastIdSuccess)
+	;end
+
+
+	;if ( isDefined( .fCDTSUserName ) )
+		;valCDTSUserName = .fCDTSUserName
+	;end
+
+	;if ( isDefined( .fCDTSPassword ) )
+		;valCDTSPassword = .fCDTSPassword
+	;end
+
+	;if ( isDefined( .fRecipientName ) )
+		;data.NotifRecipient_Name = .fRecipientName
+	;else
+		;data.NotifRecipient_Name = ""
+	;end
+
+	;if ( isDefined( .fRecipientID ) )
+		;data.NotifRecipient_ID = Str.StringToInteger( .fRecipientID )
+	;else
+		;data.NotifRecipient_ID = 0
+	;end
+
+	;if ( isDefined( .fCDTSIntLogOn ) )
+
+			;valCDTSIntLogOn = .fCDTSIntLogOn  
+
+	;end
+
+	;if ( isDefined( .fCDTSIntRepeatPeriod ) )
+		;valCDTSIntRepeatPeriod = Str.StringToInteger( .fCDTSIntRepeatPeriod )
+	;end
+
+	;if ( isDefined( .fRecipientEmail ) )
+		;valRecipientEmail = .fRecipientEmail
+	;end
+
+	<HEAD>
+
+		//Style Support
+		`%L.Styles()`
+
+		<TITLE>`[KPOMARKETING_HTML_LABEL.CDTSSettings]`</TITLE>
+
+	</HEAD>
+
+	<BODY BACKGROUND="`.Img()`pattern.gif">
+		;;call <webAdminPrefix + 'masthead.html'>( '' )
+
+		;options = Assoc{
+		;	"type":"GridStart"
+		;}
+		`%L.HTMLControl( options )`
+
+		;options = Assoc{
+		;	"type":"FormStart",
+		;	"id":"CDTSIntegrationSettingsForm",
+		;	"name":"CDTSIntegrationSettingsForm",
+		;	"submit":true,
+		;	"func":"kpomarketing.CDTSIntegrationSaveSettings"
+		;}
+		`%L.HTMLControl( options )`
+
+
+			;options = Assoc{
+			;	 "type":"Hidden",
+			; 	 "values": { Assoc{ "name":"exnodetypeitems", "value":"exnodetypeitems" } }
+			;}
+			`%L.HTMLControl( options )`
+			;if ( IsDefined( .fArgs.nexturl ) && !IsError( .fArgs.nexturl ) )
+				;options = Assoc{
+				;	 "type":"Hidden",
+				; 	 "values": { Assoc{ "name":"nexturl", "value":"nexturl"} }
+				;}
+				`%L.HTMLControl( options )`
+			;end
+
+			`%L.HTMLControl( Assoc{ "type":"GridSectionStart" } )`
+
+				;options = Assoc{
+				;			'type': 'GridSectionTitleBar',
+				;			'label': [KPOMARKETING_HTML_LABEL.CDTSSettings] }
+				`%L.HTMLControl( options )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.CDTSSettings_BaseUrl] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"BaseUrl",
+						;	"name":"BaseUrl",
+						;	"size":1000,
+						;	"value":valBaseUrl
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.CDTSSettings_SuccessDate] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"DatePicker",
+						;	"id":"successdate",
+						;	"fieldname":"successdate",
+						;	"now":valDate,
+						;	"showminute" : true,
+						;	"showtime":true,
+						;	"modifyable" :false
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell', 
+					;			'label': [KPOMARKETING_HTML_LABEL.LastIdSuccess] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"successlastid",
+						;	"name":"successlastid",
+						;	"size":100,
+						;	"value":valLastIdSuccess,
+						;	"readonly":true
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.UserName] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"CDTSUserName",
+						;	"name":"CDTSUserName",
+						;	"size":100,
+						;	"value":valCDTSUserName
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.Password] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"CDTSPassword",
+						;	"name":"CDTSPassword",
+						;	"isPassword":TRUE,
+						;	"size":42,
+						;	"value":valCDTSPassword
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+////////
+
+
+				`%L.HTMLControl( Assoc{ "type" : "GridFieldStart" } )`
+
+					;options = Assoc{
+					;			"type" : "GridLabelCell",
+					;			"label" : [KPOMARKETING_HTML_LABEL.RecipientNotification]
+					;		}
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type" : "GridCellStart" } )`
+
+						;options = Assoc{
+						;			"type" : "SelectUserGroup",
+						;			"dialogTitle" : [KPOMARKETING_HTML_LABEL.SelectRecipientNotification],
+						;			"id" : "NotifRecipient",
+						;			"name" : "NotifRecipient",
+						;			"formName" : "CDTSIntegrationSettingsForm", 
+						;			"label":"Select User or Group",
+						;			"noGroups" : FALSE,
+						;			"noUsers" : FALSE,
+						;			"value_id" :  data.NotifRecipient_ID,
+						;			"value" : data.NotifRecipient_Name,
+						;			"includeDeletedUsers" : FALSE }
+						`%L.HTMLControl( options )`
+					`%L.HTMLControl( Assoc{ "type" : "GridCellEnd" } )`
+
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+///////
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.LogOn] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"CheckBox",
+						;	"id":"CDTSIntLogOn",
+						;	"name":"CDTSIntLogOn",
+						;	"selected":valCDTSIntLogOn
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.RepeatProcessErrorPeriod] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"Number",
+						;	"id":"CDTSIntRepeatPeriod",
+						;	"name":"CDTSIntRepeatPeriod",
+						;	"min":0,
+						;	"max":1440,
+						;	"range" : TRUE,
+						;	"value":valCDTSIntRepeatPeriod
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.RecipientErrorIntegration] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"Email",
+						;	"id":"RecipientEmail",
+						;	"name":"RecipientEmail",
+						;	"label":"",
+						;	"size":100,
+						;	"value":valRecipientEmail
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+			`%L.HTMLControl( Assoc{ "type":"GridSectionEnd" } )`
+
+				;//***Button Bar***
+				;options = Assoc{
+				;	"type":"FormSaveButtonBar",
+				;	"id":"BottomSectionButtons",
+				;	"grid":TRUE
+				;}
+				`%L.HTMLControl( options )`
+
+		`%L.HTMLControl( Assoc{ "type":"FormEnd" } )`
+		`%L.HTMLControl( Assoc{ "type":"GridEnd" } )`
+
+		;;call <webAdminPrefix + "adminfoot.html">
+	</BODY>
+</HTML>
+
+	<!-- End File: kpomarketing.CDTSIntegration/settings.html -->

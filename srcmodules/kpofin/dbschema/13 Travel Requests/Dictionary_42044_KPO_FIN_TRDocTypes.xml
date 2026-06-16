@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<dictionary id="42044" type="0" table="KPO_FIN_TRDocTypes">
+
+<name>
+
+<lang code="_en_US" name="FIN TR Doc Types" description="FIN Travel Request Document Types">
+
+</lang>
+
+<lang code="_ru_RU" name="FIN TR Doc Types" description="FIN Travel Request Document Types">
+
+</lang>
+
+</name>
+
+<attributes>
+
+<attribute name="Attr_DocType" type="String" displayOrder="1" required="1" filtering="1" showInTable="1" showInChoice="1" showInAttribute="1" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="nvarchar(100)" defaultValue="NULL" isNull="NO" >
+
+<lang code="_en_US" name="Document Type">
+
+</lang>
+
+<lang code="_ru_RU" name="Document Type">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_RecordID" type="Integer" displayOrder="0" required="0" filtering="0" showInTable="0" showInChoice="0" showInAttribute="0" displayType="0" divider="" ordering="0" pk="1" refDict=""  refSubType="" showInFacet="0" sortOrder="10000" dateFormat="" rootRef="" dbDataType="numeric(10, 0)" defaultValue="NULL" isNull="NO" >
+
+<lang code="_en_US" name="ID">
+
+</lang>
+
+<lang code="_ru_RU" name="ID">
+
+</lang>
+
+</attribute>
+
+</attributes>
+
+</dictionary>
+

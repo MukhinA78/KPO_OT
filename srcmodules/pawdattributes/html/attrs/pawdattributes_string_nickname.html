@@ -1,0 +1,60 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: webattribute/attrinteger.html -->
+	
+	;String		displayValue
+	;//scheduler.debugbreak()
+	;if IsDefined( value )
+		;if( request.objId )
+			;Dynamic nnData = $Nickname.NicknameUtils.FindNickname( prgCtx, request.objId );
+			;//displayValue = Str.String( value )
+			;if( nnData.ok )
+			;	displayValue = Str.String( nnData.Nickname )
+			;else
+			;	displayValue = value
+			;	Assoc result = $Nickname.NicknameUtils.UpdateNickname( prgCtx, request.objId, value )
+			;	if( result.ok )
+				<script>
+					$("#Header_NikName_Div").html("&#35;&nbsp:&nbsp" + "`value`" );
+				</script>
+			;	end
+			;end
+		;elseif( request.objAction == 'wizard' ||  request.objAction == 'webdaveditattrvaluesedit' )
+		;	value = $PMEDOCATTACHMENTS.Utils.GeneraneUniqueNickNameNumber( prgCtx )
+		;	if( value )
+		;		displayValue = "N" + Str.String( value )
+		;	else
+		;		displayValue = ''
+		;	end
+		;else
+		;		displayValue = value
+		;end
+	;else // is value undefined
+		;//scheduler.debugbreak()
+		;if( request.objAction == 'wizard' ||  request.objAction == 'webdaveditattrvaluesedit' )
+			;if( value )
+				;displayValue = value
+			;else
+				;value = $PMEDOCATTACHMENTS.Utils.GeneraneUniqueNickNameNumber( prgCtx )
+				;if( value )
+					;displayValue = "N" + Str.String( value )
+				;end
+			;end
+		;else
+			;value = $PMEDOCATTACHMENTS.Utils.GeneraneUniqueNickNameNumber( prgCtx )
+			;if( value )
+				;displayValue = "N" + Str.String( value )
+				;$PAWDATTRIBUTES.Utils.SetNickNameNumber( prgCtx, request.objId, displayValue )
+			;end
+		;end
+	;end
+	
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	 
+	;//if ( readOnly )	
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">`displayValue`
+	;//else
+		<!-- <INPUT CLASS="valueEditable" TYPE="text" NAME="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`" SIZE="20" MAXLENGTH="20" ONCHANGE="markDirty();"> -->
+	;//end
+	
+	<!-- End File: webattribute/attrinteger.html -->
+;;end

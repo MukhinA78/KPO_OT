@@ -1,0 +1,40 @@
+<div id="{{prefix}}_PopUp_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}" ng-show='visible'
+	ng-style="{'top':top,'left':left}"
+	class='searchresultspopup'  tabindex="-1"
+	style="display: table;align-items: center;text-align: center;">
+	<div style="height:100%; width:inherit;display:block">
+		<div class="searchresultspopup_container" style="padding:0px;display:block!important;">
+			
+			<div class="div-table" style="width:100%;margin:0px;border-spacing:0px!important;">
+				<div id="filesList" class="div-table-row">
+					<div	style="height: 100%; padding:0px; min-width:600px;"
+							ng-style="filesContainer()">
+						<div	class="table div-table-striped files custom-fi-preview"
+								id="{{prefix}}_PopUp_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_ScrollContent"
+								style="max-height:300px!important;overflow-y:auto;display:block;">
+							<div ng-if="textData.length <= 0">
+								<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/loading.png"
+												width="50" height="50" style="padding-right:10px;padding-top:5px;">
+							</div>
+							<div	ng-repeat="x in textData track by $index"
+									 ng-if="textData.length > 0"
+									class="row hovered div-table-row-striped"
+									ng-class="{true:'selectedUserRow',false:''}[selectedIndex == $index]"
+									ng-click="selectTextValue( x )">
+								<div class="row-cell" style="vertical-align: middle;">
+									<img	ng-if="x.Type == 0" ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/user.png"
+												width="20" height="20" style="padding-right:10px;padding-top:5px;">
+									<img	ng-if="x.Type == 1" ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/group.png"
+												width="20" height="20" style="padding-right:10px;padding-top:5px;">
+								</div>
+								<div class="row-cell" style="width:100%;">
+									<b>{{x}}</b>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

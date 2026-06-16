@@ -1,0 +1,109 @@
+<HTML>
+;string 	htmlPrefix = .HTMLPrefix()
+;String     img = .IMG()
+;String     url = .URL()
+;String		SuppPre =.Module().SupportPrefix()
+
+;assoc args2
+;args2.Title1 = [KPOREPIENTS.InputData]
+;args2.TitleColor = "33FFFF"
+;args2.noGlobalMenu = true
+;args2.LivelinkURL = url
+;args2.BGColor = "#CC9933"
+;args2.ImageURL = .IMG() + "icon_admin.gif"
+
+`%L.Styles()`
+
+<HEAD>
+	<TITLE>`[KPOREPIENTS.InputData]`</TITLE>	 
+</HEAD>
+
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" type="text/css" href="`img`style/screen.css?v=6">
+<link rel="shortcut icon" href="http://localhost/img/favicon.ico" type="image/x-icon">
+
+<script  type="text/javascript">
+
+	
+	function ImportContacts() {
+	
+		var dtn2 = document.getElementById('distribution');
+		var dtn3 = document.getElementById('folder');
+		
+		if (dtn2 != undefined )
+		{
+			$('#ajaxresult2').html( 'This operation could take a lot of time.<br />Please do not close this tab.<br />You may continue working with system in another tab.' );
+			$.ajax({
+				type: "GET",
+				url: "`.URL()`?func=kporecip.ImportContacts", 
+				dataType: "text",
+				data: {
+					distributionid: dtn2.value,
+					folderid: dtn3.value
+				},
+				success: function(data, textStatus, jqXHR) 
+				{	
+					pp3 = 1;
+					$('#ajaxresult2').html( data );					
+				},
+				error: function()
+				{				
+				}
+			});
+		}					
+	}
+	
+</script>
+
+
+;Assoc 		guiComponents = .fGUIComponents
+;Object		llmastheadComponent = guiComponents.llmasthead
+;Integer	DistributionPref = $Kernel.Systempreferences.GetPrefInteger( "KPORecipientsExtension", "DistributionPref", -1 )
+;Integer	FolderPref = $Kernel.Systempreferences.GetPrefInteger( "KPORecipientsExtension", "FolderPref", -1 )
+	
+;;call <llmastheadComponent.fHTMLPath>( guiComponents )
+
+<body>
+<table class="inputdata" >
+
+<tr style="font-weight:bold; font-size:12pt;"><td>`[KPOREPIENTS.ImportContacts]`</td><td></td></tr>
+
+<tr><td colspan=2><hr></td></tr>
+<tr><td colspan=2><br></td></tr>
+<tr>
+	<td>
+		<form  id="CreateRsi" class="inputdata"  enctype="multipart/form-data" method="get" >
+			<input type="hidden" name="func" value="ncocrecip.ImportContacts">
+			<table>
+			<tr><td><label for="distributionid">`[KPOREPIENTS.DMDistribution]`</label></td> <td><input type="text" name="distribution" id="distribution" value="`DistributionPref == -1 ? '' : DistributionPref`" size=30px >				
+			<tr><td><label for="folderid">`[KPOREPIENTS.Folder]`</label></td> <td><input type="text" name="folder" id="folder" value="`FolderPref == -1 ? '' : FolderPref`" size=30px >
+			</table>	
+			
+			 <input type="button" value="`[KPOREPIENTS.ImportContactsButton]`" onClick="ImportContacts();"><br/>
+			 <br>
+			 <div id="ajaxresult2"></div>
+		
+		</form>
+	</td>
+	<td>
+		
+	</td>
+</tr>
+	
+
+</table>
+	
+	<form id="ImportContacts" enctype="multipart/form-data" method="get" action="">
+	 <input type="hidden" name="func" value="ncocrecip.ImportContacts">
+	 <input type="hidden" id="distributionid" name="distributionid" value="">
+	</form>
+	
+	
+				
+	<div class="container" >
+		<div class="loading-progress"></div>
+	</div>
+
+;;call <.ModHTMLPrefix('WEBADMIN') + "adminfoot.html">
+</body>
+</HTML>

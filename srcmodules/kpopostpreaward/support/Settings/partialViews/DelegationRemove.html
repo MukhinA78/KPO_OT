@@ -1,0 +1,51 @@
+<div ng-app="finApp" ng-controller="DelegationRemoveCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()" 
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">	
+				<tr><td class="tblBackground"  style="padding:0px;">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%" style="margin:0px;">	
+						<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+				
+				<tr>
+					<td align="center" class="label" nowrap style="border-right: solid 1px lightgray;vertical-align:middle;">
+						&nbsp;&nbsp;Is Active:&nbsp;&nbsp;
+					</td>
+					<td>
+						<table>
+							<tr>
+								<td>
+									<input type="checkbox" ng-model="settings.agentEnabled"> 
+								</td>
+								<td style="vertical-align:middle;">
+									<b style="color:red;">Require CS restart</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center" nowrap>
+						&nbsp;&nbsp;{{gv.tr.AgentSchedule}}&nbsp;&nbsp;
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr ng-include="agentView"></tr>
+				
+			</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" value="Start Now" ng-click="startNow()">
+			<input class="button" type="button" value="Save" ng-click="saveSettings()">
+		</td></tr>
+	</table>
+</div>

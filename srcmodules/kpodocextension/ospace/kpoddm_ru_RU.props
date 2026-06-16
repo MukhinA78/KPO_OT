@@ -1,0 +1,57 @@
+# Excel
+KPODDM_ERROR.ExcelFileIsEmpty = В файле Excel нет данных
+KPODDM_ERROR.MDRIsNotValid = MDR заполнен неверно. Заголовки столбцов должны быть в строке с индексом %1, а первый столбец должен называться "%2"
+
+# RestAPI
+KPODDM_ERROR.ArgumentRequired = Аргумент '%1' обязателен
+KPODDM_ERROR.ArgumentEmpty = Аргумент '%1' не должен быть пустым
+KPODDM_ERROR.ArgumentInvalidType = Аргумент '%1' должен иметь тип %2
+KPODDM_ERROR.ArgumentIntArrayOrSingleIntInvalidFormat = Аргумент '%1' должен быть передан в виде JSON-массива с целыми числами или одного целого числа
+KPODDM_ERROR.ArgumentJsonObjectInvalidFormat = Аргумент '%1' должен быть передан в виде JSON-объекта
+KPODDM_ERROR.ArgumentJsonArrayInvalidFormat = Аргумент '%1' должен быть передан в виде JSON-массива
+KPODDM_ERROR.ArgumentArrayItemJsonObjectInvalidFormat = Каждый элемент аргумента '%1' должен быть JSON-объектом
+KPODDM_ERROR.RequiredFieldEmpty = Обязательное поле '%1' не должно быть пустым
+KPODDM_ERROR.RequiredOneOfFields = Требуется одно из следующих полей: %1
+
+# SQLUtils
+KPODDM_ERROR.SqlExecutionFailed = Ошибка выполнения SQL при операции '%1'. Детали: %2
+
+# ReportUtils
+KPODDM_ERROR.FileGenerationFailed = Ошибка генерации файла при операции '%1'. Детали: %2
+
+# DDMWorkUtils
+KPODDM_ERROR.WorkflowForDDMAlreadyStarted = Маршрут для DDM уже запущен
+
+# WorkUtils
+KPODDM_ERROR.WorkflowAttributeValueReadFailed = Не удалось получить значение атрибута маршрута '%1'
+KPODDM_ERROR.WorkflowPackageObjectReadFailed = Не удалось получить объект пакета маршрута
+KPODDM_ERROR.WorkflowDataLoadFailed = Не удалось загрузить данные маршрута. WorkID: %1, SubWorkID: %2
+KPODDM_ERROR.WorkflowAttributesPackageDataNotFound = Не удалось найти данные пакета атрибутов маршрута для work data '%1'. Детали: %2
+KPODDM_ERROR.WorkflowAttributesPackageByTypeNotFound = Не удалось получить пакет атрибутов маршрута по типу. Work data: %1, тип пакета: %2
+KPODDM_ERROR.WorkflowTaskFinishInvalidDisposition = Не удалось завершить задачу маршрута. Некорректный disposition: %1
+KPODDM_ERROR.WorkflowTaskFinishFailed = Не удалось завершить задачу маршрута
+KPODDM_ERROR.WorkflowTaskFinishFailedWithDetails = Не удалось завершить задачу маршрута. Детали: %1
+KPODDM_ERROR.WorkflowUnlockFailed = Не удалось разблокировать маршрут
+KPODDM_ERROR.WorkflowInitMapIDNotFound = Не удалось найти initial map ID маршрута. WorkID: %1
+
+#DDMUtils, DisciplinesExtendedUtils
+KPODDM_ERROR.EntityNotFound = Объект '%1' не найден
+KPODDM_ERROR.EntityValueNotFound = Объект '%1' со значением '%2' не найден
+KPODDM_ERROR.InsertedEntityIDReadFailed = Не удалось получить ID созданного %1
+KPODDM_ERROR.DuplicateDocumentNumber = Номер документа дублируется
+KPODDM_ERROR.BookSequenceNumberDuplicate = Порядковый номер книги дублируется
+KPODDM_ERROR.ParentBookDocumentNumberNotFound = Номер родительской книги не найден
+KPODDM_ERROR.SequenceNumberNotSpecified = Порядковый номер не указан
+KPODDM_ERROR.DDMAlreadyExistsByData = DDM уже существует для указанных данных. ID: %1
+KPODDM_ERROR.DocumentNumberAlreadyExistsInDDM = Документ с DocumentNumber '%1' уже существует в DDM %2
+KPODDM_ERROR.DuplicateDocumentNumberInInputData = В данных документов обнаружен дубль DocumentNumber '%1'
+
+# ES
+KPODDM_ERROR.UnsupportedRecipientAttrType = Неподдерживаемый тип атрибута получателя '%1' для атрибута '%2'
+KPODDM_ERROR.WorkflowOperationFailed = Операция маршрута '%1' завершилась с ошибкой. Детали: %2
+KPODDM_ERROR.WorkflowEventScriptOperationFailed = Евент-скрипт маршрута '%1' завершился с ошибкой при выполнении операции '%2'. Детали: %3
+
+# Admin panel
+KPODDM.HeaderSettings = KPODDM
+KPODDM.DBSettings = Настройки схемы базы данных
+KPODDM.DBSettingsDescr = Установка и обслуживание объектов базы данных модуля KPODDM

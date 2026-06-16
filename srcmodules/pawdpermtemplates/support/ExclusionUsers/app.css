@@ -1,0 +1,80 @@
+.borders {
+		border-left: 			1px solid #ffffff;
+		border-top: 			1px solid #ffffff;
+		border-right: 			1px solid #999999;
+		border-bottom: 			1px solid #999999;
+}
+.red-date {
+	color: red;
+}
+
+.animation.ng-enter {
+	transition: 1s linear all;
+	background-color: lightgreen;
+	opacity: 0;
+}
+
+.animation.ng-enter.ng-enter-active {
+	background-color: #f3f3f3;
+	opacity: 1;
+}
+
+.animation.ng-leave {
+	transition: 0.5s linear all;
+	background-color: #FF6F79;
+	opacity: 1;
+}
+
+.animation.ng-leave.ng-leave-active {
+	opacity: 0;
+}
+
+#notification-saved {
+	position: fixed;
+	text-align: center;
+	top: 100px;
+	left: 40%;
+	right: 40%;
+	background-color: #cbebca;
+	padding: 10px;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-khtml-border-radius: 10px;
+	-moz-box-shadow: 0 1px 1px #333;
+	-webkit-box-shadow: 0 1px 1px #333;
+	z-index: 101;
+}
+#notification-excluded {
+	position: fixed;
+	text-align: center;
+	top: 100px;
+	left: 25%;
+	right: 25%;
+	background-color: #cbebca;
+	padding: 10px;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-khtml-border-radius: 10px;
+	-moz-box-shadow: 0 1px 1px #333;
+	-webkit-box-shadow: 0 1px 1px #333;
+	z-index: 101;
+}
+#notification-error {
+	position: fixed;
+ 	text-align: center;
+	top: 100px;
+	left: 25%;
+	right: 25%;
+	background-color: #ff8080;
+	padding: 10px;
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-khtml-border-radius: 10px;
+	-moz-box-shadow: 0 1px 1px #333;
+	-webkit-box-shadow: 0 1px 1px #333;
+	z-index: 101;
+}
+#dismiss {
+	float:right;
+	cursor: pointer
+}

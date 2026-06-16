@@ -1,0 +1,39 @@
+<div>
+	<table cellspacing="0" cellpadding="0" border="0" style="width:100%;">
+		<tr>
+			<td>
+				<input
+					ng-if="!readonly"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-model="ngModel.values[ 0 ]"
+					ng-change="changeValue()"
+					readonly
+					style="height:17px;width:calc(100% - 3px);"
+					type="text"/>
+				
+				<div
+					ng-if="readonly"
+					class="readOnlyDiv">
+					{{ngModel.values[ 0 ]}}
+				</div>
+				<input
+					ng-if="readonly"
+					style="display:none;"
+					readonly
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-model="ngModel.values[ 0 ]"
+					type="text"/>
+			</td>
+			<td style="padding-left:10px;width:30px;">
+				<button class="button" type="button"
+						ng-if="!readonly"
+						ng-click="deleteValue()"
+						title="Clear"
+						style="vertical-align: middle; padding: 2px 5px!important;">
+					<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/delete.png"
+							width="16" height="16" style="float: left;">
+				</button>
+			</td>
+		</tr>
+	</table>
+</div>

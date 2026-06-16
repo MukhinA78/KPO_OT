@@ -1,0 +1,102 @@
+<div ng-app="bravaExApp" ng-controller="ReasignLicenceCtrl">
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<table border="0" cellspacing="0" cellpadding="0" style="width:200px;">
+					<tr><td style=" padding:0px;">
+						<b><label for="NotificationEnamled">Notifications are allowed:</label></b>
+					</td></tr>
+					<tr><td style="padding:2px;">
+						<input type="checkbox" id="NotificationEnamled" ng-model="data.dataForSave.notificationEnamled">
+					</td></tr>
+				</table>
+			</td>
+			<td>
+				<b><label for="TemplateForDeletedUser">Template for the user to be deleted:</label></b>
+				<input type="text" style="width:200px;" id="TemplateForDeletedUser" ng-model="data.dataForSave.templateForDeletedUser">
+			</td>
+			<td>
+				<b><label for="TemplateForAddedUser">Template for a new user:</label></b>
+				<input type="text" style="width:200px;" id="TemplateForDeletedUser" ng-model="data.dataForSave.templateForAddedUser">
+			</td>
+			
+			<td>
+				<b><label for="TemplateForExternalErrorNotification">External Notification Template:</label></b>
+				<input type="text" style="width:200px;" id="TemplateForExternalErrorNotification" ng-model="data.dataForSave.templateForExternalErrorNotification">
+			</td>
+			<td>
+				<b><label for="EmailForExternalNotification">Email For External Notification:</label></b>
+				<input type="text" style="width:200px;" id="EmailForExternalNotification" ng-model="data.dataForSave.emailForExternalNotification">
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent2()"
+			maincontent>
+		<center>
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					
+				<tbody ng-repeat="x in data.managedUsers">
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+					<tr>
+						<td align="center">{{ x.name }}</td>
+						<td align="center">
+							<label for="NotDeleted_{{x.$$hashKey}}">Not Deleted:</label>
+							<input type="checkbox" id="NotDeleted_{{x.$$hashKey}}" ng-model="x.notDeleted">
+						</td>
+						<td align="center" class="label">
+							<button class="button" style="width:80px;" type="button" ng-disabled="x.isAbsent"
+									ng-click="deleteUser( x.id )"
+									style="vertical-align: middle; padding-left: 5px;">
+								<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+										width="16" height="16" style="float: left;margin-left: -7px;">
+								<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+							</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</center>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<select style="width:400px;"
+					ng-model="data.dataForSave.menagedLicence"
+					ng-change="changeLicense( data.dataForSave.menagedLicence )"
+					ng-options="option.Name as option.FriendlyName for option in data.licenses">
+				</select>
+			</td>
+			<td>
+				<button class="button" style="width:70px;" type="button"
+						ng-click="save()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+				</button>
+			</td>
+			<td>
+				<input	type="text"
+						style="display:none;"
+						ng-model="newUser.newUserName"
+						id="newUser_BRAVA_Name"
+						name="newUser_BRAVA_Name"
+						readonly>
+				<input type="text" ng-model="newUser.newUserID" id="newUser_BRAVA_ID" name="newUser_BRAVA_ID" style="display:none;">
+				<input type="text" ng-model="newUser.newUserName" id="newUser_BRAVA_SavedName" name="newUser_BRAVA_SavedName" style="display:none;">
+				<button class="button" style="width:100px;" type="button"
+						ng-click="addUser( 'BRAVA', false, 'newUser' )"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Add User</div>
+				</button>
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+</div>

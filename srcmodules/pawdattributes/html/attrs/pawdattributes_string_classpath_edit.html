@@ -1,0 +1,97 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_string_classpath_edit.html -->
+	
+	;Assoc		displayParams
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;Dynamic	allClass = $SSCommon.Utils.getClassificationsList( prgCtx )
+	;Dynamic	existsClassifications = ( allClass.ok ) ? allClass.value : {}
+	;Dynamic	availableClassSettings
+	
+	;if IsDefined( myAssoc )
+		;availableClassSettings = {}
+		;Dynamic settingsForClassAllow = Web.FromJSON( myAssoc.settingsForClassAllow )
+		;if( isDefined( settingsForClassAllow ) && IsNotError( settingsForClassAllow ) && Length( settingsForClassAllow ) > 0 )
+			;integer i = 1
+			;for( i=1; i<=Length( settingsForClassAllow ); i+=1 )
+				;availableClassSettings = List.SetAdd( availableClassSettings, Assoc{"value":settingsForClassAllow[i]} )
+			;end
+		;end
+	;end
+	;Integer	maxRows = 3
+	;Integer	maxColumns = 32
+	<INPUT class="valueEditable" type="hidden" id="AttrRows" name="AttrRows" VALUE="`Str.ValueToString( maxRows )`"/>
+	<INPUT class="valueEditable" type="hidden" id="AttrColumns" name="AttrColumns" VALUE="`Str.ValueToString( maxColumns )`"/>
+	
+	;Dynamic	allowedAll
+	;if IsDefined( myAssoc )
+		;allowedAll = (myAssoc.AllowedAll )
+	;end
+	<tr>
+		<td class="label" colspan="2" nowrap><label for="AttrRows">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AvailableAllClassXLATEMsg]`&nbsp;</label></td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+		<td><INPUT class="valueEditable" type="checkbox" id="AllowedAll" name="AllowedAll" `allowedAll?'checked':''`></td>
+	</tr>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr>
+			<td class="label" colspan="2" nowrap><label for="AttrRows">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AvailableForViewClassXLATEMsg]`&nbsp;</label></td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+			<td ng-controller="classListCtrl">
+				<input type="hidden" name="settingsForClassAllow" id="settingsForClassAllow" style="width:100%" >
+				<table class="Content"  border="1" cellspacing="1" cellpadding="0" width="100%">
+					<thead align="center" style="background: #999999">
+						<tr> 
+							<td align="center" nowrap bgcolor="#666666" width="100%" style="padding:0px;">
+								
+								<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									<label for="settingsRoleIsActive">
+										`[PAWDATTRIBUTES_HTML_LABEL.AvailableForViewClassXLATEMsg]`
+									</label>
+								</font>
+							</td>
+							<td align="center" nowrap bgcolor="#666666" width="15">
+								<img 	alt="" 
+										src="`img`add-row.gif"
+										ng-click="addClass()"/>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="class in availableClassSettings">
+						<tr>
+							<td>
+								<select ng-options="cl.value as cl.name for cl in existsClassifications "
+									ng-model="class.value" 
+									ng-change="updateAvailableClass()"
+									style="width:100%"
+									/>
+								</select>
+							</td>
+							<td>
+								<img alt="" src="`img`delete-row.gif" ng-click="deleteClass( class.$$hashKey )"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+			;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+			;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+		</tr>
+	</tbody>
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams ) 
+	<script>
+		var	commonData = {
+			"urlPrefix":"`.Url()`",
+			"allowedAll":"`allowedAll`",
+			"existsClassifications": ( `%LWeb.ToJSON(existsClassifications)` ) ? `%LWeb.ToJSON(existsClassifications)` : [],
+			"availableClassSettings": ( `%LWeb.ToJSON(availableClassSettings)` ) ? `%LWeb.ToJSON(availableClassSettings)` : []
+		}
+		commonData.existsClassifications.unshift( { "name" : "...", "value" : null } );
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_string_classpath_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_string_classpath_edit.html -->
+;;end
+

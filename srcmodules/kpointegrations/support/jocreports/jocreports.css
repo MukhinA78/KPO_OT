@@ -1,0 +1,36 @@
+.label-wrapper {
+	padding: 0 20px 5px 0;
+    display: inline-block;
+}
+.k-list>.k-state-focused.k-state-selected {
+	padding: 0 25px;
+}
+
+.no-records {
+	padding: 8px 8px;
+	margin-left: 20px;
+	margin-right: 20px;
+	border: 1px solid #d5d5d5;
+	background-color: #fff;
+	border-radius: 4px;
+	text-align: center;
+}
+
+.k-list-scroller {
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+.k-list-scroller ::-webkit-scrollbar {
+	display: none;
+}
+.k-daterangepicker {
+	background-color: transparent;
+}
+.k-dateinput {
+	width: 119px;
+}
+.k-link-clear{
+	margin-left:2px;
+}
+.k-dialog-title{
+	color: #ff6358;
+}

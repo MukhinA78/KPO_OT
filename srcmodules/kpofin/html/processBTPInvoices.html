@@ -1,0 +1,139 @@
+<!-- File: kpofin/processBTPInvoices.html -->	
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+;String 	modImg = .ModStylesPrefix()
+;Dynamic	existsInvoiceTypes		= .fExistsInvoiceTypes
+;Integer 	location = .fArgs.location
+
+;Assoc		displayParams
+;displayParams.class = "tabForeground"
+<link rel="stylesheet" href="`.ModStylesPrefix()`ProcessInvoices\app.css"/>
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+
+
+
+<center>
+	<div ng-app="invApp" ng-controller="mainCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<form name="invForm" ng-submit="submitAllInv()">
+				
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+			
+			<table border="0" cellpadding="0" cellspacing="0" width="100%" id="actionstatus2">
+				<thead>
+					<tr class="browseListHeader">
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.RegNum]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.CompanyName]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.InvoiceType]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.Accountant]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>Created &#9660;</td>
+						<td class="browseItemStatus" scope="colgroup" nowrap>`[KPOFIN.Actions]`</td>
+					</tr>
+					;;call <htmlPrefix + "list.html">( "Thick_Line" )
+				</thead>
+				<tbody ng-repeat="inv in invoicesData">
+					<tr class="browseRow1">
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<img src="`img`kpofin/img/big_loader.gif" width="15" height="15" ng-hide="inv.hideProcess">
+							&nbsp;&nbsp
+							<a href="{{inv.url}}" id="regNum_{{inv.CompoundName}}" class="regNumNotProcessed">{{inv.CompoundName}}</a>
+							&nbsp;&nbsp
+							<span style="color:red">{{inv.errMessage}}</span>
+							<span style="color:green">{{inv.status}}</span>
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="companyName">{{inv.companyName}}</span>
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="InvoiceType">{{inv.InvoicesType}}</span>
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="Accountant"></span>
+							<select style="width:100%;"
+								name="AccountantID"
+								ng-model="inv.accountantID"
+								ng-change="changeAccountant( inv.$$hashKey )"
+								ng-options="option.id as option.name for option in invAccountants">
+							</select>
+						</td>
+						<td valign="middle" class="browseItemName" style="max-width: 250px;">
+							<span>
+								{{inv.CreateDate | date:'dd.MM.yyyy HH:mm:ss'}}
+							</span>
+						</td>
+						<td valign="middle" class="browseItemStatus">
+							<input	type="button" class="button" value="`[KPOFIN.Process]`"
+									ng-click="process( inv.$$hashKey )"
+									ng-disabled="inv.disableProcess"/>
+						</td>
+					</tr>
+				</tbody>
+				<tbody ng-if="invoicesData.length === 0">
+				<tr>
+		            <td colspan="6" style="text-align: center;">
+		                There are no elements to display
+		            </td>
+		        </tr>
+				</tbody>
+			</table>
+				</td></tr></table></td></tr></table>
+			</form>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="browseListHeader">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar">
+					<td align="left" width="33%">
+                        <span>Total: {{invoicesData.length}}, Not processed: {{ (invoicesData | filter:{disableProcess: false}).length }}</span>
+                    </td>
+                    <td align="center" width="34%">
+                        <input type="submit"
+                               ng-click="submitInvoices()"
+                               value="Process selected"/>
+                        <input type="submit"
+                               ng-click="back()"
+                               value="Back"/>
+                    </td>
+                    <td align="right" width="33%">
+                        
+                    </td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</div>
+</center>
+
+
+
+<script>
+	var gv_vars = {
+		"modImg" : "`modImg`",
+		"urlPrefix" : "`urlPrefix`",
+		"img" : "`img`",
+		"settings" : `%Lweb.toJSON( .fSettings )`,
+		"existsInvoiceTypes" : `%LWeb.toJSON( existsInvoiceTypes )`,
+		"nextUrl" : "`%LnextUrl`",
+		"location" : "`%Llocation`",
+		tr:{
+			UploadedNotProcessed: "`[KPOFIN.UploadedNotProcessed]`",
+			TheFileNameDoesNotMatchTheTemplate: '`[KPOFIN_ERRORS.TheFileNameDoesNotMatchTheTemplate]`'
+		}
+	} 
+
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`.ModStylesPrefix()`ProcessBTPInvoices\app.js"></script>
+<!-- End: kpofin/processInvoices.html -->

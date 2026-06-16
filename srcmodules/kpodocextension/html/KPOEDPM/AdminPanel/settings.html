@@ -1,0 +1,154 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpodocextension" )
+;Dynamic	existsCategories		= .fExistsCategories
+;Dynamic	existsDictionaries		= .fExistsDictionaries
+;Dynamic	existsClassifications	= .fExistsClassifications
+;Dynamic	documentTemplateVolumeID = .fDocumentTemplateVolumeID
+;Dynamic	contractors				= .fContractors
+
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`KPODOCEXTENSION/KPOEDPM/Settings/app.css" />
+<center>
+	<form name="SettingsForm">
+		<div ng-app="EDPMApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;">
+			<div class="tabbedPanels" style="width:100%;">
+				<ul class="tabs">
+					<li><a	class="active"
+							id="SQClassificationsSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'SQClassificationsSettings' )">
+						SQ Classifications
+					</a></li>
+					<li><a	class=""
+							id="CommonSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'CommonSettings' )">
+						Common Settings
+					</a></li>
+					<li><a	class=""
+							id="ContractUsersSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'ContractUsersSettings' )">
+						Contract Users
+					</a></li>
+					<li><a	class=""
+							id="ContractFoldersSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'ContractFoldersSettings' )">
+						Contract Folders
+					</a></li>
+				</ul>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">
+									<tr><td class="tblForeground">
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+						
+					<div	id="c_SQClassificationsSettings"
+							ng-include
+							src="'`img`KPODOCEXTENSION/KPOEDPM/settings/partialViews/sqClassifications.html'"
+							class="panel">
+					</div>
+					<div	id="c_CommonSettings"
+							ng-include
+							src="'`img`KPODOCEXTENSION/KPOEDPM/settings/partialViews/cmmonSettings.html'"
+							class="panel">
+					</div>
+					<div	id="c_ContractUsersSettings"
+							ng-include
+							src="'`img`KPODOCEXTENSION/KPOEDPM/settings/partialViews/ContractUsersSettings.html'"
+							class="panel">
+					</div>
+					<div	id="c_ContractFoldersSettings"
+							ng-include
+							src="'`img`KPODOCEXTENSION/KPOEDPM/settings/partialViews/ContractFoldersSettings.html'"
+							class="panel">
+					</div>
+				</div>
+				</td></tr></table></td></tr></table>
+			</div>
+			<modal-message directive-scope="modalScope"><modal-message>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"controllerInstances" : {},
+		"existsCategories" : `%LWeb.toJSON( existsCategories )`,
+		"existsDictionaries" : `%LWeb.toJSON( existsDictionaries )`,
+		"existsClassifications" : `%LWeb.ToJSON( existsClassifications )`,
+		"documentTemplateVolumeID": `documentTemplateVolumeID`,
+		"contractors": `%Lweb.toJSON(contractors)`,
+
+		"tr": {
+			"IncludeClassifications" : "`[KPOEDPM_HTML_LABEL.IncludeClassifications]`",
+			"EDPM_KPONumberingID" : "KPONumberingCategory",
+			"PONumberSuppl" : "PO Number (Supplier)",
+			"SupplierNameSuppl" : "Supplier Name (Supplier)",
+			"ProjectNameSuppl" : "Project Name (Supplier)",
+			"ProjectNameSupplRU" : "Project Name RUS (Supplier)",
+			"SupplierDocumentNumberSuppl" : "Supplier Document Number (Supplier)",
+			"SupplierRevisionNumberSuppl" : "Supplier Revision Number (Supplier)",
+			"CON" : "CON (Supplier)",
+			"BookN" : "BOOK NUMBER (Supplier)",
+			"BookNKPO" : "BOOK NUMBER (KPO)",
+			"DocTitleEnSuppl" : "Document title Eng (Supplier)",
+			"DocTitleRuSuppl" : "Document title Rus (Supplier)",
+			"CompleteNumber" : "Complete Number(Supplier)",
+			"SequenceNumber" : "Sequence Number(Supplier)",
+			"Revision" : "Revision(Supplier)",
+			"Transmittal"	: "Transmittal",
+			"PONumberKPO" : "PO Number (KPO)",
+			"SupplierNameKPO" : "Supplier Name (KPO)",
+			"DocTypeKPO" : "Document Type (KPO)",
+			"ProjectNameKPO" : "Project Name (KPO)",
+			"ProjectNameKPORU" : "Project Name (KPO) RUS",
+			"SupplierDocumentNumberKPO" : "Supplier Document Number (KPO)",
+			"SupplierRevisionNumberKPO" : "Supplier Revision Number (KPO)",
+			"DocTitleEnKPO" : "Document title Eng (KPO)",
+			"DocTitleRuKPO" : "Document title Rus (KPO)",
+			"CompleteNumberKPO" : "Complete Number(KPO)",
+			"SequenceNumberKPO" : "Sequence Number(KPO)",
+			"RevisionKPO" : "Revision(KPO)",
+			"RevisionKPOString" : "Revision(KPO)String",
+			"successfullySaved" : "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+			"Save" : "`[SSCOMMON.Save]`",
+			"WPFolder" : "Work Pack Folder",
+			"DDMFolder" : "DDM Folder",
+			"KPOD" : "KPO Document Folder",
+			"WorkPackTemplate" : "Work Pack Compound Template",
+			"WorkPackTemplateNoCat" : "Work Pack Compound Template No CAt",
+			"WorkPackTemplateNoCatWithClass" : "Work Pack Compound Template No CAt with CL",
+			"RTVListFolder" : "RTVListFolder",
+			"VDRListFolder" : "VDRListFolder",
+			"TransmittalKPO"	: "Transmittal(KPO)",
+
+			"RTVRecipCatID"		: "RTV Recipients category",
+			"RTVContractor"		: "Contractor Attribute",
+
+			"BookNum"	: "Book Number (1 of 7)",
+			"TechNum_Sup"		: "Technical Number (Supplier)",
+			"TechNum_Kpo"		: "Technical Number (KPO)"
+			
+		}
+	};
+	//gvars.SAPSystemList.push( { SAPSYSTEMID: "KP1_RFC"} );
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/settings/directives.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/Settings/app.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/settings/partialCtrls/commonSettingsCtrl.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/settings/partialCtrls/sqClassificationsSettingsCtrl.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/settings/partialCtrls/contractUsersSettingsCtrl.js"></script>
+<script src="`img`KPODOCEXTENSION/KPOEDPM/settings/partialCtrls/contractFoldersSettingsCtrl.js"></script>

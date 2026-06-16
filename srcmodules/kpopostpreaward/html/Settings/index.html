@@ -1,0 +1,127 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpofin" )
+;Dynamic	existsCategories		= .fExistsCategories
+;Dynamic	commonSettings			= .fCommonSettings
+;Dynamic	negativeSettings		= .fNegativeSettings
+;Dynamic	scoreTypes				= .fScoreTypes
+;dynamic	SAPSettings				= .fSAPSettings
+;dynamic	ExistsClassifications	= .fExistsClassifications
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpopostpreaward/Settings/app.css" />
+<center>
+	<form name="SettingsForm">
+		<div ng-app="ppSApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;">
+			<div class="tabbedPanels" style="width:100%;">
+				<ul class="tabs">
+					<li><a	class="active"
+							id="Require"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'Require' )">
+						Required Scores Value for score item
+					</a></li>
+					<li><a
+							id="CommonSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'CommonSettings' )">
+						Common settings
+					</a></li>
+					<li><a
+							id="NegativeScoreSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'NegativeScoreSettings' )">
+						Negative score settings
+					</a></li>
+					<li><a	id="SAPSettings"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'SAPSettings' )">
+						SAP settings
+					</a></li>
+					<li><a	id="DelegationRemove"
+							href="javascript:void(0)"
+							ng-click="tabClick( 'DelegationRemove' )">
+						Agent of Remove Delegation
+					</a></li>
+				</ul>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">
+							<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">
+									<tr><td class="tblForeground">
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+						
+					<div	id="c_Require"
+							ng-include
+							src="'`img`kpopostpreaward/settings/partialViews/Require.html'"
+							class="panel">
+					</div>
+					<div	id="c_CommonSettings"
+							ng-include
+							src="'`img`kpopostpreaward/settings/partialViews/common.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_NegativeScoreSettings"
+							ng-include
+							src="'`img`kpopostpreaward/settings/partialViews/negative.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_SAPSettings"
+							ng-include
+							src="'`img`kpopostpreaward/settings/partialViews/SAPSettings.html'"
+							class="panel hidden">
+					</div>
+					<div	id="c_DelegationRemove"
+							ng-include
+							src="'`img`kpopostpreaward/settings/partialViews/DelegationRemove.html'"
+							class="panel hidden">
+					</div>
+				</div>
+				</td></tr></table></td></tr></table>
+			</div>
+			<modal-message directive-scope="modalScope"><modal-message>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`",
+		"controllerInstances":{},
+		"existsWFMaps" : `%LWeb.ToJSON( .fExistsWFMaps )`,
+		"existsCategories" : `%LWeb.toJSON( existsCategories )`,
+		"requireSettings":`%LWeb.toJSON( .fRequireSettings )`,
+		"commonSettings":`%LWeb.toJSON( commonSettings )`,
+		"negativeSettings":`%LWeb.toJSON( negativeSettings )`,
+		"scoreTypes":`%LWeb.toJSON( scoreTypes )`,
+		"SAPSettings": `%Lweb.toJSON( SAPSettings )`,
+		"existsClassifications": `%Lweb.toJSON( ExistsClassifications )`,
+		"tr": {
+			AgentSchedule:'`[KPOFIN.AgentSchedule]`',
+			Days				: "`[SSCOMMON.Days]`",
+			Sun					: "`[WebNotify_HTMLLabel.Sun]`",
+			Mon					: "`[WebNotify_HTMLLabel.Mon]`",
+			Tues				: "`[WebNotify_HTMLLabel.Tues]`",
+			Wed					: "`[WebNotify_HTMLLabel.Wed]`", 
+			Thurs				: "`[WebNotify_HTMLLabel.Thurs]`",
+			Fri					: "`[WebNotify_HTMLLabel.Fri]`",
+			Sat					: "`[WebNotify_HTMLLabel.Sat]`",
+			Hours				: "`[SSCOMMON.Hours]`",
+			Minutes				: "`[SSCOMMON.Minutes]`"
+		}
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpopostpreaward/settings/directives.js"></script>
+<script src="`img`kpopostpreaward/settings/app.js"></script>
+<script src="`img`kpopostpreaward/settings/partialCtrls/RrequireCtrl.js"></script>
+<script src="`img`kpopostpreaward/settings/partialCtrls/NegativeCtrl.js"></script>
+<script src="`img`kpopostpreaward/settings/partialCtrls/CommonSettingsCtrl.js"></script>
+<script src="`img`kpopostpreaward/settings/partialCtrls/SAPSettingsCtrl.js"></script>
+<script src="`img`kpopostpreaward/settings/partialCtrls/DelegationRemoveCtrl.js"></script>

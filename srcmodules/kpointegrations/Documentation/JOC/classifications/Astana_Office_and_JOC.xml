@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<livelink Acls='false' appversion='16.2.0' AttributeInfo='false' CallbackHandlerName='{&apos;&apos;}' CategoriesApplied='true' CategoryDependents='true' Content='base64' ContentInline='false' DoingImport='false' ExportCategoriesApplied='true' ExportCategoryDependents='false' ExportNodeDependents='false' ExportObjectTypes='true' ExportUserDependents='false' ExtUserInfo='false' FollowAliases='false' ForImport='true' HandlerName='XmlDependentsExport' NodeInfo='true' ObjectTypes='true' Permissions='false' Schema='false' Scope='sub' src='XmlDependentsExport' UserDependents='true' VersionInfo='all'>
+  <dependents>
+    <NodesExported count='6' nodes='{4004820,4004821,4004822,4004823,4004824,4004825}'/>
+    <CategoriesApplied>
+    </CategoriesApplied>
+    <ObjectTypes>
+      <ObjectType count='5' nodes='{4004821,4004822,4004823,4004824,4004825}' subtype='199' typename='Classification'/>
+      <ObjectType count='1' nodes='{4004820}' subtype='196' typename='ClassificationTree'/>
+    </ObjectTypes>
+  </dependents>
+<llnode created='2019-09-28T17:42:46' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004820' modified='2019-11-26T10:58:57' name='Astana Office &amp; JOC' objname='Classification Tree' objtype='196' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='4F257323-0D02-43D6-82D3-B33FF3075959' parentid='6181' parentname='Classifications' parentsubtype='198' parentsubtypename='VolClassification' size='1' volumeguid=''>
+  <Nickname domain=''></Nickname>
+  <name xml:lang='en'>Astana Office &amp; JOC</name>
+  <description xml:lang='en'></description>
+  <node cacheexpiration='0' catalog='1' childcount='1' comment='' createdate='2019-09-28T17:42:46' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='F11C8FAB-18C0-44D9-BE5C-16B94CF6CE62' id='4004820' maxversion='-1' modifydate='2019-11-26T10:58:57' name='Astana Office &amp; JOC' originalid='0' originalvolid='0' parentid='6181' reserved='0' reservedby='0' subtype='196' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+  </node>
+  <llnode created='2019-09-28T17:44:56' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004821' modified='2019-11-26T10:58:59' name='JOC Secretariat' objname='Classification' objtype='199' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='F11C8FAB-18C0-44D9-BE5C-16B94CF6CE62' parentid='4004820' parentname='Astana Office &amp; JOC' parentsubtype='196' parentsubtypename='ClassificationTree' size='4' volumeguid=''>
+    <Nickname domain=''></Nickname>
+    <name xml:lang='en'>JOC Secretariat</name>
+    <description xml:lang='en'></description>
+    <node cacheexpiration='0' catalog='1' childcount='4' comment='' createdate='2019-09-28T17:44:56' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='0F77741E-55D6-4ADB-966F-AF41D98AD188' id='4004821' maxversion='-1' modifydate='2019-11-26T10:58:59' name='JOC Secretariat' originalid='0' originalvolid='0' parentid='4004820' reserved='0' reservedby='0' subtype='199' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+    </node>
+    <llnode created='2019-09-28T17:43:24' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004822' modified='2019-11-26T10:58:58' name='JOC Correspondence' objname='Classification' objtype='199' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='0F77741E-55D6-4ADB-966F-AF41D98AD188' parentid='4004821' parentname='JOC Secretariat' parentsubtype='199' parentsubtypename='Classification' size='0' volumeguid=''>
+      <Nickname domain=''></Nickname>
+      <name xml:lang='en'>JOC Correspondence</name>
+      <description xml:lang='en'></description>
+      <node cacheexpiration='0' catalog='1' childcount='0' comment='' createdate='2019-09-28T17:43:24' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='066C5F97-ED97-4D47-B3A1-E2495699B70B' id='4004822' maxversion='-1' modifydate='2019-11-26T10:58:58' name='JOC Correspondence' originalid='0' originalvolid='0' parentid='4004821' reserved='0' reservedby='0' subtype='199' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+      </node>
+    </llnode>
+    <llnode created='2019-09-28T17:43:41' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004823' modified='2019-11-26T10:58:58' name='JOC Projects' objname='Classification' objtype='199' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='0F77741E-55D6-4ADB-966F-AF41D98AD188' parentid='4004821' parentname='JOC Secretariat' parentsubtype='199' parentsubtypename='Classification' size='0' volumeguid=''>
+      <Nickname domain=''></Nickname>
+      <name xml:lang='en'>JOC Projects</name>
+      <description xml:lang='en'></description>
+      <node cacheexpiration='0' catalog='1' childcount='0' comment='' createdate='2019-09-28T17:43:41' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='EA17D384-8876-4E53-9D7A-7C6B4C766C3F' id='4004823' maxversion='-1' modifydate='2019-11-26T10:58:58' name='JOC Projects' originalid='0' originalvolid='0' parentid='4004821' reserved='0' reservedby='0' subtype='199' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+      </node>
+    </llnode>
+    <llnode created='2019-09-28T17:44:01' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004824' modified='2019-11-26T10:58:59' name='JOC Reports' objname='Classification' objtype='199' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='0F77741E-55D6-4ADB-966F-AF41D98AD188' parentid='4004821' parentname='JOC Secretariat' parentsubtype='199' parentsubtypename='Classification' size='0' volumeguid=''>
+      <Nickname domain=''></Nickname>
+      <name xml:lang='en'>JOC Reports</name>
+      <description xml:lang='en'></description>
+      <node cacheexpiration='0' catalog='1' childcount='0' comment='' createdate='2019-09-28T17:44:01' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='F3C30106-7299-47C8-BA02-4CEF776E085E' id='4004824' maxversion='-1' modifydate='2019-11-26T10:58:59' name='JOC Reports' originalid='0' originalvolid='0' parentid='4004821' reserved='0' reservedby='0' subtype='199' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+      </node>
+    </llnode>
+    <llnode created='2019-09-28T17:45:18' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004825' modified='2019-11-26T10:58:59' name='JOC Work Program and Budget' objname='Classification' objtype='199' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='0F77741E-55D6-4ADB-966F-AF41D98AD188' parentid='4004821' parentname='JOC Secretariat' parentsubtype='199' parentsubtypename='Classification' size='0' volumeguid=''>
+      <Nickname domain=''></Nickname>
+      <name xml:lang='en'>JOC Work Program and Budget</name>
+      <description xml:lang='en'></description>
+      <node cacheexpiration='0' catalog='1' childcount='0' comment='' createdate='2019-09-28T17:45:18' createdby='2456784' extendeddata='A&lt;1,?,&apos;managementType&apos;=&apos;manual&apos;,&apos;selectable&apos;=&apos;true&apos;&gt;' groupid='1001' groupperm='16777215' guid='44056BDE-EC59-46A0-824A-E1B269360130' id='4004825' maxversion='-1' modifydate='2019-11-26T10:58:59' name='JOC Work Program and Budget' originalid='0' originalvolid='0' parentid='4004821' reserved='0' reservedby='0' subtype='199' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='0' volumeid='-6181' worldperm='16777215'>
+      </node>
+    </llnode>
+  </llnode>
+</llnode>
+</livelink>

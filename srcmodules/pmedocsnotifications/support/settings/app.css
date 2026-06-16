@@ -1,0 +1,27 @@
+.disableBlock {
+	pointer-events: none;
+    opacity: 0.7;
+    cursor: default;
+    text-decoration:none;
+}
+.contentDiv{	
+	height:610px;
+	overflow-x:auto;
+}
+.Content{
+	
+}
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+body{
+	height:800px;
+	margin: 0;
+	padding: 0;
+}
+
+.margin5{
+	margin-right:5px; 
+	margin-left:5px;
+}

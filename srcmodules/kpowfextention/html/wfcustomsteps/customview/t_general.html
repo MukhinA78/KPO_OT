@@ -1,0 +1,638 @@
+;;webscript t_initiator( Assoc data )
+	<!-- Start File: KPOWFEXTENTION\wfcustomsteps\customview\t_general.html -->
+	
+	;;call <.ModHTMLPrefix( 'webwfp' ) + 'chooseperformer.html'>( data.MapID )
+
+	;Integer	i
+	;List		durationInfo
+	;String		advURL
+	;String		checked
+	;String		checkedStandardView = 'checked'
+	;String		checkedSingleView = ''
+	;String		checkedSmartView = ''
+	;String		checkedSmartViewAttachmentsView = ''
+	;String		dueDuration
+	;String 	SmartViewAttachmentViewDropDown
+	;String 	SmartViewAttachmentViewDropDownDisabled
+	;Dynamic	taskInfo = data.TaskInfo
+	;Object		wfConst = $WFMain.WFConst
+	;String		nextURL = Str.Format( "%1?func=wfp.TaskEdit&MapID=%2&TaskID=%3&NextURL=%4", \
+	;						.URL(), \
+	;						data.MapID, \
+	;						data.TaskID, \
+	;						Web.Escape( data.NextURL ) )
+	;List		flags = { wfConst.kWFGroupStandard, wfConst.kWFGroupMaintain, wfConst.kWFGroupExpand, wfConst.kWFGroupExpandFull }
+	;List		flagLabels = { [WebWFP_HTMLLabel.MemberAccept], [WebWFP_HTMLLabel.MemberAcceptMaintain], [WebWFP_HTMLLabel.OneLevelExpand], [WebWFP_HTMLLabel.FullExpand] }
+	;List		priorities = { wfConst.kWFPriorityLow, wfConst.kWFPriorityMedium, wfConst.kWFPriorityHigh }
+	;List		priorityLabels = { [WFMain_Priority.Low], [WFMain_Priority.Medium], [WFMain_Priority.High] }
+	;List 		SmartViewAttachmentViewDropDowns = { wfConst.kWFSmartViewAttachmentPreviewDropDownProperties, wfConst.kWFSmartViewAttachmentPreviewDropDownWorkflowProperties, wfConst.kWFSmartViewAttachmentPreviewDropDownWorkflowDocumentType }
+	;List 		SmartViewAttachmentViewDropDownLabels = { [WFMAIN_SMARTVIEWATTACHMENTPREVIEWDROPDOWN.Properties], [WFMAIN_SMARTVIEWATTACHMENTPREVIEWDROPDOWN.WorkflowProperties], [WFMAIN_SMARTVIEWATTACHMENTPREVIEWDROPDOWN.DocumentType] }
+
+	;if ( IsDefined( taskInfo.USERFLAGS ) && IsDefined( taskInfo.USERFLAGS.SmartViewAttachmentViewDropDown ) )
+	;	SmartViewAttachmentViewDropDown = taskInfo.USERFLAGS.SmartViewAttachmentViewDropDown
+	;else
+	;	SmartViewAttachmentViewDropDown = wfConst.kWFSmartViewAttachmentPreviewDropDownProperties
+	;end
+
+	;Integer priority = taskInfo.Priority
+	;if ( !IsDefined( priority ) )
+	;	priority = wfConst.kWFPriorityMedium
+	;end
+
+<script>
+
+	// The following var is to keep track of Display changes for Reset optimization purpose only
+	var	fDisplayChanged = false;
+
+	function deSelect( optionArea )
+	{
+		var theList = document.getElementById( optionArea )
+
+		for ( var i = 0; i < theList.options.length; i++ )
+		{
+			if ( theList.options[ i ].selected )
+			{
+				theList.options[ i ].selected = false;
+			}
+		}
+	}
+
+	function addToSelected()
+	{
+		var	selArray = new Array()
+		var	nSelected = 0
+		var mySelList = document.getElementById( "pkgSelected" )
+		var	myAvailList = document.getElementById( "pkgAvail" )
+
+		for ( i = 0; i < myAvailList.options.length; i++ )
+		{
+			if ( myAvailList.options[ i ].selected )
+			{
+				nSelected++;
+
+				selArray[ selArray.length ] = i
+
+				selText = myAvailList.options[ i ].text
+				selValue = myAvailList.options[ i ].value
+
+				// add the NEW row
+				var newOption = new Option( selText, selValue, false, true )
+				mySelList.options[ mySelList.options.length ] = newOption
+			}
+		}
+
+		// Remove that row from the available list
+		for ( i = 0; i < selArray.length; i++ )
+		{
+			myAvailList.options[ selArray[ i ] - i ] = null
+		}
+
+		markTaskEditDirty();
+		fDisplayChanged = true;
+	}
+
+	function addToAvail()
+	{
+		var	selArray = new Array()
+		var	nSelected = 0
+		var mySelList = document.getElementById( "pkgSelected" )
+		var	myAvailList = document.getElementById( "pkgAvail" )
+
+		for ( i = 0; i < mySelList.options.length; i++ )
+		{
+			if ( mySelList.options[ i ].selected )
+			{
+				nSelected++;
+
+				selArray[ selArray.length ] = i
+
+				selText = mySelList.options[ i ].text
+				selValue = mySelList.options[ i ].value
+
+				// add the NEW row
+				var newOption = new Option( selText, selValue, false, true )
+				myAvailList.options[ myAvailList.options.length ] = newOption
+			}
+		}
+
+		// Remove that row from the available list
+		for ( i = 0; i < selArray.length; i++ )
+		{
+			mySelList.options[ selArray[ i ] - i ] = null
+		}
+
+		markTaskEditDirty();
+		fDisplayChanged = true;
+	}
+
+	function arrangePkg( down )
+	{
+		var i;
+
+		var saveText;
+		var saveValue;
+
+		var selected = document.getElementById( "pkgSelected" );
+
+		var	nSelected = 0;
+
+		for ( i = 0; i < selected.options.length; i++ )
+		{
+			if ( selected.options[ i ].selected )
+			{
+				nSelected++;
+			}
+		}
+
+		if ( nSelected > 1 )
+		{
+			alert( "`[WEBWFP_HTMLLABEL.OnlyOneItemCanBeMoved]`" );
+		}
+		else
+		{
+			i = selected.selectedIndex;
+
+			if ( i == -1 )
+			{
+				alert( "`[WEBWFP_HTMLLABEL.SelectAPackage]`" );
+			}
+			else
+			{
+				saveText = selected.options[ i ].text;
+				saveValue = selected.options[ i ].value;
+
+				if ( ( i > 0 ) && !down )
+				{
+					selected.options[ i ].text = selected.options[ i - 1 ].text;
+					selected.options[ i ].value = selected.options[ i - 1 ].value;
+
+					selected.options[ i - 1 ].text = saveText;
+					selected.options[ i - 1 ].value = saveValue;
+
+					selected.selectedIndex--;
+				}
+				else if ( ( i < ( selected.length - 1 ) ) && down )
+				{
+					selected.options[ i ].text = selected.options[ i + 1 ].text;
+					selected.options[ i ].value = selected.options[ i + 1 ].value;
+
+					selected.options[ i + 1 ].text = saveText;
+					selected.options[ i + 1 ].value = saveValue;
+
+					selected.selectedIndex++;
+				}
+			}
+
+			markTaskEditDirty();
+			fDisplayChanged = true;
+		}
+	}
+
+
+	function addToWorkflow()
+	{
+		// Make sure that at least one package is contained in the Selected list
+
+		var	nSelected = 0;
+		var chkSingleView = document.getElementById( "SingleView" );
+		var selected = document.getElementById( "pkgSelected" );
+
+		if (chkSingleView.checked )
+		{
+			if ( selected.options.length == 0 )
+			{
+				alert( "`[WEBWFP_HTMLLABEL.YouMustSelectAtLeastOnePackage]`" );
+				return;
+			}
+		}
+
+		// select everything in the Selected list before submitting the form
+
+		for ( i = 0; i < selected.options.length; i++ )
+		{
+			selected.options[ i ].selected = true;
+		}
+
+		document.myForm.submit();
+	}
+
+	function showPackages()
+	{
+		var chkSingleView = document.getElementById( "SingleView" );
+		var divDisplay = document.getElementById( "displayRow" );
+
+		markTaskEditDirty();
+		fDisplayChanged = true;
+
+		if ( chkSingleView.checked )
+		{
+			divDisplay.style.display = "block";
+		}
+		else
+		{
+			divDisplay.style.display = "none";
+		}
+	}
+
+	function checkReset()
+	{
+		if ( fDisplayChanged )
+		{
+			// Need to refresh the page. Just too much just work to maintain and reset the Display section
+
+			window.location.reload( false );
+		}
+		else
+		{
+			markClean();
+		}
+	}
+	
+	function handleSmartViewAttachmentsViewDropDown() {
+
+			var smartViewAttachmentsView = document.getElementById("SmartViewAttachmentsView");
+			var SmartViewAttachmentViewDropDown = document.getElementById("SmartViewAttachmentViewDropDown");
+			SmartViewAttachmentViewDropDown.disabled = !SmartViewAttachmentsView.checked;
+	}
+
+</script>
+
+	<table class="tightTable" style="border-collapse:separate;border-spacing:1px;">
+		<TR>
+			<TD CLASS="tblForeground">
+				<TABLE CLASS="tightTable">
+					<TR>
+						<TD CLASS="label">
+							<LABEL FOR="Title">
+								&nbsp;`[WebWFP_HTMLLabel.StepName_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Title" NAME="Title" SIZE="33" VALUE="`taskInfo.Title`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label">&nbsp;`[WebWFP_HTMLLabel.Type_]`&nbsp;</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<IMG SRC="`.ModImg( 'webwork' )``data.Gif`" WIDTH="16" HEIGHT="16" ALIGN="BOTTOM" BORDER="0" VALIGN="TOP" HALIGN="RIGHT" ALT="`data.TypeLabel`" ALT="`data.TypeLabel`" TITLE="`data.TypeLabel`">&nbsp;`data.TypeLabel`
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label cs-valign-top">
+							<LABEL FOR="Instructions">
+								&nbsp;`[WebWFP_HTMLLabel.Instructions_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<TEXTAREA CLASS="valueEditable" ID="Instructions" NAME="Instructions" ROWS="6" COLS="45" WRAP="SOFT" ONCHANGE="markTaskEditDirty();">`taskInfo.Instructions`</TEXTAREA>
+						</TD>
+					</TR>
+					<TR>
+						<TD CLASS="label cs-valign-top">
+							<LABEL FOR="Instructions">
+								&nbsp;TASK URL ADRESS:&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT
+								CLASS="valueEditable"
+								ID="TaskUrlAddress"
+								NAME="TaskUrlAddress"
+								ONCHANGE="markTaskEditDirty();"
+								style="width:100%;"
+								value="`(taskInfo.ExAtts && taskInfo.ExAtts.TaskUrlAddress)?taskInfo.ExAtts.TaskUrlAddress:''`">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label">
+							<LABEL FOR="Performer_Name">
+								&nbsp;`[WebWFP_HTMLLabel.AssignedTo_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="nowrap">
+							<INPUT TYPE="hidden" NAME="Performer_ID" VALUE="`data.PerformerInfo.ID`">
+							<INPUT TYPE="hidden" NAME="Performer_SavedName" VALUE="`data.PerformerInfo.Name`">
+							<INPUT TYPE="hidden" NAME="Performer_Changed" VALUE="">
+
+<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Performer_Name" NAME="Performer_Name" SIZE="25" VALUE="`data.PerformerInfo.Name`" MAXLENGTH="64" ONCHANGE="preventManualEntry( this, this.form.Performer_SavedName.value );markPageDirty();">
+
+							<A HREF="#" onClick="chooseUser( 'Performer' )"><IMG SRC="`.ModImg( 'webwork' )`guy_button.gif" WIDTH="16" HEIGHT="16" ALIGN="BOTTOM" BORDER="0" VALIGN="TOP" HALIGN="RIGHT" ALT="`[WebWFP_AltTag.ChooseUserOrGroup]`" TITLE="`[WebWFP_AltTag.ChooseUserOrGroup]`"></A>
+
+	;if ( !IsFeature( taskInfo, 'Active' ) || !taskInfo.Active )
+		;advURL = $WebDSP.HTMLPkg.ArgsToURL( .fArgs )
+		;advURL = $WebWork.WFPkg.SetPaneIndexArg( advURL, 2 )
+
+							// replace the quote characters with escaped ones to prevent XSS
+							&nbsp;<A HREF="`advURL`" ONCLICK="if ( leaveTaskEdit() ) taskEditGo( `%LStr.JString(advURL, "'")` ); else return false;">`[WebWFP_HTMLLabel.Advanced_]`</A>
+	;end
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label">
+							<LABEL FOR="GroupFlags">
+								&nbsp;`[WebWFP_HTMLLabel.GroupOptions_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<SELECT ID="GroupFlags" NAME="GroupFlags" ONCHANGE="markTaskEditDirty();">
+	;for i = 1 to Length( flags )
+		;if ( taskInfo.EXATTS.GroupFlags == flags[ i ] )
+								<OPTION VALUE="`flags[ i ]`" SELECTED>`flagLabels[ i ]`
+		;else
+								<OPTION VALUE="`flags[ i ]`">`flagLabels[ i ]`
+		;end
+	;end
+							</SELECT>
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label">
+							<LABEL FOR="Priority">
+								&nbsp;`[WebWFP_HTMLLabel.Priority_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<SELECT ID="Priority" NAME="Priority" ONCHANGE="markTaskEditDirty();">
+	;for i = 1 to Length( priorities )
+		;if ( priority == priorities[ i ] )
+								<OPTION VALUE="`priorities[ i ]`" SELECTED>`priorityLabels[ i ]`
+		;else
+								<OPTION VALUE="`priorities[ i ]`">`priorityLabels[ i ]`
+		;end
+	;end
+							</SELECT>
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+
+	;if IsDefined( taskInfo.DueDuration )
+		;Object		formatPkg = $LLIAPI.FormatPkg
+		;durationInfo = formatPkg.ConvertFromSeconds( taskInfo.DueDuration )
+		;dueDuration = formatPkg.ValToString( durationInfo[ 2 ] )
+	;else
+		;durationInfo = { TRUE, 0 }
+	;end
+					<TR>
+						<TD CLASS="label">
+							<LABEL FOR="Duration">
+								&nbsp;`[WebWFP_HTMLLabel.Duration_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Duration" NAME="Duration" VALUE="`dueDuration`" SIZE="5" ONCHANGE="markTaskEditDirty();">
+							<LABEL FOR="DurationUnits"></LABEL>
+
+	;checked = ( durationInfo[ 1 ] ) ? "CHECKED" : ""
+
+							<INPUT TYPE="RADIO" ID="DurationUnits1" NAME="DurationUnits" `checked` VALUE="Days" ONCLICK="markTaskEditDirty();">`[WebWFP_HTMLLabel.Days]`
+
+	;checked = ( !durationInfo[ 1 ] ) ? "CHECKED" : ""
+
+							<INPUT TYPE="RADIO" ID="DurationUnits2" NAME="DurationUnits" `checked` VALUE="Hours" ONCLICK="markTaskEditDirty();">`[WebWFP_HTMLLabel.Hours]`
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label">&nbsp;`[WebWFP_HTMLLabel.StartDate_]`&nbsp;</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic nowrap">
+	;;call <.htmlPrefix() + 'datefield.html'>( 'StartDate', taskInfo.StartDate, TRUE, TRUE )
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+							<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+							<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+
+					<TR>
+						<TD CLASS="label cs-valign-middle">
+							<LABEL FOR="Recalc">
+								&nbsp;`[WebWFP_HTMLLabel.StepDone_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+
+  						<TD CLASS="valueStatic">
+	;checked = ( ( taskInfo.FLAGS & WAPI.MAPTASK_FLAG_RECALCULATE ) == WAPI.MAPTASK_FLAG_RECALCULATE )? 'CHECKED' : ''
+
+							<INPUT TYPE="CHECKBOX" ID="Recalc" NAME="Recalc" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.RecalculateDueDates]`
+	;if ( !( ( IsDefined( taskInfo.ACTIVE ) && taskInfo.ACTIVE == true) && (IsDefined( taskInfo.SENDINGON ) && taskInfo.SENDINGON == true ) ) )
+ 		;checked = ( ( taskInfo.FLAGS & WAPI.MAPTASK_FLAG_BKGNSENDON ) == WAPI.MAPTASK_FLAG_BKGNSENDON )? 'CHECKED' : ''
+
+  							<LABEL FOR="Bkgnsendon"></LABEL>
+							<INPUT TYPE="CHECKBOX" ID="Bkgnsendon" NAME="Bkgnsendon" ONCLICK="markTaskEditDirty();" `checked`>`[WebWFP_HTMLLabel.PerformSendOnInBackground]`
+
+		;checked = ( ( taskinfo.FLAGS & WAPI.MAPTASK_FLAG_EMAILENABLED ) == WAPI.MAPTASK_FLAG_EMAILENABLED ) ? 'CHECKED' : ''
+
+							<INPUT TYPE="CHECKBOX" ID="EnableEmail" NAME="EnableEmail" ONCLICK="markTaskEditDirty();" `checked`><LABEL FOR="EnableEmail">`[WEBWFP_HTMLLABEL.EnableActionEmail]`</LABEL>
+	;end
+  						</TD>
+					</TR>
+
+					;//
+					;// The following is the Display row
+					;//
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label cs-valign-middle">
+								&nbsp;`[WEBWFP_HTMLLABEL.Display]`&nbsp;
+						</TD>
+						<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+		;Integer	singleView = 0
+		;List		displayList = {}
+
+		;checkedStandardView = 'checked'
+		;checkedSingleView = ''
+		;checkedSmartView = ''
+		;if ( IsFeature( taskInfo, "USERFLAGS" ) && IsFeature( taskInfo.USERFLAGS, "PackageList" ) )
+			;singleView = 1
+			;checkedSingleView = 'checked'
+			;checkedStandardView = ''
+			;displayList = taskInfo.USERFLAGS.PackageList
+		;elseif ( IsFeature( taskInfo, "USERFLAGS" ) && IsFeature( taskInfo.USERFLAGS, "SmartView" ) )
+			;checkedSmartView = 'checked'
+			;checkedStandardView = ''
+			;displayList = taskInfo.USERFLAGS.PackageList
+		;elseif ( IsFeature( taskInfo, "USERFLAGS" ) && IsFeature( taskInfo.USERFLAGS, "SmartViewAttachmentsView" ) )
+			;checkedSmartViewAttachmentsView = 'checked'
+			;checkedStandardView = ''
+			;displayList = taskInfo.USERFLAGS.PackageList
+		;end
+							<INPUT TYPE="RADIO" ID="StandardView" NAME="DisplayView" value="StandardView" ONCLICK="showPackages();handleSmartViewAttachmentsViewDropDown();" `checkedStandardView`><LABEL FOR="StandardView">`[WEBWFP_HTMLLABEL.StandardView]`</LABEL>
+							<INPUT TYPE="RADIO" ID="SingleView" NAME="DisplayView" value="SingleView" ONCLICK="showPackages();handleSmartViewAttachmentsViewDropDown();" `checkedSingleView`><LABEL FOR="SingleView">`[WEBWFP_HTMLLABEL.SinglePageView]`</LABEL>
+							<INPUT TYPE="RADIO" ID="SmartView" NAME="DisplayView" value="SmartView" ONCLICK="showPackages();handleSmartViewAttachmentsViewDropDown();" `checkedSmartView`><LABEL FOR="SmartView">`[WEBWFP_HTMLLABEL.SmartView]`</LABEL>				
+							<INPUT TYPE="RADIO" ID="SmartViewAttachmentsView" NAME="DisplayView" value="SmartViewAttachmentsView" ONCLICK="showPackages();handleSmartViewAttachmentsViewDropDown();" `checkedSmartViewAttachmentsView`><LABEL FOR="SmartViewAttachmentsView">`[WEBWFP_HTMLLABEL.SmartViewAttachmentsView]`</LABEL>	
+
+							;if ( checkedSmartViewAttachmentsView != 'checked')
+									;SmartViewAttachmentViewDropDownDisabled = " DISABLED "
+							;end
+							<SELECT style="margin-left:10px;" ID="SmartViewAttachmentViewDropDown" NAME="SmartViewAttachmentViewDropDown" `SmartViewAttachmentViewDropDownDisabled` ONCHANGE="markTaskEditDirty();  ">
+								;for i = 1 to Length( SmartViewAttachmentViewDropDowns )
+									;if ( SmartViewAttachmentViewDropDown == SmartViewAttachmentViewDropDowns[ i ] )
+										<OPTION VALUE="`SmartViewAttachmentViewDropDowns[ i ]`" SELECTED>`SmartViewAttachmentViewDropDownLabels[ i ]`
+									;else
+										<OPTION VALUE="`SmartViewAttachmentViewDropDowns[ i ]`">`SmartViewAttachmentViewDropDownLabels[ i ]`
+									;end
+								;end
+							</SELECT>			
+							<br>
+
+			<div id="displayRow" style="display:`checkedSingleView ? 'block;' : 'none;'`">
+			<TABLE CLASS="tightTable">
+			<tr>
+				<td style="width: 1%;">
+
+					;Dynamic	iPane
+					;String		theVal
+					;Object		pkgType
+					;Object		pkgSubsystem = $WFMain.WFPackageSubsystem
+					;List		allPanes = {}
+
+					;for iPane in .fTaskData.Data.TabInfo.PaneList
+
+						;// 1. Include the General pane (1,0) which is not a registered package
+						;// 2. Ignore the Permissions pane which has no "type"
+
+						;if ( IsFeature( iPane, "type" ) )
+
+							;if ( { iPane.type, iPane.subtype } == { 1, 0 } )
+
+								;allPanes = { @allPanes, iPane }
+							;else
+
+								;pkgType = pkgSubsystem.GetItem( { iPane.type, iPane.subtype } )
+
+								;if ( pkgType.fIsSingleViewable )
+
+									;allPanes = { @allPanes, iPane }
+								;end
+							;end
+						;end
+
+					;end
+					
+					;if ( IsFeature( .fTaskData.Data.TabInfo, "InvisiblePaneList" ) )
+						;for iPane in .fTaskData.Data.TabInfo.InvisiblePaneList
+							//this list contains the Attributes tab, the forms tab, which is invisible when the SmartView as Display 
+							//is selected, but when the User switches to Single View, the list displayed should contain
+							//the Attributes and forms as well see LPAD-54170  
+							;pkgType = pkgSubsystem.GetItem( { iPane.type, iPane.subtype  } )
+							;if ( pkgType.fIsSingleViewable )
+								;allPanes = { @allPanes, iPane }
+							;end
+						;end
+					;end
+
+
+					`[WEBWFP_HTMLLABEL.Packages]`<br>
+					<SELECT NAME="pkgAvail" ID="pkgAvail" SIZE=6 multiple style="width:200" onchange="deSelect('pkgSelected')">
+					;for iPane in allPanes
+
+						;theVal = Str.Format( "%1_%2", iPane.type, iPane.subtype )
+
+						;if ( !( theVal in displayList ) )
+						<OPTION value="`theVal`">`iPane.pkgName`</option>
+						;end
+					;end
+					</SELECT>
+				</td>
+				<td style="width: 1%;" class="cs-valign-middle">
+					<br>
+					<img src="`.Img()`arrowright.gif" border=0 onclick="javascript:addToSelected();" alt="`[WEBWFP_HTMLLABEL.LeftToTheSelectedList]`" title="`[WEBWFP_HTMLLABEL.LeftToTheSelectedList]`">
+					<br><br>
+					<img src="`.Img()`arrowleft.gif" border=0 onclick="javascript:addToAvail();" alt="`[WEBWFP_HTMLLABEL.BackToTheAvailableList]`" title="`[WEBWFP_HTMLLABEL.BackToTheAvailableList]`">
+				</td>
+				<td style="width: 1%;">
+					`[WEBWFP_HTMLLABEL.DisplayPackages]`<br>
+					<SELECT NAME="pkgSelected" ID="pkgSelected" SIZE=6 multiple style="width:200" onchange="deSelect('pkgAvail')">
+
+					;if ( SingleView == 1 )
+
+						;String	packageKey
+						;for packageKey in displayList
+
+							;for iPane in allPanes
+
+								;theVal = Str.Format( "%1_%2", iPane.type, iPane.subtype )
+
+								;if ( theVal == packageKey )
+						<OPTION value="`theVal`">`iPane.pkgName`</option>
+									;break
+								;end
+							;end
+						;end
+					;end
+
+					</SELECT>
+				</td>
+				<td style="width: 99%;" class="cs-valign-middle">
+					<br>
+					<img src="`.Img()`1arrowup.gif" border=0 onclick="javascript:arrangePkg(0);" alt="`[WEBWFP_HTMLLABEL.UpOneOrderingPosition]`" title="`[WEBWFP_HTMLLABEL.UpOneOrderingPosition]`">
+					<br><br>
+					<img src="`.Img()`1arrowdn.gif" border=0 onclick="javascript:arrangePkg(1);" alt="`[WEBWFP_HTMLLABEL.DownOneOrderingPosition]`" title="`[WEBWFP_HTMLLABEL.DownOneOrderingPosition]`">
+				</td>
+			</tr>
+			</table>
+			</div>
+  						</TD>
+					</TR>
+
+				</TABLE>
+			</TD>
+		</TR>
+		<TR>
+			<TD>
+				<TABLE CLASS="tightTable cs-fon-table-header-divider">
+					<TR>
+						<TD><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+						<TD ALIGN="CENTER">
+							<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="addToWorkflow()">
+							<INPUT CLASS="resetButton" TYPE="BUTTON" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="checkReset();this.form.reset();StartDate_resetDate( this.form );">
+						</TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+	</TABLE>
+	
+	<!-- End File: KPOWFEXTENTION\wfcustomsteps\customview\t_general.html -->
+
+;;end

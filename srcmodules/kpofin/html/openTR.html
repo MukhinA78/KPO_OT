@@ -1,0 +1,22 @@
+; Dynamic tr
+
+<link rel="stylesheet" href="`.ModStylesPrefix()`OpenTR\app.css"/>
+
+<div class="openTRContainer">
+; if(.fTravelRequests && length(.fTravelRequests) > 1)
+	<header>More than one compaund was found for Travel Request `.fTravelRequestId` (Employee `.fEmployeeID`)</header>
+	<ul>
+;	for tr in .fTravelRequests
+		<li><a href="/otcs/cs.exe?func=ll&objaction=browse&objid=`tr.DataID`">`tr.Name`</a></li>
+;	end
+	</ul>
+; elseif(.fTravelRequests && length(.fTravelRequests) == 1)
+	<img src="`.ModStylesPrefix()`img\big_loader.gif">
+	<span class="openTRRedir" data-url="/otcs/cs.exe?func=ll&objaction=browse&objid=`.fTravelRequests[1].DataID`" />
+; else
+	<header>Travel Request `.fTravelRequestId` (Employee `.fEmployeeID`) compound not found</header>
+; end 
+</div>
+
+<script src="`.ModStylesPrefix()`OpenTR\app.js"></script>
+<script type="text/javascript" SRC="/img/core/jquery.min.js"></script>

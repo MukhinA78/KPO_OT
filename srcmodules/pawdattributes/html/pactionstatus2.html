@@ -1,0 +1,181 @@
+	<!-- File: pstage/pactionstatus2.html -->
+	;Assoc		displayParams
+	;Boolean	completed
+	;List		nodeList
+	;Dynamic	cnt;
+	;Record		rec
+	;String		nextStatusUrl
+	;String		nextUrl
+	;String		action
+	;String		destName
+	;RecArray	recArray
+	;Dynamic	data
+
+	;Integer	rowfactor = 1
+	;Dynamic	cacheID = IsFeature( .fArgs, 'cacheID' ) && IsDefined( .fArgs.cacheID ) ? .fArgs.cacheID : 0
+	;String		img = .Img()
+	;Assoc		result = IsFeature( this, 'fData' ) && IsDefined( this.fData ) ? .fData : .fResponse.data
+	;String		htmlPrefix = .HTMLPrefix()
+	;Integer	refreshInterval = IsFeature( this, "fRefreshInterval" ) && IsDefined( .fRefreshInterval ) ? .fRefreshInterval : 2
+	;Boolean	isObjectValue = IsFeature( result, "ObjectValue" ) &&  IsDefined( result.ObjectValue ) ? TRUE : FALSE
+
+
+	// Not all callers of this script send a nextUrl, so make sure the feature exists.
+
+	;if isObjectValue
+		;if ( IsFeature( .fArgs, 'nextURL' ) )
+			;nextUrl = .fArgs.nextURL
+		;else
+			;nextUrl = ""
+		;end
+	;else
+		;nextUrl = result.saveNextURL
+		;nextStatusUrl = result.nextStatusURL
+	;end
+	;//scheduler.debugbreak()
+	;recArray = result.statusObj.nodeArray
+	;completed = result.StatusObj.Completed
+	;action = result.StatusObj.action
+	;destName = result.StatusObj.DestName
+	
+	<SCRIPT>
+
+		function doSubmit( theForm )
+		{
+			;if isFeature( result,"isPopup" ) && isDefined( result.isPopup ) && result.isPopup
+					window.close()
+			;else
+				theForm.func.value = "ll.ActionStatus2"
+				theForm.submit()
+			;end
+		}
+	</SCRIPT>
+
+	  	;if ( !result.StatusObj.Completed )
+			<META HTTP-EQUIV="Refresh" CONTENT="`refreshInterval`; URL=`nextStatusUrl`" >
+		;end
+
+	<FORM NAME="myForm" ACTION="`.Url()` "METHOD="POST" ENCTYPE="multipart/form-data">
+		<INPUT TYPE="hidden" NAME="func" VALUE="`nextURL`">
+		<INPUT TYPE="hidden" NAME="nextUrl" VALUE="`nextURL`">
+		<INPUT TYPE="hidden" NAME="cacheID" VALUE="`cacheID`">
+		<INPUT TYPE="hidden" NAME="sysCacheID" VALUE="`.fArgs.sysCacheID`">
+
+		;if !completed
+			<table ALIGN="CENTER" class="basicTable" style="width:40%;">
+			<TR><TD CLASS="messageWait">
+				`[WebNode_HTMLLabel.PleaseWaitWhileYourRequestIsBeingProcessed]`
+			<TR></TD>
+			</TABLE>
+			<P>
+		;else
+			<table ALIGN="CENTER" class="basicTable" style="width:40%;">
+			<TR HEIGHT=15><TD></TD></TR>
+			</TABLE>
+			<P>
+		;end
+
+		;;call <htmlPrefix + "box.html">( "BEGIN" )
+		;displayParams.class = "tabForeground"
+ 		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+		
+	  		;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+	  			;data = .fData.StatusObj
+	  			`[PSTAGE_HTMLLABEL.UpdateItemsIn]` `%Ldata.DestImage` `destName`
+			;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+
+		;;call <htmlPrefix + "box.html">( "END_SECTION" )
+		
+		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+        <TABLE CLASS="tightTable">
+
+			<TR CLASS="browseListHeader">
+				<TD STYLE="width: 2%"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" CLASS="browseListHeaderType nowrap" SCOPE="colgroup">
+					`[WebDsp_HTMLLabel.Type]`&nbsp;
+				</TD>
+				<TD STYLE="width: 2%"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x;" CLASS="browseListHeaderName nowrap" SCOPE="colgroup">
+					`[WebDsp_HTMLLabel.Name]`
+				</TD>
+				<TD STYLE="width: 2%"></TD>
+				<TD CLASS="nowrap" STYLE="BACKGROUND-REPEAT: repeat-x" SCOPE="colgroup">
+					`[Home_HTMLLabel.Status]`
+				</TD>
+			</TR>
+
+			;;call <htmlPrefix + "list.html">( "Double_Line" )
+
+			;if result.Ok
+
+				;for rec in recArray
+					;rowfactor ^= 1
+
+					;if ( IsDefined( rec.Destination ) && destName != rec.Destination )
+
+						;// Add the folder divider
+
+						;destName = rec.Destination
+						;;call <htmlPrefix + "list.html">( "Thick_Line" )
+						<TR>
+							<TD CLASS="cellDivider" COLSPAN="6">
+								<DIV CLASS="subFolderDivider">
+						  			<TABLE CLASS="tightTable">
+						  				<TR>
+						  					<TD>
+						  					;data = .fData.StatusObj
+						  						`%LStr.Format( "%1 %2 %3", [PSTAGE_HTMLLABEL.ItemsInSubFolder], data.DestImage, destName )`
+						  					</TD>
+						  					<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						  					<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						  				</TR>
+						  			</TABLE>
+				  				</DIV>
+							</TD>
+						</TR>
+	  					;;call <htmlPrefix + "list.html">( "Thick_Line" )
+					;end
+					<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemType nowrap">
+							`%Lrec.img`
+						</TD>
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						<TD CLASS="browseItemName" SCOPE="rowgroup">
+							`rec.name`
+						</TD>
+						
+						<TD><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+						;if rec.error
+							<TD CLASS="error">
+								`rec.status`
+							</TD>
+						;else
+							<TD>
+								`rec.status`
+							</TD>
+						;end
+
+					</TR>
+					;;call <htmlPrefix + "list.html">( "Thin_Line" )
+				;end
+
+			;else
+				`[WebNode_HTMLLabel.ErrorProcessingData]`
+			;end
+		</TABLE>
+
+		;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+		;if ( result.StatusObj.Completed )
+	 	;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+   					<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebDoc_HTMLLabel.OK]`" ONCLICK="doSubmit( this.form )">
+          ;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+		;end
+
+		;;call <htmlPrefix + "box.html">( "END" )
+	</FORM>
+
+	<!-- End: pstage/pactionstatus2.html -->
+</HTML>

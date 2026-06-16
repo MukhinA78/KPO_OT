@@ -1,0 +1,159 @@
+<div>
+	<div ng-if="ngModel.Type==601"><!-- Cascade dictionary -->
+		<cascade-dictionary
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</cascade-dictionary>
+	</div>
+	<div ng-if="ngModel.Type==621"><!-- Cascade Multy Dictionary -->
+		<multiple-cascade-dictionary
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</multiple-cascade-dictionary>
+	</div>
+	<div ng-if="ngModel.Type==600"><!-- Dictionary -->
+		<dictionary
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</dictionary>
+	</div>
+	<div ng-if="ngModel.Type==620"><!-- Multy Dictionary -->
+		<multiple-dictionary
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</multiple-dictionary>
+	</div>
+	<div ng-if="ngModel.Type==630 || ngModel.Type==-7 || ngModel.Type==10058"><!-- Date -->
+		<date-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</date-field>
+	</div>
+	<div ng-if="ngModel.Type==650 || ngModel.Type==691 || ngModel.Type==-1"><!-- Text -->
+		<text-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly || ngModel.Type==691">
+		</text-field>
+	</div>
+	<div ng-if="ngModel.Type==640 || ngModel.Type==2"><!-- Integer -->
+		<integer-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</integer-field>
+	</div>
+	<div ng-if="ngModel.Type==616 || ngModel.Type==10"><!-- Text popup -->
+		<text-popup-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</text-popup-field>
+	</div>
+	<div ng-if="ngModel.Type==651 || ngModel.Type==11"><!-- Big Text -->
+		<textarea-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			edit-text-dialog="editTextDialog"
+			dirty="dirty"
+			readonly="readonly">
+		</textarea-field>
+	</div>
+	<div ng-if="ngModel.Type==653"><!-- Text Radio -->
+		<text-radio-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</text-radio-field>
+	</div>
+	<div ng-if="ngModel.Type==615 || ngModel.Type==14"><!-- User Field -->
+		<user-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</user-field>
+	</div>
+	<div ng-if="ngModel.Type==670 || ngModel.Type==5"><!-- Boolean Field -->
+		<boolean-field
+			ng-model="ngModel"
+			prefix="prefix"
+			change-value-call-back="changeValueCallBack()"
+			img-prefix="imgPrefix"
+			modal-scope="modalScope"
+			app-model="appModel"
+			app-scope="appScope"
+			dirty="dirty"
+			readonly="readonly">
+		</boolean-field>
+	</div>
+</div>

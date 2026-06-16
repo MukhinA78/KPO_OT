@@ -1,0 +1,403 @@
+<div class='windowTemplate_block'>
+	<div 	class='windowTemplate_block_content' 
+			id='{{id}}_content' 
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='16' height='16' ng-src='{{headerSrc}}'/>&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<div class='menuIcon'><img alt='' id='{{id}}_close' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<table style='width:{{eWidth}}px;'>
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.ruleName}}:</b><b style="color:red;font-size:11pt;">*</b>
+					</td>
+					<td align='left' style='padding-right:18px;width:{{eWidth-150-1}}px;'>
+						<input type='text'  ng-model='newRuleName' style='width:100%;'>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.ruleType}}:</b>
+					</td>
+					<td align='left' style='padding-right:18px;width:{{eWidth-150-1}}px;' ng-if="isEdit == true">
+						<select ng-model="newRuleType" 
+								disabled
+								ng-options="option.value as option.name for option in ruleTypes">
+							<option value=''>...</option>
+						</select>
+					</td>
+					<td align='left' style='padding-right:18px;width:{{eWidth-150-1}}px;' ng-if="isEdit == false">
+						<select ng-model="newRuleType" 
+								ng-change="updateRuleType( newRuleType )"
+								ng-options="option.value as option.name for option in ruleTypes">
+							<option value=''>...</option>
+						</select>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.ruleWFMap}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;' ng-if="isEdit == true">
+						<select style="width:100%;"
+							ng-model="newRuleMapID"
+							disabled
+							ng-change="changeMap()"
+							ng-options="option.DataID as option.Name for option in existsWFMaps">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;' ng-if="isEdit == false">
+						<select style="width:100%;"
+							ng-model="newRuleMapID"
+							ng-change="changeMap( newRuleMapID )"
+							ng-options="option.DataID as option.Name for option in existsWFMaps">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.description}}:</b><b style="color:red;font-size:11pt;">*</b>
+					</td>
+					<td align='left' style='padding-right:16px;width:{{eWidth-150-1}}px;'>
+						<textarea type='text' ng-model='newTemplateDescription'  style='width:100%;'></textarea>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr ng-if="isEdit == false" >
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.singleSend}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newSingleSend' ng-checked='newSingleSend' ng-change='cahngeSingleSend( newSingleSend )'/>
+					</td>
+				</tr>
+				
+				<tr ng-if="isEdit == true && ( newRuleType == 4 || newRuleType == 5 )">
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.singleSend}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newSingleSend' ng-checked='false' ng-change='cahngeSingleSend( newSingleSend )' disabled/>
+					</td>
+				</tr>
+				
+				<tr ng-if="isEdit == true && newRuleType != 4 && newRuleType != 5">
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.singleSend}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newSingleSend' ng-checked='newSingleSend' ng-change='cahngeSingleSend( newSingleSend )'/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.isActive}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newIsActive' ng-checked='newIsActive'/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.isUnsubscrible}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newIsUnsubscrible' ng-checked='newIsUnsubscrible'/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.SendingEnable}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='checkbox' ng-model='newSendingEnable' ng-checked='newSendingEnable'/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr ng-if="isEdit == false" >
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.repeatInterval}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='number' ng-model='repeatInterval' min='0'/>
+					</td>
+				</tr>
+				
+				<tr ng-if="isEdit == true && ( newRuleType == 4 || newRuleType == 5)">
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.repeatInterval}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='number' ng-model='repeatInterval' disabled min='0'/>
+					</td>
+				</tr>
+				
+				<tr ng-if="isEdit == true && newRuleType != 4 && newRuleType != 5">
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.repeatInterval}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<input type='number' ng-model='repeatInterval' min='0'/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;;padding-left:5px;' align='left'>
+						<b>{{gv.translates.UnsubscribleTemplate}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<select 
+							ng-model='newUnsubscribleTemplate'
+							ng-options='t.TemplateID as t.Name for t in emailTemplates'
+							style='width:100%;'>
+							<option value=''>...</option>
+						</select>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.messageTemplate}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px;width:{{eWidth-150-1}}px;'>
+						<select 
+							ng-model='newMessageTemplate'  
+							ng-options='t.TemplateID as t.Name for t in emailTemplates'
+							style='width:100%;'>
+							<option value=''>...</option>
+						</select>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.fieldFrom}}:</b>
+					</td>
+					<td align='left' style='padding-right:18px;width:{{eWidth-150-1}}px;'>
+						<input type='text'  ng-model='fieldFrom' style='width:100%;'>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.isRecipientsNull}}:</b>
+					</td>
+					<td align='left' style='padding-right:18px; width:{{eWidth-150-1}}px;'>
+						<input type='text'  ng-model='isRecipientsNull' style='width:100%'>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.usedTags}}:</b>
+					</td>
+					<td align='left' style='padding-right:10px; width:{{eWidth-150-1}}px;'>
+						<div style='overflow-x:hidden; overflow-y:auto; border-style: solid;border-width: 1px; border-color: lightgray; height:200px;'>	
+							<table border='0'  cellspacing='1' cellpadding='0'>
+								<thead  class='windowTemplate_block_header'>
+									<tr>
+										<td style='width:100%;'>
+											<b>{{gv.translates.aliace}}:</b>
+										</td>
+										<td>
+											<div class='menuIcon'>
+												<img	width='20'
+													height='20' 
+													ng-click='addAliace()'
+													title='{{gv.translates.addAliace}}' 
+													ng-src='{{addIcon}}'/>
+											</div>
+										</td>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat='a in aliaces' valign='middle'>
+										<td style='width:100%;'>
+											<select 
+												ng-model='a.ID'
+												ng-options='t.ID as t.NickName for t in allAliaces'
+												style='width:100%;'>
+												<option value=''>...</option>
+											</select>
+										<td>
+											<div class='menuIcon'><img 	width='20'
+													height='20' 
+													ng-click='delAliace( a.ID )'
+													title='{{gv.translates.delAliace}}'
+													ng-src='{{delIcon}}'/></div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>{{gv.translates.schedule}}:</b>
+					</td>
+					<td align='left' style='padding:0px; width:{{eWidth-150-1}}px;'>
+						<div style='overflow-x:auto; overflow-y:hidden; border-style: solid;border-width: 1px; border-color: lightgray; height:90px;width:{{eWidth-223-10}}px;'>
+							<table border='0'  cellspacing='1' cellpadding='0'>
+								<tr valign='top'>
+									<td align='center' nowrap bgcolor='#d9e9fe' style="height:8px;">
+										
+									</td>
+									<td>
+										
+									</td>
+								</tr>
+								<tr valign='top'>
+									<td align='center' nowrap bgcolor='#d9e9fe'>
+										<font size='1' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+											{{$parent.gv.translates.Days}}
+										</font>
+									</td>
+									<td>
+										<input type='checkbox' ng-model='scheduleModel.DMask[0]'>{{$parent.gv.translates.Sun}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[1]'>{{$parent.gv.translates.Mon}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[2]'>{{$parent.gv.translates.Tues}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[3]'>{{$parent.gv.translates.Wed}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[4]'>{{$parent.gv.translates.Thurs}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[5]'>{{$parent.gv.translates.Fri}}
+										<input type='checkbox' ng-model='scheduleModel.DMask[6]'>{{$parent.gv.translates.Sat}}
+									</td>
+								</tr>
+								
+								<tr>
+									<td rowspan='2'align='center' nowrap bgcolor='#d9e9fe'>
+										<font size='1' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+											{{$parent.gv.translates.Hours}}
+										</font>
+									</td>
+									<td nowrap>
+										<input type='checkbox' ng-model='scheduleModel.HMask[0]'>00
+										<input type='checkbox' ng-model='scheduleModel.HMask[1]'>01
+										<input type='checkbox' ng-model='scheduleModel.HMask[2]'>02
+										<input type='checkbox' ng-model='scheduleModel.HMask[3]'>03
+										<input type='checkbox' ng-model='scheduleModel.HMask[4]'>04
+										<input type='checkbox' ng-model='scheduleModel.HMask[5]'>05
+										<input type='checkbox' ng-model='scheduleModel.HMask[6]'>06
+										<input type='checkbox' ng-model='scheduleModel.HMask[7]'>07
+										<input type='checkbox' ng-model='scheduleModel.HMask[8]'>08
+										<input type='checkbox' ng-model='scheduleModel.HMask[9]'>09
+										<input type='checkbox' ng-model='scheduleModel.HMask[10]'>10
+										<input type='checkbox' ng-model='scheduleModel.HMask[11]'>11
+									</td>
+								</tr>
+								
+								<tr>
+									<td nowrap>
+										<input type='checkbox' ng-model='scheduleModel.HMask[12]'>12
+										<input type='checkbox' ng-model='scheduleModel.HMask[13]'>13
+										<input type='checkbox' ng-model='scheduleModel.HMask[14]'>14
+										<input type='checkbox' ng-model='scheduleModel.HMask[15]'>15
+										<input type='checkbox' ng-model='scheduleModel.HMask[16]'>16
+										<input type='checkbox' ng-model='scheduleModel.HMask[17]'>17
+										<input type='checkbox' ng-model='scheduleModel.HMask[18]'>18
+										<input type='checkbox' ng-model='scheduleModel.HMask[19]'>19
+										<input type='checkbox' ng-model='scheduleModel.HMask[20]'>20
+										<input type='checkbox' ng-model='scheduleModel.HMask[21]'>21
+										<input type='checkbox' ng-model='scheduleModel.HMask[22]'>22
+										<input type='checkbox' ng-model='scheduleModel.HMask[23]'>23
+									</td>
+								</tr>
+								<tr valign='top'>
+									<td align='center' nowrap bgcolor='#d9e9fe'>
+										<font size='1' face='{{$parent.gv.translates.SansSerif}}' color='#000000'>
+											{{$parent.gv.translates.Minutes}}
+										</font>
+									</td>
+									<td>
+										<input type='checkbox' ng-model='scheduleModel.MMask[0]'>00
+										<input type='checkbox' ng-model='scheduleModel.MMask[1]'>05
+										<input type='checkbox' ng-model='scheduleModel.MMask[2]'>10
+										<input type='checkbox' ng-model='scheduleModel.MMask[3]'>15
+										<input type='checkbox' ng-model='scheduleModel.MMask[4]'>20
+										<input type='checkbox' ng-model='scheduleModel.MMask[5]'>25
+										<input type='checkbox' ng-model='scheduleModel.MMask[6]'>30
+										<input type='checkbox' ng-model='scheduleModel.MMask[7]'>35
+										<input type='checkbox' ng-model='scheduleModel.MMask[8]'>40
+										<input type='checkbox' ng-model='scheduleModel.MMask[9]'>45
+										<input type='checkbox' ng-model='scheduleModel.MMask[10]'>50
+										<input type='checkbox' ng-model='scheduleModel.MMask[11]'>55
+									</td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td style='width:150px;padding-left:5px;' align='left'>
+						<b>Additional parameters:</b>
+					</td>
+					<td align='left' style='padding-right:18px;width:{{eWidth-150-1}}px;'>
+						<textarea rows="10" style='width:100%;' ng-model="additionalParameters" ng-change="updateAdditionalParameters( additionalParameters )" ></textarea>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td align='right' style='padding-right:5px;'>
+						<div class='menuIcon'><img 	width='20'
+								height='20' 
+								id='{{id}}_save' 
+								ng-src='{{saveSrc}}'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

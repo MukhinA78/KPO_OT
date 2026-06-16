@@ -1,0 +1,161 @@
+<!-- File: kpofin/processAoA.html -->	
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+;String 	modImg = .ModStylesPrefix()
+;String 	sessionID = .fSessionID
+;Dynamic	existsInvoiceTypes		= .fExistsInvoiceTypes
+
+
+;Assoc		displayParams
+;displayParams.class = "tabForeground"
+<link rel="stylesheet" href="`.ModStylesPrefix()`ProcessInvoices\app.css"/>
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+
+<center>
+	<div ng-app="invApp" ng-controller="mainCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<form name="invForm" ng-submit="submitAllInv()">
+				
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+			
+			<table border="0" cellpadding="0" cellspacing="0" width="100%" id="actionstatus2">
+				<thead>
+					<tr class="browseListHeader">
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.RegNum]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.CompanyName]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.InvoiceType]`</td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[KPOFIN.Accountant]`</td>
+						<td class="browseItemStatus" scope="colgroup" nowrap></td>
+						<td class="browseListHeaderName" scope="colgroup" nowrap>`[Home_HTMLLabel.Status]`</td>
+						<td class="browseItemStatus" scope="colgroup" nowrap>`[KPOFIN.Actions]`</td>
+					</tr>
+					;;call <htmlPrefix + "list.html">( "Thick_Line" )
+				</thead>
+				<tbody ng-repeat="inv in invoicesData">
+					<tr class="browseRow1">
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<img src="`img`kpofin/img/big_loader.gif" width="15" height="15" ng-hide="inv.hideProcess">
+							&nbsp;&nbsp
+							<a ng-disabled="inv.urlDisabled" href="{{inv.url}}" id="regNum_{{inv.registrationNumber}}" class="regNumNotProcessed">{{inv.registrationNumber}}</a>
+							<br>
+							<span style="color:red">{{inv.errMessage}}</span>
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="companyName"></span>
+							{{inv.companyName}}
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="InvoiceType"></span>
+							<select style="width:200px;"
+								ng-model="inv.InvoicesType"
+								ng-disabled="true"
+								ng-options="option.id as option.name for option in existsInvoiceTypes">
+							</select>
+						</td>
+						<td valign="middle" class="browseItemName" scope="rowgroup">
+							<span class="Accountant"></span>
+							<select style="width:100%;"
+								name="AccountantID"
+								ng-model="inv.accountantID"
+								ng-change="changeAccountant( inv.$$hashKey )"
+								ng-options="option.id as option.name for option in invAccountants">
+							</select>
+						</td>
+						<td></td>
+						<td valign="middle" class="browseItemName" style="max-width: 250px;">
+							<span id="status_text_{{inv.registrationNumber}}">
+								{{inv.errMsg}}
+							</span>
+						</td>
+						<td valign="middle" class="browseItemStatus">
+							<input	type="button" class="button" value="`[KPOFIN.Process]`"
+									ng-click="process( inv.$$hashKey )"
+									ng-disabled="inv.disableProcess"/>
+							<input	type="button" class="button" value="add pdf"
+									ng-click="addInv( inv.$$hashKey )"
+									ng-disabled="inv.addInvDisabled"/>
+							<input	type="button" class="button" value="add xml"
+									ng-click="addXml( inv.$$hashKey )"
+									ng-disabled="inv.addXmlDisabled"/>
+							<input	type="button" class="button" value="remove" ng-click="remove( inv.$$hashKey )"/>
+							<!--<input	type="button" class="button" value="update" ng-click="update( inv.$$hashKey )" 
+									ng-disabled="checkUpdateDisabled( inv.$$hashKey )"/>-->
+						</td>
+					</tr>
+				</tbody>
+			</table>
+				</td></tr></table></td></tr></table>
+			</form>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="browseListHeader">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar">
+				<td align="center">
+					<input	type="submit"
+							ng-click="submitInvoices()" 
+							value ="`[KPOFIN.ProcessAll]`"/>
+					<input	type="submit"
+							ng-click="back()" 
+							value ="Back"/>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<upload-file 
+			id="uploadINVDialog"
+			header-text		=	""
+			img-prefix		=	"`img`"
+			extension		=	".pdf"
+			name-validator	=	'\.[pP][dD][fF]$'
+			server-func		=	"kpofin.uploadAoA"
+			ng-model		=	"invFile"
+			message-scope	=	"modalScope"
+			directive-scope	=	"uploadInvScope">
+		</upload-file>
+		<upload-file 
+			id="uploadXMLDialog"
+			header-text		=	""
+			img-prefix		=	"`img`"
+			extension		=	".xml"
+			name-validator	=	''
+			server-func		=	"kpofin.uploadAoAXML"
+			ng-model		=	"xmlFile"
+			message-scope	=	"modalScope"
+			directive-scope	=	"uploadXMLDialog">
+		</upload-file>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</div>
+</center>
+<script>
+	var gv_vars = {
+		"modImg" : "`modImg`",
+		"urlPrefix" : "`urlPrefix`",
+		"img" : "`img`",
+		"sessionID" : "`sessionID`",
+		"settings" : `%Lweb.toJSON( .fSettings )`,
+		"existsInvoiceTypes" : `%LWeb.toJSON( existsInvoiceTypes )`,
+		"nextUrl" : "`%LnextUrl`",
+		tr:{
+			UploadedNotProcessed: "`[KPOFIN.UploadedNotProcessed]`",
+			TheFileNameDoesNotMatchTheTemplate: '`[KPOFIN_ERRORS.TheFileNameDoesNotMatchTheTemplate]`'
+		}
+	} 
+
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`.ModStylesPrefix()`ProcessInvoices\directiveUpload.js"></script>
+<script src="`.ModStylesPrefix()`ProcessInvoices\aoaApp.js"></script>
+<!-- End: kpofin/processAoA.html -->

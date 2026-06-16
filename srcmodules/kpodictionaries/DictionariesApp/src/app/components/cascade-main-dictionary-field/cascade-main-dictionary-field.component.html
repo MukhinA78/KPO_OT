@@ -1,0 +1,116 @@
+<mat-form-field *ngIf="model" class="full-width"  style="width:100%;margin:0px;">
+    <mat-label>{{label}}</mat-label>
+    <table cellspacing="0" cellpaddinf="0">
+        <tr>
+            <td style="width:100%;padding:0px;">
+                <input matInput  (click)="showFiltersData()" [ngModel]="model.DictName" (ngModelChange)="model.DictName = $event" readonly>
+            </td>
+            <td style="width:100px;padding:0px;padding-right:100px;">
+                <mat-select [(value)]="model.AndOr" placeholder="And/Or">
+                    <mat-option>--None--</mat-option>
+                    <mat-option value="AND">AND</mat-option>
+                    <mat-option value="OR">OR</mat-option>
+                </mat-select>
+            </td>
+            <td style="padding:0px; padding-right: 10px;">
+                
+                 <img class="hoveredimg" src="/img/kpodictionaries/dictsAppV2/assets/images/add.png" width="24" height="24" (click)="addFilter()"/>
+                
+            </td>
+            <td style="padding:0px;">
+                <img class="hoveredimg" src="/img/kpodictionaries/dictsAppV2/assets/images/colapse.png" width="24" height="24" (click)="colapse()"/>
+            </td>
+        </tr>
+    </table>
+</mat-form-field>
+<div *ngIf="model" [ngStyle]="showHideLocalesData()">
+    <table mat-table [dataSource]="dataSource">
+
+        <!-- Secondary DictNameColumn-->
+        <ng-container matColumnDef="SecondaryDictName" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;Secondary Dictionary</th>
+            <td mat-cell *matCellDef="let element">{{element.SecondaryDictName}}</td>
+        </ng-container>
+
+        <!-- Secondary attrsColumn-->
+        <ng-container matColumnDef="SecondaryAttribute" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;Secondary Attribute</th>
+            <td mat-cell *matCellDef="let element">
+                <!--{{element.Condition}}-->
+                <mat-select [(value)]="element.SecondaryAttributeID" placeholder="Secondary Attribute">
+                    <mat-option>None</mat-option>
+                    <mat-option *ngFor="let opt of secondaryAttrs" [value]="opt.AttributeID">
+                        {{opt.AttrName__en_US}}
+                    </mat-option>
+                </mat-select>
+            </td>
+        </ng-container>
+
+        <!-- Condidion column-->
+        <ng-container matColumnDef="Condition" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;Condition</th>
+            <td mat-cell *matCellDef="let element">
+                <!--{{element.Condition}}-->
+                <mat-select [(value)]="element.Condition" placeholder="Condition">
+                    <mat-option>None</mat-option>
+                    <mat-option value="equal">=</mat-option>
+                    <mat-option value="noequal">!=</mat-option>
+                    <mat-option value="more">&gt;</mat-option>
+                    <mat-option value="less">&lt;</mat-option>
+                    <mat-option value="moreOrEqual">&gt;=</mat-option>
+                    <mat-option value="lessOrEqual">&lt;=</mat-option>
+                    <mat-option value="like">like</mat-option>
+                </mat-select>
+            </td>
+        </ng-container>
+
+         <!-- Primary DictNameColumn-->
+        <ng-container matColumnDef="PrimariDictName" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;Main Dictionary</th>
+            <td mat-cell *matCellDef="let element">{{element.PrimariDictName}}</td>
+        </ng-container>
+
+        <!-- Primary attrsColumn-->
+        <ng-container matColumnDef="PrimaryAttribute" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;Primary Attribute</th>
+            <td mat-cell *matCellDef="let element">
+                <!--{{element.Condition}}-->
+                <mat-select [(value)]="element.PrimaryAttributeID" placeholder="Primary Attribute">
+                    <mat-option>None</mat-option>
+                    <mat-option *ngFor="let opt of primaryAttrs" [value]="opt.AttributeID">
+                        {{opt.AttrName__en_US}}
+                    </mat-option>
+                </mat-select>
+            </td>
+        </ng-container>
+
+        <!-- AndOr column-->
+        <ng-container matColumnDef="AndOr" sticky>
+            <th mat-header-cell *matHeaderCellDef>&nbsp;And/Or</th>
+            <td mat-cell *matCellDef="let element">
+                <!--{{element.Condition}}-->
+                <mat-select [(value)]="element.AndOr" placeholder="And/Or">
+                    <mat-option>None</mat-option>
+                    <mat-option value="AND">AND</mat-option>
+                    <mat-option value="OR">OR</mat-option>
+                </mat-select>
+            </td>
+        </ng-container>
+
+        <!-- Delete column-->
+        <ng-container matColumnDef="Delete" sticky>
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let i = index" style="text-align: center;">
+                <img
+                    (click)="deleteFiter(i)"
+                    src="/img/kpodictionaries/dictsAppV2/assets/images/delete.png" 
+                    width="40" 
+                    height="40"/>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedFiltersColumns;sticky: true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedFiltersColumns;">
+        </tr>
+    </table>
+</div>

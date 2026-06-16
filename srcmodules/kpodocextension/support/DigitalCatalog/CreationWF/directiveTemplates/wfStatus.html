@@ -1,0 +1,120 @@
+
+<div class="div-table" style="width:100%;">
+	<div class="div-table-row" style="width:100%;">
+		<div class="div-table-col" style="width:100%;">
+			<div class="scoreRowHeader" style="vertical-align: middle;padding-top: 5px;text-align: center;">
+				<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+					<tr>
+						<td>
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/tracker.png"
+									width="20" height="20" style="padding-right:10px;padding-top:5px;">
+						</td>
+						<td>
+							<b><p ng-bind-html="wf.WfName" class="scoreRowHeaderTxt" style="padding-top: 5px; margin: 0px;height: 25px;vertical-align: middle;font-weight: 600;color: blue!important;"></p></b>
+						</td>
+						<!--
+						<td>
+							<div class="dropdown">
+								&nbsp;&nbsp;<img class="hoveredimg" id="wfdropdownfuncs" ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/bottomArrow.png"
+										ng-click="showWFFuncMenu( $event )"
+										width="18" height="18" style="padding-right:10px;padding-top:5px;">
+								<div id="wfFuncsContent" class="dropdown-content">
+									<a href="#" ng-click="showWFComments()">
+										<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/comments.png"
+											width="16" height="16" style="float: left;">
+										&nbsp;&nbsp;<b>Show WF comments</b>
+									</a>
+								</div>
+							</div>
+						</td>
+						-->
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="div-table-row">
+		<div class="div-table-col" style="min-width:600px;overflow:hidden;">
+			<div style="width:50%;height:110px;padding-top:10px;float:right;">
+				<table border="0" cellspacing="0" cellpadding="0">
+					<tr ng-if="xlsxCompiletionError != null && xlsxCreated == false">
+						<td colspan="2">
+							&nbsp;&nbsp;<b style="color:red;">{{xlsxCompiletionError}}</b>
+						</td>
+					</tr>
+					<tr ng-if="xlsxCreated">
+						<td class="infoLabel">
+							&nbsp;&nbsp;Documents List:&nbsp;&nbsp;
+						</td>
+						<td>
+							&nbsp;&nbsp;<a href="#" ng-click="downloadDocList()" rel="noopener"><b>Documents List</b></a>
+						</td>
+					</tr>
+					<tr ng-if="zipCompiletionError != null && zipCreated == false">
+						<td colspan="2">
+							&nbsp;&nbsp;<b style="color:red;">{{zipCompiletionError}}</b>
+						</td>
+					</tr>
+					<tr ng-if="zipCreated">
+						<td class="infoLabel">
+							&nbsp;&nbsp;Documents ZIP:&nbsp;&nbsp;
+						</td>
+						<td>
+							&nbsp;&nbsp;<a href="#" ng-click="downloadDocZIP()" rel="noopener"><b>Documents ZIP</b></a>
+						</td>
+					</tr>
+				</table>
+			</div>
+			
+			<div style="width:50%;height:90px;padding-top:10px;">
+				<table border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td class="infoLabel">
+							&nbsp;&nbsp;WF Status:&nbsp;&nbsp;
+						</td>
+						<td>
+							<b style="color:blue;">&nbsp;&nbsp;{{wf.Task_status}}</b>
+						</td>
+						<td></td>
+					</tr>
+					<tr>
+						<td class="infoLabel">
+							&nbsp;&nbsp;Task performer:&nbsp;&nbsp;
+						</td>
+						<td class="infoLabel2">
+							&nbsp;&nbsp;{{wf.performer}}
+						</td>
+						<td ></td>
+					</tr>
+					<tr>
+						<td class="infoLabel">
+							&nbsp;&nbsp;Task:&nbsp;&nbsp;
+						</td>
+						<td>
+							&nbsp;&nbsp;{{wf.Task_Title}}
+						</td>
+						<td ></td>
+					</tr>
+					<tr>
+						<td class="infoLabel">
+							&nbsp;&nbsp;Task initiation date:&nbsp;&nbsp;
+						</td>
+						<td>
+							<b style="color:blue;">&nbsp;&nbsp;{{wf.DateInitiated}}</b>
+						</td>
+					</tr>
+					<tr>
+						<td class="infoLabel">
+							&nbsp;&nbsp;Comments history:&nbsp;&nbsp;
+						</td>
+						<td>&nbsp;&nbsp;<b>
+							<a href="#" ng-click="showWFComments()">
+								Open
+							</a><b>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

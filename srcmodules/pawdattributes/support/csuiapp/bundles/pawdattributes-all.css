@@ -1,0 +1,2895 @@
+/* Copyright (c) 2016-2017  OpenText Corp. All Rights Reserved. */
+
+.binf-widgets .cs-kpo-control-picker {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  
+
+  .cs-kpo-control-picker .cs-search {
+    position: absolute;
+    width: calc(100% - 2em);
+  }
+  
+  .cs-kpo-control-picker .cs-search::-ms-clear {
+    display: none;
+  }
+  
+  .cs-kpo-control-picker .cs-search-clear {
+    position: absolute;
+    height: 1em;
+    width: 1em;
+    right: 2.5em;
+    top: 0.5625em;
+  }
+  
+  .cs-kpo-control-picker .cs-search-icon {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    right: 0.25em;
+    top: 0.5625em;
+  }
+  
+  .cs-kpo-control-picker .binf-dropdown-menu {
+    font-size: 16px;
+    margin: 0px;
+    padding: 0px;
+  }
+  
+  .cs-kpo-control-picker .binf-dropdown-menu > li {
+    margin: 0;
+    padding: 1em;
+    border: 1px solid #dddddd;
+    border-bottom: 0.063em solid #e6e6e6;
+    overflow: auto;
+    height: auto;
+  }
+  
+  .cs-kpo-control-picker .binf-dropdown-menu > li.binf-active {
+    background-color: #bac9ce;
+    cursor: pointer;
+  }
+  
+  .cs-kpo-control-picker .binf-dropdown-menu > li > a {
+    padding: 0px 0px;
+  }
+  
+  .cs-kpo-control-picker .scroll-container {
+    overflow: hidden;
+    position: relative;
+    width: 15em;
+    z-index: 1002;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 4px;
+  }
+  
+  .cs-kpo-control-picker .scroll-container .binf-dropdown-menu {
+    position: static;
+    border: 0px;
+    border-radius: 0px;
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+  }
+  
+  .kpo-picker-item .member-picture.binf-disabled {
+    opacity: 0.5
+  }
+  
+  .kpo-picker-item .member-picture .csui-icon {
+    display: -webkit-box; 
+    display: -moz-box; 
+    display: -ms-flexbox; 
+    display: -webkit-flex; 
+    display: flex;
+    justify-content: center;
+    font-size: 12px;
+  }
+  
+  .kpo-picker-item .member-info {
+    padding-left: 1em;
+    font-size: 16px;
+    width: calc(100% - 2em);
+  }
+  
+  .kpo-picker-item .member-info > span {
+    color: #414042;
+  }
+  
+  .kpo-picker-item .member-info.binf-disabled > span {
+    color: #757575;
+  }
+  
+  .kpo-picker-item .member-info .name {
+    font-size: 1em;
+    line-height: normal;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .kpo-picker-item .member-info .email,
+  .kpo-picker-item .member-info .title,
+  .kpo-picker-item .member-info .department,
+  .kpo-picker-item .member-info .office,
+  .kpo-picker-item .member-info .group-title,
+  .kpo-picker-item .member-info .leader,
+  .kpo-picker-item .member-info .leader-title {
+    font-size: 0.75em;
+    line-height: 1.175em;
+    clear: both;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .kpo-picker-item .member-info .email,
+  .kpo-picker-item .member-info .department,
+  .kpo-picker-item .member-info .group-title,
+  .kpo-picker-item .member-info .leader-title {
+    margin-bottom: 0.75em;
+  }
+  
+  .kpo-picker-item .member-info.binf-disabled .message {
+    color: #df3324;
+    font-size: 0.75em;
+    line-height: 0.875em;
+    clear: both;
+    margin-top: 0.75em;
+  }
+  
+  .cs-kpo-control-picker .binf-dropdown-menu .picker-no-results,
+  .cs-kpo-control-picker .binf-dropdown-menu .picker-no-results:hover {
+    padding: 10px;
+    background-color: #3b73af;
+    color: #ffffff;
+  }
+  
+  .typeahead.binf-dropdown-menu.csui-no-results-wrapper {
+    width: calc(100%);
+  }
+  
+  .cs-kpo-control-picker .picker-spacer{
+    height:500px;
+  }
+  
+
+.binf-widgets .cs-kpo-popup-pickerfield {
+    margin-bottom: 0;
+    background-color: white;
+    display: inline-block;
+    width: 100%;  
+    vertical-align: top;
+  }
+  
+  .binf-widgets .cs-formfield.cs-kpo-popup-pickerfield {
+    height:auto;
+  }
+  
+  .binf-widgets .cs-kpo-popup-pickerfield .cs-name a {
+    float: left;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-name .view-picker-value-container:focus {
+    text-decoration: underline;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-name .view-picker-value-container.cs-picker-container-no-hover:focus {
+    text-decoration: none;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-name .cs-dict-container-hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-name .cs-picker-container-no-hover {
+    text-decoration: none;
+    cursor: default;
+    color: #000000;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .inline-edit-icon.icon-edit {
+    margin-top: 5px;
+  }
+  
+  
+  .cs-kpo-popup-pickerfield .cs-field-write-inner {
+    display: flex;
+     
+    height: 100%;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-field-write-inner .picker-container {
+    -webkit-box-flex: 1 1 0; 
+    -moz-box-flex: 1 1 0; 
+    -webkit-flex: 1 1 0; 
+    -ms-flex: 1 1 0; 
+    flex: inherit; 
+  
+    width: 100%;
+    height: 100%;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-field-write-inner input {
+    width: 100%;
+    height: 100%;
+  
+    border: 1px solid #a7a9ac;
+    -moz-border-radius: 3px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+  
+    padding: 0;
+    padding-left: 0.5em;
+    height: 28px;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read .cs-field-read-inner .cs-left {
+    width: 1.8em;
+  }
+  
+  
+  
+  .cs-kpo-popup-pickerfield .cs-name {
+    width: calc(100% - 24px);
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-name .view-picker-value-container {
+    margin-left: 8px;
+    min-width: 100%;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-right {
+    display: inline-block;
+    line-height: 28px;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read-content {
+    display: -webkit-box; 
+    display: -moz-box; 
+    display: -ms-flexbox; 
+    display: -webkit-flex; 
+    display: flex; 
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .cs-formfield.cs-kpo-popup-pickerfield  .cs-field-read {
+    width: 100%;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read-content:focus,
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read-content .cs-name .view-picker-value-container:focus {
+    outline: 1px dotted #333333;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read-content.placeholder {
+    overflow: hidden;
+    white-space: nowrap;
+    display: inline-block;
+    text-overflow: ellipsis;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read .btn-container {
+    height: 100%;
+    max-width: 100%;
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read .btn-container div {
+    display: -webkit-box; 
+    display: -moz-box; 
+    display: -ms-flexbox; 
+    display: -webkit-flex; 
+    display: flex;
+  
+    margin-top: 0;
+    max-width: calc(100%);
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read button {
+    height: 100%;
+    padding: 0px 4px 0px 4px;
+  
+  }
+  
+  .cs-formfield.cs-kpo-popup-pickerfield .cs-field-read button:focus .cs-name {
+    width: auto;
+    margin-top: 0;
+    height: 28px;
+  
+    display: -webkit-box; 
+    display: -moz-box; 
+    display: -ms-flexbox; 
+    display: -webkit-flex; 
+    display: flex;
+  
+    -moz-box-direction: column;
+    -webkit-box-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    -ms-flexbox-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  
+    -webkit-box-pack: justify;
+    -webkit-justify-content: center;
+    -ms-flex-pack: justify;
+    -moz-box-pack: justify;
+    justify-content: center;
+  }
+  
+  .binf-widgets .cs-kpo-popup-pickerfield .cs-field-write-inner input:focus {
+    outline: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border: 2px solid #666666;
+    border-radius: 3px;
+  }
+  
+  .cs-kpo-popup-pickerfield .cs-field-write .cs-search-icon,
+  .cs-kpo-popup-pickerfield .cs-field-write .cs-search-clear {
+    width: 0;
+    display: none;
+  }
+  
+  .cs-kpo-popup-pickerfield .view-picker-value-container:focus {
+    outline: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+  
+  .cs-kpo-popup-pickerfield .view-picker-value-container {
+    color: black;
+  }
+  
+  .cs-kpo-popup-pickerfield .view-picker-value-container {
+    display: inline-block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  
+  .cs-form-set-container .alpaca-container-item.alpaca-container-item-first > .binf-form-group .cs-kpo-popup-pickerfield input {
+    margin-top: 1px;
+  }
+  
+  .binf-widgets .cs-form .cs-form-set .alpaca-container .alpaca-container-item > .binf-form-group > div.binf-col-sm-9.cs-kpo-popup-pickerfield-height {
+    height: 28px;
+  }
+  /* 
+
+.cs-formfield.cs-textareafield {
+  max-height: 68px;
+  height: auto;
+  line-height: 1.6em;
+}
+
+
+.cs-textareafield textarea {
+  -webkit-box-flex: 1 1 0; 
+  -moz-box-flex: 1 1 0; 
+  -webkit-flex: 1 1 0; 
+  -ms-flex: 1 1 0; 
+  flex: 1 1 0; 
+  line-height: normal;
+  text-align: left;
+
+  border: 1px solid #a7a9ac;
+  -moz-border-radius: 3px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  padding: 3px;
+  width: 100%;
+  max-height: 68px;
+  height: 68px;
+}
+
+.cs-form .cs-form-set .cs-form-set-container .cs-pull-left .cs-array .cs-pull-left .cs-textareafield textarea {
+  height: 68px;
+}
+
+.cs-form .alpaca-field.binf-has-error .cs-field-write textarea {
+  color: #000000;
+  background-color: #fae9ea;
+  border: 1px solid #df3324;
+}
+
+.cs-textareafield textarea:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+
+  border: 2px solid #666666;
+  border-radius: 3px;
+}
+
+.cs-formfield.cs-textareafield .cs-field-read button {
+  height: auto;
+  max-height: 4.8em;
+}
+
+.cs-formfield.cs-textareafield .cs-field-read button.csui-textareafield-reset-button {
+  max-height: inherit;
+}
+
+.cs-formfield.cs-textareafield .cs-field-read button > span {
+  white-space: pre-wrap;
+}
+
+
+
+.cs-textareafield.readonly textarea {
+  border: 1px transparent;
+  padding-left: 0;
+}
+
+.binf-widgets .ellipsis {
+  overflow: hidden;
+  height: auto;
+  width: auto;
+  min-width: 2em;
+  max-height: 72px;
+}
+
+.ellipsis:before {
+  content: "";
+  float: left;
+  width: 5px;
+  height: 51px;
+}
+
+.ellipsis > *:first-child {
+  float: right;
+  width: 100%;
+  margin-left: -5px;
+}
+
+.cs-formfield.cs-textareafield span.cs-field-textarea-data {
+  width: 100%;
+  word-wrap: break-word;
+}
+
+.cs-field-text-nospace .cs-textareafield .cs-field-read button .cs-field-textarea-data {
+  width: 100%;
+}
+
+.cs-formfield.cs-textareafield .ellipsis:after {
+  content: "\02026";
+  box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  float: right;
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  width: 1em;
+  margin-left: -3em;
+  padding-right: 5px;
+  text-align: right;
+  background-size: 100% 100%;
+  text-align: left;
+}
+
+.cs-formfield.cs-textareafield .ellipsis.csui-read-more-focused {
+  outline: none;
+}
+
+.cs-formfield.cs-textareafield .ellipsis.csui-read-more-focused:after {
+  outline: 1px dotted #666666;
+}
+
+
+
+.cs-textareafield .cs-field-write-inner {
+  display: flex;
+}
+
+.cs-formfield.cs-textareafield .cs-icon {
+  cursor: pointer;
+}
+
+.cs-formfield.cs-textareafield.csui-textareafield-reset {
+  height: auto;
+  max-height: none;
+}
+
+.cs-form .alpaca-container-item > .binf-form-group.alpaca-field > .binf-col-sm-9.cs-text-area-field-width {
+  width: auto;
+  max-width: 60%;
+}
+
+.csui-top-align-label .cs-form .alpaca-container-item > .binf-form-group.alpaca-field > .binf-col-sm-9.cs-text-area-field-width {
+  width: calc(100% - 49px);
+}
+
+.binf-widgets .alpaca-field-textarea .cs-icon-exp-col {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  bottom: 4px;
+  right: 8px;
+}
+
+.binf-widgets .alpaca-field-textarea .cs-icon-exp-col.icon-expandArrowDown {
+  bottom: 4px;
+  right: 2px;
+}
+
+.binf-widgets .alpaca-field-textarea .cs-icon-exp-col.icon-expandArrowUp {
+  right: 2px;
+  bottom: 5px;
+}
+
+.binf-widgets .alpaca-field-textarea .cs-icon-exp-col:focus {
+  outline: 1px dotted #333333;
+  outline-offset: -1px;
+}
+
+.binf-widgets .alpaca-field-textarea .editable.cs-no-resize {
+  resize: none;
+}
+
+
+.cs-formfield.cs-textareafield .icon-container,
+.cs-formfield.cs-textareafield .btn-container {
+  float: left;
+}
+*//* Copyright (c) 2016-2017  OpenText Corp. All Rights Reserved. */
+/*
+.binf-widgets .cs-booleanfield {
+  display: inline-flex;
+  width: 100%;
+  min-height: 31px;
+  min-width: 10em;
+}
+
+.cs-booleanfield .control-area {
+  width: auto;
+  height: auto;
+}
+
+.cs-booleanfield .control-area:focus-within {
+  outline: 1px dotted #333333;
+  outline-offset: -1px;
+}
+
+.cs-booleanfield .cs-field-inner {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex; 
+
+  -moz-box-direction: row;
+  -webkit-box-direction: row;
+  -webkit-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flexbox-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+}
+
+.binf-widgets .cs-booleanfield .cs-field-write .cs-field-inner {
+  position: relative;
+}
+
+.binf-widgets .cs-metadata-properties .apply-all,
+.binf-widgets .cs-metadata-properties .apply-all:focus,
+.binf-widgets .cs-metadata-properties .apply-all:active {
+  background-size: auto;
+}
+
+.cs-booleanfield .binf-switch:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
+.cs-formfield.cs-booleanfield .binf-switch.binf-switch-focused {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+
+  border: 2px solid #666666;
+  border-radius: 12px;
+}
+
+.cs-formfield.cs-booleanfield .edit-cancel {
+  margin-top: 5px;
+}
+
+.binf-widgets .binf-switch.binf-switch-wrapper.binf-switch-on .binf-switch-container {
+  background-color: #767676;
+  display: flex;
+  align-items: center;
+}
+
+.binf-widgets .binf-switch.binf-switch-wrapper.binf-switch-off {
+  background-color: #0072aa;
+}
+
+.cs-formfield.cs-booleanfield .binf-switch .binf-switch-handle-on {
+  background-color: #ffffff;
+  border-radius: 10px;
+  font-size: 13px;
+  width: 16px !important;
+  height: 16px;
+  color: white;
+  font-size: 0;
+  margin: 4px 3px 4px 3px;
+  padding: 8px;
+}
+
+.cs-formfield.cs-booleanfield .binf-switch .binf-switch-handle-off {
+  
+  background: #ffffff;
+  border-radius: 12px;
+  color: white;
+  font-size: 0;
+  padding: 0;
+  width: 16px !important;
+  height: 16px;
+  margin: 2px 3px 2px 5px;
+  padding: 8px;
+
+}
+
+.binf-switch.binf-switch-off .binf-switch-label {
+  width: 16px !important;
+  height: 16px;
+  color: white;
+  background-color: #0072aa;
+  line-height: 16px;
+  margin: -1px 2px 5px -7px;
+}
+
+.binf-widgets .binf-switch.binf-switch-on,
+.binf-widgets .binf-switch.binf-switch-on .binf-switch-container {
+  background-color: #767676;
+  display: flex;
+  align-items: center;
+}
+
+.binf-widgets .binf-switch.binf-switch-off,
+.binf-widgets .binf-switch.binf-switch-off .binf-switch-container {
+  background-color: #0072aa;
+  display: flex;
+  align-items: center;
+  width: 61px !important;
+}
+
+.binf-switch.binf-switch-wrapper.binf-switch-mini.binf-switch-on .binf-switch-label {
+  background-color: #767676;
+  padding: 8px;
+  background-position: 0;
+  background-repeat: no-repeat;
+}
+
+.cs-formfield.cs-booleanfield .binf-switch {
+  border-radius: 12px;
+  width: 46px !important;
+  font-size: 13px;
+  border-color: #a9a9a9;
+  height: 24px !important;
+  
+}
+
+.binf-switch.binf-switch-wrapper.binf-switch-mini .binf-switch-label {
+  font-size: 13px;
+}
+
+.binf-switch.binf-switch-wrapper.binf-switch-off .binf-switch-label {
+  padding: 0px 9px;
+  background-position: 3px 3px;
+  background-repeat: no-repeat;
+}
+
+.binf-switch.binf-switch-wrapper.binf-switch-off.binf-switch-mini.binf-switch-readonly .binf-switch-handle-on.binf-switch-primary {
+  padding: 8px 4px 8px 8px;
+  background-color: #337ab7;
+}
+
+.binf-switch.binf-switch-wrapper.binf-switch-off.binf-switch-mini.binf-switch-readonly .binf-switch-label {
+  padding: 2px 10px;
+}
+
+html[dir="rtl"] .binf-switch.binf-switch-wrapper.binf-switch-off .binf-switch-label {
+  padding: 0 12px;
+}
+
+html[dir="rtl"] .cs-formfield.cs-booleanfield .binf-switch-off .binf-switch-handle-off {
+  margin: 2px 0px;
+}
+
+@media all and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  
+  .binf-switch.binf-switch-wrapper.binf-switch-mini.binf-switch-on .binf-switch-label {
+    line-height: 18px;
+    padding: 9px;
+  }
+
+  .cs-formfield.cs-booleanfield .binf-switch .binf-switch-handle-off {
+    margin: 3px 3px 3px 5px;
+  }
+
+  .binf-switch.binf-switch-wrapper.binf-switch-off.binf-switch-mini.binf-switch-readonly .binf-switch-handle-off {
+    margin: 3px 3px 3px 4px;
+  }
+
+  .binf-switch.binf-switch-off .binf-switch-label {
+    margin: -1px 2px 4px -9px;
+    padding: 0px 9px 0px 11px !important;
+  }
+
+  .cs-formfield.cs-booleanfield .binf-switch .binf-switch-handle-on {
+    margin: 4px 3px 4px 3px;
+  }
+
+  .binf-switch.binf-switch-wrapper.binf-switch-off.binf-switch-mini.binf-switch-readonly .binf-switch-handle-on.binf-switch-primary {
+    padding: 8px 0px 8px 0px;
+  }
+
+  .binf-switch.binf-switch-wrapper.binf-switch-on.binf-switch-mini.binf-switch-readonly .binf-switch-label {
+    margin: 0px 8px 4px 4px;
+  }
+
+  .binf-switch.binf-switch-wrapper.binf-switch-off.binf-switch-mini.binf-switch-readonly .binf-switch-label {
+    padding: 2px 8px;
+  }
+
+  html[dir="rtl"] .cs-formfield.cs-booleanfield .binf-switch-off .binf-switch-handle-on {
+    margin : 4px -2px 4px -1px;
+  }
+
+  html[dir="rtl"] .binf-switch.binf-switch-wrapper.binf-switch-off .binf-switch-label {
+    padding: 0px 9px !important;
+    width : 21px !important;
+    margin: -1px 2px 5px 6px;
+  }
+
+  html[dir="rtl"] .cs-formfield.cs-booleanfield .binf-switch-off .binf-switch-handle-off {
+    margin: 3px -2px;
+    padding: 8px;
+  }
+
+}
+*/
+/* 
+
+.binf-widgets .csui-control-userpicker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.csui-control-userpicker .cs-search {
+  position: absolute;
+  width: calc(100% - 2em);
+}
+
+.csui-control-userpicker .cs-search::-ms-clear {
+  display: none;
+}
+
+.csui-control-userpicker .cs-search-clear {
+  position: absolute;
+  height: 1em;
+  width: 1em;
+  right: 2.5em;
+  top: 0.5625em;
+}
+
+.csui-control-userpicker .cs-search-icon {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  right: 0.25em;
+  top: 0.5625em;
+}
+
+.csui-control-userpicker .binf-dropdown-menu {
+  font-size: 16px;
+  margin: 0px;
+  padding: 0px;
+}
+
+.csui-control-userpicker .binf-dropdown-menu > li {
+  margin: 0;
+  padding: 1em;
+  border: 1px solid #dddddd;
+  border-bottom: 0.063em solid #e6e6e6;
+  overflow: auto;
+  height: auto;
+}
+
+.csui-control-userpicker .binf-dropdown-menu > li.binf-active {
+  background-color: #bac9ce;
+  cursor: pointer;
+}
+
+.csui-control-userpicker .binf-dropdown-menu > li > a {
+  padding: 0px 0px;
+}
+
+.csui-control-userpicker .scroll-container {
+  overflow: hidden;
+  position: relative;
+  width: 15em;
+  z-index: 1002;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 4px;
+}
+
+.csui-control-userpicker .scroll-container .binf-dropdown-menu {
+  position: static;
+  border: 0px;
+  border-radius: 0px;
+  padding: 0px;
+  margin: 0px;
+  width: 100%;
+}
+
+.csui-userpicker-item .member-picture.binf-disabled {
+  opacity: 0.5
+}
+
+.csui-userpicker-item .member-picture .csui-icon {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.csui-userpicker-item .member-info {
+  padding-left: 1em;
+  font-size: 16px;
+  width: calc(100% - 2em);
+}
+
+.csui-userpicker-item .member-info > span {
+  color: #414042;
+}
+
+.csui-userpicker-item .member-info.binf-disabled > span {
+  color: #757575;
+}
+
+.csui-userpicker-item .member-info .name {
+  font-size: 1em;
+  line-height: normal;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csui-userpicker-item .member-info .email,
+.csui-userpicker-item .member-info .title,
+.csui-userpicker-item .member-info .department,
+.csui-userpicker-item .member-info .office,
+.csui-userpicker-item .member-info .group-title,
+.csui-userpicker-item .member-info .leader,
+.csui-userpicker-item .member-info .leader-title {
+  font-size: 0.75em;
+  line-height: 1.175em;
+  clear: both;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.csui-userpicker-item .member-info .email,
+.csui-userpicker-item .member-info .department,
+.csui-userpicker-item .member-info .group-title,
+.csui-userpicker-item .member-info .leader-title {
+  margin-bottom: 0.75em;
+}
+
+.csui-userpicker-item .member-info.binf-disabled .message {
+  color: #df3324;
+  font-size: 0.75em;
+  line-height: 0.875em;
+  clear: both;
+  margin-top: 0.75em;
+}
+
+.csui-control-userpicker .binf-dropdown-menu .csui-user-picker-no-results,
+.csui-control-userpicker .binf-dropdown-menu .csui-user-picker-no-results:hover {
+  padding: 10px;
+  background-color: #3b73af;
+  color: #ffffff;
+}
+
+.typeahead.binf-dropdown-menu.csui-no-results-wrapper {
+  width: calc(100%);
+}
+
+.csui-control-userpicker .picker-spacer{
+  height:500px;
+}
+*//*
+
+
+.cs-form .cs-form-set .alpaca-container .alpaca-container-item .alpaca-field-object .alpaca-container .alpaca-field-otcs_user .alpaca-control {
+  
+}
+
+.binf-widgets .cs-userfield {
+  margin-bottom: 0;
+  background-color: white;
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.binf-widgets .cs-formfield.cs-userfield {
+  height: 28px;
+}
+
+.binf-widgets .cs-userfield .cs-name a {
+  float: left;
+}
+
+.cs-userfield .cs-name .esoc-user-container:focus {
+  text-decoration: underline;
+}
+
+.cs-userfield .cs-name .esoc-user-container.cs-user-container-no-hover:focus {
+  text-decoration: none;
+}
+
+.cs-userfield .cs-name .cs-user-container-hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cs-userfield .cs-name .cs-user-container-no-hover {
+  text-decoration: none;
+  cursor: default;
+  color: #000000;
+}
+
+.cs-formfield.cs-userfield .inline-edit-icon.icon-edit {
+  margin-top: 5px;
+}
+
+.cs-form .alpaca-container-item > .binf-form-group.alpaca-field.alpaca-field-otcs_user > .binf-col-sm-9 {
+  overflow: visible;
+}
+
+.cs-userfield .cs-field-write-inner {
+  display: flex;
+   
+  height: 100%;
+}
+
+.cs-userfield .cs-field-write-inner .picker-container {
+  -webkit-box-flex: 1 1 0; 
+  -moz-box-flex: 1 1 0; 
+  -webkit-flex: 1 1 0; 
+  -ms-flex: 1 1 0; 
+  flex: inherit; 
+
+  width: 100%;
+  height: 100%;
+}
+
+.cs-userfield .cs-field-write-inner input {
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid #a7a9ac;
+  -moz-border-radius: 3px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+
+  padding: 0;
+  padding-left: 0.5em;
+  height: 28px;
+}
+
+.cs-formfield.cs-userfield .cs-field-read .cs-field-read-inner .cs-left {
+  width: 1.8em;
+}
+
+.cs-userfield .user-photo,
+.cs-userfield .user-default-image {
+  height: 24px;
+  width: 24px;
+
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex;
+
+  -moz-box-direction: column;
+  -webkit-box-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flexbox-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+
+}
+
+.cs-userfield .user-default-image {
+  font-size: 9px;
+}
+
+.pawd-user-default-image {
+  text-align: center!important;
+}
+
+.cs-userfield .cs-user-photo-hover {
+  cursor: pointer;
+}
+
+.cs-userfield button:focus .user-photo,
+.cs-userfield button:focus .user-default-image {
+  height: 1.65em;
+}
+
+.cs-userfield .cs-name {
+  width: calc(100% - 24px);
+}
+
+.cs-userfield .cs-name .esoc-user-container {
+  margin-left: 8px;
+  min-width: 100%;
+}
+
+.cs-userfield .cs-right {
+  display: inline-block;
+  line-height: 28px;
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+}
+
+.cs-formfield.cs-userfield .cs-field-read-content {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex; 
+  flex-direction: row;
+  width: 100%;
+}
+
+.cs-formfield.cs-userfield .cs-field-read-content:focus,
+.cs-formfield.cs-userfield .cs-field-read-content .cs-name .esoc-user-container:focus {
+  outline: 1px dotted #333333;
+}
+
+.cs-formfield.cs-userfield .cs-field-read-content.placeholder {
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  text-overflow: ellipsis;
+}
+
+.cs-formfield.cs-userfield .cs-field-read .btn-container {
+  height: 100%;
+  max-width: 100%;
+}
+
+.cs-formfield.cs-userfield .cs-field-read .btn-container div {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex;
+
+  margin-top: 0;
+  max-width: calc(100%);
+}
+
+.cs-formfield.cs-userfield .cs-field-read button {
+  height: 100%;
+  padding: 0px 4px 0px 4px;
+
+}
+
+.cs-formfield.cs-userfield .cs-field-read button:focus .cs-name {
+  width: auto;
+  margin-top: 0;
+  height: 28px;
+
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex;
+
+  -moz-box-direction: column;
+  -webkit-box-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flexbox-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+}
+
+.binf-widgets .cs-userfield .cs-field-write-inner input:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border: 2px solid #666666;
+  border-radius: 3px;
+}
+
+.cs-userfield .cs-field-write .cs-search-icon,
+.cs-userfield .cs-field-write .cs-search-clear {
+  width: 0;
+  display: none;
+}
+
+.cs-userfield .cs-field-write .csui-control-userpicker .cs-search {
+  width: 100%;
+  margin: 0;
+}
+
+.cs-userfield .cs-field-write .csui-control-userpicker .scroll-container {
+  top: 1.875em;
+  width: 17.125em;
+}
+
+.cs-userfield .esoc-user-container:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
+.cs-userfield .esoc-user-container {
+  color: black;
+}
+
+.cs-userfield .esoc-user-container {
+  display: inline-block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.cs-form-set-container .alpaca-container-item.alpaca-container-item-first > .binf-form-group .cs-userfield input {
+  margin-top: 1px;
+}
+
+.cs-metadata .cs-metadata-properties .binf-tab-content .cs-form.csui-general-form .alpaca-container-item > .binf-form-group.alpaca-field.alpaca-field-otcs_user > .alpaca-control-label {
+  margin-top: 1px;
+}
+
+.binf-widgets .cs-form .cs-form-set .alpaca-container .alpaca-container-item > .binf-form-group > div.binf-col-sm-9.cs-userfield-height {
+  height: 28px;
+}
+*//*
+
+.binf-widgets .cs-selectfield {
+  width: 100%;
+}
+
+
+
+.cs-selectfield .cs-field-read button > span {
+  white-space: nowrap;
+}
+
+
+
+.binf-widgets .cs-form .alpaca-container-item > .binf-form-group.alpaca-field-select > .binf-col-sm-9 {
+  overflow: visible;
+  padding-left: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-right: 0;
+}
+
+.cs-selectfield .cs-field-write-inner {
+  display: flex;
+}
+
+
+
+.cs-selectfield .binf-btn-default:hover {
+  background-color: transparent;
+}
+
+.cs-selectfield .binf-btn-default {
+  background-color: transparent;
+}
+
+.cs-selectfield .cs-field-write button > .cs-label {
+  display: inline-block;
+  max-width: calc(100% - 1.4rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cs-selectfield .cs-field-write button {
+  border: 1px solid #a7a9ac;
+  border-radius: 3px;
+  background-color: transparent;
+  overflow: hidden;
+  line-height: 20px;
+  text-align: left;
+  width: 100%;
+  padding-top: 5px;
+  white-space: normal;
+  height: 28px;
+}
+
+.cs-form-set .cs-selectfield .cs-field-write button {
+  background-color: white;
+}
+
+.cs-selectfield .cs-field-write button:focus {
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border: 2px solid #666666;
+  border-radius: 3px;
+  margin: 0px;
+  padding-top: 5px;
+}
+
+.cs-selectfield .cs-field-write button:-moz-focusring {
+  outline: 2px solid #666666;
+  border-radius: 3px;
+}
+
+.cs-selectfield .cs-field-write button .cs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  background-repeat: no-repeat;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0 3px 0;
+  float: right;
+}
+
+.cs-selectfield .cs-field-write.binf-open button .cs-icon {
+  margin-top: -2px;
+}
+
+
+
+.cs-selectfield.readonly button {
+  padding-left: 0;
+}
+
+.cs-selectfield.readonly button {
+  border: 1px solid white;
+}
+
+.cs-selectfield.readonly button .cs-icon {
+  height: 0;
+}
+
+
+
+.cs-selectfield .binf-dropdown-menu {
+  margin-bottom: 5px;
+}
+
+.cs-selectfield .dropup-menu {
+  top: auto;
+  bottom: 100%;
+}
+
+.cs-selectfield .binf-dropdown-menu > li > a {
+  line-height: 1.75em;
+}
+
+.cs-selectfield .binf-dropdown-menu li.binf-active a {
+  color: #333333;
+  background-color: #bac9ce;
+}
+
+.cs-selectfield .binf-dropdown-toggle:focus {
+  outline: #666666 auto 2px;
+}
+
+.cs-selectfield .binf-dropdown-toggle:-moz-focusring {
+  outline: 2px solid #666666;
+}
+
+
+.cs-form .alpaca-field.binf-has-error .cs-field-write button {
+  color: #000000;
+  background-color: #fae9ea;
+  border: 1px solid #df3324;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu {
+  width: inherit;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: #ffffff;
+  -webkit-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.7);
+  -moz-box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.7);
+  box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.7);
+  font-size: 0.875rem;
+  z-index: 1002;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li {
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li:first-child{
+  border-top: 2px solid transparent;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li:last-child {
+  border-bottom: 2px solid transparent;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 32px;
+  line-height: 26px;
+  padding: 3px 16px;
+  color: #333333;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li a:hover,
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li a:focus {
+  
+  background-color: #b2bec5;
+  color: #333333;
+}
+
+.cs-selectfield.binf-dropdown .cs-field-write ul.binf-dropdown-menu li a:active {
+  
+  background-color: #cbd4d9;
+  color: #333333;
+}
+*//* 
+
+.binf-widgets .cs-formfield {
+  display: block;
+  height: auto;
+  line-height: 28px;
+}
+
+
+
+.cs-formfield .cs-field-write {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex; 
+
+  -moz-box-direction: column;
+  -webkit-box-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flexbox-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+
+  height: 100%;
+}
+
+.cs-formfield .cs-field-write-inner {
+  display: -webkit-box; 
+  
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  
+
+  
+  -webkit-box-direction: row;
+  -webkit-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flexbox-direction: row;
+  -ms-flex-direction: row;
+  
+
+  width: 100%;
+  
+
+  font-color: #333333;
+  font-size: 14px;
+}
+
+.cs-formfield .cs-field-write .csui-formfield-disabled,
+.cs-formfield .cs-field-write .csui-formfield-disabled:hover{
+  background-color: #eeeeee;
+  
+  
+  color: #666666;
+  cursor: default;
+}
+
+.cs-formfield .cs-field-write-inner .cs-icon-disabled {
+  opacity: 0.4;
+}
+
+
+
+
+.cs-formfield .icon-container {
+  -webkit-box-flex: 1 0 1.5em; 
+  -moz-box-flex: 1 0 1.5em; 
+  -webkit-flex: 1 0 1.5em; 
+  -ms-flex: 1 0 1.5em; 
+  flex: 1 0 1.5em; 
+
+  width: 1.5em;
+  height: 1.5em;
+  min-width: 1.5em;
+  max-width: 1.5em;
+  margin-left: 0.5em;
+}
+
+.cs-formfield .cs-field-write .icon-container {
+  position: absolute;
+  right: -30px;
+  top: 0;
+}
+
+.cs-formfield .inline-edit-icon {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+}
+
+
+
+.cs-formfield .inline-edit-icon.icon-edit {
+  margin-top: 0.2em;
+}
+
+.cs-textareafield.cs-formfield .inline-edit-icon.icon-edit {
+  margin-top: -3px;
+}
+
+.csui-on-ipad .cs-formfield .inline-edit-icon.icon-edit {
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.cs-formfield .csui-icon-edit.icon-edit,
+.cs-formfield .csui-icon-edit.edit-cancel {
+  background-size: 24px 24px;
+}
+
+
+.cs-formfield .edit-cancel {
+  margin-top: 2px;
+}
+
+
+.cs-formfield .inline-edit-icon.icon-save {
+  border: 1px solid #333333;
+  border-radius: 50%;
+  width: 0;
+}
+
+
+
+.cs-formfield .cs-field-read {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: inline-block;
+  -moz-box-direction: column;
+  -webkit-box-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flexbox-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+  padding: 0px;
+  max-width: 100%;
+}
+
+
+.cs-formfield .cs-field-read .cs-field-read-inner {
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex; 
+
+  -moz-box-direction: row;
+  -webkit-box-direction: row;
+  -webkit-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flexbox-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+
+  
+  position: relative;
+  width: 100%;
+}
+
+.cs-formfield .btn-container {
+  max-width: 100%;
+  display: -ms-flexbox;
+}
+
+
+.cs-formfield .cs-field-read button {
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  min-width: 16px;
+  max-height: 80px;
+  overflow: hidden;
+
+  padding: 0;
+
+  display: -webkit-box; 
+  display: -moz-box; 
+  display: -ms-flexbox; 
+  display: -webkit-flex; 
+  display: flex;
+
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+
+}
+
+.cs-formfield .cs-field-read button:focus,
+.cs-formfield .cs-field-read div[data-cstabindex="0"]:focus {
+  
+  
+  outline: none;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border-radius: 3px;
+  padding-top: 0; 
+  padding-bottom: 0;
+  padding-left: 2px; 
+  border: 1px dotted #666666;
+  cursor: default;
+}
+
+.cs-formfield.cs-formfield-readonly .cs-field-read button:focus {
+  border: 1px dotted #666666;
+  cursor: default;
+}
+
+.cs-formfield.cs-textareafield .cs-field-read button > span.csui-ellipsis-area{
+  min-height: 24px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  margin-bottom: -21px;
+}
+
+.cs-formfield .cs-field-read button > span {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  cursor: text;
+  white-space: nowrap;
+}
+
+
+
+.cs-form-set-container .cs-formfield .cs-field-read button,
+.cs-form-set-container .cs-formfield .cs-field-read button > span {
+  width: calc(100%);
+}
+
+.cs-formfield div.placeholder {
+  font-weight: 300;
+}
+
+.cs-formfield .cs-field-write-inner {
+  font-size: 14px;
+  display: block;
+}
+
+.cs-field-write-inner input {
+  width: calc(100%);
+  padding: 0 0.5em;
+}
+
+.binf-widgets .flex-it {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -moz-box-wrap: nowrap;
+  -webkit-box-wrap: nowrap;
+  -webkit-flex-wrap: nowrap;
+  -ms-flexbox-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+
+.binf-widgets .flex-row {
+  -moz-box-direction: row;
+  -webkit-box-direction: row;
+  -webkit-box-orient: horizontal;
+  -webkit-flex-direction: row;
+  -ms-flexbox-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+}
+
+.binf-widgets .flex-col {
+  -moz-box-direction: column;
+  -webkit-box-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-flex-direction: column;
+  -ms-flexbox-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+.binf-widgets .flex-align-between {
+  -webkit-box-align-content: space-between;
+  -webkit-align-content: space-between;
+  -ms-flex-align-content: space-between;
+  align-content: space-between;
+}
+
+.binf-widgets .flex-align-center {
+  -webkit-box-align-content: center;
+  -webkit-align-content: center;
+  -ms-flex-align-content: center;
+  align-content: center;
+}
+
+.binf-widgets .flex-align-start {
+  -webkit-box-align-content: flex-start;
+  -webkit-align-content: flex-start;
+  -ms-flex-align-content: flex-start;
+  align-content: flex-start;
+}
+
+.binf-widgets .flex-align-item-start {
+  -webkit-box-align: flex-start;
+  -webkit-align-items: flex-start;
+  -moz-box-align: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+}
+
+.binf-widgets .flex-align-item-center {
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.binf-widgets .flex-start-all {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: flex-start;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: flex-start;
+  -webkit-box-align: flex-start;
+  -webkit-align-items: flex-start;
+  -moz-box-align: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  -webkit-box-align-content: flex-start;
+  -webkit-align-content: flex-start;
+  -ms-flex-align-content: flex-start;
+  align-content: flex-start;
+}
+
+.binf-widgets .flex-align-item-stretch {
+  -webkit-box-align: stretch;
+  -webkit-align-items: stretch;
+  -moz-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+}
+
+.binf-widgets .flex-justify-between {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: space-between;
+}
+
+.binf-widgets .flex-justify-center {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: center;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: center;
+}
+
+.binf-widgets .flex-justify-start {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: flex-start;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: flex-start;
+}
+
+.binf-widgets .flex-justify-end {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: flex-end;
+  -ms-flex-pack: justify;
+  -moz-box-pack: justify;
+  justify-content: flex-end;
+}
+
+.binf-widgets .flex-wrap {
+  -moz-box-wrap: wrap;
+  -webkit-box-wrap: wrap;
+  -webkit-flex-wrap: wrap;
+  -ms-flexbox-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.binf-widgets .flex-item-auto {
+  -webkit-box-basis: auto;
+  -webkit-flex-basis: auto;
+  -ms-flex-basis: auto;
+  flex-basis: auto;
+  -webkit-box-flex: 1; 
+  -moz-box-flex: 1; 
+  -webkit-flex: 1; 
+  -ms-flex: 1 0 auto; 
+  flex: 1;
+}
+*/.kpo-icon-save {
+  background-image: url(../form/impl/fields/pawddocnumberfield/image/icons/save.png);
+}
+.kpo-inline-icon {
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  margin-top: 2px;
+}.kpo-relative{
+  position: relative!important;
+}
+
+.binf-widgets .csui-control-dictrpicker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.binf-widgets .kpo-search-container .csui-control-dictrpicker.select-search-type .binf-dropdown-menu {
+  font-size: 16px;
+  margin: 0px;
+  padding: 0px;
+  width: calc(100% - 1.6em);
+}
+
+.csui-control-dictrpicker .search-doc-or-nik{
+  margin-left:2px;
+  margin-top:2px;
+  width: calc(100% - 2em);
+}.binf-widgets .kpo-modal-search-linked{
+    height: calc(100%);
+}
+
+.binf-widgets .kpo-modal-search-linked .tile-content{
+    height: calc(100%);
+}
+
+.binf-widgets .kpo-modal-search-linked .kpo-search-container{
+    height: calc(100%);
+}
+.binf-widgets .kpo-search-container .kpo-search-result{
+    height: calc(100% - 4.7em);
+    position: relative;
+    left: 6px;
+    top: 5px;
+}
+
+.binf-widgets .kpo-modal-search-linked .kpo-search-filter{
+    min-height:35px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-list .csui-item-standard.binf-list-group-item span:hover {
+    
+    color:blue;
+    text-decoration: underline;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-list .csui-item-standard.binf-list-group-item {
+    border: 1px solid #b6b3b3;
+    border-radius: 4px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-list .csui-item-standard.binf-list-group-item span {
+    height: 30px;
+    padding-top: 5px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-list {
+    border-radius: 3px;
+}
+.binf-widgets .kpo-search-linked-documents .cs-list .binf-list-group-item {
+    margin: 0px;
+    margin-bottom: 3px;
+}.binf-widgets .kpo-search-linked-documents .binf-modal-body {
+  height:500px;
+}
+
+.binf-widgets .kpo-search-linked-documents .binf-modal-content {
+  border-radius: 4px;
+  border-width: 0px;
+}
+
+.binf-widgets .kpo-search-linked-documents .binf-modal-footer {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left:15px;
+  text-align: right;
+  border-top: 1px solid #928f8f;
+  margin-top: 5px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-write-inner {
+  font-size: 14px;
+  display: block;
+  height: 28px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-write-inner {
+  font-size: 14px;
+  display: block;
+  height: 28px;
+}
+
+.binf-widgets .csui-control-dictrpicker .cs-search {
+  margin:0px;
+}
+
+.binf-widgets .csui-control-dictrpicker.select-search-type .cs-search {
+  margin-left:2px;
+  cursor:pointer;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-booleanfield .binf-switch{
+  margin-top: 5px;
+  margin-left: 2px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-field-read-content{
+  margin-right: -2em;
+  padding-left: 0.8em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read-content{
+  margin-right: -2em;
+  padding-left: 0.8em;
+  height: 28px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read-content{
+  margin-right: -2em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read .cs-field-read-inner button{
+  padding-left:0.8em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .btn-container{
+  margin-right: -2em;
+  width:100%;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .btn-container{
+  margin-right: -2em;
+  /*padding-left: 0.8em;*/
+  width:100%;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .icon-edit{
+ margin-top:0px;
+ padding-right: 6em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .icon-edit{
+  margin-top:0px;
+  padding-right: 6em;
+ }
+
+ .binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .icon-edit{
+  margin-top:0px;
+  padding-right: 6em;
+ }
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-search{
+ position: relative;
+ width: calc(100% + 2em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-search{
+  position: relative;
+  width: calc(100%);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read{
+  display: block;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .user-photo{
+  height: 16px;
+  width: 16px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .user-default-image{
+  height: 16px;
+  width: 16px;
+  margin-top: 5px;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-dictrpicker{
+  padding-bottom: 0.01em;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-userpicker{
+  padding-bottom: 0.01em;
+}
+
+.kpo-search-linked-documents .cs-formfield .cs-field-write .icon-container{
+  position: relative;
+  margin-top: -0.3em;
+  float: right; 
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: 5px;
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield.cs-datefield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: -22px;
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield.cs-userfield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: -22px;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-dictrpicker .scroll-container{
+  position: absolute;
+  width: calc(100% + 2em);
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-userpicker .scroll-container{
+  position: absolute;
+  width: calc(100% + 2em);
+}
+
+.kpo-search-linked-documents .binf-modal-header {
+  /*height: 40px;*/
+}
+
+.binf-widgets .kpo-search-linked-documents .tile-title .csui-heading {
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+  font-size: 15px; 
+  display: table-cell;
+  line-height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  -ms-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  max-width: 15em;
+  color: rgb(243, 230, 230);
+}
+
+.binf-widgets .kpo-search-linked-documents .tile-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e6e7e8;
+    position: relative;    
+    background-image: linear-gradient(60deg, #004647 0%, #008385 100%);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.binf-widgets .kpo-search-linked-documents .icon.circular {
+  /*height: 16px;
+  width: 16px;*/
+  background-repeat: no-repeat;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-close {
+  margin: 12px -5px 0;
+  float: right;
+  cursor: pointer;
+}.cs-field-read.document-link-integer-field{
+    width: 100%;
+}
+.cs-field-read.document-link-integer-field .icon-container{
+    position:absolute;
+    top: 0px;
+    right: 0px;
+  }.kpo-icon-loading {
+  background-image: url(../form/impl/fields/saprequest/image/icons/loading.gif); 
+}
+.kpo-inline-long-icon {
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 150px;
+  height: 24px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+.kpo-error-container {
+  color: red;
+  display: none;
+}.binf-widgets .kpo-search-linked-documents .binf-modal-body {
+  height:500px;
+}
+
+.binf-widgets .kpo-search-linked-documents .binf-modal-content {
+  border-radius: 4px;
+  border-width: 0px;
+}
+
+.binf-widgets .kpo-search-linked-documents .binf-modal-footer {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left:15px;
+  text-align: right;
+  border-top: 1px solid #928f8f;
+  margin-top: 5px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #555;
+  display: block;
+  margin: 2px;
+  margin-top: 2px;
+  width: calc(100% - 1.7em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-write-inner {
+  font-size: 14px;
+  display: block;
+  height: 28px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-write-inner {
+  font-size: 14px;
+  display: block;
+  height: 28px;
+}
+
+.binf-widgets .csui-control-dictrpicker .cs-search {
+  margin:0px;
+}
+
+.binf-widgets .csui-control-dictrpicker.select-search-type .cs-search {
+  margin-left:2px;
+  cursor:pointer;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-booleanfield .binf-switch{
+  margin-top: 5px;
+  margin-left: 2px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read{
+  width:100%;
+  font-size: 14px;
+  color: #555;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-field-read-content{
+  margin-right: -2em;
+  padding-left: 0.8em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read-content{
+  margin-right: -2em;
+  padding-left: 0.8em;
+  height: 28px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read-content{
+  margin-right: -2em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .cs-field-read .cs-field-read-inner button{
+  padding-left:0.8em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .btn-container{
+  margin-right: -2em;
+  width:100%;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .btn-container{
+  margin-right: -2em;
+  /*padding-left: 0.8em;*/
+  width:100%;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .icon-edit{
+ margin-top:0px;
+ padding-right: 6em;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-datefield .icon-edit{
+  margin-top:0px;
+  padding-right: 6em;
+ }
+
+ .binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .icon-edit{
+  margin-top:0px;
+  padding-right: 6em;
+ }
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-dictionaryfield .cs-search{
+ position: relative;
+ width: calc(100% + 2em);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-search{
+  position: relative;
+  width: calc(100%);
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .cs-field-read{
+  display: block;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .user-photo{
+  height: 16px;
+  width: 16px;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-formfield.cs-userfield .user-default-image{
+  height: 16px;
+  width: 16px;
+  margin-top: 5px;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-dictrpicker{
+  padding-bottom: 0.01em;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-userpicker{
+  padding-bottom: 0.01em;
+}
+
+.kpo-search-linked-documents .cs-formfield .cs-field-write .icon-container{
+  position: relative;
+  margin-top: -0.3em;
+  float: right; 
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: 5px;
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield.cs-datefield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: -22px;
+}
+
+.kpo-search-linked-documents .cs-formfield .csui-icon-edit.icon-edit, .cs-formfield.cs-userfield .csui-icon-edit.edit-cancel {
+  background-size: 20px 20px;
+  margin-left: -5px;
+  margin-top: -22px;
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-dictrpicker .scroll-container{
+  position: absolute;
+  width: calc(100% + 2em);
+}
+
+.binf-widgets .kpo-search-linked-documents .csui-control-userpicker .scroll-container{
+  position: absolute;
+  width: calc(100% + 2em);
+}
+
+.kpo-search-linked-documents .binf-modal-header {
+  /*height: 40px;*/
+}
+.binf-widgets .kpo-search-linked-documents .tile-title .csui-heading {
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+  font-size: 15px; 
+  display: table-cell;
+  line-height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  -ms-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  max-width: 15em;
+  color: rgb(243, 230, 230);
+}
+
+.binf-widgets .kpo-search-linked-documents .tile-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e6e7e8;
+    position: relative;    
+    background-image: linear-gradient(60deg, #004647 0%, #008385 100%);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.binf-widgets .kpo-search-linked-documents .icon.circular {
+  /*height: 16px;
+  width: 16px;*/
+  background-repeat: no-repeat;
+}
+
+.binf-widgets .kpo-search-linked-documents .cs-close {
+  margin: 12px -5px 0;
+  float: right;
+  cursor: pointer;
+}.kpo-search-container .dataTables_wrapper ::-webkit-scrollbar {
+  width: 5px;
+  height:5px;
+}
+
+/* Track */
+.kpo-search-container .dataTables_wrapper ::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+.kpo-search-container .dataTables_wrapper ::-webkit-scrollbar-thumb {
+  background: darkgray; 
+  border-radius: 3px;
+}
+
+/* Handle on hover */
+.kpo-search-container .dataTables_wrapper ::-webkit-scrollbar-thumb:hover {
+  background: black; 
+}
+
+.kpo-search-container .dataTables_wrapper .binf-row{
+  display:block;
+  width: 600px;
+}
+
+.kpo-search-container .dataTables_wrapper .dataTables_scrollBody table.dataTable thead th .dataTables_sizing{
+  display:none;
+}
+
+.kpo-search-container table.dataTable {
+  width: 100%;
+  margin: 0 auto;
+  clear: both;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+  .kpo-search-container table.dataTable thead th,
+  .kpo-search-container table.dataTable tfoot th {
+  font-weight: bold;
+}
+  .kpo-search-container table.dataTable thead th,
+  .kpo-search-container table.dataTable thead td {
+  padding: 10px 18px;
+  border-bottom: 1px solid #111111;
+}
+  .kpo-search-container table.dataTable thead th:active,
+  .kpo-search-container table.dataTable thead td:active {
+  outline: none;
+}
+  .kpo-search-container table.dataTable tfoot th,
+  .kpo-search-container table.dataTable tfoot td {
+  padding: 10px 18px 6px 18px;
+  border-top: 1px solid #111111;
+}
+  .kpo-search-container table.dataTable thead .sorting_asc,
+  .kpo-search-container table.dataTable thead .sorting_desc,
+  .kpo-search-container table.dataTable thead .sorting {
+  cursor: pointer;
+  *cursor: hand;
+}
+  .kpo-search-container table.dataTable thead .sorting {
+  background: url("../dialogs/saprequestselectdialog/images/sort_both.png") no-repeat center right;
+}
+  .kpo-search-container table.dataTable thead .sorting_asc {
+  background: url("../dialogs/saprequestselectdialog/images/sort_asc.png") no-repeat center right;
+}
+  .kpo-search-container table.dataTable thead .sorting_desc {
+  background: url("../dialogs/saprequestselectdialog/images/sort_desc.png") no-repeat center right;
+}
+  .kpo-search-container table.dataTable thead .sorting_asc_disabled {
+  background: url("../dialogs/saprequestselectdialog/images/sort_asc_disabled.png") no-repeat center right;
+}
+  .kpo-search-container table.dataTable thead .sorting_desc_disabled {
+  background: url("../dialogs/saprequestselectdialog/images/sort_desc_disabled.png") no-repeat center right;
+}
+  .kpo-search-container table.dataTable tbody tr {
+  background-color: white;
+}
+  .kpo-search-container table.dataTable tbody tr.selected {
+  background-color: #b0bed9;
+}
+  .kpo-search-container table.dataTable tbody th,
+  .kpo-search-container table.dataTable tbody td {
+  padding: 8px 10px;
+}
+  .kpo-search-container table.dataTable.row-border tbody th, 
+  .kpo-search-container table.dataTable.row-border tbody td, 
+  .kpo-search-container table.dataTable.display tbody th, 
+  .kpo-search-container table.dataTable.display tbody td {
+  border-top: 1px solid #dddddd;
+}
+  .kpo-search-container table.dataTable.row-border tbody tr:first-child th,
+  .kpo-search-container table.dataTable.row-border tbody tr:first-child td, 
+  .kpo-search-container table.dataTable.display tbody tr:first-child th,
+  .kpo-search-container table.dataTable.display tbody tr:first-child td {
+  border-top: none;
+}
+  .kpo-search-container table.dataTable.cell-border tbody th, 
+  .kpo-search-container table.dataTable.cell-border tbody td {
+  border-top: 1px solid #dddddd;
+  border-right: 1px solid #dddddd;
+}
+  .kpo-search-container table.dataTable.cell-border tbody tr th:first-child,
+  .kpo-search-container table.dataTable.cell-border tbody tr td:first-child {
+  border-left: 1px solid #dddddd;
+}
+  .kpo-search-container table.dataTable.cell-border tbody tr:first-child th,
+  .kpo-search-container table.dataTable.cell-border tbody tr:first-child td {
+  border-top: none;
+}
+  .kpo-search-container table.dataTable.stripe tbody tr.odd, 
+  .kpo-search-container table.dataTable.display tbody tr.odd {
+  background-color: #f9f9f9;
+}
+  .kpo-search-container table.dataTable.stripe tbody tr.odd.selected, 
+  .kpo-search-container table.dataTable.display tbody tr.odd.selected {
+  background-color: #abb9d3;
+}
+  .kpo-search-container table.dataTable.hover tbody tr:hover,
+  .kpo-search-container table.dataTable.hover tbody tr.odd:hover,
+  .kpo-search-container table.dataTable.hover tbody tr.even:hover, 
+  .kpo-search-container table.dataTable.display tbody tr:hover,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover {
+  background-color: whitesmoke;
+}
+  .kpo-search-container table.dataTable.hover tbody tr:hover.selected,
+  .kpo-search-container table.dataTable.hover tbody tr.odd:hover.selected,
+  .kpo-search-container table.dataTable.hover tbody tr.even:hover.selected, 
+  .kpo-search-container table.dataTable.display tbody tr:hover.selected,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover.selected,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover.selected {
+  background-color: #a9b7d1;
+}
+  .kpo-search-container table.dataTable.order-column tbody tr > .sorting_1,
+  .kpo-search-container table.dataTable.order-column tbody tr > .sorting_2,
+  .kpo-search-container table.dataTable.order-column tbody tr > .sorting_3, 
+  .kpo-search-container table.dataTable.display tbody tr > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr > .sorting_3 {
+  background-color: #f9f9f9;
+}
+  .kpo-search-container table.dataTable.order-column tbody tr.selected > .sorting_1,
+  .kpo-search-container table.dataTable.order-column tbody tr.selected > .sorting_2,
+  .kpo-search-container table.dataTable.order-column tbody tr.selected > .sorting_3, 
+  .kpo-search-container table.dataTable.display tbody tr.selected > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr.selected > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr.selected > .sorting_3 {
+  background-color: #acbad4;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd > .sorting_1, 
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
+  background-color: #f1f1f1;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd > .sorting_2, 
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd > .sorting_2 {
+  background-color: #f3f3f3;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd > .sorting_3, 
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd > .sorting_3 {
+  background-color: whitesmoke;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd.selected > .sorting_1,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_1 {
+  background-color: #a6b3cd;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd.selected > .sorting_2,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_2 {
+  background-color: #a7b5ce;
+}
+  .kpo-search-container table.dataTable.display tbody tr.odd.selected > .sorting_3,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.odd.selected > .sorting_3 {
+  background-color: #a9b6d0;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even > .sorting_1,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
+  background-color: #f9f9f9;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even > .sorting_2,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even > .sorting_2 {
+  background-color: #fbfbfb;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even > .sorting_3,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even > .sorting_3 {
+  background-color: #fdfdfd;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even.selected > .sorting_1,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_1 {
+  background-color: #acbad4;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even.selected > .sorting_2,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_2 {
+  background-color: #adbbd6;
+}
+  .kpo-search-container table.dataTable.display tbody tr.even.selected > .sorting_3,   
+  .kpo-search-container table.dataTable.order-column.stripe tbody tr.even.selected > .sorting_3 {
+  background-color: #afbdd8;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover > .sorting_1,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover > .sorting_1,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover > .sorting_1,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover > .sorting_1 {
+  background-color: #eaeaea;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover > .sorting_2,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover > .sorting_2,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover > .sorting_2,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover > .sorting_2 {
+  background-color: #ebebeb;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover > .sorting_3,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover > .sorting_3,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover > .sorting_3,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover > .sorting_3,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover > .sorting_3,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover > .sorting_3 {
+  background-color: #eeeeee;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover.selected > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover.selected > .sorting_1,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover.selected > .sorting_1,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover.selected > .sorting_1,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover.selected > .sorting_1,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover.selected > .sorting_1 {
+  background-color: #a1aec7;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover.selected > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover.selected > .sorting_2,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover.selected > .sorting_2,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover.selected > .sorting_2,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover.selected > .sorting_2,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover.selected > .sorting_2 {
+  background-color: #a2afc8;
+}
+  .kpo-search-container table.dataTable.display tbody tr:hover.selected > .sorting_3,
+  .kpo-search-container table.dataTable.display tbody tr.odd:hover.selected > .sorting_3,
+  .kpo-search-container table.dataTable.display tbody tr.even:hover.selected > .sorting_3,   
+  .kpo-search-container table.dataTable.order-column.hover tbody tr:hover.selected > .sorting_3,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.odd:hover.selected > .sorting_3,
+  .kpo-search-container table.dataTable.order-column.hover tbody tr.even:hover.selected > .sorting_3 {
+  background-color: #a4b2cb;
+}
+  .kpo-search-container table.dataTable.no-footer {
+  border-bottom: 1px solid #111111;
+}
+  .kpo-search-container table.dataTable.nowrap th,   .kpo-search-container table.dataTable.nowrap td {
+  white-space: nowrap;
+}
+  .kpo-search-container table.dataTable.compact thead th,
+  .kpo-search-container table.dataTable.compact thead td {
+  padding: 5px 9px;
+}
+  .kpo-search-container table.dataTable.compact tfoot th,
+  .kpo-search-container table.dataTable.compact tfoot td {
+  padding: 5px 9px 3px 9px;
+}
+  .kpo-search-container table.dataTable.compact tbody th,
+  .kpo-search-container table.dataTable.compact tbody td {
+  padding: 4px 5px;
+}
+  .kpo-search-container table.dataTable th.dt-left,
+  .kpo-search-container table.dataTable td.dt-left {
+  text-align: left;
+}
+  .kpo-search-container table.dataTable th.dt-center,
+  .kpo-search-container table.dataTable td.dt-center,
+  .kpo-search-container table.dataTable td.dataTables_empty {
+  text-align: center;
+}
+  .kpo-search-container table.dataTable th.dt-right,
+  .kpo-search-container table.dataTable td.dt-right {
+  text-align: right;
+}
+  .kpo-search-container table.dataTable th.dt-justify,
+  .kpo-search-container table.dataTable td.dt-justify {
+  text-align: justify;
+}
+  .kpo-search-container table.dataTable th.dt-nowrap,
+  .kpo-search-container table.dataTable td.dt-nowrap {
+  white-space: nowrap;
+}
+  .kpo-search-container table.dataTable thead th.dt-head-left,
+  .kpo-search-container table.dataTable thead td.dt-head-left,
+  .kpo-search-container table.dataTable tfoot th.dt-head-left,
+  .kpo-search-container table.dataTable tfoot td.dt-head-left {
+  text-align: left;
+}
+  .kpo-search-container table.dataTable thead th.dt-head-center,
+  .kpo-search-container table.dataTable thead td.dt-head-center,
+  .kpo-search-container table.dataTable tfoot th.dt-head-center,
+  .kpo-search-container table.dataTable tfoot td.dt-head-center {
+  text-align: center;
+}
+  .kpo-search-container table.dataTable thead th.dt-head-right,
+  .kpo-search-container table.dataTable thead td.dt-head-right,
+  .kpo-search-container table.dataTable tfoot th.dt-head-right,
+  .kpo-search-container table.dataTable tfoot td.dt-head-right {
+  text-align: right;
+}
+  .kpo-search-container table.dataTable thead th.dt-head-justify,
+  .kpo-search-container table.dataTable thead td.dt-head-justify,
+  .kpo-search-container table.dataTable tfoot th.dt-head-justify,
+  .kpo-search-container table.dataTable tfoot td.dt-head-justify {
+  text-align: justify;
+}
+  .kpo-search-container table.dataTable thead th.dt-head-nowrap,
+  .kpo-search-container table.dataTable thead td.dt-head-nowrap,
+  .kpo-search-container table.dataTable tfoot th.dt-head-nowrap,
+  .kpo-search-container table.dataTable tfoot td.dt-head-nowrap {
+  white-space: nowrap;
+}
+  .kpo-search-container table.dataTable tbody th.dt-body-left,
+  .kpo-search-container table.dataTable tbody td.dt-body-left {
+  text-align: left;
+}
+  .kpo-search-container table.dataTable tbody th.dt-body-center,
+  .kpo-search-container table.dataTable tbody td.dt-body-center {
+  text-align: center;
+}
+  .kpo-search-container table.dataTable tbody th.dt-body-right,
+  .kpo-search-container table.dataTable tbody td.dt-body-right {
+  text-align: right;
+}
+  .kpo-search-container table.dataTable tbody th.dt-body-justify,
+  .kpo-search-container table.dataTable tbody td.dt-body-justify {
+  text-align: justify;
+}
+  .kpo-search-container table.dataTable tbody th.dt-body-nowrap,
+  .kpo-search-container table.dataTable tbody td.dt-body-nowrap {
+  white-space: nowrap;
+}
+
+  .kpo-search-container table.dataTable,
+  .kpo-search-container table.dataTable th,
+  .kpo-search-container table.dataTable td {
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+
+ .kpo-search-container .dataTables_wrapper {
+  position: relative;
+  clear: both;
+  *zoom: 1;
+  zoom: 1;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_length {
+  float: left;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_filter {
+  float: right;
+  text-align: right;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_filter input {
+  margin-left: 0.5em;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_info {
+  clear: both;
+  float: left;
+  padding-top: 0.755em;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate {
+  float: right;
+  text-align: right;
+  padding-top: 0.25em;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button {
+  box-sizing: border-box;
+  /*display: inline-block;
+  min-width: 1.5em;
+  padding: 0.5em 1em;
+  margin-left: 2px;*/
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  *cursor: hand;
+  color: #333333 !important;
+  border: 1px solid transparent;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button.current,  .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  color: #333333 !important;
+  border: 1px solid #cacaca;
+  background-color: white;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, white), color-stop(100%, gainsboro));
+  
+  background: -webkit-linear-gradient(top, white 0%, gainsboro 100%);
+  
+  background: -moz-linear-gradient(top, white 0%, gainsboro 100%);
+  
+  background: -ms-linear-gradient(top, white 0%, gainsboro 100%);
+  
+  background: -o-linear-gradient(top, white 0%, gainsboro 100%);
+  
+  background: linear-gradient(to bottom, white 0%, gainsboro 100%);
+  
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button.binf-disabled,  .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button.binf-disabled:hover,  .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button.binf-disabled:active {
+  cursor: default;
+  color: #666 !important;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  color: white !important;
+  border: 1px solid #111111;
+  background-color: #585858;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #585858), color-stop(100%, #111111));
+  
+  background: -webkit-linear-gradient(top, #585858 0%, #111111 100%);
+  
+  background: -moz-linear-gradient(top, #585858 0%, #111111 100%);
+  
+  background: -ms-linear-gradient(top, #585858 0%, #111111 100%);
+  
+  background: -o-linear-gradient(top, #585858 0%, #111111 100%);
+  
+  background: linear-gradient(to bottom, #585858 0%, #111111 100%);
+  
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate .paginate_button:active {
+  outline: none;
+  background-color: #2b2b2b;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #2b2b2b), color-stop(100%, #0c0c0c));
+  
+  background: -webkit-linear-gradient(top, #2b2b2b 0%, #0c0c0c 100%);
+  
+  background: -moz-linear-gradient(top, #2b2b2b 0%, #0c0c0c 100%);
+  
+  background: -ms-linear-gradient(top, #2b2b2b 0%, #0c0c0c 100%);
+  
+  background: -o-linear-gradient(top, #2b2b2b 0%, #0c0c0c 100%);
+  
+  background: linear-gradient(to bottom, #2b2b2b 0%, #0c0c0c 100%);
+  
+  box-shadow: inset 0 0 3px #111;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_processing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 40px;
+  margin-left: -50%;
+  margin-top: -25px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 1.2em;
+  background-color: white;
+  background: -webkit-gradient(linear, left top, right top, color-stop(0%, rgba(255, 255, 255, 0)), color-stop(25%, rgba(255, 255, 255, 0.9)), color-stop(75%, rgba(255, 255, 255, 0.9)), color-stop(100%, rgba(255, 255, 255, 0)));
+  
+  background: -webkit-linear-gradient(left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%);
+  
+  background: -moz-linear-gradient(left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%);
+  
+  background: -ms-linear-gradient(left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%);
+  
+  background: -o-linear-gradient(left, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%);
+  
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0) 100%);
+  
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_length,
+ .kpo-search-container .dataTables_wrapper .dataTables_filter,
+ .kpo-search-container .dataTables_wrapper .dataTables_info,
+ .kpo-search-container .dataTables_wrapper .dataTables_processing,
+ .kpo-search-container .dataTables_wrapper .dataTables_paginate {
+  color: #333333;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_scroll {
+  clear: both;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_scroll div.dataTables_scrollBody {
+  *margin-top: -1px;
+  -webkit-overflow-scrolling: touch;
+}
+ .kpo-search-container .dataTables_wrapper .dataTables_scroll div.dataTables_scrollBody th > div.dataTables_sizing,
+ .kpo-search-container .dataTables_wrapper .dataTables_scroll div.dataTables_scrollBody td > div.dataTables_sizing {
+  height: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+ .kpo-search-container .dataTables_wrapper.no-footer .dataTables_scrollBody {
+  border-bottom: 1px solid #111111;
+}
+ .kpo-search-container .dataTables_wrapper.no-footer div.dataTables_scrollHead table,
+ .kpo-search-container .dataTables_wrapper.no-footer div.dataTables_scrollBody table {
+  border-bottom: none;
+}
+ .kpo-search-container .dataTables_wrapper:after {
+  visibility: hidden;
+  display: block;
+  content: "";
+  clear: both;
+  height: 0;
+}
+
+@media screen and (max-width: 767px) {
+   .kpo-search-container .dataTables_wrapper .dataTables_info,
+   .kpo-search-container .dataTables_wrapper .dataTables_paginate {
+    float: none;
+    text-align: center;
+  }
+   .kpo-search-container .dataTables_wrapper .dataTables_paginate {
+    margin-top: 0.5em;
+  }
+}
+@media screen and (max-width: 640px) {
+   .kpo-search-container .dataTables_wrapper .dataTables_length,
+   .kpo-search-container .dataTables_wrapper .dataTables_filter {
+    float: none;
+    text-align: center;
+  }
+   .kpo-search-container .dataTables_wrapper .dataTables_filter {
+    margin-top: 0.5em;
+  }
+}
+.kpo-sap-request-select-field .icon-container{
+  position:absolute;
+  top: 0px;
+  right: 0px;
+}

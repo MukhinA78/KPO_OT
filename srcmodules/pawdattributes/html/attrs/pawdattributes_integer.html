@@ -1,0 +1,28 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_integer.html -->
+
+	;String		displayValue
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;if IsDefined( value )
+		;displayValue = Str.String( value )
+	;end
+	
+	<table>
+		<tr>
+			<td valign="middle" style="padding-top:3px;">
+	;if ( !visModeData.visible )
+		<input type="hidden" name="`fieldName`" value="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			;//<input type="hidden" name="`fieldName`" value="`displayValue`">
+			<input class="valueEditable" type="text" pattern="[-+]?[0-9]*[.,]?[0-9]+" name="`fieldName`" title="`Str.Format( [WEBATTRIBUTE_ERRMSG.TheValueOfTheAttribute1MustBeAnInteger], attr.DisplayName )`" id="`fieldName`" value="`displayValue`" size="20" maxlength="20" onchange="markDirty();">
+		;else
+			<input type="hidden" name="`fieldName`" value="`displayValue`">`displayValue`
+		;end
+	;end
+			</td>
+		</tr>
+	</table>
+	<!-- End File: pawdattributes/pawdattributes_integer.html -->
+;;end

@@ -1,0 +1,69 @@
+;;webscript groupRole( string c, string calHTML )
+	<table style="width:100%;background-color:#ECE9EA;">
+		<thead>
+			<tr>
+				<td valign="middle" align="center" style="width:90%">
+					<b style="color:green;">Group condition:</b>
+				</td>
+				<td align="right" style="padding-right:5px;">
+					<table>
+						<tr>
+							<td valign="middle">
+								<div class="menuIcon">
+									<img
+									height="16"
+									width="16"
+									style="vertical-align: middle;margin-right:5px;margin-left:5px;"
+									ng-click="moveUp(c.$$hashKey )"
+									title="`[KPONOTIFICATIONS_XLATE.moveUp]`"
+									ng-src="{{model.icons.arrowUpIcon}}">
+								</div>
+							</td>
+							<td valign="middle">
+								<div class="menuIcon">
+									<img
+									height="16"
+									width="16"
+									style="vertical-align: middle;margin-right:5px;"
+									ng-click="moveDown(c.$$hashKey)"
+									title="`[KPONOTIFICATIONS_XLATE.moveDown]`"
+									ng-src="{{model.icons.arrowDownIcon}}">
+								</div>
+							</td>
+							<td>
+								<div class="menuIcon">
+								<img
+									height="20"
+									width="20"
+									ng-click="addCondition( c.$$hashKey )"
+									title="`[KPONOTIFICATIONS_XLATE.addCondition]`"
+									ng-src="{{model.icons.addConditionIcon}}">
+								</div>
+							</td>
+							<td>
+								<div class="menuIcon">
+								<img
+									height="20"
+									width="20"
+									ng-click="deleteGroupConditionRow(c.$$hashKey)"
+									title="`[KPONOTIFICATIONS_XLATE.delGroupConditions]`"
+									ng-src="{{model.icons.delConditionIcon}}">
+								</div>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</thead>
+		<tbody>
+			<tr ng-repeat="g in c.groupData" valign="middle"> 
+				<td align="left" style="padding-right:5px;" colspan="2">
+					<div ng-if="c.groupData.length > 1 && g.orderNum > 1">
+						;;call <calHTML + 'main\templates\operand.html'>('g',c)
+					</div>
+					;;call <calHTML + 'main\templates\role.html'>('g',c )
+				</td>
+			</tr>
+		</tbody>
+	</table>
+;;end

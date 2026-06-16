@@ -1,0 +1,160 @@
+<html>
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String sscommonHtmlPrefix = $Kernel.ModuleSubsystem.GetItem("sscommon").HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Object	prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Dynamic data = .fResponse.data
+
+<head>
+`%L.Styles()`
+<title>`[PAWDPERMTEMPLATES_HTML_LABEL.ExclusionUsersSetup]`</title>
+
+<script type="text/javascript">
+function StartAgentNow(){    
+	$("#ajaxloader").show();
+	$.ajax	({
+		type: "POST",
+		url: "`.Url()`",
+		data: "func=PAWDPERMTEMPLATES.ExclusionUsersStartAgentNow",
+		success: function(response, status, xhr){ 
+		    var ct = xhr.getResponseHeader("content-type") || "";
+		    if (ct.indexOf('html') > -1) {
+		      alert("Error dispatching request. You maybe need to log in...");
+		    }
+		    if (ct.indexOf('json') > -1) {
+		    	if(response.ok){
+		      		alert( response.value );
+		      	} else {
+		      		alert( response.errMsg);
+		      	}
+		    }
+		    $("#ajaxloader").hide();
+		  },
+		error: function (jqXHR, exception) {
+	        var msg = '';
+	        if (jqXHR.status === 0) {
+	            msg = 'Not connect.\n Verify Network.';
+	        } else if (jqXHR.status == 404) {
+	            msg = 'Requested page not found. [404]';
+	        } else if (jqXHR.status == 500) {
+	            msg = 'Internal Server Error [500].';
+	        } else if (exception === 'parsererror') {
+	            msg = 'Requested JSON parse failed.';
+	        } else if (exception === 'timeout') {
+	            msg = 'Time out error.';
+	        } else if (exception === 'abort') {
+	            msg = 'Ajax request aborted.';
+	        } else {
+	            msg = 'Uncaught Error.\n' + jqXHR.responseText;
+	        }
+	        alert(msg);
+	        $("#ajaxloader").hide();
+    	}
+  	});
+}
+function CreateDBTable( scriptName, scriptsPath, obj){
+		var params = {
+			'func'			:'sscommon.runSQLScript',
+			'scriptName'	: scriptName,
+			'scriptsPath'	: scriptsPath
+		}
+		Promise.resolve(
+			$.ajax({
+				type: 'POST',
+				url: '/otcs/livelink.exe',
+				data: params
+		}) )
+		.then( function( data ){
+			if( data.OK ) {
+				window.location.reload();
+			} else {
+				alert( 'Error: ' + data.errMsg );
+			}
+		})
+		.catch( function( err ) {
+			alert( 'Error: ' + err.message );
+		})
+	}
+
+function proverka(input) {
+    ch = input.value.replace(/[^\d,]/g, ''); 	
+    input.value = ch; 							
+};
+
+</script>  
+
+</head>
+<body>
+;;call <webAdminPrefix + 'masthead.html'>( [PAWDPERMTEMPLATES_HTML_LABEL.ExclusionUsersSetup] )
+
+//for pretty view
+<CENTER>
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+	<TR><TD class="tblBackground">	
+		<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+			<TR><TD class="tblForeground">	
+			
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+	<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="PAWDPERMTEMPLATES.ExclusionUsersSetupUpdate">
+	<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=PAWDPERMTEMPLATES.ExclusionUsersSetup">
+	// **** DB table
+	<tr>
+		<td class="label" colspan="2">
+			&nbsp;`[PAWDPERMTEMPLATES_HTML_LABEL.DBTable]`:
+		</td>
+		<td CLASS="valueStatic">
+			KUAFChildren_KPOExt
+			;if data.dbinfo.(1).isExists
+				<input type="button" value="Create table" style="margin-left:20px;" disabled><span style="margin-left:10px;">... ok</span>
+			;else
+				<input type="button" value="Create table" style="margin-left:20px;" onclick="CreateDBTable('`data.dbinfo.(1).InstallScriptName`', `data.dbinfo.scriptsFolderPath`, this)">
+			;end
+		</td>
+		
+			
+		
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	
+	// **** logging
+	
+	<tr>
+		<td class="label" COLSPAN="2">
+			&nbsp;`[PAWDPERMTEMPLATES_HTML_LABEL.LogFile]`:
+		</td>
+		<td CLASS="valueStatic">
+			`.fLogFile`
+		</td>
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	
+	// **** schedule block with checkboxes 
+	;;call <sscommonHtmlPrefix + "AgentSchedule.html">( .fAgentID, .fSchedule )
+	
+	// **** action buttons
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+		    &nbsp;`[WebNotify_HTMLLabel.Action]`:
+		</TD>
+		<TD>			
+			<INPUT class="button" TYPE="SUBMIT" value="`[KPOHR.SAVE]`">
+			<INPUT class="button" TYPE="RESET" value="`[KPOHR.RESET]`">			
+			<INPUT class="button" TYPE="BUTTON" ONCLICK="StartAgentNow();" value="`[KPOHR.STARTNOW]`">
+			//display:none;
+			<IMG id="ajaxloader" style="display:none; margin-bottom: -4px;" src="`.ModStylesPrefix()`img/ajax-loader.gif">
+		</TD>
+	</TR>
+	
+	</FORM>
+</TABLE>
+
+</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+<br>
+;;call <webAdminPrefix + "adminfoot.html">
+</body>
+</html>

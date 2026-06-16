@@ -1,0 +1,57 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "pmedocattachments" )
+;Assoc	DBData = .fDBData
+<link rel="stylesheet" type="text/css" href="`img`pmedocattachments/css/settings.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<center>
+	<div ng-app="myApp" ng-controller="customersCtrl" style="width:90%;">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<thead>
+				<tr align="center" class="adminBoxTitleBar">
+					<td colspan="4" align="center">`[SSCOMMON.ObjectsOfBDForThisModule]`</td>
+				</tr>
+			</thead>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tbody ng-repeat="x in names">
+				<tr>
+					<td align="center"  class="label">{{ x.DBObjectType }}</td>
+				    <td align="center">{{ x.DBObjectName }}</td>
+				    <td align="center" class="label">
+				    <button  class="button" ng-model="isExists" ng-disabled=x.isExists ng-click="runScriptObject( x.InstallScriptName, scriptsPath, this );">`[SSCOMMON.InstallOject]`</button></td>
+				    <td align="center">
+				    <button  class="button" ng-model="isAbsent" ng-disabled=x.isAbsent ng-click="runScriptObject( x.DeleteScriptName, scriptsPath, this );">`[SSCOMMON.DropOject]`</button></td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			</tbody>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="4"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr class="adminBoxTitleBar">
+				<td colspan="4" align="center" ng-controller="commandCtrl">
+					<font size="2" COLOR="#000000" FACE="`[WebDsp_Font.SansSerif]`">
+						<input type="button" class="button" name="installDBS" id="instalDBSID" value="`[PME_ATTACHMENTS_HTML_LABEL.installDBS]`" ng-click="installDBS( this )"/>
+						<input type="button" class="button" name="dropDBS" id="dropDBSID" value="`[PME_ATTACHMENTS_HTML_LABEL.dropDBS]`" ng-click="dropDBS( this )"/>
+					</font>
+				</td>
+			</tr>
+			
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+;;call <thisModulePrefix + "gv.html">()
+<script> var jQ = $;var dbData = `%LWeb.ToJSON( DBData )`;</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`sscommon/js/commoConfigureDB.js"></script>
+<script src="`img`pmedocattachments/db/configureDB.js"></script>

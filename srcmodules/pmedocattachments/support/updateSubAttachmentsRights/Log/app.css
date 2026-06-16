@@ -1,0 +1,15 @@
+.contentDiv{	
+	height:610px;
+	overflow-x:auto;
+}
+.Content{
+	
+}
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+.margin5{
+	margin-right:5px; 
+	margin-left:5px;
+}

@@ -1,0 +1,519 @@
+<script src="`.Img()`kpodocextension/js/combo_autocomplete.js"></script>
+<style>
+	.result_ok{
+		color:green;
+	}
+	.result_error{
+		color:red;
+	}
+	.panel{
+		border-bottom: 1px solid lightgrey;  
+		padding: 15px;  
+		background-color: #E2F3EC;
+		min-height:35px
+	}
+	.detailTable th{
+		background-color:lightgrey;
+		padding:5px;
+	}
+	.detailTable td{
+		border:1px solid lightgrey;
+		padding:5px;
+	}
+	.custom-combobox {
+		position: relative;
+		display: inline-block;
+		margin-right:25px;
+	}
+	.custom-combobox-toggle {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		margin-left: -1px;
+		padding: 0;
+		background: #fefefe url("/img/fon-table-header-gray.gif") ;
+		/*background-image: url("/img/fon-table-header-gray.gif");*/
+	}
+	.custom-combobox-input {
+		margin: 0;
+		padding: 5px 10px;
+	}
+	.hoverrow{
+		background: #EEEEEE;
+	}
+	.pkd_details td{
+		padding:5px;
+	}
+	.pkd_details{
+		width:400px
+	}
+	.msg_ERROR_text{
+		font-weight:bold;
+		color:red;
+	}
+	.msg_INFO_text{
+		font-weight:bold;
+		color:blue;
+	}
+	.msg_WAITING_text{
+		font-weight:bold;
+		color:#CC9A06;
+	}
+	.msg_PROCESSING_text{
+		font-weight:bold;
+		color:orange;
+	}
+	.msg_PROCESSED_text{ 
+		font-weight:bold;
+		color:green;
+	}
+	.msg__text{ 
+		font-weight:bold;
+		color:blue;
+	}
+</style>
+<meta name="referrer" content="origin">
+<form action="`.Url()`" name="PackagesForm" method="get" enctype="multipart/form-data">
+	<input type="hidden" name="func" value="kpodocex.importDocumentPackages">
+	<input type="hidden" id="action" name="action" value="listPackages">
+	<input type="hidden" id="nextUrl" name="nextUrl" value="`.fArgs.nextUrl`">
+	<input type="hidden" id="packageId" name="packageId" value="-1">
+	<input type="hidden" id="documentCount" name="documentCount" value="-1">
+	<input type="hidden" id="setCount" name="setCount" value="-1">
+
+	;if .fArgs.action != 'checkPackage'
+		//Start reservation header
+		<!--table style="background-repeat: repeat-x;cursor:pointer" 
+			background="/img/fon-table-header-gray.gif" width="100%" cellspacing="0" 
+			cellpadding="0" border="0" 
+			onclick="$('.reserve_panel').toggle()">
+			<tbody><tr>
+			<td width="1%"><img src="/img/spacer.gif" alt="" height="28" width="1"></td>
+			<td class="browseBoxHeader" colspan="8">
+			<img src="/img/webwork/16_attributes.gif" alt="Attachments">
+			&nbsp;Reserve documents
+			</td>
+			</tr>
+			<tr class="horizontalCellDivider ">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			</tbody>
+		</table-->
+		<!--div class="panel reserve_panel">
+			<b>`[KPODOCEXTENSION.Reserve_documents_xlsx]`</b>
+			<input type="file" name="reserveDocFile" style="margin-right:3px"/>
+			<button type="button" onclick="performSearchDialog();reserveDocNumbers()">`[KPODOCEXTENSION.Reserve_document_numbers]`</button>
+		</div-->
+		//End reservation header
+	;end
+	
+	;if .fArgs.action == 'reserveDocument' || .fArgs.action == 'checkPackage'
+		<table style="background-repeat: repeat-x" background="`.Img()`fon-table-header-gray.gif" width="100%" cellspacing="0" cellpadding="0" border="0">
+			<tbody><tr>
+			<td width="1%"><img src="`.Img()`spacer.gif" alt="" height="28" width="1"></td>
+			<td class="browseBoxHeader" colspan="8">
+			<img src="/img/webwork/16_attributes.gif" alt="Attachments">
+			&nbsp;`(.fArgs.action == 'reserveDocument') ? 'Reservation results' : 'Process packages'`
+			</td>
+			</tr>
+			<tr class="horizontalCellDivider ">
+				<!--TD CLASS="labelHorizontalDivider" COLSPAN="1"><IMG HEIGHT="1" ALT="" SRC="`.Img()`spacer.gif" WIDTH="1" BORDER="0"></TD-->
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="`.Img()`tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			</tbody>
+		</table>
+		
+		//**********************************************************************************
+		//* Start button panel
+		//**********************************************************************************
+		<div class="panel">
+			<input type="hidden" id="sourceType" name="sourceType" value="`.fArgs.sourceType`">
+			<input type="hidden" id="packageFolderId" name="packageFolderId" value="`.fArgs.packageFolderId`">
+			
+			;if .fPageData.ok && .fArgs.action == 'checkPackage'
+				<div style="display:inline-block">
+					
+					<table  class="pkd_details" border="0" cellpadding=0 cellspacing=0 >
+						<tr>
+							<td style="border-bottom:1px solid grey" colspan="1">
+								<img class="objectIcon" src="`.Img()`folder_icons/folder9.gif" alt="Folder" title="Folder">
+								<span style="font-weight:bold">`[KPODOCEXTENSION.Package_details]`:</span>
+							</td>
+						</tr>
+						<tr>
+							<td width="30%" style="font-weight:bold1">`[KPODOCEXTENSION.Package]`:</td>
+							<td width="70%">
+								
+								<a href="`.Url()`?func=ll&objid=`.fPageData.regResult.pkgNode.pId`&objAction=browse&sort=name&viewType=1" target="_blank">
+								//<img class="objectIcon" src="`.Img()`folder_icons/folder9.gif" alt="Folder" title="Folder">
+								;Dynamic status
+								;status=$LLIAPI.NodeUtil.GetPath(.fPageData.regResult.pkgNode)
+								;if status.ok
+									`Str.replaceAll(status.path,'EDMS:','')`
+								;else
+								`.fPageData.regResult.pkgNode.pName`
+								;end
+								</a>
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">`[KPODOCEXTENSION.Document_type]`:</td>
+							<td>`.fPageData.regResult.docType` (`.fPageData.regResult.docTypeName`)</td>	
+						</tr>
+						<!--tr>
+							<td style="font-weight:bold1">`[KPODOCEXTENSION.Process_type]`:</td>
+							<td>`.fPageData.regResult.setMode?'Set mode':'Not Set mode'`</td>
+						</tr-->
+						<tr>
+							<td style="font-weight:bold1">Status:</td>
+							<td class="msg_`.fPageData.Status`_text">
+								
+								;if .fPageData.status=='NOT_IN_QUEUE'
+									;if .fPageData.regResult.errorCount==0
+										Ready for processing
+									;else
+										Waiting for error resolving
+									;end
+								;elseif .fPageData.status=='WAITING'
+									Waiting for processing
+								;elseif .fPageData.status=='PROCESSING'
+									;if isUnDefined(.fPageData.bulkData)
+										Is in process
+									;else
+										`Str.format([KPODOCEXTENSION.Process_started_at_],isDefined(.fPageData.bulkData.Start_date)?Date.DateToString(.fPageData.bulkData.Start_date,"%d-%m-%Y %H:%M"):'')`
+									;end
+								;elseif .fPageData.status=='PROCESSED'
+									Successfully processed
+								;elseif .fPageData.status=='ERROR'
+									Package contains errors
+								;end
+								
+							</td>
+						</tr>
+					</table>
+				</div>
+			;end
+			
+			<button style="padding:5px;float: right;" type="button" onclick="document.location.href='`%L.fArgs.nextUrl`'">
+				<img src="`.Img()`upgradable.gif" width="16" height="16" alt="[KPODOCEXTENSION.Go_back]"/>`[KPODOCEXTENSION.Go_back]`
+			</button>
+			;if .fPageData.ok && .fArgs.action == 'checkPackage'
+				;if false && .fPageData.ok && .fArgs.sourceType != 'local' && (.fPageData.status != 'WAITING' && .fPageData.status != 'PROCESSING')
+					<button style="padding:5px;float: right;" type="button" onclick="processPackage(`.fArgs.packageId`,true)">
+						<img src="`.Img()`uncheck.gif" width="16" height="16" alt="`[KPODOCEXTENSION.Check_package]`" style="position:relative;top:3px"/>`[KPODOCEXTENSION.Reject_package]`
+					</button>
+				;end
+				;if (.fArgs.action == 'checkPackage' && .fPageData.regResult.errorCount == 0\
+				;	&& (.fPageData.status != 'WAITING' && .fPageData.status != 'PROCESSING' && .fPageData.status != 'PROCESSED')) || .fPageData.status == 'ERROR'
+					<button style="padding:5px;float: right;" type="button" onclick="processPackage(`.fArgs.packageId`, `.fPageData.regResult.documentCount`, `.fPageData.regResult.setCount`, false)">
+						<img src="`.Img()`/contentmove/spcjobdescr.gif" width="16" height="16" alt="`[KPODOCEXTENSION.Process_package]`"/>`[KPODOCEXTENSION.Process_package]`
+					</button>
+				;end
+			;end
+			
+		</div>
+		//***********************************************************************************************
+		// END button pannel
+		//***********************************************************************************************
+		
+		;if !.fPageData.ok || isDefined(.fPageData.errMsg)
+			<div class="msg_ERROR_text" style="text-align:center;padding:50px 0;font-size: 12pt;background-color: white;border-bottom: 1px solid lightgrey;">
+				`.fPageData.status`: `.fPageData.ErrMsg`
+			</div>
+		;else
+			<table class="detailTable" style="width:100%;background-color:white;" border="0" cellpadding=0 cellspacing=0>
+				<thead>
+					<tr>
+					;Dynamic col
+						<th>#</th>
+						<th width="20%">`[KPODOCEXTENSION.Status]`
+							<div style="color:red;font-weight:100"><input type="checkbox" onchange="onShowOnlyErrors(this.checked)" id="cbShowOnlyErrors"><label for="cbShowOnlyErrors">Show only errors</label></div>
+						</th>
+						<th>`[KPODOCEXTENSION.Document]`</th>
+						;for col in .fPageData.regResult.attrs
+							;if col != 'DOCUMENT_NUMBER'
+								<th>`col`</th>
+							;end
+						;end
+					</tr>
+				</thead>
+				<tbody>
+					;Dynamic p
+					;Integer rowNum = 0
+					;for p in .fPageData.regResult.processStatus
+						;rowNum += 1
+						<tr>
+							<td align="right">
+								`rowNum`
+							</td>
+							<td>
+								;if p.status.ok
+									<span class="result_ok">OK</span>
+								;else
+									<span class="result_error">`p.status.errMsg`</span>
+								;end
+							</td>
+							<td>
+								;if isDefined(p.docNode)
+									<a href="`.Url()`?func=ll&objId=`p.docNode.pID`&objAction=browse" target="_blank">
+										<img class="objectIcon" src="`.Img()`webdoc/cd.gif" alt="Folder" title="Folder">
+										`/*isDefined(p.DocumentPath)?p.DocumentPath:*/p.docNode.pName`
+									</a>
+								;else
+									;if p.status.ok
+										<span style="color:green">
+										//<span style="color:red">(Create)</span> 
+										`p.DocumentPath`</span>
+									;else
+										<span style="color:red">`p.DOCUMENT_NUMBER`</span>
+									;end
+								;end
+								
+							</td>
+							;for col in .fPageData.regResult.attrs
+								;if col != 'DOCUMENT_NUMBER'
+									<td>
+									;if type(p.(col)) == DateType
+										`Date.DateToString(p.(col),$Kernel.Systempreferences.GetPrefLocale('ShortDateFormat'))`
+									;else
+										`p.(col)`
+									;end
+									</td>
+								;end
+							;end
+						</tr>
+					;end
+				</tbody>
+			</table>
+		;end
+	;else
+		//**************************************
+		// SELECT PACKAGE PAGE
+		//**************************************
+		;dynamic p
+		<!--div class="panel">
+			`[KPODOCEXTENSION.Type]`
+			<select id="sourceType" name="sourceType" onchange="$('#action').val('listPackages');document.forms.PackagesForm.submit()">
+				<option value="local" >`[KPODOCEXTENSION.Local]`</option>
+			
+			</select>
+			;if .fArgs.action=="listPackages"//&&.fPageData.sourceType=='external'
+				&nbsp;
+				//;if .fArgs.sourceType!='local'
+				//	`[KPODOCEXTENSION.Contractors]`
+				//;else
+					`[KPODOCEXTENSION.DCC]`
+				//;end
+				<select id="packageFolderId" name="packageFolderId" onchange="$('#action').val('listPackages');document.forms.PackagesForm.submit()">
+					<option value='-1'></option>
+					
+					;for p in .fPageData.pkgFolders
+						<option value="`p.pId`"`.fPageData.packageFolderId==Str.string(p.pId)?'selected':''`>`p.pName`</option>
+					;end		
+				</select>
+			;else
+				<input type="hidden" name="packageFolderId" value="`.fPageData.packageFolderId`">
+			;end
+		</div>
+		<table  style="width:100%;background-color:white;" border=0 cellpadding="0" cellspacing="0" class="detailTable">
+			<thead>
+				<tr>
+					<th style="width:100px">&nbsp</th>
+					
+					<th>`[KPODOCEXTENSION.Created_by]`</th>
+					<th>`[KPODOCEXTENSION.Create_date]`</th>
+					<th>Status</th>
+					<th>`[KPODOCEXTENSION.Package_name]`</th>
+				</tr>
+			</thead>
+			<tbody class="trhighlight">
+				;for p in .fPageData.packages
+					<tr>
+						<td>
+							<button type="button" 
+								title="`[KPODOCEXTENSION.Check_package]`"
+								style="width:100%;font-size:10px"
+						 		onclick="checkPackage(`p.DataID`,'`p.Name`')">
+							<img src="`.Img()`/webdoc/facet.gif" width="14" height="14" alt="`[KPODOCEXTENSION.Check_package]`"/>`[KPODOCEXTENSION.Package]`
+							</button>
+						</td>
+						
+						<td>`p.Login`</td>
+						<td style="text-align:left">`Date.DateToString(p.CreateDate,"%d-%m-%Y %H:%M")`</td>
+						<td class="msg_`p.Status`_text">
+							;if isUndefined(p.Status)
+								Ready for processing
+							;elseif p.Status=='ERROR'
+								`[KPODOCEXTENSION.Package_contains_errors]`
+							;elseif p.Status=='WAITING'
+								`[KPODOCEXTENSION.Waiting_for_processing]`
+							;elseif p.Status=='PROCESSING'
+								`Str.format([KPODOCEXTENSION.Process_started_at_],isDefined(p.Start_date)?Date.DateToString(p.Start_date,"%d-%m-%Y %H:%M"):'')`
+							;elseif p.Status=='PROCESSED'
+								Processed at `isDefined(p.end_date)?Date.DateToString(p.end_date,"%d-%m-%Y %H:%M"):''`
+							;end
+							
+						</td>
+						<td>
+							<a href="`.Url()`?func=ll&objid=`p.DataID`&objAction=browse&sort=name&viewType=1" target="_blank">
+							<img class="objectIcon" src="`.Img()`folder_icons/folder9.gif" alt="Folder" title="Folder">
+							`p.Name`
+							</a>
+						</td>
+					</tr>
+				;end
+			</tbody>
+		</table-->
+	;end
+</form>
+<script>
+$.extend({ alert: function(title, message, onClick){
+	$("<div></div>").dialog( {
+		buttons: { "Ok": onClick },
+		close: function (event, ui) { $(this).remove(); },
+		resizable: false,
+		title: title,
+		width:400,
+		modal: true
+	}).html(message);
+}});
+;string nu = Str.format("%1?func=kpodocex.importDocumentPackages&action=listPackages&nextUrl=%2&packageFolderId=%3",.Url(),web.encodeForUrl(.fArgs.NextUrl),.fArgs.packageFolderId)
+var currentUrl="`nu`";
+$(document).ready(function(){
+	$(".trhighlight tr").hover(
+		function() {
+			$( this ).addClass("hoverrow");
+		}, function() {
+			$( this ).removeClass("hoverrow");
+		}
+	)
+		
+	;if (.fArgs.action=='rejectPackage'||.fArgs.action=='processPackage')
+		;if .fPageData.ok
+			;if (.fArgs.action=='rejectPackage')
+				var msg = "Package <b>\"`%L.fPageData.regResult.pkgNode.pName`\"</b> successfully rejected."
+			;else
+				var msg = "<b>Package \"`%L.fPageData.regResult.pkgNode.pName`\" successfully added to queue and will be processed soon.</b> <br>" //+
+				//var msg="<b>Package \"`%L.fPageData.regResult.pkgNode.pName`\" successfully processed.</b> <br>"//+
+				/*
+				"<table border=0>"+
+				"<tr><td style=\"font-weight: bold;\">Document type:</td><td>`%L.fPageData.regResult.docType` (`%L.fPageData.regResult.docTypeName`)</td></td>"+
+				"<tr><td style=\"font-weight: bold;\">Total document count:</td><td> `%L.fPageData.regResult.documentCount`</td></tr>"+
+				"<tr><td style=\"font-weight: bold;\">Error count:</td><td>`%L.fPageData.regResult.errorCount`</td></tr></table>" */
+			;end
+		;else
+			var msg="`.fPageData.errMsg`";
+		;end
+		$.alert("Status",msg,function(){
+			//document.forms.PackagesForm.submit();
+			$(this).dialog("close");
+			window.location.href='`%L.fArgs.nextUrl`'
+		})
+		return;
+	;end
+	
+	var t=$( "#sourceType" )
+	if(t.length==0||t[0].tagName.toLowerCase()!='select')
+		return;
+	$( "#packageFolderId" ).combobox();
+	$( "#packageFolderId" ).click(function() {
+		$( "#packageFolderId" ).toggle();
+	});
+	$( "#sourceType" ).combobox();
+	$( "#sourceType" ).click(function() {
+		$( "#sourceType" ).toggle();
+	})
+})
+function checkPackage(packageId){
+	$("#action").val("checkPackage");
+	$("#packageId").val(packageId);
+	$("#nextUrl").val(currentUrl)
+	document.forms.PackagesForm.submit();
+}
+function processPackage(packageId, documentCount, setCount, isRejectPackage){
+	if(isRejectPackage){
+		var msg='Reject package (package will be moved to Reject folder)?'
+		if($( "#sourceType" ).val()=='local')
+			msg='Reject package (package will be deleted)?'
+		if(!confirm(msg))
+			return;
+		$("#action").val("rejectPackage");
+	}
+	else{
+		if(!confirm('Process this package?'))
+			return;
+		$("#action").val("processPackage");
+	}
+	$("#packageId").val(packageId);
+	$("#documentCount").val(documentCount);
+	$("#setCount").val(setCount);
+	document.forms.PackagesForm.submit();
+}
+function reserveDocNumbers()
+{
+	document.forms.PackagesForm.method='post'
+	$("#action").val("reserveDocument");
+	document.forms.PackagesForm.submit();
+}
+function onShowOnlyErrors(isHideOkRows){
+	var rows=$(".result_ok").parent().parent();
+	if(isHideOkRows)
+		rows.hide();
+	else
+		rows.show();
+}
+</script>
+//**************************************
+// Loading logo page - start
+//************************************/
+// Taking loading page from "websbroker" module
+//;String performSearchDialog = .ModHTMLPrefix ( "websbroker" )
+//;;call <performSearchDialog + 'performingsearch.html'>( .fprgCtx )
+// Custom loading page for reserve documents
+<script>
+
+			function performSearchDialog()
+			{
+				var performSearch = $( "#performSearch" );
+
+				performSearch.css("position","absolute");
+
+				// With Jquery 1.9.1, $(window).height() return 0 in IE8.
+				if ( $(window).height() > 0 )
+				{
+					performSearch.css("top", (($(window).height() - performSearch.outerHeight()) / 2) + $(window).scrollTop() + "px");
+					performSearch.css("left", (($(window).width() - performSearch.outerWidth()) / 2) + $(window).scrollLeft() + "px");
+				}else{
+					performSearch.css("top", (($(document).height() - performSearch.outerHeight()) / 2) + $(document).scrollTop() + "px");
+					performSearch.css("left", (($(document).width() - performSearch.outerWidth()) / 2) + $(document).scrollLeft() + "px");
+				}
+				performSearch.show();
+
+				// Animated gif needs to readded in IE when it is displayed
+				// otherwise it won't animate. However, if you readd it
+				// Firefox won't animate it
+				if ( IE )
+				{
+					// delay adding gif so that IE will animate it
+					setTimeout( function () { $( '#prgImgContainer' ).html( "<IMG SRC='`.Img()`circleecm_progmeter40x40.gif' ALT='' BORDER='0'>" ); }, 300 );
+				}
+			}
+
+		</script>
+
+		<div id="performSearch" style="display:none;z-index:1000;">
+			<TABLE WIDTH='150' BORDER='1' BORDERCOLOR='black' CELLPADDING='2' CELLSPACING='0' BGCOLOR='#ffffff'>
+				<TR>
+					<TD>
+						<TABLE BORDER='0' CELLPADDING='0' CELLSPACING='0' WIDTH='100%'>
+							<TR>
+								<TD id="prgImgContainer" VALIGN='MIDDLE'><IMG SRC='`.Img()`circleecm_progmeter40x40.gif' ID='prgImg' ALT='' BORDER='0'></TD><TD valign='middle' nowrap>&nbsp;<FONT COLOR='black' SIZE='2'>&nbsp;`[KPODOCEXTENSION.Please_wait]`&nbsp;</FONT></TD>
+							</TR>
+						</TABLE>
+					</TD>
+				</TR>
+			</TABLE>
+		</div>
+//**************************************
+// Loading logo page - end
+//************************************/

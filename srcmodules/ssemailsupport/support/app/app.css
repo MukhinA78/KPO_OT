@@ -1,0 +1,10 @@
+html{
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+.templ-add{
+	background-image: url('/img/ssemailsupport/app/img/add.gif') !important;
+}
+.templ-del{
+	background-image: url('/img/ssemailsupport/app/img/remove.gif') !important;
+}

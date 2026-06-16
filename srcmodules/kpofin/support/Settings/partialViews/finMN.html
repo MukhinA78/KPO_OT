@@ -1,0 +1,184 @@
+<div ng-app="finApp" ng-controller="FinMNCtrl">
+	
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			id="DataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">	
+			<tr><td class="tblBackground"  style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%" style="margin:0px;">	
+					<tr><td class="tblForeground" style="padding:0px;">
+		
+		<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			<!-- Agent -->
+			<tr class="adminBoxTitleBar">
+				<td colspan="2" align="center" nowrap>
+					&nbsp;&nbsp;{{gv.tr.AgentSchedule}}&nbsp;&nbsp;
+					<b style="color:red;">DEPRECATED</b>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;{{gv.tr.ActiveXLATEMsg}}:&nbsp;&nbsp;
+				</td>
+				<td>
+					<table>
+						<tr>
+							<td>
+								<input type="checkbox" ng-model="settings.agentEnabled"> 
+							</td>
+							<td>
+								<b style="color:red;">{{gv.tr.RequireCSrestart}}</b>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr ng-include="agentPartialView"></tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr class="adminBoxTitleBar">
+				<td colspan="2" align="center" nowrap>
+					&nbsp;&nbsp;Settings&nbsp;&nbsp;
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Archived Folder ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.sourceFolderID"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"Finance Invoice" category ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.idCategoryCD"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"Finance invoice BW" category ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.idCategoryBW"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"Year" attribute ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.idAttrYear"/>
+				</td>
+			</tr>
+
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"FI" attribute ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.idAttrFI"/>
+				</td>
+			</tr>
+
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"Status" attribute ID:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.idAttrStatus"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;"Status" attribute value:&nbsp;&nbsp;
+				</td>
+				<td>
+					<input type="text" style="width:100%;"
+						ng-model="settings.strAttrStatus"/>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Table of matching attributes:&nbsp;&nbsp;
+				</td>
+				<td>
+					<textarea ng-model="settings.attrs" rows="5" cols="40" style="width:100%;">
+					</textarea>
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+			<tr>
+				<td align="center" nowrap class="label">
+					&nbsp;&nbsp;Logging:&nbsp;&nbsp;
+				</td>
+				<td>
+					Enabled:
+					<input type="checkbox"
+						ng-model="settings.logEnabled"/>
+					Errors only:
+					<input type="checkbox"
+						ng-model="settings.logErrorsOnly"/>
+					&nbsp;&nbsp;Log file: C:\OPENTEXT\logs\kpofinmn_archiveagent_log.txt
+				</td>
+			</tr>
+			
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+			
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr class="adminBoxTitleBar">
+			<td colspan="2" align="center">
+				<input class="button" type="button" value="{{gv.tr.Save}}" ng-click="saveSettings()">
+				<input class="button" type="button" value="{{gv.tr.RunAgentNow}}" ng-click="runAgentNow()">
+			</td>
+		</tr>
+	</table>
+	
+	<modal-message directive-scope="modalScope"></modal-message>
+	
+</div>

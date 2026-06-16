@@ -1,0 +1,259 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_docnumber_edit.html -->
+	
+	;Assoc		displayParams
+	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	
+	
+	//	Text maximum length.
+	
+	;Integer	maxLen = 32
+	;Assoc		ExistsCat = $SSCOMMON.Utils.GetCategoriesList( prgCtx );
+	;Dynamic		ExistsCatData = {};
+	
+	;if( ExistsCat.ok )
+	;	ExistsCatData = ExistsCat.value;
+	;end
+	
+	;if IsDefined( myAssoc )
+		;maxLen = myAssoc.Length
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrLength" id="AttrLength" value="`Str.ValueToString( maxLen )`" size="8" maxlength="4"></td>
+	</tr>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	//	Text display length.
+	
+	;Integer	displayLen = 32
+	;String		Rule = "[]"
+	;String		Template = ""
+	;Boolean	RenameDocument = false
+	;Boolean	AlwaysEdit = false
+	;if IsDefined( myAssoc )
+		;displayLen = myAssoc.DisplayLen
+		;Rule = myAssoc.Rule
+		;Template = myAssoc.Template
+		;RenameDocument = myAssoc.RenameDocument
+		;AlwaysEdit = myAssoc.AlwaysEdit
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrDisplayLen" id="AttrDisplayLen" value="`Str.ValueToString( displayLen )`" size="8" maxlength="4"></td>
+	</tr>	
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">
+				&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.RenameDocumentStrXLATEMsg]`:
+			</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td>
+			;if( RenameDocument )
+				<input type="checkbox" name="RenameDocument" id="RenameDocument" checked="checked">
+			;else
+				<input type="checkbox" name="RenameDocument" id="RenameDocument">
+			;end
+		</td>
+	</tr> 
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">
+				&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AlwaysEditStrXLATEMsg]`:
+			</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td>
+			;if( AlwaysEdit )
+				<input type="checkbox" name="AlwaysEdit" id="AlwaysEdit" checked="checked">
+			;else
+				<input type="checkbox" name="AlwaysEdit" id="AlwaysEdit">
+			;end
+		</td>
+	</tr>
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">
+				&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.TemplateStrXLATEMsg]`:
+				</br>
+				( <b style="color:green;">Prefix-{key1}-{key2}-{DocNum}-{key3}-{key4}-Postfix</b> ) 
+			</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td>
+			<input class="valueEditable" type="text" name="Template" id="Template" value="`Template`" style="width:100%;margin-right:5px;">
+		</td>
+	</tr> 
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	;Dynamic	SystemTypes = $PAWDATTRIBUTES.Utils.getSystemTypes();	
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr>
+			<td valign="middle" class="label" colspan="2" nowrap style="width:300px;word-wrap:break-word;white-space: normal;">
+				<label>&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.RuleValueXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td ng-controller="RuleCtrl" id="RuleContent">
+				<input type="hidden" style="width:100%;" id="Rule" name="Rule">
+				<div class="scrolContent">
+					<table style="width:100%;" align="center" border="1" cellspacing="1" cellpadding="0" >
+						<thead>
+							<tr>
+								<td align="center" nowrap bgcolor="#666666" style="padding:0px;width:90px;">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+										`[PAWDATTRIBUTES_HTML_LABEL.OrderXLATEMsg]`
+									</font>
+								</td>
+								<td align="center" nowrap bgcolor="#666666">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									`[PAWDATTRIBUTES_HTML_LABEL.BWSXLATEMsg]`
+									</font>
+								</td>
+								<td align="center" nowrap bgcolor="#666666">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									`[PAWDATTRIBUTES_HTML_LABEL.PARXLATEMsg]`
+									</font>
+								</td>
+								<td align="center" nowrap bgcolor="#666666">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									`[PAWDATTRIBUTES_HTML_LABEL.CurLATEMsg]`
+									</font>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" width="40%">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+									</font>
+								</td>
+								<td align="center" colspan="2" nowrap bgcolor="#666666" width="40%">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+									`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+									</font>
+								</td>
+								<td align="center" nowrap bgcolor="#666666" width="100%" style="padding:0px;width:25px;">
+									<img 	alt="" 
+											src="`img`add-row.gif"
+											ng-click="addItemToRule()"/>
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="rec in ruleItems">
+							<tr>
+								<td align="center" nowrap>
+									<input 
+										type="text" 
+										ng-model="rec.key" 
+										ng-change="keyChange( rec.$$hashKey )"
+										style="width: 5em">
+								</td>
+								<td align="center" nowrap>
+									<input 
+										type="checkbox"
+										ng-change="locationChange( rec.$$hashKey, 'bws' )" 
+										ng-model="rec.location.bws">
+								</td>
+								<td align="center" nowrap>
+									<input 
+										type="checkbox" 
+										ng-change="locationChange( rec.$$hashKey, 'parent' )" 
+										ng-model="rec.location.parent">
+								</td>
+								<td align="center" nowrap>
+									<input 
+										type="checkbox" 
+										ng-change="locationChange( rec.$$hashKey, 'current' )" 
+										ng-model="rec.location.current">
+								</td>
+								<td align="center" nowrap width="40%">
+									<select	style="width:100%;" 
+										ng-model="rec.categoryId"
+										ng-init="rec.oldCategoryId=rec.categoryId"
+										ng-change="changeCategory( rec.$$hashKey, rec.oldCategoryId )" ie-select-fix>
+										<option>...</option>
+										<option ng-repeat="x in ExistsCatData" value="{{x.DataID}}" ng-selected="x.DataID==rec.categoryId">{{x.Name}}</option>
+									</select>
+								</td>
+								<td align="center" ng-if="rec.attributeType!=680" colspan="2" nowrap width="40%">
+									<select	style="width:100%;" 
+										ng-model="rec.attributeId"
+										ng-init="rec.oldAttributeId=rec.attributeId"
+										ng-change="changeAttribute( rec.$$hashKey, rec.oldAttributeId )" ie-select-fix> 
+										<option>...</option>
+										<option ng-repeat="x in rec.attributes" value="{{x.ID}}" ng-selected="x.ID==rec.attributeId">{{x.DisplayName}}</option>
+									</select>
+								</td>
+								<!-- ---------------------------------- -->
+								<td align="center" nowrap width="40%" ng-if="rec.attributeType==680">
+									<select	style="width:100%;" 
+										ng-model="rec.attributeId"
+										ng-init="rec.oldAttributeId=rec.attributeId"
+										ng-change="changeAttribute( rec.$$hashKey, rec.oldAttributeId )" ie-select-fix>
+										<option>...</option>
+										<option ng-repeat="x in rec.attributes" value="{{x.ID}}" ng-selected="x.ID==rec.attributeId">{{x.DisplayName}}</option>
+									</select>
+								</td>
+								<td align="center" nowrap width="40%" ng-if="rec.attributeType==680">
+									<select	style="width:100%;" 
+										ng-model="rec.sap.field.fieldName"
+										ng-change="update()"  ie-select-fix>
+										<option>...</option>
+										<option data-ng-repeat="x in rec.sap.fields" value="{{x.fieldName}}" ng-selected="x.fieldName==rec.sap.field.fieldName">{{x.viewFieldName}}</option>
+									</select>
+									<!--
+									<select	style="width:100%;" 
+										ng-model="rec.sap.field.fieldName"
+										ng-options="option.viewFieldName for option in rec.sap.fields"
+										ng-change="update()">
+										<option>...</option>
+									</select>
+									-->
+								</td>
+								<!-- ---------------------------------- -->
+								<td align="center" nowrap width="100%" style="padding:0px;width:25px;">
+									<table>
+										<tr>
+											<td>
+												<img	alt="" 
+														src="`img`delete-row.gif"
+														ng-click="deleteItemToRule( rec.$$hashKey )"/>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<script>
+		var	commonData = {
+			"ExistsCatData": ( `%LWeb.ToJSON(ExistsCatData)` ) ? `%LWeb.ToJSON(ExistsCatData)` : [],
+			"Rule": ( `%LWeb.ToJSON(Rule)` ) ? JSON.parse(`%LWeb.ToJSON(Rule)`) : [],
+			"attributeIsExist": "`[PAWDATTRIBUTES_HTML_LABEL.AttributeIsExistXLATEMsg]`",
+			"SystemTypes": `%LWeb.ToJSON(SystemTypes)`,
+			"typeIsExist": "`[PAWDATTRIBUTES_HTML_LABEL.typeIsExistXLATEMsg]`"
+		}
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_docnumber_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_docnumber_edit.html -->
+;;end

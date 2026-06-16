@@ -1,0 +1,119 @@
+<div ng-controller="A9022Ctrl as a9022Ctrl">
+	<form name="configForm">
+		<div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+				ng-style="style()" 
+				datacontent1>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">	
+				<tr><td class="tblBackground" style="padding:0px;">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%" style="margin:0px;">	
+						<tr><td class="tblForeground" style="padding:0px;">	
+						
+			<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+				<!-- 
+				//<input type="hidden" name="func" value="kpohr.CreatePositionFoldersAgentSetupUpdate">
+				//<input type="hidden" name="nextURL" value="`urlPrefix`?func=kpohr.CreatePositionFoldersAgentSetup">
+				-->
+				<!-- Header default settings -->
+				<tr class="adminBoxTitleBar">
+					<td colspan="3">
+						 {{::gv.tr.General}}
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<!-- root folder -->
+				<tr>
+					<td class="label" colspan="2">
+						&nbsp;{{::gv.tr.RootFolder}}:
+					</td>
+					<td class="valueStatic">
+						<input 	type="hidden"
+								name="rootFolder_PathSaved" 
+								ng-model="data.rootFolder_PathSaved">
+						<input 	type="hidden" 
+								name="rootFolder_ID" 
+								ng-model="data.rootFolder_ID">
+						<input 	class="valueEditable" 
+								type="text" 
+								id="rootFolder_Path" 
+								name="rootFolder_Path" 
+								ng-model="data.rootFolder_PathSaved" 
+								size="60" readonly>									
+						<input 	class="button" 
+								type="button" 
+								name="button" 
+								value="{{::gv.tr.BrowseLivelinkDDD}}" 
+								ng-click="browseFolder('rootFolder');">
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<!-- template folder -->
+				<tr>
+					<td class="label" colspan="2">
+						&nbsp;{{::gv.tr.TemplateFolder}}:
+					</td>
+					<td class="valueStatic">
+						<input	type="hidden" 
+								name="templateFolder_PathSaved" 
+								ng-model="data.templateFolder_PathSaved">
+						<!-- <input type="hidden" name="rootfolder_Name" value="data.rootfolder_Name"> -->
+						<input	type="hidden" 
+								name="templateFolder_ID" 
+								ng-model="data.templateFolder_ID">
+						<input	class="valueEditable" 
+								type="text" 
+								id="templateFolder_Path" 
+								name="templateFolder_Path" 
+								ng-model="data.templateFolder_PathSaved" 
+								size="60" readonly>									
+						<input	class="button" 
+								type="button" 
+								name="button" 
+								value="{{::gv.tr.BrowseLivelinkDDD}}" 
+								ng-click="browseFolder('templateFolder');">
+						{{::gv.tr.TemplateFolderDescr}}
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<!-- logging -->
+				<tr>
+					<td class="label" colspan="2">
+						&nbsp;{{::gv.tr.LogFile}}:
+					</td>
+					<td class="valueStatic">
+						{{::data.logFile}}
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<!-- Agent Setting --> 
+				<tr class="adminBoxTitleBar">
+					<td colspan="3">
+						{{::gv.tr.AgentSetup}}
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td class="label" colspan="2" style="color:#990000;">
+						&nbsp;{{::gv.tr.EnableAgent}}:
+					</td>
+					<td>
+						<input type="checkbox" name="enable" ng-model="data.ScheduleEnabled">
+						(ID={{::data.agentID}})
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<tr ng-include="agentPartialView"></tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr class="adminBoxTitleBar">
+			<td colspan="2" align="center">
+				<input class="button" type="button" ng-click="saveAgentSettings();" value="{{::gv.tr.Save}}">		
+				<input class="button" type="button" ng-click="startAgentNow();" value="{{::gv.tr.STARTNOW}}">
+			</td>
+		</tr>
+	</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</form>
+</div>

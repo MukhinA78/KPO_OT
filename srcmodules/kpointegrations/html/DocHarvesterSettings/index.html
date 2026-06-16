@@ -1,0 +1,119 @@
+;string img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpointegrations" )
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpointegrations/DocHarvesterSettings/app.css" />
+<center>
+	<div ng-app="harvesterSettingsApp" ng-controller="mainCtrl" style="width:90%">
+		<form name="SettingsForm">
+			<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					
+					<!-- Doc Harvester URL -->
+					
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;Doc Harvester URL:&nbsp;&nbsp;
+						</td>
+						<td>
+							<table style="width:100%;">
+								<tr>
+									<td style="padding-right: 4px;">
+										<input  type="text" 
+												ng-model="settings.harvesterURL"
+												style="width:100%;"/>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					
+					<!-- Table or View name -->
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;Cliens Data:&nbsp;&nbsp;
+						</td>
+						<td>
+							<table style="width:100%;">
+								<thead>
+									<tr>
+										<td align="center" nowrap class="label" colspan="4">
+											&nbsp;&nbsp;<input class="button" type="button" value="Add Client" ng-click="addClient()">&nbsp;&nbsp;
+										</td>
+									</tr>
+								</thead>
+								<tbody ng-repeat="client in settings.clients track by $index">
+									<tr>
+										<td style="padding-right: 4px;">
+											<label for="client_description_{{$index}}">Descriprion:</label>
+											<input	type="text"
+													id="client_description_{{$index}}"
+													ng-model="client.description"
+													style="width:100%;"/>
+										</td>
+										<td style="padding-right: 4px;">
+											<label for="client_id_{{$index}}">ClientID:</label>
+											<input	type="text"
+													id="client_id_{{$index}}"
+													ng-model="client.id"
+													style="width:100%;"/>
+										</td>
+										<td style="padding-right: 4px;">
+											<label for="client_password_{{$index}}">ClientPassword:</label>
+											<input	type="text"
+													id="client_password_{{$index}}"
+													ng-model="client.password"
+													style="width:100%;"/>
+										</td>
+										<td style="padding-right: 4px;">
+											<input class="button" type="button" value="Delete" ng-click="deleteRow($index)">
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
+					
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					
+				</table>
+				</td></tr></table></td></tr></table>
+			</div>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+		
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center">
+						<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</form>
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>
+</center>
+<script>	
+	var	gvars = { 
+		"url" : "`.Url()`",
+		"settings" : `%L.fSettings`
+	};	
+	var translates = {
+		successfullySaved	: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpointegrations/DocHarvesterSettings/app.js"></script>

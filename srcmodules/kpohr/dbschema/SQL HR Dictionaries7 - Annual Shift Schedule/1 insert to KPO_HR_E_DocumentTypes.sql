@@ -1,0 +1,2 @@
+INSERT INTO KPO_HR_E_DocumentTypes (Attr_Type, Attr_Description, Attr_NameTemplate, showInAttr, showInSearch)
+	VALUES (N'Annual Shift Schedule', N'Annual Shift Schedule', N'{Last Name} {First Name} {Patronymic} ({Category}-{Employee Number}) | {Document Type.Attr_Type} | {Official Document Number} | {Issue Date??Current Date}', 1, 1);

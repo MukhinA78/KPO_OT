@@ -1,0 +1,69 @@
+<html>
+	;String	img = .Img()
+	;String	urlPrefix = .Url()
+	;String htmlPrefix = .HTMLPrefix()
+	;String	nextUrl = urlPrefix + "?func=admin.index"
+	;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;Dynamic data = .fResponse.data
+	;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+	;Object		usession = prgCtx.USession().fSession
+	<head>
+		`%L.Styles()`
+		<title>`[PAWD_NOTIFICATIONS.ExpireContracts]`</title>
+	</head>
+	
+	<body>
+		;;call <webAdminPrefix + 'masthead.html'>( [PAWD_NOTIFICATIONS.ExpireContracts] )
+		
+		<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+			<INPUT TYPE="HIDDEN" NAME="func" VALUE="pawdnotificationsadmin.ExpireContractsUpdate">
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=pawdnotificationsadmin.ExpireContracts">
+			
+			//for pretty view
+			<CENTER>
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+				<TR><TD class="tblBackground">	
+					<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+						<TR><TD class="tblForeground">	
+				//Data table		
+				<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">
+					<TR class="adminBoxTitleBar"><TD colspan="3">`[PAWD_NOTIFICATIONS.AllFieldsRequired]`</TD></TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>			
+					
+					// CategoryID
+					<TR>
+						<TD class="label">
+						    &nbsp;`[PAWD_NOTIFICATIONS.CategoryID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="categoryID" value="`data.categoryID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%">`[PAWD_NOTIFICATIONS.CategoryIDDescr]`</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					
+					// attrID
+					<TR>
+						<TD class="label">
+						    &nbsp;`[PAWD_NOTIFICATIONS.AttrExpireDateID]`
+						</TD>
+						<TD>
+							<INPUT type="text" NAME="AttrExpireDateID" value="`data.AttrExpireDateID`" size="10">
+						</TD>
+						//Description
+						<TD width="80%">`[PAWD_NOTIFICATIONS.AttrExpireDateIDDescr]`</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+					
+					//Update button
+					<TR class="adminBoxTitleBar"><TD colspan="3">
+						<INPUT TYPE="SUBMIT" class="saveButton" value="`[PAWD_NOTIFICATIONS.Update]`">
+					</TD></TR>
+				</TABLE>	
+				
+			</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+		</FORM>
+	;;call <webAdminPrefix + "adminfoot.html">
+	</body>
+</html>

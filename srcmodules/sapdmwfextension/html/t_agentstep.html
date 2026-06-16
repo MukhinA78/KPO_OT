@@ -1,0 +1,121 @@
+;;webscript t_process( Assoc data )
+
+	<!-- File: sapdmwfextension/t_agentstep.html -->
+
+	;Dynamic	taskInfo = data.TaskInfo
+	;Assoc	    agentData = data.AgentData
+	;String		img = .Img()
+
+	<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+		<TR>
+			<TD CLASS="tblForeground">
+				<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[WebWFP_HTMLLabel.StepName_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Title" NAME="Title" SIZE="33" VALUE="`taskInfo.Title`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>&nbsp;`[WebWFP_HTMLLabel.Type_]`&nbsp;</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD CLASS="valueStatic">
+							<IMG SRC="`.ModImg( 'sapdmwfextension' )`16agenttask.gif" WIDTH="16" HEIGHT="16" ALIGN="BOTTOM" BORDER="0" VALIGN="TOP" HALIGN="RIGHT" ALT="`[SAPDMWFEXT_LABEL.AgentStep]`" TITLE="`[SAPDMWFEXT_LABEL.AgentStep]`">&nbsp;`[SAPDMWFEXT_LABEL.AgentStep]`
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.Handler_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Handler" NAME="Handler" SIZE="33" VALUE="`agentData.Handler`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.Method_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="Method" NAME="Method" SIZE="33" VALUE="`agentData.Method`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.SendOn_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<INPUT CLASS="valueEditable" TYPE="TEXT" ID="SendOn" NAME="SendOn" SIZE="33" VALUE="`agentData.SendOn`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+					<TR>
+						<TD CLASS="label" NOWRAP>
+							<LABEL FOR="Title">
+								&nbsp;`[SAPDMWFEXT_HTMLLABEL.Params_]`&nbsp;
+							</LABEL>
+						</TD>
+						<TD CLASS="labelVerticalDividerRight" BACKGROUND="`.Img()`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+						<TD>
+							<TEXTAREA CLASS="valueEditable" NAME="Params" ID="Params" ONCHANGE="markTaskEditDirty();" ROWS="8" COLS="45" WRAP="soft">
+								`agentData.Params`
+							</TEXTAREA>
+						</TD>
+					</TR>
+					<TR CLASS="horizontalCellDivider">
+						<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+						<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+		<TR>
+			<TD>
+				<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`.Img()`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+					<TR>
+						<TD><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+						<TD ALIGN="CENTER">
+							<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.submit();">
+							<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="markClean()">
+						</TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+	</TABLE>
+
+	<!-- End File: wsapdmwfextension/t_agentstep.html -->
+
+;;end

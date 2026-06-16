@@ -1,0 +1,164 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+
+<!-- FILE: kpodictionaries/AccesGroupForEditDictsContent.html -->
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/EditAccssesGroups/app.css" />
+<center>
+<div ng-app="myApp" ng-controller="customersCtrl" style="width:90%;">
+	<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+		<form name="settingsForm" ng-submit="submitSettings()">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">
+						<tr><td class="tblForeground">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td>
+							Groups for access dicrionaries
+						</td>
+						<td align="right" width="20">
+							<img 	alt="" 
+									style="margin:5px;"
+									src="`.Img()`add-row.gif"
+									ng-click="addSettingsRow()" />
+						</td>
+					</tr>
+				</thead>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tbody ng-repeat="setting in settingsData">	
+					<tr>
+						<td colspan="2">
+							// Coomon row begin
+							<table border="0" cellspacing="0" cellpadding="0" width="100%">
+								<thead>
+									<tr class="adminBoxTitleBar">
+										<td width="50%" nowrap>
+											&nbsp;&nbsp;
+											`[KPODICTIONARIES.DictionaryXLATEMsg]`
+											&nbsp;&nbsp
+										</td>
+										<td align="center">
+											<img 	alt=""
+													style="margin:5px;"
+													src="`.Img()`delete-row.gif"
+													ng-click="deleteSettingsRow( setting.$$hashKey )" />
+										</td>
+										<td style="background-color:white;"><div style="width:1px;"></div></td>
+										<td width="50%" nowrap>
+											&nbsp;&nbsp;
+											`[KPODICTIONARIES.AccesGroupForEditDictsContentList]`
+											&nbsp;&nbsp
+										</td>
+										<td align="center">
+											<img 	alt="" 
+													style="margin:5px;"
+													src="`.Img()`add-row.gif"
+													ng-click="addGroupRow( setting.$$hashKey )" />
+										</td>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-style="changed==false && {'background-color': '#C2DBE7'} || setting.changed==true && {'background-color': 'white'}" >
+										<td style="width:50%; padding-right:10px;" colspan="2">
+											<select style="width:100%;margin-left:5px;" 
+												ng-model="setting.dictionaryID"
+												ng-change="changeDictionaty( setting.$$hashKey, setting.dictionaryID )"
+												ng-options="option.ID as option.DisplayName_`.fActualLolcale` for option in dictionariesList">
+												<option value="">...</option>
+											</select>
+										</td>
+										<td style="background-color:white;"><div style="width:1px;"></div></td>
+										<td colspan="2" style="width:50%">
+											<table border="0" cellspacing="0" cellpadding="0" width="100%">
+												<tbody ng-repeat="group in setting.groupsData">	
+													<tr>
+														<td width="100%">
+															<table border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+																<tr valign="center">
+																	<td style="width:100%;padding-right:3px;">
+																		<input	type="hidden" ng-model="group.groupID" id="Group_{{setting.$$hashKey}}_{{group.$$hashKey}}_ID" >
+																		<input	type="hidden" id="Group_{{setting.$$hashKey}}_{{group.$$hashKey}}_Name">
+																		<input	type="hidden" id="Group_{{setting.$$hashKey}}_{{group.$$hashKey}}_SavedName">
+																		<input	type="text" 
+																				ng-model="group.groupName" 
+																				style="width:100%;margin-left:5px; margin-right:10px;" readonly>
+																	</td>
+																	<td>
+																		<img	alt="" 
+																				src="`.Img()`guy_select.gif" 
+																				style="margin-left:10px;margin-right:3px;" 
+																				ng-click="selectGroup( 'Group', setting.$$hashKey, group.$$hashKey )"/>
+																	</td>
+																</tr>
+															</table>
+														</td>
+														<td>
+															<table height="20">
+																<tr>
+																	<td>
+																		<img 	alt="" 
+																			style="margin:5px;"
+																			src="`.Img()`delete-row.gif"
+																			ng-click="deleteGroupsRow( setting.$$hashKey, group.$$hashKey )" />
+																	</td>
+																</tr>
+															</table>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</tbody>
+				// Coomon row end
+			</table>
+			</td></tr></table></td></tr></table>
+		</form>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="80%">
+				<tr><td class="tblBackground">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar">
+			<td align="center">
+				<input	type="button"
+						class="button" 
+						ng-click="refreshData()" 
+						value ="`[KPODICTIONARIES.UpdateDataXLATEMsg]`"/>
+				<input	type="submit"
+						ng-click="submitSettings()" 
+						value ="`[PAWDATTRIBUTES_HTML_LABEL.SaveXLATEMsg]`"/>
+			</td>
+		</tr>
+	</table>
+	</td></tr></table></td></tr></table>
+</div>
+</center>
+<script>
+	var	urlPrefix = "`.Url()`";
+	var actualLolcale = "`.fActualLolcale`";
+	var translates = {
+		"message"			:	"`[SSCOMMON.Message]`",
+		"successfullySaved"	:	"`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`.Img()`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`kpodictionaries\EditAccssesGroups\app.js"></script>
+<!-- END FILE: kpodictionaries/AccesGroupForEditDictsContent.html -->

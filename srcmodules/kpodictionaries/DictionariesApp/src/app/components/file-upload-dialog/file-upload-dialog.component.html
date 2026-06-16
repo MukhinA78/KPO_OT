@@ -1,0 +1,29 @@
+<div mat-dialog-title cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle 
+style="cursor: grab; height:40px;background-color: rgb(227, 243, 254);display: flex;
+    align-items: center; padding-left: 20px;color: var(--mdc-protected-button-label-text-color, var(--mat-sys-primary));">
+    {{data.title}}
+</div>
+<br>
+<table>
+    <tr>
+        <td>
+            <div mat-dialog-content>
+                &nbsp;<input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)">
+                <button mat-raised-button color="primary" (click)="fileInput.click()">
+                Select File
+                </button>
+            </div>
+        </td>
+        <td>
+            {{selectedFileName}}
+        </td>
+    </tr>
+    <tr>
+        <td></td>
+        <td align="right">
+            <button mat-raised-button (click)="uploadFile()">Upload and Import</button>&nbsp;
+            <button mat-raised-button (click)="dialogRef.close(true)">Cancel</button>&nbsp;
+        </td>
+    </tr>
+</table>
+<br>

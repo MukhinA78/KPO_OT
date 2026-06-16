@@ -1,0 +1,171 @@
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.mobile.min.css" />
+<link rel="stylesheet" href="/img/kpotransmittalextension/css/reports.css" />
+<link rel="stylesheet" href="/img/kpotransmittalextension/css/reports.css" />
+
+<div id="tabstrip" class="k-widget">
+	<ul>
+		<li class="k-state-active">
+			OVERALL STATUS OF THE PROJECT DOCUMENTS
+		</li>
+		<!-- 
+		<li>
+			PROGRESS OF THE PROJECT DOCUMENTS
+		</li>
+		 -->
+		<li>
+			<!-- 
+			DOCUMENT REVIEW PROGRESS FOR EACH ENGINEER (BAR CHART)
+			-->
+			MASTER DOCUMENT REGISTER
+		</li>
+		<li>
+			DOCUMENT REVIEW PROGRESS FOR EACH ENGINEER (LIST OF DOCUMENTS)
+		</li>
+		<!-- new report-->
+		<li>
+			REPORT
+		</li>
+	</ul>
+	<div class="content">
+		<div id="parameters1">
+			<h4 class="label-wrapper"><label for="project1">Project</label></h4>
+			<input id="project1" placeholder="Select project..." style="width: 300px;" />
+			<!-- 
+			<h4 class="label-wrapper"><label for="supplier1">Contractor/Vendor</label></h4>
+			<input id="supplier1" placeholder="Select contractor/vendor..." style="width: 300px;" />
+			 -->
+			<button id="run1" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+		<div id="repData1">
+			<div id="data1" style="display:none">
+				<div class="documents">
+					<div class="head" style="background-color: cornflowerBlue;">
+						Documents
+					</div>
+					<div class="subdata">
+						<div class="total">
+							<span class="subhead">Total</span>
+							<span class="value" id="total">500</span>
+						</div>
+						<div class="uploaded">
+							<span class="subhead">Uploaded</span>
+							<span class="value" id="uploaded">200</span>
+						</div>
+						<div class="placeholders">
+							<span class="subhead">Placeholders</span>
+							<span class="value" id="placeholders">300</span>
+						</div>
+					</div>
+				</div>
+				<div class="return">
+					<div class="head" style="background-color: gold;">
+						Returned to Vendor/Contractor
+					</div>
+					<div class="subdata">
+						<div class="code145F">
+							<span class="subhead">Codes 1, 4, 5, F</span>
+							<span class="value" id="code145F">30</span>
+						</div>
+						<div class="code236">
+							<span class="subhead">Codes 2, 3, 6</span>
+							<span class="value" id="code236">80</span>
+						</div>
+					</div>
+				</div>
+				<div class="review">
+					<div class="head" style="background-color: lightGray;">
+						Under Review
+					</div>
+					<div class="subdata">
+						<div class="late">
+							<span class="subhead">Overdue</span>
+							<span class="value" id="late">60</span>
+						</div>
+						<div class="active">
+							<span class="subhead">Active</span>
+							<span class="value" id="active">100</span>
+						</div>
+						<div class="started">
+							<span class="subhead">Started</span>
+							<span class="value" id="started">30</span>
+						</div>
+						<div class="notstarted">
+							<span class="subhead">Not Started</span>
+							<span class="value" id="notstarted">30</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="charts" style="display:none" id="charts">
+				<div id="chart-by-stages">Chart A</div>
+				<div id="chart-by-discip">Chart B</div>
+			</div>
+		</div>
+	</div>
+	<!-- 
+	<div class="content">
+		<div id="parameters2">
+			<h4 class="label-wrapper"><label for="project2">Project</label></h4>
+			<input id="project2" placeholder="Select project..." style="width: 300px;" />
+			<button id="run2" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+			<div id="repData2">
+				<div id="data2"></div>
+			<div id="chart2"></div>
+		</div>
+	</div>
+	 -->
+	<div class="content">
+		<div id="parameters3">
+			<h4 class="label-wrapper"><label for="project3">Project</label></h4>
+			<input id="project3" placeholder="Select project..." style="width: 300px;" />
+			<button id="run3" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+			<div id="repData3">
+				<div id="data3"></div>
+			<!-- 
+			<div id="chart3"></div>
+			-->
+		</div>
+	</div>
+	<div class="content">
+			<div id="parameters4">
+			<h4 class="label-wrapper"><label for="project4">Project</label></h4>
+			<input id="project4" placeholder="Select project..." style="width: 300px;" />
+			<button id="run4" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+			<div id="repData4">
+				<div id="data4"></div>
+		</div>
+	</div>
+
+	<!-- new report-->
+	<div class="content">
+		<div id="parameters5">
+			<h4 class="label-wrapper"><label for="project5">Project</label></h4>
+			<input id="project5" placeholder="Select project..." style="width: 300px;" />
+			<h4 class="label-wrapper"><label for="ponumber">PO Number</label></h4>
+			<input id="ponumber" placeholder="Select PO Number..." style="width: 250px;" />
+			<input type="radio" id="repfull" name="report_type" value="full">
+			<label for="repfull">Extended report</label>
+			<input type="radio" id="repshort" name="report_type" value="short">
+			<label for="repshort">Shortened report</label>
+			<br>
+			<h4 class="label-wrapper"><label  for="dateFromRTV">VDR Date from</label></h4>
+			<input id="dateFromRTV" value=" " title="dateFromRTV" style="width: 255px;"/>
+			<h4 class="label-wrapper"><label  for="dateToRTV">VDR Date to</label></h4>
+			<input id="dateToRTV" value=" " title="dateToRTV" style="width: 250px;"/>
+			<button id="run5" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+			<div id="repData5">
+				<div id="data5"></div>
+		</div>
+	</div>
+	
+</div>
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="/img/kpotransmittalextension/js/reports.js"></script>

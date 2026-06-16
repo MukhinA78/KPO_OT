@@ -1,0 +1,80 @@
+
+.mavGridRow{
+	
+}
+.middleAlign{
+	display: -ms-flexbox;
+	display: -webkit-flex;
+	display: flex;
+	
+	-ms-flex-align: center;
+	-webkit-align-items: center;
+	-webkit-box-align: center;
+	align-items: center;
+}
+
+.table-resizable-column{
+	resize: horizontal;
+	overflow: auto;
+}
+
+.editedIconContainer {
+	display: block;
+	position: relative;
+}
+.editedIconImg {
+	position: absolute;
+	opacity: 0.8;
+	top: 0px;
+	left: 0px;
+}
+.BoxToolBar{
+	background: linear-gradient(135deg, rgb(205, 205, 205) 0%, rgb(239, 239, 248) 100%) !important;
+}
+.disabled{
+	outline: none;
+	cursor: not-allowed;
+	pointer-events: none;
+	background: lightgray;
+	color: gray;
+}
+.mainBodyContent{
+	font-weight: normal;
+	font-size:14px!important;
+}
+.mainBodyContent b{
+	font-weight: normal;
+	font-size:14px!important;
+}
+.mainBodyContent button{
+	font-weight: normal;
+	font-size:14px!important;
+}
+.mainBodyContent input{
+	font-weight: normal;
+	font-size:14px!important;
+}
+* {
+	font-family: Arial;
+	font-size: 14px;
+}
+
+.editDivTable { 
+    display:table;
+    table-layout: fixed;
+    width:529px;    
+}
+
+.editDivTableRow { 
+    display:table-row; 
+    width:525px;    
+}
+.editDivTableMergedCell { 
+    display:block; 
+    width:525px;    
+}
+
+.editDivTableCell {
+    display:table-cell; 
+    border:1px solid gray;
+}

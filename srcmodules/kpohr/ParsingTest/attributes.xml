@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<candidate>
+  <name>Petrov Petr Petrovich</name>
+  <birthdate>15/03/2019</birthdate>
+  <experience>1-3 years</experience>
+  <region>Astana</region>
+  <professions>
+    <profession>Tax Advisor</profession>
+    <profession>Finance</profession>
+    <profession>Audit</profession>
+  </professions>
+</candidate>

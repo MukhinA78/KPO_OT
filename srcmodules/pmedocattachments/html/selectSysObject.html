@@ -1,0 +1,80 @@
+;;webscript selectSysObject( String url, String img, List AvailibleSubTypes, String namePrefix, String idPrefix, String name, String id, Dynamic curValue = undefined, String formName = undefined )
+	;Dynamic	item, value = -1;
+	;Integer	i = 1;
+	;String		allObjTypesStr, nodeName = '';
+	;for item in AvailibleSubTypes
+	;	if( i > 1 )
+	;		allObjTypesStr	+=	",";
+	;	end
+	;	allObjTypesStr	+=	Str.ValueToString( item )
+	;	i+=1;
+	;end
+	;if( IsDefined( curValue ) && curValue > 0 )
+	;	nodeName = $PMEDOCATTACHMENTS.Utils.getNodeName( undefined, curValue );
+	;	value = curValue;
+	;end
+	;if( !IsDefined( formName ) )	
+	<form name="`namePrefix + name`_fieldForm" style="margin:0px; padding:0px;">
+	;end
+		<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+			<tr>
+				<td width="100%">
+					<input type="hidden" name="`namePrefix + name`" id="`idPrefix + id`" value="`value`"></input>
+					<input type="hidden" name="`idPrefix + id`_PathSaved">
+					<input type="hidden" name="`idPrefix + id`_ID" id="`idPrefix + id`_ID" value="`value`" ng-model="`idPrefix + id`_value"></input>
+					<input type="text" id="`idPrefix + id`_Path" name="`idPrefix + id`_Path" value="`nodeName`" readonly style="width:100%;"></input>				
+				</td>
+				<td>
+					<input	type="button" 
+							class="button"
+							id="`idPrefix + id`_clearButton" 
+							name="`idPrefix + id`_clearButton" 
+							value="`[PME_ATTACHMENTS_HTML_LABEL.ClearXLATEMsg]`">
+					</input>
+				</td>
+				<td>
+					<input	type="button"
+							class="button" 
+							id="`idPrefix + id`_selectRootNodeButton" 
+							name="`idPrefix + id`_selectRootNodeButton" 
+							value="`[PME_ATTACHMENTS_HTML_LABEL.SelectNode]`">
+					</input>
+				</td>
+			</tr>
+		</table>
+	;if( !IsDefined( formName ) )
+	</form>
+	;end
+	<script>
+		$("#`idPrefix + id`_clearButton").on('click', function(){
+			 $("#`idPrefix + id`").val( -1 );
+			 $("#`idPrefix + id`_ID").val( -1 );
+			 $("#`idPrefix + id`_Path").val( '' );
+		});
+		$("#`idPrefix + id`_selectRootNodeButton").on('click', function(){
+			var leftvar = (screen.width-600)/2;
+			var topvar = (screen.height-440)/2;
+			var `idPrefix + id`_wPopUpWindow = window.open( "`url`" + "?func=ll&objAction=targetBrowse&headerLabel=" + "`[PME_ATTACHMENTS_HTML_LABEL.RootNodeForSelect]`" + 
+					;if( Length( AvailibleSubTypes ) > 0 )
+					"&selectScreen=%7B" + "`allObjTypesStr`" + "%7D" + 
+					;end
+					;if( IsDefined( formName ) )
+					"&formname=`formName`" + 
+					;else
+					"&formname=`namePrefix + name`_fieldForm" + 
+					;end
+					"&fieldprefix=" + '`idPrefix + id`', '', 'height=440,width=600,left=' + leftvar + ', top=' + topvar + ', resizable=yes, scrollbars=yes, menubar=no');
+			var `idPrefix + id`_eventInterval = window.setInterval(function() {
+					try {
+						if (`idPrefix + id`_wPopUpWindow  == null || `idPrefix + id`_wPopUpWindow .closed) {
+							window.clearInterval(`idPrefix + id`_eventInterval);
+							$("#`idPrefix + id`").val( $("#`idPrefix + id`_ID").val() );
+						}
+					}
+					catch (e) {
+					}
+				}, 300 );
+			} )
+	</script>
+	
+;;end

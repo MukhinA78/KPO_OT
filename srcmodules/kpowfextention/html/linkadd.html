@@ -1,0 +1,302 @@
+<!-- File: kpowfextention/linkadd.html -->
+<!-- RequestHandler: formwfpaint.AddForm -->
+
+
+// Setup the dirty flag java script
+;;call <.ModHTMLPrefix( 'webwork' ) + 'dirtyflag.html'>()
+
+
+;Assoc		data = .fData
+;String		imgPrefix = .Img()
+;Boolean	checked = false
+
+<SCRIPT LANGUAGE="JavaScript">
+
+	;Assoc	tbargs
+
+	;tbargs.screenStr = "selectScreen=" + Str.ValueToString( data.TemplateTypes )
+	;tbargs.extParams = "&morevols=" + Str.ValueToString( data.VolIDs )
+	;tbargs.headerLabel = [WebFormWF_HTMLLabel.SelectTemplate_]
+	;tbargs.javaFuncName = "doSelectTemplate"
+
+	;;call < .HTMLPrefix() + 'targetbrowsedialog.html'>( tbargs, Undefined, FALSE )
+
+	function TEMP_DoSelection( nodeid, nodepath )
+	{
+		document.AddForm.TEMP_ID.value = nodeid;
+		document.AddForm.TEMP_Path.value = nodepath;
+		document.AddForm.TEMP_PathSaved.value = nodepath;
+
+		;if ( IsDefined( data.TemplateID ) )
+			markTaskEditDirty();
+		;else
+			document.AddForm.func.value = 'formwfpaint.AddForm';
+			document.AddForm.submit();
+		;end
+	}
+
+	function KeepFieldSet( field, originalValue )
+	{
+		if ( field.value != '' )
+		{
+			field.value = originalValue.value;
+		}
+		else
+		{
+			document.AddForm.TEMP_ID.value="";
+			document.AddForm.TEMP_PathSaved.value="";
+
+			markTaskEditDirty();
+		}
+	}
+
+	function submitMyForm()
+	{		
+		var		ok = true;			
+		var		formName = document.AddForm.Name.value;
+
+
+		for ( i = 0; i < formName.length; i++ )
+		{
+			if ( formName[ i ] == '=' )
+			{
+				ok = false
+				
+				break
+			}
+		}
+
+		if ( ok )
+		{
+			document.AddForm.submit();
+		}
+		else
+		{
+			alert( `%LStr.CString( [WebFormWF_ErrMsg.TheFormNameMayNotContain], "'" )` );
+		}
+	}
+
+	function deleteForm()
+	{
+		if ( confirm( `%LStr.CString( [WebFormWF_HTMLLabel.AreYouSureYouWantToDeleteThisForm], "'" )` ) )
+		{
+			document.AddForm.xAction.value='Delete';
+
+			document.AddForm.submit();
+		}
+	}
+
+</SCRIPT>
+
+<TABLE HEIGHT="100%" WIDTH="100%" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+	<TR>
+		<TD VALIGN="TOP">
+
+
+;String		leftLabel
+
+;String		buttonLabel = ( .fArgs.NewForm ) ? [WebFormWF_HTMLLabel.AddForm] : [WebFormWF_HTMLLabel.UpdateForm]
+;String		myURL = $WEBDSP.HTMLPkg.ArgsToUrl( .fArgs )
+
+		</TD>
+	</TR>
+
+	<TR>
+		<TD VALIGN="TOP" HEIGHT="100%">
+			<TABLE CLASS="pageBody" WIDTH="100%" HEIGHT="100%"ALIGN="CENTER" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+				<TR>
+					<TD VALIGN="TOP">
+
+	<FORM ACTION="`.url()`" NAME="AddForm" METHOD="POST">
+		<INPUT TYPE="HIDDEN" NAME="func" VALUE="formwfpaint.AddFormSave">
+		<INPUT TYPE="HIDDEN" NAME="MapID" VALUE="`.fArgs.MapID`">
+		<INPUT TYPE="HIDDEN" NAME="NewForm" VALUE="`.fArgs.NewForm`">
+		<INPUT TYPE="HIDDEN" NAME="Index" VALUE="`.fArgs.Index`">
+		<INPUT TYPE="HIDDEN" NAME="SubIndex" VALUE="`.fArgs.SubIndex`">
+		<INPUT TYPE="HIDDEN" NAME="NextURL" VALUE="`.fArgs.nextURL`">
+		<INPUT TYPE="HIDDEN" NAME="xAction" VALUE="Add">
+
+
+		<TABLE ALIGN="CENTER" WIDTH="60%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+    		<TR vAlign="top">
+      			<TD CLASS="tblBackground">
+					<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+						<TR>
+							<TD CLASS="tblForeground">
+								<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+
+	;if ( IsDefined( data.TemplateID ) )
+			<TR>
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="Name">&nbsp;`[WebFormWF_HTMLLabel.FormName_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+				<TD>
+					<INPUT CLASS="valueEditable" TYPE="TEXT" NAME="Name" ID="Name" SIZE="35" VALUE="`data.FormName`" MAXLENGTH="255" ONCHANGE="markTaskEditDirty();">
+				</TD>
+			</TR>
+
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+	;end
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="TEMP_Path">&nbsp;`[WebFormWF_HTMLLabel.Template_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+				<TD>
+					<INPUT TYPE="HIDDEN" NAME="TEMP_ID" VALUE="`data.TemplateID`">
+					<INPUT TYPE="HIDDEN" NAME="TEMP_PathSaved" VALUE="`data.TemplatePath`">
+					<INPUT CLASS="valueEditable" TYPE="TEXT" NAME="TEMP_Path" ID="TEMP_Path" VALUE="`data.TemplatePath`" SIZE="40" ONCHANGE="KeepFieldSet( this, this.form.TEMP_PathSaved )">
+					<INPUT CLASS="button" TYPE="BUTTON" NAME="TEMP_Button" VALUE="`[WebForm_HTMLLabel.BrowseLivelink_]`" ONCLICK="doSelectTemplate('AddForm','TEMP')">
+				</TD>
+			</TR>
+
+	;if ( IsDefined( data.TemplateID ) && !data.SubForm )
+
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="ViewName">&nbsp;`[WebFormWF_HTMLLabel.StatusView]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+
+				<TD CLASS="valueStatic">
+					<SELECT NAME="ViewName" ID="ViewName" ONCHANGE="markTaskEditDirty();">
+						`%L$WebDsp.HTMLPkg.FmtPopupItems( data.ViewNames, data.SelectedView )`
+					</SELECT>
+				</TD>
+			</TR>
+
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="LL_Mech">&nbsp;`[WebFormWF_HTMLLabel.StorageMechanism_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+
+				<TD CLASS="valueStatic">
+					<SELECT NAME="LL_Mech" ID="LL_Mech">
+						`%L$HTMLPkg.FmtPopupItems( data.MechNames, data.MechKeys[ data.StorageMech in data.MechKeys ], true, data.MechKeys )`
+					</SELECT>
+				</TD>
+			</TR>
+
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="NoVersions">&nbsp;`[WebWFP_HTMLLabel.DisableVersioning_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+
+				<TD WIDTH=100%>
+					;checked = ( data.Version == False ) ? 'CHECKED' : ''
+
+					<INPUT TYPE="CHECKBOX" NAME="NoVersions" ID="NoVersions" ONCLICK="markTaskEditDirty();"`checked`>
+				</TD>
+			</TR>
+			
+			// for the required forms
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="NoVersions">&nbsp;`[WEBFORMWF_HTMLLABEL.RequiredForm_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+
+				<TD WIDTH=100%>
+					;checked = ( data.Required_Form == TRUE ) ? 'CHECKED' : ''
+
+					<INPUT TYPE="CHECKBOX" NAME="RequiredForm" ID="RequiredForm" ONCLICK="markTaskEditDirty();"`checked`>
+				</TD>
+			</TR>
+
+			// select or deselect display attachements
+			<TR CLASS="horizontalCellDivider">
+				<TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`imgPrefix`spacer.gif" WIDTH="1" BORDER="0"></TD>
+				<TD CLASS="valueHorizontalDivider" COLSPAN="100%"><IMG height=1 alt="" src="`imgPrefix`tbl-divider-hor.gif" width="3" border="0"></TD>
+			</TR>
+
+			<TR> 
+				<TD CLASS="label" NOWRAP>
+					<LABEL FOR="DisplayAttachments">&nbsp;`[WEBFORMWF_HTMLLABEL.DisplayAttachments_]`&nbsp;</LABEL>
+				</TD>
+				<TD CLASS="labelVerticalDividerRight" WIDTH="1%" BACKGROUND="`imgPrefix`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height="1" alt="" src="`imgPrefix`spacer.gif" width="2" border="0"></TD>
+
+				<TD WIDTH=100%>
+					;checked = ( data.DisplayAttachments == TRUE ) ? 'CHECKED' : ''
+
+					<INPUT TYPE="CHECKBOX" NAME="DisplayAttachments" ID="DisplayAttachments" ONCLICK="markTaskEditDirty();"`checked`>
+				</TD>
+			</TR>
+	;end
+								</TABLE>
+								// End content of table
+							</TD>
+						</TR>
+
+						//	Actions.
+						<TR >
+							<TD>
+								<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`imgPrefix`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+
+			<TR>
+				<TD><IMG SRC="`imgPrefix`spacer.gif" HEIGHT="28" WIDTH="1"></TD>
+				<TD ALIGN="CENTER">
+
+					;if ( IsDefined( data.TemplateID ) )
+						<INPUT CLASS="applyButton" TYPE="BUTTON" VALUE="`buttonLabel`" ONCLICK="submitMyForm();">
+					;end
+					
+					<INPUT CLASS="resetButton" TYPE="reset" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`">
+					
+					;if ( !.fArgs.NewForm )
+						<INPUT CLASS="deleteButton" TYPE="BUTTON" VALUE="`[LLIAPI_Label.Delete]`" onClick="deleteForm()">
+					;end
+				</TD>
+			<TR>
+
+								</TABLE>
+							</TD>
+						</TR>
+
+					</TABLE> 
+					//End foreground and spacing table
+				</TD>
+				<TD style="BACKGROUND-REPEAT: repeat-y" width="2"  BACKGROUND="`.Img()`form-shadow-right.gif"><IMG HEIGHT="2" ALT="" SRC="`.Img()`form-shadow-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+			<TR>
+				<TD WIDTH="100%" BACKGROUND="`.Img()`form-shadow-bottom.gif"><IMG height=2 alt="" src="`.Img()`block-shadow-bottom-left.gif" width=2 border=0></TD>
+				<TD VALIGN="top" WIDTH="2"><IMG HEIGHT="2" ALT="" SRC="`.Img()`block-shadow-bottom-right.gif" WIDTH="2" BORDER="0"></TD>
+			</TR>
+		</TABLE> 
+		//End of the whole kit and kaboodle
+
+	</FORM>
+
+					</TD>
+				</TR>
+			</TABLE>
+		</TD>
+	</TR>
+</TABLE>
+<!-- End File: kpowfextention/linkadd.html -->

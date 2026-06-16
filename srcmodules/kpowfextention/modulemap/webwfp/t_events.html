@@ -1,0 +1,204 @@
+;;webscript t_events( Assoc data )
+	<!-- File: webwfp/t_events.html -->
+	<!-- PATCHED in kpowfextention  + additional parameters field in step map -->
+	<SCRIPT>
+	<!--
+
+		;if ( IsDefined( data.MultiData ) && data.MultiData.MarkDirty )
+			markTaskEditDirty();
+		;end
+
+		function addARow( field, nextURL )
+		{
+			document.myForm.func.value = 'wfp.manipulateevents';
+			document.myForm.FieldName.value = field;
+			document.myForm.xAction.value = 'Add';
+			document.myForm.NextURL.value=nextURL;
+
+			document.myForm.submit();
+		}
+
+		function deleteARow( field, nextURL )
+		{
+			document.myForm.func.value = 'wfp.manipulateevents';
+			document.myForm.FieldName.value = field;
+			document.myForm.xAction.value = 'Delete';
+			document.myForm.NextURL.value=nextURL;
+
+			document.myForm.submit();
+		}
+
+	%// -->
+	</SCRIPT>
+
+
+	// Add callback event scripts for a workflow map or a map user task.
+	// Assumes we're already in the context of an HTML form.
+
+
+	;;oscript{
+
+		Boolean		found
+		Dynamic		defaultVal
+		Integer		i
+		Integer		len
+		Integer		x
+		List		cbItemInfo
+		List		cbInfo
+		List		defValues
+		List		scriptList
+		String		eventName
+		String		fieldName
+
+		Assoc		eventInfo = data.EventInfo
+		Boolean		multiEvents = False
+		Object		wfConst = $WFMain.WFConst
+		Object		mapPkg = $WFMain.WFMapPkg
+		Object		prgCtx = .PrgSession()
+		Integer		cbID = wfConst.kCBRunEventScript
+		Integer		count = 0
+		List		generalScripts = mapPkg.GetObjectScripts( prgCtx, wfConst.kWFGeneralCBType )
+		List		performerScripts = mapPkg.GetObjectScripts( prgCtx, wfConst.kWFPerformerCBType )
+		List		submapScripts = mapPkg.GetObjectScripts( prgCtx, wfConst.kWFSubmapCBType )
+		String		img = .IMG()
+		String		thisURL = $WebDSP.HTMLPkg.ArgsToURL( .fArgs )
+		Record		dataRec = data.DataRec
+		String 		additionalParams
+		//scheduler.debugbreak()
+		if ( IsDefined( data.MultiData ) )
+			dataRec = data.MultiData.DataRec
+			multiEvents = True
+
+			%<INPUT TYPE="hidden" NAME="FieldName" VALUE="">
+			%<INPUT TYPE="hidden" NAME="xAction" VALUE="">
+		end
+
+		%<table class="tightTable" style="border-collapse:separate;border-spacing:1px;">
+			%<TR>
+				%<TD CLASS="tblForeground">
+					%<TABLE CLASS="tightTable">
+			for eventName in eventInfo.Events
+				count += 1
+
+				fieldName = eventInfo.FieldNames[ count ]
+				defValues = {}
+				defaultVal = Undefined
+
+				cbInfo = dataRec.( fieldName )
+
+				if ( IsDefined( cbInfo ) )
+					for cbItemInfo in cbInfo
+						if ( cbItemInfo[ 1 ] == cbID )
+							defValues = { @defValues, cbItemInfo[ 2 ] }
+
+							breakif ( !multiEvents )
+						end
+					end
+				end
+
+				if ( fieldName == 'PERFORMERCB' )
+					scriptList = performerScripts
+				elseif ( fieldName == 'SUBMAPIDCB' )
+					scriptList = submapScripts
+				else
+					scriptList = generalScripts
+				end
+
+				scriptList[ 1 ] = { Undefined, @scriptList[ 1 ] }
+				scriptList[ 2 ] = { [Web_Misc.None], @scriptList[ 2 ] }
+
+				if ( !Length( defValues ) )
+					defValues = { Undefined }
+				end
+
+				%<TR>
+					%<TD CLASS="label cs-valign-middle">&nbsp;`eventName`:&nbsp;</TD>
+					%<TD CLASS="labelVerticalDividerRight"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=2 border=0></TD>
+
+					%<TD CLASS="valueStatic">
+						len = Length( defValues )
+
+						for x = 1 to len
+							defaultVal = defValues[ x ]
+
+							if ( !IsDefined( defaultVal ) )
+								defaultVal = 1
+							else
+								found = False
+
+								for i = 1 to Length( scriptList[ 1 ] )
+									if ( scriptList[ 1 ][ i ] == defaultVal )
+										defaultVal = i
+
+										found = True
+
+										break
+									end
+								end
+
+								if ( !found )
+									defaultVal = 1
+								end
+							end
+
+							%<LABEL FOR="`fieldName`_`x`"></LABEL>
+							%<SELECT ID="`fieldName`_`x`" NAME="`fieldName`_`x`" ONCHANGE="markTaskEditDirty();">
+								for i = 1 to Length( scriptList[ 1 ] )
+									if ( i == defaultVal )
+										%<OPTION VALUE="`scriptList[ 1 ][ i ]`" SELECTED>`scriptList[ 2 ][ i ]`
+									else
+										%<OPTION VALUE="`scriptList[ 1 ][ i ]`">`scriptList[ 2 ][ i ]`
+									end
+								end
+							%</SELECT>
+							
+							if ( multiEvents )
+								// replace the quote characters with escaped ones to prevent XSS
+								%<A HREF="#" onClick="addARow( '`fieldName`_`x`', `%LStr.JString(thisURL, "'")` );"><IMG SRC="`img`add-row.gif" BORDER="0" ALT="`[WebWFP_AltTag.AddAnotherScript]`" TITLE="`[WebWFP_AltTag.AddAnotherScript]`"></A>
+
+								if ( x > 1 )
+									// replace the quote characters with escaped ones to prevent XSS
+									%<A HREF="#" onClick="deleteARow( '`fieldName`_`x`', `%LStr.JString(thisURL, "'")` );"><IMG SRC="`img`delete-row.gif" BORDER="0" ALT="`[WebWFP_AltTag.RemoveThisScript]`" TITLE="`[WebWFP_AltTag.RemoveThisScript]`"></A>
+								end
+								
+								if IsDefined(dataRec.(fieldName)) && length(dataRec.(fieldName)[x]) > 2 && IsDefined(dataRec.(fieldName)[x][3])
+									additionalParams = dataRec.(fieldName)[x][3]
+								else
+									additionalParams = ''
+								end
+								%<input ID="`fieldName`_`x`_" NAME="`fieldName`_`x`_" type="text" placeholder="Additional params for custom Event script: String, Integer, List {'Value1',...} or Assoc (A<1,?,'Param1'='Value1',...>). In event script define public String fAdditionalParams" size="145" value="`additionalParams`">
+								if ( x < len )
+									%<BR>
+								end
+							end
+						end
+					%</TD>
+				%</TR>
+				%<TR CLASS="horizontalCellDivider">
+					%<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+					%<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+				%</TR>
+			end
+
+			%</TABLE>
+		%</TD>
+	%</TR>
+	%<TR >
+		%<TD>
+			%<TABLE CLASS="tightTable cs-fon-table-header-divider">
+				%<TD><IMG SRC="`.Img()`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+				%<TD ALIGN="CENTER">
+					// replace the quote characters with escaped ones to prevent XSS
+					%<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.NextURL.value=`%LStr.JString(thisURL, "'")`; document.myForm.submit();">
+					%<INPUT CLASS="resetButton" TYPE="RESET" VALUE="`[WebDsp_HTMLLabel.ResetButtonLabel]`" ONCLICK="markClean()">
+				%</TD>
+			%</TABLE>
+		%</TD>
+	%</TR>
+%</TABLE>
+
+	;;}
+
+
+	<!-- End File: webwfp/t_events.html -->
+;;end

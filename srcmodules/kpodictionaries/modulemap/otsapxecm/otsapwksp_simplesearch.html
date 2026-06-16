@@ -1,0 +1,208 @@
+;;webscript SimpleSearch
+
+<!-- File: otsapwksp_simplesearch.html -->
+
+;Assoc		result, data = .fResponse.data
+
+;data.htmlPrefix = .ModHTMLPrefix( 'websbroker' )
+
+;Object 	prgctx = .fPrgCtx
+
+;Record		request =  .fRequest
+
+;String 	htmlpath = data.htmlPrefix + "simplesearch.html"
+
+;String		baseurl
+
+;List 		Element
+
+;String		img = .IMG() 
+
+;String		cancelstr
+
+;For Element in request.LLPARAMS_LIST
+
+	;if str.lower ( Element[ 1 ] ) == "nexturl"
+		;baseurl += str.format( "%1=%2&", Element[ 1 ], web.escape( Element[ 2 ] ) )
+		
+	;elseif str.lower ( Element[ 1 ] ) <> "objid"
+		
+		;baseurl += str.format( "%1=%2&", Element[ 1 ], Element[ 2 ] )
+	
+		
+	;end
+;end
+
+;baseurl = str.format( "%1?%2", .URL(), baseurl )[ 1 : -2 ]
+
+<!-- OVERRIDE -->
+	;//String		img = .Img()
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />
+	;//<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/css/restful.css" />
+	<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+<!-- OVERRIDE -->
+  
+<script TYPE="text/javascript" src="`img`/websbroker/search.js" language="javascript"></script>
+<script TYPE="text/javascript" src="`img`/websbroker/attrdate.js" language="javascript"></script>
+  
+<script type="text/javascript">
+	function performSearchDialog()
+	{
+	 	//do nothing, just to avoid a java script error
+	}
+	
+	function changeQuery( selectobj ) {
+		
+		var objid = selectobj.options[selectobj.selectedIndex].value;
+	
+		var urlprefix = `%Jbaseurl`;
+		
+		var url;
+		
+		if ( objid  != 0 ) {
+			url = urlprefix + "&objid=" + objid;
+			window.location=url;
+		}
+		
+	}
+	
+	;if data.dspOptsForm.searchtype in  { 'SimpleSearchAddShortcuts', 'SimpleSearchAddBusAttachments', 'SimpleSearchAddBusinessRelationships', 'SimpleSearchNavigation' } 
+	
+		;cancelstr = str.format( 'javascript:window.location="%1";', data.dspOptsForm.nexturl )
+		
+	
+	;elseif data.dspOptsForm.searchtype in { 'SimpleSearchTargetBrowse' }
+	
+		;cancelstr = "window.close();"
+		
+	
+	;end
+	
+	window.onload=function() {
+		var ssButton = jQuery('#simpleSearchSearchButton')[0];
+		
+		var button = jQuery( '<input type="button" value="`[WEBNODE_HTMLLABEL.Cancel]`" class="simpleSearchSaveButton cancelButton" onClick="`cancelstr`">' );
+		
+		var delimiter = jQuery( '<label>&nbsp;&nbsp;&nbsp;</label>' ) ;
+		
+		delimiter.insertAfter( ssButton );
+		
+		button.insertAfter( delimiter );
+	}
+	
+</script>
+;if data.dspOptsForm.searchtype in { "SimpleSearchNavigation"} && CAPI.IniGet( prgCtx.fDbConnect.fLogin, $OTSAPXECM.fIniSectionConfig, "wantGlobalMenu", TRUE )
+	
+		;String	supportPrefix	= .Module( 'otsapxecm' ).SupportPrefix()
+	
+		<script type="text/javascript" src="`supportPrefix`createmenus.js"></script>
+	
+		<script type="text/javascript">
+	
+			createMyBWSMenu( "`[OTSAPWKSP_LABEL.MyBusinessWorkspaces]`", "`.IMG()`", "`.URL()`" );
+		</script>
+;end	
+
+<br>
+
+;result = $otsapwksp.utils.GetNavigationSearchQuerySelectEntries( prgctx )
+
+;if result.ok
+
+	;menuEntries = result.menuEntries
+	
+	;if length( menuEntries ) > 0
+		<TABLE CELLPADDING="0" CELLSPACING="0" BORDER="0" ALIGN="CENTER" WIDTH="60%">
+		<TR VALIGN="TOP">
+		<TD>
+		<TABLE WIDTH="100%" BORDER="0" CELLSPACING="1" CELLPADDING="0" >
+		<TR>
+		<TD>
+		<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+		<TR>
+		<TD COLSPAN="10">
+		<TD>`[OTSAPWKSP_LABEL.UseThisSearchQuery]`&nbsp;</TD><TD >
+		;if length( menuentries ) > 0
+			<SELECT NAME="queryid2" SIZE="1" TITLE="`[OTSAPWKSP_INFO.ChooseSearchTemplate]`" ONCHANGE="javascript:changeQuery( this );" style="width: 250px">
+				;for element in menuentries
+					;if length( element ) > 0
+						<OPTION VALUE="`element[ 2 ]`" `( Element[ 3 ] ? "selected" : "" )`>`%Lelement[ 1 ]`</OPTION>
+					;end
+		
+				;end
+	
+			</SELECT>
+		;end
+		</TD>
+		</TR>
+		</TABLE>
+		</TD>
+		</TR>
+		</TABLE>
+		</TR>
+		</TABLE>
+		
+	;else
+		;;call ErrorMsg( [OTSAPWKSP_ERROR.NoSavedQueryEntries] )
+	;end
+
+	<br>
+	<link href="`.Img('websbroker')`/simplesearch.css" type="text/css" rel="stylesheet"/>
+	
+	;if IsFeature( data.template, "simpleSearchConfig" )
+		
+		;if ( htmlpath != '' )
+			;;call < htmlpath>()
+		;end
+	
+	;else
+		;;call ErrorMsg( str.format( [OTSAPWKSP_ERROR.NotConfiguredAsCustomViewSearch], data.QueryNode.pName ) )
+		
+		
+		
+	;end
+;else
+	;;call ErrorMsg( result.ErrMsg )
+	
+;end
+
+<!-- End File: otsapwksp_simplesearch.html -->
+;;end
+
+
+;;webscript ErrorMsg( String error )
+
+;String img = .Img()
+
+	<TABLE CLASS="errorBox" WIDTH="430" CELLSPACING="0" CELLPADDING="0" BORDER="0" ALIGN="center">
+			<TR>
+			<TD BACKGROUND="`img`/error-top.gif"><IMG SRC="`img`/error-corner-top-left.gif" WIDTH="5" HEIGHT="5" BORDER="0" ALT=""></TD>
+			<TD BACKGROUND="`img`/error-top.gif"><IMG SRC="`img`/spacer.gif" WIDTH="1" HEIGHT="5" BORDER="0" ALT=""></TD>
+			<TD ALIGN="right"><IMG SRC="`img`/error-corner-top-right.gif" WIDTH="7" HEIGHT="5" BORDER="0" ALT=""></TD>
+			</TR>
+			<TR>
+			<TD BACKGROUND="`img`/error-left.gif"><IMG SRC="/img2/spacer.gif" WIDTH="5" HEIGHT="1" BORDER="0" ALT=""></TD>
+			<TD>
+			<TABLE CELLPADDING="15" CLASS="errorBox">
+			<TR>
+			<TD ROWSPAN="3">
+			<IMG SRC="`img`/error.gif" ALT="`[WEBDSP_HTMLLABEL.LivelinkError_]`" TITLE="`[WEBDSP_HTMLLABEL.LivelinkError_]`">
+			</TD>
+			</TR>
+			<TR>
+			<TD>
+			`error`
+			</TD>
+			</TR>
+			</TABLE>
+			</TD>
+			<TD BACKGROUND="`img`/error-right.gif"><IMG SRC="`img`/spacer.gif" WIDTH="5" HEIGHT="1" BORDER="0" ALT=""></TD>
+			</TR>
+			<TR>
+			<TD BACKGROUND="`img`/error-bottom.gif"><IMG SRC="`img`/error-corner-bottom-left.gif" WIDTH="5" HEIGHT="7" BORDER="0" ALT=""></TD>
+			<TD BACKGROUND="`img`/error-bottom.gif"><IMG SRC="`img`/spacer.gif" WIDTH="5" HEIGHT="7" BORDER="0" ALT=""></TD>
+			<TD ALIGN="right"><IMG SRC="`img`/error-corner-bottom-right.gif" WIDTH="7" HEIGHT="7" BORDER="0" ALT=""></TD>
+			</TR>
+	</TABLE>
+
+;;end

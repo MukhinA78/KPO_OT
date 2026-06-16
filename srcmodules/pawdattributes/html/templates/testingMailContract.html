@@ -1,0 +1,62 @@
+;;webscript testingMailContract( string img )
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr class="adminBoxTitleBar">
+		<td colspan="2" align="center" nowrap width="100%">
+			&nbsp;&nbsp;Testing "Mail Contract"&nbsp;&nbsp;
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label" style="width:250px;word-wrap:break-word;white-space: normal;">
+			`[PMEDOCSNOTIFICATIONS_LABEL.SendToAddressForTest]`
+		</td>
+		<td class="padding5" style="width:100%;">
+			<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+				<tr>
+					<td align="right" style="width:50%;">
+						<div ng-class="{disableBlock: settings.isTestDisabled}">
+							Enabled
+						</div>
+					</td>
+					<td align="left" style="width:50%;">
+						<div ng-class="{disableBlock: settings.isTestDisabled}">
+							<input type="hidden" id="newUser_ID">
+							<input type="hidden" id="newUser_Name">
+							<input type="hidden" id="newUser_SavedName">
+							<input type="checkbox" ng-model="settings.isTest" ng-disabled="settings.isTestDisabled">
+						</div>
+					</td>
+					<td align="center" nowrap>
+						<input class="button" type="button" ng-click="addUserForTest()" value="Add">
+					</td>
+				</tr>
+				<tr>
+					<td align="center" colspan="3">
+						
+						<table border="0" cellspacing="0" cellpadding="0" width="80%">
+							<tr><td class="tblBackground">	
+								<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+									<tr><td class="tblForeground">
+						
+						<table width="100%" border="0" cellspacing="0" cellpadding="0">
+							<tbody ng-repeat="x in settings.testUsers">
+								<tr valign="center">
+									<td style="width:100%;padding-right:3px;">
+										<input type="text" ng-model="x.name" style="width:100%;margin-right:10px;" readonly>
+									</td>
+									<td>
+										<img alt="" src="`.Img()`guy_select.gif" style="margin-left:3px;margin-right:3px;" ng-click="selectTestUser( x.$$hashKey )"/>
+									</td>
+									<td align="center" nowrap class="label" align="center">
+										<input class="button" type="button" ng-click="deleteTestUser( x.$$hashKey )" value="Del">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						</td></tr></table></td></tr></table>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+;;end

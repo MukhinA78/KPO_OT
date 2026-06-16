@@ -1,0 +1,23 @@
+<table>
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="Parent_{{g.$$hashKey}}_ID" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.root}}</b></label>
+					<input	type="text"
+							readonly
+							ng-model='g.parentName' style='width:310px;'>
+				</select>
+			</span>
+		</td>
+		<td>
+			<img
+				alt=""
+				id="Parent_{{g.$$hashKey}}_ID"
+				ng-src="{{model.icons.folderIcon}}"
+				ng-click="selectFolder( g.$$hashKey, c )"
+				width="16"
+				height="16"
+			/>
+		</td>
+	</tr>
+</table>

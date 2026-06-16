@@ -1,0 +1,103 @@
+;;webscript panel( Assoc compaund )
+	<!-- File: kpofin/MergeInvoices/panel.html  -->
+	<table class="boxBorder" width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+	//header
+	<tr>
+		<td>
+			<div class="cmbase-boxTitleBar" >
+				<table><tr><td class="browseBoxHeader" style="vertical-align: middle; height: 19px;">
+				`(compaund.type == 'Source') ? 'Fixed ESF' : 'Initial ESF'`
+				</td></tr></table>
+			</div>
+		</td>
+	</tr>
+	//data
+	<tr>
+		<td style="height:600px; vertical-align: top;">
+				<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+					//BW
+					<tr class="browseRow1">
+						<td width="12%" class="cmbase-browseListHeader" style="height:30px;">Compound Document:</td>
+						<td width="88%" align="left" class="valueStatic" style="height:19; padding-right:16px;"">
+							
+							<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+								<tr>
+									<td width="82px;" nowrap>
+										;if IsDefined( compaund.ID )
+										<img src="/img/kpofin/img/cd_large.gif" style="padding-left:25px; padding-right:25px;" border="0">
+										;end
+									</td>
+									<td width="100%">
+										<h1 id="compaund_name_`compaund.type`"><a href="cs.exe?func=ll&objid=`compaund.id`" target="_blank">`compaund.name`</></h1>
+										<input id="compaund_id_`compaund.type`" type="hidden" value="`compaund.ID`">
+									</td>
+									
+									<td>
+										<img id="compaund_search_`compaund.type`" class="shadow" src="`.ModStylesPrefix()`img/search_32.png" alt="" title="Search workspace" ng-click="newTargetBrowseSearch('`compaund.type`');" style="margin:5px; cursor:pointer;">
+									</td>
+								</tr>
+							</table>
+						
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="valueHorizontalDivider" colspan="3" height="1">
+							<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+						</td>
+					</tr>
+					
+					//Attributes
+					<tr class="browseRow1">
+						<td width="13%" class="cmbase-browseListHeader" style="height:30px;">Attributes:</td>
+						<td width="85%" align="left" class="valueStatic" style="height:19; padding-right:25px; padding-left:25px;"">
+							<table width="100%" border="0">
+								;record attrRec
+								;for attrRec in compaund.attrs
+									<tr>
+										<td>`attrRec.key`: </td>
+										<td>`attrRec.value`</td>
+									</tr>
+								;end
+							</table>
+						<td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="valueHorizontalDivider" colspan="3" height="1">
+							<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+						</td>
+					</tr>
+					
+					//Documents
+					<tr class="browseRow1">
+						<td class="cmbase-browseListHeader" style="height:100%;">Documents:</td>
+						<td align="left" class="valueStatic" nowrap="" style="vertical-align: top;">
+							<div id="documents_source" style="height:100%; padding-right:20px; padding-top: 16px;">
+								<table width="100%">
+									<thead>
+										<tr>
+											<td class="label" align="center" nowrap>Type</td>
+											<td class="label" align="center" nowrap width="100%">Name</td>
+											<td class="label" align="center" nowrap>Modified</td>
+										</tr>
+									</thead>
+									<tbody>
+										;Record rec
+										;for rec in compaund.documents
+										<tr>
+											<td nowrap align="center">`%Lrec.Type`</td>
+											<td nowrap width="100%">`rec.Name`</td>
+											<td nowrap>`rec.Modified`</td>
+										</tr>
+										;end
+	
+									</tbody>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<!-- End File: kpofin/MergeInvoices/panel.html  -->
+;;end

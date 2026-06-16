@@ -1,0 +1,466 @@
+	<!-- File: transmittal/transmittal_respond.html -->
+	<!-- Request Handler: ll&objAction=respond -->
+
+	;DAPIVERSION	version
+	;Assoc			documents
+	;Assoc			document
+	;Record			nodeRec
+	;DAPINODE		original
+	;Record			originalNodeRec
+	;Object			originalWebNode
+	;Record			rec
+	;Object			webnode
+	;Object			open
+	;Assoc			displayParams
+	;Dynamic		status
+	;DAPINODE		node
+	;String			versionDisplay
+
+	;Object			prgCtx			= .PrgSession()
+	;String			img				= .Img()
+	;String			htmlPrefix		= .HTMLPrefix()
+	;Assoc			response		= .fResponse
+	;Assoc			data			= response.data
+	;Assoc			recipient		= data.recipient
+	;Object			webNodes 		= $WebNode.WebNodes
+	;Object			webNodeUtils 	= $WebNode.WebNodeUtils
+	;Object			webUtils		= $WebLL.WebUtils
+	;Integer		rowFactor		= 1
+	;String			currentURL		= $WebDsp.HTMLPkg.ArgsToURL( .fArgs )
+	;Object			dapiCtx			= .PrgSession().DSession()
+	;String			class_a			= ''
+	;String			class_r			= ''
+
+	;displayParams.class = ''
+	;webNode = webNodes.GetItem( $TypeTransmittal )
+	;nodeRec = webNodeUtils.NodeToWebNode(data.trans)
+	;open = WebNode.Cmd( "open" )
+	<style>
+		.checked {
+				background-color: lightgray;
+				border-radius: 10px;
+				height: 16px;
+				width: 16px;
+				border: 1px solid black;
+		}
+		
+
+		.browseListHeader .cellDivider{
+			/* width: 0px; */
+			max-width: 1px!important;
+			height: 19px!important;
+			padding: 0px!important;
+			margin: 0px!important;
+			display: table-cell!important;
+		}
+	</style>
+	
+	<link rel="stylesheet" type="text/css" href="`img`kpotransmittalextension/commentHistory/app.css" />
+	<script>
+		function doEdit(id) {
+			$('#newComment' + id).val($('#comment' + id).html()).show();
+			$('#comment' + id).hide();
+			$('#newRef' + id).val($('#ref' + id).html()).show();
+			$('#ref' + id).hide();
+			$('#save' + id).show();
+			$('#edit' + id).hide();
+		}
+		
+		function openModal(id, transId){
+
+			$.ajax({
+				url: baseURL + '?func=kpotransext.commentHistory',
+				data: { 
+					id		: id,
+					transId : transId
+				},
+			success: function( data ) {
+				var modal = document.querySelector('.center');
+				var rootTable = document.createElement("table");
+					rootTable.setAttribute('id', 'rootTable')
+					<!--header-->
+					var tr = document.createElement('tr');
+						tr.classList.add("browseListHeader")
+					var td = document.createElement('td');
+						td.classList.add("browseListHeaderType");
+						td.setAttribute('BACKGROUND', '`img`fon-table-header-blue.gif')
+						td.setAttribute('style', 'width: 8%')
+						td.textContent = "Comment text"
+					var tddate = document.createElement('td');
+						tddate.classList.add("browseListHeaderType");
+						tddate.setAttribute('BACKGROUND', '`img`fon-table-header-blue.gif')
+						tddate.textContent = "Response date"
+					var tdauthor = document.createElement('td');
+						tdauthor.classList.add("browseListHeaderType");
+						tdauthor.setAttribute('BACKGROUND', '`img`fon-table-header-blue.gif')
+						tdauthor.textContent = "Comment originator"
+					var tdref = document.createElement('td');
+						tdref.classList.add("browseListHeaderType");
+						tdref.setAttribute('BACKGROUND', '`img`fon-table-header-blue.gif')
+						tdref.textContent = "Reference"
+						tr.appendChild(td);
+						tr.appendChild(tddate);
+						tr.appendChild(tdauthor);
+						tr.appendChild(tdref);
+						rootTable.appendChild(tr);
+						modal.prepend(rootTable);
+					<!--content-->
+					var r = data.length;
+						for (i=0; i< r; i++){
+								var horizontalCellDivider = document.createElement('tr');
+									horizontalCellDivider.classList.add("horizontalCellDivider")
+								var browseRowDivider = document.createElement('td');
+									browseRowDivider.classList.add("browseRowDivider")
+									browseRowDivider.setAttribute('colspan', '100')
+									horizontalCellDivider.appendChild(browseRowDivider);
+								var trC = document.createElement('tr');
+								var tdC = document.createElement('td');
+									tdC.textContent = data[i].response
+								var tddateC = document.createElement('td');
+									tddateC.textContent = data[i].receipt_time
+								var tdauthorC = document.createElement('td');
+									tdauthorC.textContent = data[i].name
+								var tdrefC = document.createElement('td');
+									tdrefC.textContent = data[i].reference
+									trC.appendChild(tdC);
+									trC.appendChild(tddateC);
+									trC.appendChild(tdauthorC);
+									trC.appendChild(tdrefC);
+									rootTable.appendChild(trC);
+									rootTable.appendChild(horizontalCellDivider);
+						}
+				
+				$("#modal").css("display", "Block");
+				}
+			})
+
+		}
+
+		function closeModal (){
+			$("#modal").css("display", "none");
+			var deleteEl = document.querySelector("#rootTable");
+			deleteEl.remove();
+		}
+
+function doSave(id) {
+			if (($('#newComment' + id).val() != $('#comment' + id).html()) ||
+				($('#newRef' + id).val() != $('#ref' + id).html())) {
+				$.ajax({
+					url: baseURL + '?func=kpotransext.commentUpdate',
+					data: { 
+						id: id,
+						response: $('#newComment' + id).val(),
+						reference: $('#newRef' + id).val()
+					}
+				})
+				.done(function( msg ) {
+					if (msg.ok) {
+						$('#newComment' + id).hide();
+						$('#comment' + id).html($('#newComment' + id).val()).show();
+						$('#newRef' + id).hide();
+						$('#ref' + id).html($('#newRef' + id).val()).show();
+						$('#save' + id).hide();
+						$('#edit' + id).show();
+						$('#hist' + id).show();
+										
+					}
+					else {
+						$('#newComment' + id).hide();
+						$('#comment' + id).show();
+						$('#newRef' + id).hide();
+						$('#ref' + id).show();
+						$('#save' + id).hide();
+						$('#edit' + id).show();
+						console.log(msg);
+						alert(msg.errMsg);
+					}
+				})
+				.fail(function(err) {
+					$('#newComment' + id).hide();
+					$('#comment' + id).show();
+					$('#newRef' + id).hide();
+					$('#ref' + id).show();
+					$('#save' + id).hide();
+					$('#edit' + id).show();
+					console.log(err);
+					alert(err);
+				});
+			} else {
+				$('#newComment' + id).hide();
+				$('#comment' + id).show();
+				$('#newRef' + id).hide();
+				$('#ref' + id).show();
+				$('#save' + id).hide();
+				$('#edit' + id).show();
+			}
+		}
+		
+		function doAccept(id) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.commentAccept',
+				data: { 
+					id: id
+				}
+			})
+			.done(function( msg ) {
+				if (msg.ok) {
+					$('#r' + id).removeClass('checked');
+					$('#a' + id).addClass('checked');
+				}
+				else {
+					console.log(msg);
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});		
+		}
+		
+		function doReject(id) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.commentReject',
+				data: { 
+					id: id
+				}
+			})
+			.done(function( msg ) {
+				if (msg.ok) {
+					$('#a' + id).removeClass('checked');
+					$('#r' + id).addClass('checked');
+				}
+				else {
+					console.log(msg);
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+		
+		function generateCommentSheets() {
+			
+			$("#loadingDiv").dialog({
+				width: 150,
+				height: 140,
+				hide: 'slide',
+				show: 'slide',
+				modal: true,
+				autoOpen: false,
+				open: function(event, ui) {
+					$(".ui-dialog-titlebar-close", ui.dialog | ui).hide();
+					$(".ui-dialog-titlebar", ui.dialog | ui).hide();
+				}
+			});
+			
+			$.ajax({
+				url: baseURL + '?func=kpotransext.generateCommentSheets',
+				data: { 
+					id: `data.trans.pId` 
+				},
+				beforeSend: function() {
+					$("#loadingDiv").dialog('open').html("<p style='text-align:center;font-weight: bold;'>Please Wait...</p><div style='text-align:center;'><img src='`img`circleecm_progmeter40x40.gif' /></div>");
+				}
+			})
+			.done(function( msg ) {
+				if (msg.ok) {
+					$("#loadingDiv").dialog('close');
+					alert('`[TRANSMITTALEXTENSION_MESSAGE.CommentSheetsGenerated]`');
+				}
+				else {
+					$("#loadingDiv").dialog('close');
+					console.log(msg);
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+	</script>
+
+	;if ( Length(data.History) > 0 )
+		<br />
+		
+		;;call <htmlPrefix + "box.html">( "BEGIN" )
+		;;call <htmlPrefix + "box.html">( "BEGIN_TITLE_BAR" )
+		<table class="tightTable">
+		<tr>
+			<td class="browseBoxHeader" style="width: 100%;">
+				`[TRANSMITTAL_HTMLLABEL.Responses]`
+			</td>
+		</tr>
+		</table>
+		;;call <htmlPrefix + "box.html">( "END_TITLE_BAR", displayParams )
+		
+		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+		
+		<table width="100%" cellspacing="0" cellpadding="0" border="0">
+		<tr class="browseListHeader">
+			<td width="5%" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderType" scope="colgroup" style="white-space: nowrap;">
+				<a href="`data.sortURLSubType`">`[WEBDOC_HTMLLABEL.Type]`</a>`%LwebUtils.SortIndicatorGet( .fArgs, 'subtype' )`
+			</td>
+			<td class="cellDivider"></td>
+			<td width="45%" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderName" scope="colgroup" style="white-space: nowrap;">
+				<a href="`data.sortURLName`">`[Transmittal_HTMLLabel.Document]`</a>`%LwebUtils.SortIndicatorGet( .fArgs, 'name' )`
+			</td>
+			;//TL redefine width from 20 to 5
+			<td class="cellDivider"></td>
+			<td width="5%" STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderNumber" scope="colgroup" style="white-space: nowrap;">
+				`[Transmittal_HTMLLabel.Version]`&nbsp;
+			</td>
+			;//TL redefine width from 35 to 15
+			<td width="15%" class="cellDivider"></td>
+			<td STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderDate" scope="colgroup" style="white-space: nowrap;">
+				<a href="`data.sortURLResponseDate`">`[Transmittal_HTMLLabel.ResponseDate]`</a>`%LwebUtils.SortIndicatorGet( .fArgs, 'responsedate' )`
+			</td>
+			;//TL Discipline Column
+			<td width="15%" class="cellDivider"></td>
+			<td STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderDate" scope="colgroup" style="white-space: nowrap;">
+				`[TRANSMITTALEXTENSION_HTMLLABEL.Discipline]`
+			</td>
+			;//TL Comments Originator Column
+			<td width="15%" class="cellDivider"></td>
+			<td STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderDate" scope="colgroup" style="white-space: nowrap;">
+				`[TRANSMITTALEXTENSION_HTMLLABEL.CommentOriginatorName]`
+			</td>
+			;//TL Action Column
+			<td width="5%" class="cellDivider"></td>
+			<td STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" class="browseListHeaderDate" scope="colgroup" style="white-space: nowrap;">
+				`[TRANSMITTALEXTENSION_HTMLLABEL.Action]`
+			</td>
+		</tr>
+		
+		;;call <htmlPrefix + "list.html">( "Thick_Line" )
+		;data.History = $KPOTRANSMITTALEXTENSION.Utils.CheckCommens(dapiCtx, data.History)
+		;for rec in data.History
+			;rowfactor ^= 1
+			
+			<tr class="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+				;if ( IsDefined( rec.DocNode ) )
+					;node = rec.DocNode
+					;webNode = webNodes.GetItem( node.pSubType )
+					;open = webNode.Cmd( 'open' )
+					;nodeRec = rec.DocNodeRec
+					;original = rec.OriginalNode
+					;originalNodeRec = rec.OriginalNodeRec
+					;originalWebNode = webNodes.GetItem( original.pSubType )
+					
+					;Object browse = webNode.Cmd( 'browse' )
+					<TD CLASS="browseItemType" NOWRAP>`%Lbrowse.DisabledUnescapedLink( prgCtx, .fArgs, originalNodeRec, originalWebNode.IMG( originalNodeRec ) )`</TD>
+					<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					
+					<TD CLASS="browseItemName" SCOPE="rowgroup" NOWRAP>
+						;if ( rec.Visible )
+							&nbsp;<A href="`.URL()`?func=ll&objid=`original.pID`&objaction=browse" target="_blank">`original.pName`</A>
+							;;call <htmlPrefix + "functionmenusnip.html">( original.pID )
+						;else
+							`Str.Format( 'Unknown (%1)', original.pID )`
+						;end
+					</TD>
+					
+					<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					
+					<TD CLASS="browseItemNumber" NOWRAP>`rec.DisplayVersion`&nbsp;</TD>
+				;else
+					<TD CLASS="browseItemType" NOWRAP>&nbsp;</TD>
+					<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					
+					<TD CLASS="browseItemName" SCOPE="rowgroup">
+						`[TRANSMITTAL_HTMLLABEL.AllDocuments]`
+					</TD>
+					
+					<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					<TD CLASS="browseItemNumber" NOWRAP>&nbsp;</TD>
+				;end
+				
+				<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+				<TD CLASS="browseItemDate" NOWRAP>&nbsp;&nbsp;`$WebDsp.HTMLPkg.FmtDate(rec.receipt_time, true)`&nbsp;&nbsp;</TD>
+				
+				;//TL Discipline Column
+				<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+				<TD CLASS="browseItemDate" NOWRAP>&nbsp;&nbsp;`rec.discipline`&nbsp;&nbsp;</TD>
+				
+				;//TL Comments Originator Column
+				;if IsDefined(rec.comments_originator_id)
+					;status = UAPI.GetById(prgCtx.fUsession.fSession, rec.comments_originator_id)
+					;if !IsError(status)
+						;status = (IsDefined(status[1].FirstName) ? status[1].FirstName : 'N/A') + ' ' + (IsDefined(status[1].LastName) ? status[1].LastName : 'N/A')
+					;else
+						;status = ' '
+					;end 
+				;end
+				<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+				<TD CLASS="browseItemDate" NOWRAP>&nbsp;&nbsp;`status`&nbsp;&nbsp;</TD>
+				
+				;//TL Action Column
+				<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+				<TD CLASS="browseItemDate" NOWRAP>
+	<a id="hist`rec.id`" htef="#" onclick="openModal(`rec.id`, `rec.trans_id`)"  `rec.Editted ? "" : "style='display:none'"`><img height="15" src="/img/sapdmhomepage/search.png" class="pic_button" title="`[TRANSMITTALEXTENSION.History]`"></a>
+					<a id="edit`rec.id`" htef="#" onclick="doEdit(`rec.id`)"><img src="`img`edit-button.gif" class="pic_button" title="`[TRANSMITTALEXTENSION.Edit]`"></a>
+					<a id="save`rec.id`" htef="#" onclick="doSave(`rec.id`)" style="display:none"><img src="`img`addvers.gif" class="pic_button" title="`[TRANSMITTALEXTENSION.Save]`"></a>
+					;if IsDefined(rec.comment_accepted) && rec.comment_accepted == 1
+						;class_a = 'class=checked'
+						;class_r = ''
+					;elseif IsDefined(rec.comment_accepted) && rec.comment_accepted == 0
+						;class_a = ''
+						;class_r = 'class=checked'
+					;else
+						;class_a = ''
+						;class_r = ''
+					;end
+					<a htef="#" onclick="doAccept(`rec.id`)"><img src="`img`check.gif" id="a`rec.id`" `class_a`></a>
+					<a htef="#" onclick="doReject(`rec.id`)"><img src="`img`uncheck.gif" id="r`rec.id`" `class_r`></a>
+					&nbsp;&nbsp;
+				</TD>
+			</TR>
+
+			<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+				<TD CLASS="browseItemType" NOWRAP>&nbsp;</TD>
+				<TD class="cellDivider"><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+
+				<TD CLASS="browseItemName" colspan="11">
+					<div style="font-style: italic;">
+						<span id="comment`rec.id`">`rec.response`</span>
+						<textarea id="newComment`rec.id`" style="display:none;width:100%;height:50px;"></textarea>
+						<br \>Ref: 
+						<span id="ref`rec.id`">`rec.reference`</span>
+						<textarea id="newRef`rec.id`" style="display:none;width:100%;height:18px;"></textarea>
+					</div>
+					;if ( IsDefined( rec.AttachmentNodeRec ) )
+						;webNode = webNodes.GetItem( rec.AttachmentNodeRec.SubType )
+						;open = webNode.Cmd( 'open' )
+
+						<img style="width: 12px; height: 11px; border: none;" alt="Attachment" src="`img`clip.gif" />
+						<a href="`%Lopen.URL( .fArgs, rec.AttachmentNodeRec )`">`%LwebNode.Img( rec.AttachmentNodeRec )`</A>
+						<a href="`%Lopen.URL( .fArgs, rec.AttachmentNodeRec )`">`rec.AttachmentNodeRec.Name`</a>
+						;;call <htmlPrefix + "functionmenusnip.html">( rec.AttachmentNodeRec.dataID )
+					;end
+				</TD>
+			</TR>
+
+		;;call <htmlPrefix + "list.html">( "Thin_Line" )
+		;end
+
+		</TABLE>
+
+		;;call <htmlPrefix + "box.html">( "END_SECTION" )
+		;;call <htmlPrefix + "box.html">("BEGIN_BUTTON_BAR")
+
+		<INPUT CLASS="button" TYPE="button" VALUE="`[TRANSMITTALEXTENSION_HTMLLABEL.GenerateCommentSheets]`" onclick="generateCommentSheets()">
+		<input class="button" type="button" value="`[WEBDOC_HTMLLABEL.CloseButtonLabel]`" onclick="javascript:window.location.href='`.fRequest.nextUrl`'" />
+		
+		;;call <htmlPrefix + "box.html">("END_BUTTON_BAR")
+		
+		;;call <htmlPrefix + "box.html">( "END" )
+	;end
+
+	</form>
+	<div id="loadingDiv"></div>
+	<div id="modal" class="modal" >
+			<div class="center">
+				<div>
+					<input style="margin-left: 45.5%" class="button" type="button" value="Close" onclick="closeModal()">
+				</div>
+			</div>
+		</div>
+
+	<!-- End File: kpotransmittalextension::transmittal-consolidate.html -->

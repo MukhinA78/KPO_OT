@@ -1,0 +1,448 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	
+	<!-- File: kpodictionaries/pme_attrpainterset.html -->
+	
+	;Assoc		childAttr
+	;Assoc		childValAssoc
+	;Boolean	valignTop
+	;Boolean	childMultiple
+	;Integer	i
+	;Integer	j
+	;Integer	k
+	;Integer	myValuesLen
+	;Integer	numColumns
+	;Integer	childValuesLen
+	;Object		llAttr
+	;Object		webAttr
+	;Record		rec
+	;String		childFieldName
+	;String		myFieldName
+	;String		myValueFieldName
+	;String		rowInfo
+	;String		valueFieldName
+	;Dynamic	item
+	;Dynamic	id
+	
+	;Assoc		valueAssoc = value
+	;Boolean	multiple = !( attr.FixedRows && ( attr.NumRows == 1 ) )
+	;Integer	rowFactor = 1
+	;Integer	numChildren = Length( attr.Children )
+	;Object		llAttributeSubsystem = $LLIApi.LLAttributeSubsystem
+	;Object		webAttributeSubsystem = $WebAttribute.WebAttributeSubsystem
+	;String		attrIDStr = Str.ValueToString( attr.ID )
+	;String		img = .Img()
+	;Boolean	noApplet = $Webll.WebUtils.NoJavaInHTML( prgCtx )
+	;String		menuID = attrIDStr + "M"  //Adding "M" guaranties that Main menu has unique ID
+	<!-- OVERRIDE -->
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--
+	
+		function goNewAttr( objName, attrID )
+		{
+			newAttrSubmit( objName, attrID );
+		}
+		
+		function showAddAttrMenu( menuId )
+		{
+			var parentNode = document.getElementById( menuId + 'Select' )
+			var menu = document.getElementById( menuId )
+			
+			if ( menu.offsetWidth > parentNode.offsetWidth )
+			{
+				menu.style.left = getX( parentNode ) +  parentNode.offsetWidth - menu.offsetWidth
+			}
+			else
+			{
+				menu.style.left = getX( parentNode )
+				menu.style.width = parentNode.offsetWidth
+			}
+			
+			showMenu( menuId )
+		}
+	%//-->
+	</SCRIPT>
+	
+	//	Set painting mode.
+	
+	;data.Painting = TRUE
+	
+	;if attr.ID == 1
+		
+		//	The root set.
+		
+		//	Display the root set label and the new attribute popup.
+		
+		<TR>
+			<TD COLSPAN="3">
+				<TABLE WIDTH="100%" CELLPADDING="1" CELLSPACING="0" BORDER="0">
+					<TR CLASS="editCategoryTitleRow">
+						<TD>&nbsp;`attr.DisplayName`</TD>
+						
+						;if !readOnly
+							<TD NOWRAP ALIGN="RIGHT" WIDTH="1%" >
+								<DIV ID="`menuID`Select" CLASS="addItemMenuSelect" STYLE="width: 140px" ONCLICK="javascript:showAddAttrMenu( '`menuID`' );return false;">
+									<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+										<TR>
+											<TD WIDTH="1%" STYLE="padding: 1px; padding-right: 4px;"><IMG ALT="" SRC="`img`spacer.gif" WIDTH="1" HEIGHT="1"></TD>
+											<TD WIDTH="100%" ID="`menuID`SelectTitle" CLASS="selectTitle"><A ID="menu_`menuID`_lnk" TITLE="`Str.Format( [WEBNODE_HTMLLABEL.SelectToAccess1Menu], [WebAttribute_HTMLLabel.AddNewAttribute__] )`" HREF="#" onClick="showAddAttrMenu( '`menuID`' );return false;">`[WebAttribute_HTMLLabel.AddNewAttribute__]`</A></TD>
+											<TD WIDTH="1%"><IMG ID="menu_`menuID`_arrow" CLASS="selectArrow" ALT="`Str.Format( [WEBNODE_HTMLLABEL.SelectToAccess1Menu], [WebAttribute_HTMLLabel.AddNewAttribute__] )`" TITLE="`Str.Format( [WEBNODE_HTMLLABEL.SelectToAccess1Menu], [WebAttribute_HTMLLabel.AddNewAttribute__] )`" SRC="`img`selectarrow.png" WIDTH="19" HEIGHT="17"></TD>
+										</TR>
+									</TABLE>
+									
+									<DIV ID="`menuID`" CLASS="menu">
+										
+										;for item in data.NewAttrRecs
+											
+											;if ( IsUndefined( item.name ) )
+												
+												<DIV CLASS="menuDivider"><IMG SRC="`img`spacer.gif" ALT="" WIDTH="1" HEIGHT="1"></DIV>
+											;else
+												
+												;id = Str.Format( "%1%2", menuID, i )
+												
+												<DIV ID="`id`" CLASS="menuItem" ONCLICK="goNewAttr( `item.LLAttribute.fType`, '`attr.ID`' )" ONMOUSEOVER="javascript:hiLight( '`id`' );" ONMOUSEOUT="javascript:loLight( '`id`' );" style="width: 140px">
+													<A ID="menuItem_`menuID`_lnk" HREF="#" ONCLICK="goNewAttr( `item.LLAttribute.fType`, '`attr.ID`' )">`%Litem.Name`</A>
+												</DIV>
+											;end
+											
+											;i = i + 1
+										;end
+									</DIV>
+								</DIV>
+							</TD>
+						;end
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+		
+		//	Display the root set content.
+		
+		<TR CLASS="editCategoryHeaderRow">
+			<TD SCOPE="colgroup" NOWRAP>&nbsp;`[WebAttribute_HTMLLabel.Type]`&nbsp;</TD>
+			<TD SCOPE="colgroup" >&nbsp;`[WebAttribute_HTMLLabel.Rows]`&nbsp;</TD>
+			<TD SCOPE="colgroup" WIDTH=100%>&nbsp;`[WebAttribute_HTMLLabel.AttributeItems]`&nbsp;</TD>
+		</TR>
+		
+		;if Length( attr.Children ) == 0
+			
+			<TR BGCOLOR="#FFFFFF">
+				;if IsFeature( data, "BuildInstruction" ) && Length( data.BuildInstruction ) > 0
+					<TD COLSPAN="3">&nbsp;`data.BuildInstruction`</TD>
+				;else
+					<TD COLSPAN="3">&nbsp;`[WebAttribute_HTMLLabel.BuildCategoryInstruction]`</TD>
+				;end
+			</TR>
+			
+		;else
+			;for childAttr in attr.Children
+				
+				;llAttr = llAttributeSubsystem.GetItem( childAttr.Type )
+				;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+				
+				;childValAssoc = valueAssoc.Values[ 1 ].( childAttr.ID )
+				;childValuesLen = Length( childValAssoc.Values )
+				
+				;childMultiple = ( childValuesLen > 1 )
+				;valignTop = childMultiple || webAttr.fLabelValignTop || ( llAttr.fContainer )
+				
+				;rowInfo = Str.ValueToString( childAttr.NumRows )
+				
+				;if !childAttr.FixedRows
+					;rowInfo = Str.Format( [WebAttribute_HTMLLabel.NumRows_NumMaxRows_], rowInfo, childAttr.MaxRows )
+				;else
+					;rowInfo = Str.Format( [WebAttribute_HTMLLabel.NumRows_Locked_], rowInfo, childAttr.MaxRows )
+				;end
+				
+				<TR>
+					<TD CLASS="attrLabel" SCOPE="rowgroup" VALIGN="`valignTop?'TOP':'MIDDLE'`" NOWRAP>&nbsp;`llAttr.fName`&nbsp;</TD>
+					<TD CLASS="attrLabel" VALIGN="`valignTop?'TOP':'MIDDLE'`" NOWRAP>&nbsp;`rowInfo`&nbsp;</TD>
+					
+					<TD>
+						
+						//	Display the child attribute label.
+						
+						;if llAttr.fContainer
+							
+							;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrPainterHTML>( prgCtx, request, data, attr, childAttr, childValAssoc, fieldName, readOnly )
+						
+						;else
+							
+							<TABLE CLASS="specificAttrTable" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+								<TR>
+								;childFieldName = Str.Format( '%1_%2', fieldName, childAttr.ID )
+								;if childMultiple
+									<TD CLASS="label" VALIGN="TOP" ROWSPAN="1" NOWRAP>
+								;else
+									<TD CLASS="label" VALIGN="`valignTop?'TOP':'MIDDLE'`" NOWRAP>
+								;end
+								
+								&nbsp;<A ID="label`childFieldName`" HREF="#" onClick="editAttrSubmit( '`childAttr.ID`' )">`childAttr.DisplayName`</A>:&nbsp;
+								
+								;if IsFeature( childAttr, "Required" ) && childAttr.Required
+									<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">&nbsp;
+								;end
+								</TD>
+								
+								<TD CLASS="specificAttrTable">
+									
+									;for i = 1 to childValuesLen
+										
+										;valueFieldName = Str.Format( '%1_%2', childFieldName, i )
+										
+										<TABLE CLASS="specificAttrTable" CELLPADDING="0" CELLSPACING="0" BORDER="0">
+											<TR  CLASS="attributeRow">
+												<TD NOWRAP>
+													;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrPainterHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ i ], valueFieldName, readOnly )
+													
+													;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+														
+														;if childValuesLen == 1
+															<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+														;elseif childValuesLen >= childAttr.MaxRows
+															<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+														;else
+															<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+														;end
+													;end
+												</TD>
+											</TR>
+										</TABLE>
+									;end
+								</TD>
+								</TR>
+							</TABLE>
+						;end
+					</TD>
+				</TR>
+			;end
+		;end
+	;else
+		
+		//	Non-root set.
+		
+		<TABLE CLASS="specificAttrTable" CELLSPACING="0" CELLPADDING="0" BORDER="0" WIDTH="100%">
+		
+		//	Display the set label and the new attribute popup.
+		
+		<TR>
+			;numColumns = numChildren
+			
+			;if !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+				;numColumns += 1
+			;end
+			
+			;if multiple
+				<TD COLSPAN="`numColumns`">
+			;else
+				<TD COLSPAN="2">
+			;end
+				
+				<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0">
+					<TR CLASS="containerAttributeHeader">
+						
+						;if multiple
+							<TD COLSPAN="`numColumns`"><A HREF="#" onClick="editAttrSubmit( '`attr.ID`' )">`attr.DisplayName`</A>&nbsp;</TD>
+						;else
+							<TD><A ID="set_`attr.DisplayName`" HREF="#" onClick="editAttrSubmit( '`attr.ID`' )">`attr.DisplayName`</A>&nbsp;</TD>
+						;end
+						
+						;if !readOnly
+							<TD NOWRAP ALIGN="RIGHT">
+								
+								<DIV ID="`menuID`Select" CLASS="addItemMenuSelect" STYLE="width: 140px" ONCLICK="javascript:showAddAttrMenu( '`menuID`' );return false;">
+									<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="100%">
+										<TR>
+											<TD WIDTH="1%" STYLE="padding: 1px; padding-right: 4px;"><IMG ALT="" SRC="`img`spacer.gif" WIDTH="1" HEIGHT="1"></TD>
+											<TD WIDTH="100%" ID="`menuID`SelectTitle" CLASS="selectTitle"><A ID="menu_`menuID`_lnk" HREF="#" onClick="showAddAttrMenu( '`menuID`' );return false;">`[WebAttribute_HTMLLabel.AddNewAttribute__]`</A></TD>
+											<TD WIDTH="1%"><IMG ID="menu_`menuID`_arrow" CLASS="selectArrow" ALT="" SRC="`img`selectarrow.png" WIDTH="19" HEIGHT="17"></TD>
+										</TR>
+									</TABLE>
+									
+									<DIV ID="`menuID`" CLASS="menu">
+										
+										;for item in data.NewAttrRecs
+											;if IsDefined( item.Name ) && !item.LLAttribute.fInRootSetOnly
+												;id = Str.Format( "%1%2", menuID, i )
+												
+												<DIV ID="`id`" CLASS="menuItem" ONCLICK="goNewAttr( `item.LLAttribute.fType`, '`attr.ID`' )" ONMOUSEOVER="javascript:hiLight( '`id`' );" ONMOUSEOUT="javascript:loLight( '`id`' );" style="width: 140px">
+													<A ID="menuItem_`id`_lnk" HREF="#" ONCLICK="goNewAttr( `item.LLAttribute.fType`, '`attr.ID`' )">`%Litem.Name`</A>
+												</DIV>
+											;end
+											;i = i + 1
+										;end
+									</DIV>
+								</DIV>
+							</TD>
+						;end
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+		
+		;if multiple
+			
+			//	The repeating set child attributes display.
+			
+			;if numChildren > 0
+				
+				;myFieldName = Str.Format( '%1_%2', fieldName, attr.ID )
+				;myValuesLen = Length( valueAssoc.Values )
+				
+				//	Display the child attributes labels.
+				
+				<TR CLASS="unlockedContainerAttributeHeaderRow">
+					
+					;for i = 1 to numChildren
+						
+						;childAttr = attr.Children[ i ]
+						;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+						
+						;if i == numChildren
+							<TD NOWRAP WIDTH=100%>
+						;else
+							<TD NOWRAP>
+						;end
+						
+						&nbsp;<A ID="`childAttr.DisplayName`_`myFieldName`" HREF="#" onClick="editAttrSubmit( '`childAttr.ID`' )">`childAttr.DisplayName`</A>&nbsp;
+						;if IsFeature( childAttr, "Required" ) && childAttr.Required
+							<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">&nbsp;
+						;end
+						
+						</TD>
+					;end
+					
+					;if multiple && !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+						<TD ALIGN="CENTER">`[WebAttribute_HTMLLabel.Row]`</TD>
+					;end
+				</TR>
+				
+				//	Display the child attributes values.
+				
+				;for i = 1 to myValuesLen
+					
+					;myValueFieldName = Str.Format( '%1_%2', myFieldName, i )
+					;rowFactor ^= 1
+					
+					<TR CLASS="`Str.Format( 'browseRow%1', rowFactor + 1 )`">
+						;for j = 1 to numChildren
+							
+							;childAttr = attr.Children[ j ]
+							;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+							;childValAssoc = valueAssoc.Values[ i ].( childAttr.ID )
+							;childFieldName = Str.Format( '%1_%2', myValueFieldName, childAttr.ID )
+							;childValuesLen = Length( childValAssoc.Values )
+							
+							<TD VALIGN="TOP">
+								
+								;for k = 1 to childValuesLen
+									
+									;valueFieldName = Str.Format( '%1_%2', childFieldName, k )
+									
+									<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0">
+										<TR CLASS="attributeRow">
+											<TD NOWRAP>
+												;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrPainterHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ k ], valueFieldName, readOnly )
+												
+												;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+													;if childValuesLen == 1
+														<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`k+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+													;elseif childValuesLen >= childAttr.MaxRows
+														<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+													;else
+														<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`k+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A>
+													;end
+												;end
+											</TD>
+										</TR>
+									</TABLE>
+								;end
+							</TD>
+						;end
+						
+						;if !attr.FixedRows && !readOnly && ( attr.MaxRows != 1 )
+							<TD CLASS="addDeleteBox" VALIGN="MIDDLE" NOWRAP>
+							
+							;if myValuesLen == 1
+								<A HREF="#" onClick="addRowSubmit( '`myFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddRow]`" TITLE="`[WebAttribute_AltTextLabel.AddRow]`" BORDER="0"></A></TD>
+							;elseif myValuesLen >= attr.MaxRows
+								<A HREF="#" onClick="delRowSubmit( '`myValueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisRow]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteRow]`" TITLE="`[WebAttribute_AltTextLabel.DeleteRow]`" BORDER="0"></A></TD>
+							;else
+								<A HREF="#" onClick="addRowSubmit( '`myFieldName`', '`i+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddRow]`" TITLE="`[WebAttribute_AltTextLabel.AddRow]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`myValueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisRow]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteRow]`" TITLE="`[WebAttribute_AltTextLabel.DeleteRow]`" BORDER="0"></A></TD>
+							;end
+							
+						;end
+					</TR>
+					<TR CLASS="horizontalCellDivider"><TD CLASS="browseRowDivider" COLSPAN="100"><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="1" BORDER="0"></TD></TR>
+				;end
+			;end
+		;else
+			
+			//	Single set display.
+			
+			;for i = 1 to numChildren
+				
+				;childAttr = attr.Children[ i ]
+				;webAttr = webAttributeSubsystem.GetItem( childAttr.Type )
+				
+				;childValAssoc = valueAssoc.Values[ 1 ].( childAttr.ID )
+				;childValuesLen = Length( childValAssoc.Values )
+				
+				;childMultiple = ( childValuesLen > 1 )
+				;valignTop = childMultiple || webAttr.fLabelValignTop
+				
+				<TR>
+					
+					//	Display the child attribute labels.
+					;childFieldName = Str.Format( '%1_%2_%3_%4', fieldName, attr.ID, 1, childAttr.ID )
+					;if childMultiple
+						<TD CLASS="label" VALIGN="TOP" ROWSPAN="1" NOWRAP>
+					;else
+						<TD CLASS="label" VALIGN="`valignTop?'TOP':'MIDDLE'`" NOWRAP>
+					;end
+							
+							&nbsp;&nbsp;<A ID="label`childFieldName`" HREF="#" onClick="editAttrSubmit( '`childAttr.ID`' )">`childAttr.DisplayName`</A>:&nbsp;
+
+							;if IsFeature( childAttr, "Required" ) && childAttr.Required
+								<IMG SRC="`img`required.gif" ALT="`[WebAttribute_AltTextLabel.Required]`" TITLE="`[WebAttribute_AltTextLabel.Required]`" BORDER="0">&nbsp;
+							;end
+						
+						</TD>
+						
+					//	Display the child attribute values.
+					
+					<TD WIDTH="100%">
+						
+						;for j = 1 to childValuesLen
+							
+							;valueFieldName = Str.Format( '%1_%2', childFieldName, j )
+							
+							<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0">
+								<TR CLASS="attributeRow">
+									<TD NOWRAP>
+										
+										;;call <webAttr.Module().HTMLPrefix() + webAttr.fAttrPainterHTML>( prgCtx, request, data, attr, childAttr, childValAssoc.Values[ j ], valueFieldName, readOnly )
+										
+										;if !childAttr.FixedRows && !readOnly && ( childAttr.MaxRows != 1 )
+											;if childValuesLen == 1
+												<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`j+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A>
+											;elseif childValuesLen >= childAttr.MaxRows
+												<A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A><BR>
+											;else
+												<A HREF="#" onClick="addRowSubmit( '`childFieldName`', '`j+1`' )"><IMG SRC="`img`add-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.AddValue]`" TITLE="`[WebAttribute_AltTextLabel.AddValue]`" BORDER="0"></A><IMG HEIGHT="20" ALT="" SRC="`img`spacer.gif" WIDTH="3" BORDER="0"><A HREF="#" onClick="delRowSubmit( '`valueFieldName`', '`[WebAttribute_JavaErrMsg.ConfirmDeleteThisValue]`' )"><IMG SRC="`img`delete-row.gif" WIDTH="16" HEIGHT="16" ALT="`[WebAttribute_AltTextLabel.DeleteValue]`" TITLE="`[WebAttribute_AltTextLabel.DeleteValue]`" BORDER="0"></A><BR>
+											;end
+										;end
+									</TD>
+								</TR>
+							</TABLE>
+						;end
+					</TD>
+				</TR>
+			;end
+		;end
+		
+		</TABLE>
+	;end
+	
+	<!-- End File: kpodictionaries/pme_attrpainterset.html -->
+;;end

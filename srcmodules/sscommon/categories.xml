@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<categories>
+  <Cat01>
+    <DisplayName>Warehouse &amp; Materials Common Profile</DisplayName>
+    <Attributes>{ "Template Type", "Sequence Number", "Document Type", "#", "Author", "PO", "Old Number", "PID", "Call-off", "System:Created", "System:Created By", "System:Description.en", "WO Number"}</Attributes>
+  </Cat01>
+  <Cat02>
+    <DisplayName>Warehouse &amp; Materials</DisplayName>
+    <Attributes>{ "Template Type", "Sequence Number", "Document Type", "#", "Author", "Contract", "PO lines", "Old Number", "PID", "System:Created", "System:Created By", "System:Description.en", "WO Number"}</Attributes>
+  </Cat02>
+  <Cat10>
+    <DisplayName>Create from template</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat10>
+  <Cat11>
+    <DisplayName>Attributes</DisplayName>
+    <Attributes>{"Contract Number", "Contract Name", "Vendor Name", "Vendor Code", "Currency", "Validity End", "Contract Owner", "WBS Elements", "Original Value", "Agreement Type"}</Attributes>
+  </Cat11>
+  <Cat12>
+    <DisplayName>Extended Attributes</DisplayName>
+    <Attributes>{"Contractor’s Designated Representative", "Contractor’s Designated Representative (RUS)", "Contractor’s Designated Representative Job Title", "Company Designated Representative", "Company Designated Site Representative", "Company Designated Representative Job Title","Contract Title", "CDR", "CDR (RUS)", "CDSR", "CDSR (RUS)"}</Attributes>
+  </Cat12>
+  <Cat13>
+    <DisplayName>Extended attributes for CON</DisplayName>
+    <Attributes>{"Contract Title"}</Attributes>
+  </Cat13>
+	<Cat14>
+    <DisplayName>Attributes_BW</DisplayName>
+    <Attributes>{"Contract Name_BW","Vendor Name_BW"}</Attributes>
+  </Cat14>
+  <Cat20>
+    <DisplayName>Document category (CS)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat20>
+  <Cat21>
+    <DisplayName>Document category (RFQ)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat21>
+  <Cat22>
+    <DisplayName>Document category (SI)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat22>
+  <Cat23>
+    <DisplayName>Document category (MoR)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat23>
+  <Cat24>
+    <DisplayName>Document category (MoM)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat24>
+  <Cat25>
+    <DisplayName>Document category (VO)</DisplayName>
+    <Attributes>{"Complete Number"}</Attributes>
+  </Cat25>
+
+  <Cat30>
+    <DisplayName>CS</DisplayName>
+    <Attributes>{"Due Date", "Issued Date", "Recipient"}</Attributes>
+  </Cat30>
+  <Cat31>
+    <DisplayName>MoM</DisplayName>
+    <Attributes>{"Reference Number", "Originator (external)", "Originator (internal)"}</Attributes>
+  </Cat31>
+  <Cat32>
+    <DisplayName>SI</DisplayName>
+    <Attributes>{"Originator"}</Attributes>
+  </Cat32>
+  <Cat33>
+    <DisplayName>RFQ</DisplayName>
+    <Attributes>{"Reference Number", "Due Date", "System:Description.en", "System:Description.ru_RU", "Recipient (external)"}</Attributes>
+  </Cat33>
+  <Cat34>
+    <DisplayName>PAC</DisplayName>
+    <Attributes>{"Recipient"}</Attributes>
+  </Cat34>
+  <Cat35>
+    <DisplayName>FAC</DisplayName>
+    <Attributes>{"Recipient"}</Attributes>
+  </Cat35>
+  <Cat36>
+    <DisplayName>FAS</DisplayName>
+    <Attributes>{"Recipient"}</Attributes>
+  </Cat36>
+  <Cat37>
+    <DisplayName>COL</DisplayName>
+    <Attributes>{"Recipient"}</Attributes>
+  </Cat37>
+  
+  <Cat40>
+    <DisplayName>Template CON</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat40>
+  <Cat41>
+    <DisplayName>Template CS</DisplayName>
+    <Attributes>{ "Template Type", "System:Created", "System:Description.en", "System:Description.ru_RU"}</Attributes>
+  </Cat41>
+  <Cat42>
+    <DisplayName>Template FAC</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat42>
+  <Cat43>
+    <DisplayName>Template FAS</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat43>
+  <Cat44>
+    <DisplayName>Template MoM</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat44>
+  <Cat45>
+    <DisplayName>Template MoR</DisplayName>
+    <Attributes>{ "Template Type", "System:Created", "System:Description.en", "System:Description.ru_RU"}</Attributes>
+  </Cat45>
+  <Cat46>
+    <DisplayName>Template PAC</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat46>
+  <Cat47>
+    <DisplayName>Template RFQ</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat47>
+  <Cat48>
+    <DisplayName>Template SI</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat48>
+  <Cat49>
+    <DisplayName>Template SRS</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat49>
+  <Cat50>
+    <DisplayName>Template VO</DisplayName>
+    <Attributes>{ "Template Type", "System:Created", "System:Description.en"}</Attributes>
+  </Cat50>
+  <Cat51>
+    <DisplayName>Template CCC</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat51>
+   <Cat52>
+    <DisplayName>Template COL</DisplayName>
+    <Attributes>{ "Template Type", "System:Created"}</Attributes>
+  </Cat52>
+  
+   <Cat53>
+    <DisplayName>Correspondence Profile</DisplayName>
+    <Attributes>{ "Template Type", "Issued", "Complete #", "Their #", "To", "System:Node name"}</Attributes>
+  </Cat53>
+  
+</categories>

@@ -1,0 +1,125 @@
+#panel-container {
+	display: flex;
+	display: -ms-flexbox;
+	overflow-x:hidden;
+	flex-direction: row;
+	border: 0px solid silver;
+}
+.splitter-v {
+	flex: 0 0 auto;	
+	width: 24px;
+	background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAABuCAMAAAAklwKEAAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAsdQTFRFAAAASU1OSUxOSUxOSUxOSUxOSUxNSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxPSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOR01OSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSU1OSUtLSUxOSUxOSUxOSUxOSUxOQEBASkxOSUxOSUxOSUxOSUxOSUxOSU1QSUxOSUxOSUxOSUxOSUxNVVVVSExOSUxOSUxOSUxOSUxOSU1OSUxOSUxOSUlJSExNSUxOSUxOSUxOSUxOTExMSUxOSUxOSUxOSUxOSExOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxPSUxOSUxOSUxOQkhISkxOSUxOSUxOSUxOSUtOSUtOSUxOSUxOSExNSUxOSUxOSUxOSUxOSUxOSUtNSUxOSUxOSUxOSUxOSUpNSUxOSUxOSUlJSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSUxOSEtNSkxOSUxOSUxOSUxOSUxOSkxNSUxOSUxOSUxOSUtOSUxNSU1PR05PSU1OSUtPSUxOSUxOSUxNSUxOSUxOSUxOSUxOSUxOSUxOSU1OSUxOSUxOSUxOSUxOSUxOSUtOSUxOSUxOSUxOSk1OSUxOSUxOSkxOSUxOSUxOSUxOSUxOSExOSUxOSExOSExOSUtOSExMSUxOSUxORk1NSUxOSUxOSExOSUxOSUxOSUxOSUxOSEhIRkZGSUxOSU1NRkZGSUxOSUxOSUxOSkpNSEtOSUxOSUxNSUtOSUxOSExNSUxOSUxOSUxOSUxOSUxOSExOSUxOSUxOSkxOSUxOEJrolQAAAO10Uk5TAAwdKCQSBwtZhZmSbEQEEljo+v388dYyAg2R6v/KN7pbDDTV+HoX0/d3FiDA++5iDoznxDEDCVTk/u0uAAp7r8K9XQIHFRsZAwAORz8aBr7eigICQaR1EQAPnO8+BSnN9nITOdj5fhgsz3QUseVLB1C1hwAMOszgAhBgVQhXlaVwPQJW38sCA1q+ABy769R52R9hCuIvA6AQAAeuyItSASEwKgUBAQABACIrBgh2ssnBjwKmiL9/Mxy87FwDk+kClrOqbxA7WU0fAk6GALBKB86dBUIAAUMGAH2UXgII1ywLwwPSuTbm8AKDaAQjj//KPQAAApJJREFUeJzFlHtI01EUx+/XWJtmpFJsPpYkPjLB/jIbNjIfoDEF0cgCtUjCtAeKpQklxFLRCHVkmjEwhCIfzCI2IgXBUIIeZJS4XpjEsodh1qYEdu69M1fQn9r948fvwz33nO8599wDxhjEmqcfxpQSMEOwDovLgUD6MiaMv8JL+81HwIICCMOc+GcqMlH7fZfgSxADTAsIIFBuwZQANfe0jdz42yNfRmCI3Op5jAfx6OcKWArBeJRNyFlaywHp1t+we4rruiVrkPZ6WkvYy5ANDHMTVxLt7gMGxYE1cUA+qRWLyz0Em4R0giLcdu/4AKlRNpeALNqJS0CX8JY/GgtWTvFmnYUjnzLquILT9khYsowrkPY/IEWHwURSeZagRIPOj0FfiptPVKEWsLwjkx9zO5LRgA55p6Umuu2Ki/K0qqQdJ4MvLNWgqd2hEhBQaIbpVEOdgIgcoOZ5wnlRg6Ma3lFX3gejsRQ4KOSY1gJ3DHlubZ0Todi/PGlffxO6KtcNymsub1v6HgHdot2fbs1kqHlUcISbOpORBGWPcVKcbqsep752J7fzGTzSzuqD9YVHQWwol6Uy4zDuLcwbRRG7Gn/y8j4c87ffHG6+sYsXPj6Vgg4oqv7b1bMhnvZkDgflQJ9sS3M8siuclVy1y1pVi9S6vbKVQ1r+avI/2j+/zODeIWjV1csnUzZQgxb9ucXHdIaCmsLyfLTqjO0xQkGgt6Gooj56UdsY27wCaXe3qYLufp4RoL86W3AgEwgneDX42DodBAuKrXjbf0kOrvvZvWgKr5R3ujHXjI4knXTlixDPMaiA10Sse0Aea/MYnSPRYK2r06p7MZq4vkfDa+A4vsnvSfHlDbITjZUfSpw0hH4BSg7FsB0GuYsAAAAASUVORK5CYII=") center center no-repeat #f9f9f9;
+	background-size: 8px 70px;
+	cursor: col-resize;	
+}
+#panel-left {
+	flex: 0 0 auto;
+	/* only manually resize */
+	overflow-y:auto;
+	overflow-x:hidden;
+	border-right:solid 1px lightgray;
+	white-space: nowrap;
+	min-width: '0px';
+    border-left: '1px solid lightgray';
+}
+#panel-right {
+	flex: 1 1 auto;
+	/* resizable */
+	width:100%;
+	min-width:100px;
+	float: left;
+	border-left:solid 1px lightgray;
+	background: rgb(255, 255, 255);
+    display:'block';
+	overflow: 'auto';
+	overflow-x: 'hidden';
+	min-width: 0;
+	width: -1;
+	padding: 0;
+    background-color:'greenblue';
+	min-height:100;
+}
+
+#dictionaries-table-container {
+    overflow:'hidden';
+    overflow-y:'auto';
+}
+
+.mat-mdc-row.hovered {
+    background: #d7ddf7;
+}
+
+.mat-mdc-row.highlighted {
+  background: #4c5da9;
+  color: rgb(255, 255, 255);
+
+}
+
+.mat-mdc-header-cell{
+    background: inherit;
+    padding-top: 0px;
+}
+.mat-mdc-row {
+    height: var(--mat-table-row-item-container-height, 42px);
+    color: var(--mat-table-row-item-label-text-color, var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87)));
+}
+
+.filter {
+  display: block;
+}
+.mat-column-icon {
+    flex: none;
+    width: 40px;
+}
+
+.mdc-data-table__cell, .mdc-data-table__header-cell {
+    padding: 1px;
+}
+
+section {
+  display: flex;
+  align-items: center;
+}
+
+.example-label {
+  font-size: 14px;
+  margin: 0 16px 0 8px;
+  min-width: 120px;
+}
+
+.example-button-row {
+  max-width: 600px;
+}
+
+.example-button-row .mat-mdc-button-base {
+  margin: 8px 8px 8px 0;
+}
+
+.example-flex-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+img.hoveredimg2 {
+	opacity: 0.5;
+	border-radius: 12px;
+	border:2px white solid;
+}
+
+img.hoveredimg2:hover{
+	opacity: 1;
+	border-radius: 12px;
+	border:2px lightgray solid;
+}
+
+img.hoveredimg {
+	opacity: 0.5;
+}
+
+img.hoveredimg:hover{
+	opacity: 1;
+}
+.mat-mdc-form-field-subscript-wrapper {
+	display: none;
+}

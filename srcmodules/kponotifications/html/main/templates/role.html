@@ -1,0 +1,116 @@
+;;webscript role( string c, string g )
+	<table style="width:100%;" border="0" cellspacing="0" cellpadding="2" >
+		<tr>
+			<td width="100" ng-if="selectedRuleRow.type == 1"><!-- Nodes -->
+				<label for="Type_{{`c`.$$hashKey}}" style="margin: 0px 0px 0px 0px;"><b>`[KPONOTIFICATIONS_XLATE.type]`</b></label>
+				<select ng-model='`c`.type'
+						id="Type_{{`c`.$$hashKey}}"
+						ng-options='t.typeID as t.typeName for t in availableConditionTypes'
+						ng-change="typeChange(`c`.$$hashKey, `g`)"
+						style='width:150px;margin: 0px 0px 0px 0px;'>
+						<option value=''>...</option>
+				</select>
+			</td>
+			<td width="100" ng-if="selectedRuleRow.type == 2"><!-- WF -->
+				<label for="Type_{{`c`.$$hashKey}}" style="margin: 0px 0px 0px 0px;"><b>`[KPONOTIFICATIONS_XLATE.type]`</b></label>
+				<select ng-model='`c`.type'
+						id="Type_{{`c`.$$hashKey}}"
+						ng-options='t.typeID as t.typeName for t in availableWFConditionTypes'
+						ng-change="wfTypeChange(`c`.$$hashKey, `g`)"
+						style='width:150px;margin: 0px 0px 0px 0px;'>
+						<option value=''>...</option>
+				</select>
+			</td>
+			<td width="100" ng-if="selectedRuleRow.type == 4 || selectedRuleRow.type == 5"><!-- Simple job -->
+				<label for="Type_{{`c`.$$hashKey}}" style="margin: 0px 0px 0px 0px;"><b>`[KPONOTIFICATIONS_XLATE.type]`</b></label>
+				<select ng-model='`c`.type'
+						id="Type_{{`c`.$$hashKey}}"
+						ng-options='t.typeID as t.typeName for t in availableConditionTypes'
+						ng-change="typeChange(`c`.$$hashKey, `g`)"
+						style='width:150px;margin: 0px 0px 0px 0px;'>
+						<option value=''>...</option>
+				</select>
+			</td>
+			<td style="width:100%;">
+				<div 	style="width:100%;height:100%;"
+						ng-include="`c`.includedTypeTemplate"
+						align="center">
+					<b style="color:lightgray;">`[KPONOTIFICATIONS_XLATE.pleaseSelectConditionType]`</b>
+				</div>
+			</td>
+			<td>
+				<div ng-class="{hideBlock: `c`.conditionAndValueHide}">
+					<label for="Condition_{{`c`.$$hashKey}}" style="margin: 0px 0px 0px 0px;"><b>`[KPONOTIFICATIONS_XLATE.condition]`</b></label>
+					<select ng-model='`c`.condition'
+							id="Condition_{{`c`.$$hashKey}}"
+							ng-options='t.conditionID as t.conditionName for t in availableConditions'
+							style='width:80px;'>
+							<option value=''>...</option>
+					</select>
+				</div>
+			</td>
+			<td>
+				<div ng-class="{hideBlock: `c`.conditionAndValueHide}">
+					<label for="Value_{{`c`.$$hashKey}}" style="margin: 0px 0px 0px 0px;"><b>`[KPONOTIFICATIONS_XLATE.value]`</b></label>
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td style="padding-right:5px;">
+								<div class="menuIcon">
+									<img
+										height="15" 
+										width="15"
+										style="vertical-align: middle;"
+										ng-click="valueSintaxHelp()"
+										title="`[KPONOTIFICATIONS_XLATE.syntaxHelp]`"
+										ng-src="{{model.icons.helpIcon}}">	
+								</div>
+							</td>
+							<td>
+								<input id="Value_{{`c`.$$hashKey}}" style='width:250px;' ng-blur="checkSyntaxValue(`c`.checkValue)" ng-model='`c`.checkValue'/>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td>
+			<td width="22" valign="middle">
+				<table border="0" cellspacing="0" cellpadding="0">
+					<tr valign="middle">
+						<td valign="middle">
+							<div class="menuIcon">
+ 							<img 
+								height="16" 
+								width="16"
+								style="vertical-align: middle;margin-right:5px;margin-left:5px;"
+								ng-click="moveUp(`c`.$$hashKey, `g`)"
+								title="`[KPONOTIFICATIONS_XLATE.moveUp]`"
+								ng-src="{{model.icons.arrowUpIcon}}">
+							</div>
+						</td>
+						<td valign="middle">
+							<div class="menuIcon">
+ 							<img 
+								height="16" 
+								width="16"
+								style="vertical-align: middle;margin-right:5px;"
+								ng-click="moveDown(`c`.$$hashKey, `g`)"
+								title="`[KPONOTIFICATIONS_XLATE.moveDown]`" 
+								ng-src="{{model.icons.arrowDownIcon}}">
+							</div>
+						</td>
+						<td valign="middle">
+							<div class="menuIcon">
+ 							<img 
+								height="20" 
+								width="20"
+								style="vertical-align: middle;"
+								ng-click="deleteConditionRow(`c`.$$hashKey, `g`)"
+								title="`[KPONOTIFICATIONS_XLATE.delCondition]`"
+								ng-src="{{model.icons.delConditionIcon}}">
+							</div>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+;;end

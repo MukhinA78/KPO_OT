@@ -1,0 +1,29 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattribute/attrs/pawdattributes_user_edit.html -->
+	
+	;Assoc		displayParams, theAssoc = data.myAssoc
+	;Boolean	selectGroup = FALSE
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	
+	;if IsDefined( theAssoc )
+		;selectGroup = theAssoc.selectGroup
+	;end
+
+	// Includes group field
+
+	<TR> 
+		<TD CLASS="label" COLSPAN="2" NOWRAP>
+			<LABEL FOR="SelectGroup">&nbsp;`[WebAttribute_HTMLLabel.IncludeGroup_]`&nbsp;</LABEL>
+		</TD>
+		<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+		<TD CLASS="valueStatic" NOWRAP><INPUT TYPE="CHECKBOX" NAME="SelectGroup" ID="SelectGroup" value="1" `selectGroup?'CHECKED':''`></TD>
+	</TR>
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: pawdattribute/attrs/pawdattributes_user_edit.html -->
+;;end
+

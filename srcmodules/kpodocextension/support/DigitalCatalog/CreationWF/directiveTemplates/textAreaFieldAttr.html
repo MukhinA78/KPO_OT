@@ -1,0 +1,52 @@
+<div>
+	<table cellspacing="0" cellpadding="0" border="0" style="width:100%;">
+		<tr>
+			<td ng-if="!editTextDialog">
+				<input
+					type="text"
+					ng-if="!readonly"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-change="changeValue()"
+					ng-model="ngModel.values[ 0 ]"
+					style="height: 17px;"/>
+				<input
+					type="text"
+					ng-if="readonly"
+					readonly
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-model="ngModel.values[ 0 ]"
+					style="height: 17px;"/>
+			</td>
+			<td ng-if="editTextDialog">
+				<textarea
+					ng-if="!readonly"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-change="changeValue()"
+					style="width:100%;"
+					ng-model="ngModel.values[ 0 ]"></textarea>
+				<textarea
+					ng-if="readonly"
+					style="width:100%;"
+					readonly id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_Value"
+					ng-model="ngModel.values[ 0 ]">
+				</textarea>
+			</td>
+			<td ng-if="editTextDialog" style="padding-left:10px;width:30px;">
+				<button class="button" type="button"
+						ng-if="!readonly"
+						ng-click="editText()"
+						style="vertical-align: middle; padding: 2px 5px!important;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/edit_blue.png"
+							width="16" height="16" style="float: left;">
+				</button>
+				<button class="button" type="button"
+						ng-if="readonly"
+						ng-click="editText()"
+						style="vertical-align: middle; padding: 2px 5px!important;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/open.png"
+							width="16" height="16" style="float: left;">
+				</button>
+			</td>
+		</tr>
+	</table>
+</div>

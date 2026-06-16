@@ -1,0 +1,10 @@
+BEGIN TRANSACTION;  
+	IF COL_LENGTH(OBJECT_ID('KPONotificationsMap','U'),'RuleType') IS NULL
+	BEGIN
+		ALTER TABLE [KPONotificationsMap] ADD [RuleType] [int] NOT NULL DEFAULT 1
+	END
+	IF COL_LENGTH(OBJECT_ID('KPONotificationsMap','U'),'WFMapID') IS NULL
+	BEGIN
+		ALTER TABLE [KPONotificationsMap] ADD [WFMapID] [bigint] DEFAULT NULL
+	END
+COMMIT;

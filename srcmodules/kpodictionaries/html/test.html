@@ -1,0 +1,41 @@
+
+<script src="`.Img()`sscommon/js/libs/jquery.cookie.js"></script>
+<script>
+	function test(){
+		/*
+		$.ajax({
+			type: "GET",
+			url: "http://kpcapp24.kio.kz:8080/otdsws/v1/authentication/credentials",
+			//url: "`.Url()`/api/v1/kpobindertest/1255",
+			//url: "`.Url()`/api/v1/auth",
+			content : {
+				"user_name": "MukhiAl@kio.kz",
+		        "password": "xxx"
+		    },
+			success: function (data) {
+			
+				console.log( ">>>",data )
+			},
+			error: function (xhr, ajaxOptions, thrownError) {
+				alert(xhr.responseText + ' ' + thrownError);
+			}
+		});
+		*/ 
+		
+		$.ajax({
+			type: "GET",
+			url: "`.Url()`/api/v1/kpodictionaries/GetAdditionalRegionsSettings/1",
+			headers: {
+		       OTCSticket: decodeURIComponent( $.cookie('LLCookie'))
+		    },
+			success: function (data) {
+				console.log( data )
+				
+			},
+			error: function (xhr, ajaxOptions, thrownError) {
+				alert(xhr.responseText + ' ' + thrownError);
+			}
+		});
+	}
+</script>
+<a href="#" onclick="test()">Test call</a>

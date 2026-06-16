@@ -1,0 +1,267 @@
+<div class='windowTemplate_block'>
+	
+	<div	class='windowTemplate_block_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;
+						<img width='20' height='20' src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<b style="margin-top: 4px;position: absolute;" ng-bind-html="headerText"></b>
+					</td>
+					<td align="right" style="padding: 0px">
+						<img	alt='' 
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpodocextension/DigitalCatalog/img/icon-close.png' style='margin-right:5px;cursor:pointer;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' ng-style='modalPageContent(eHeight-60, eWidth)' style="padding-left:0px;padding-top:0px;">
+			<div style="height: 100%;">
+				<div id="editExtDefModalWindowContent" style="height: 100%; padding:0px; overflow: hidden; overflow-y: auto;">
+					<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<tbody>
+							<tr>
+								<td align="center" nowrap class="label" style="width:10px;">
+									&nbsp;&nbsp;Attribute Name:&nbsp;
+									<img	alt='' 
+										width='16' height='16'
+										ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+								</td>
+								<td style="width:100%">
+									<input type="text" ng-model="def.AttributeName" style="width:100%;">
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+							<tr>
+								<td align="center" nowrap class="label" style="width:10px;vertical-align:middle;">
+									&nbsp;&nbsp;Is required:&nbsp;
+								</td>
+								<td style="width:100%">
+									<input type="checkbox" ng-model="def.isRequired" ng-checked="def.isRequired">
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+							<tr>
+								<td align="center" nowrap class="label" style="width:10px;vertical-align:middle;">
+									&nbsp;&nbsp;Order:&nbsp;
+								</td>
+								<td style="width:100%; padding:0px;">
+									<table width="100%" border="0" cellspacing="0" cellpadding="0">
+										<tr>
+											<td align="center" nowrap class="label" style="width:10px;vertical-align : middle; border-left : 1px solid lightgray;">
+												&nbsp;&nbsp;After:&nbsp;
+											</td>
+											<td>
+												<select style="width:300px;"
+														ng-model="afterKey"
+														ng-change="changeAfterAttribute()"
+														ng-options="(option.ID + '_' + ( ( option.IsExtensionAttr ) ? 1 : 0 ) ) as option.DisplayName for option in catAttributes">
+													<option value="">---None---</option>
+												</select>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							
+							<tr ng-if="AttrType==1" class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+							<tr ng-if="AttrType==1">
+								<td align="center" nowrap class="label" style="width:10px;">
+									&nbsp;&nbsp;Value template:&nbsp;
+									<img	alt='' 
+										width='16' height='16'
+										ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+								</td>
+								<td style="width:100%">
+									<input type="text" ng-model="def.valueTemplate" style="width:100%;" placeholder="SomeText-{ItemName1}-SomeText{ItemName2}-SomeText"/>
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+							
+							<tr ng-if="AttrType==1">
+								<td align="center" nowrap class="label" style="width:10px;vertical-align:middle;">
+									&nbsp;&nbsp;items:&nbsp;
+								</td>
+								<td style="width:100%;padding:0px;margin:0px;">
+									<table width="100%" border="0" cellspacing="0" cellpadding="0">
+										<thead>
+											<tr>
+												<td style="width:100%;" align="center">
+													<button class="button" style="width:130px;" type="button"
+															ng-click="addNewItem()"
+															style="vertical-align: middle; padding-left: 5px;">
+														<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+																width="16" height="16" style="float: left;margin-left: -7px;">
+														<div style="padding-top:1px;padding-left:0px;float: right;">Add New Item</div>
+													</button>
+												</td>
+											</tr>
+											
+											<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="1"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+										</thead>
+										<tbody ng-repeat="x in def.items">
+											<tr>
+												<td style="width:100%; padding:0px;margin:0px;">
+													<table width="100%" border="0" cellspacing="0" cellpadding="0">
+														<tr>
+															<td  style="margin:0px; padding:0px;">
+																<table border="0" cellspacing="0" cellpadding="0">
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;">
+																			&nbsp;Label:&nbsp;
+																			<img	alt='' 
+																				width='16' height='16'
+																				ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+																		</td>
+																		<td>
+																			<input type="text" ng-model="x.label" style="width:130px;"/>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;">
+																			&nbsp;Name:&nbsp;
+																			<img	alt='' 
+																				width='16' height='16'
+																				ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+																		</td>
+																		<td>
+																			<input type="text" ng-model="x.name" style="width:130px;" onkeypress="return (event.charCode >= 65 && event.charCode <= 90) || (event.charCode >= 97 && event.charCode <= 122) || (event.charCode >= 48 && event.charCode <= 57)" />
+																		</td>
+																	</tr>
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;">
+																			&nbsp;Type:&nbsp;
+																			<img	alt='' 
+																				width='16' height='16'
+																				ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+																		</td>
+																		<td>
+																			<select
+																				ng-options="option.id as option.name for option in itemTypes"
+																				ng-model="x.type"
+																				ng-change="changeFilterType( x.$$hashKey )"
+																				style="width:130px;">
+																				<option value="" disabled selected>--Filter Type--</option>
+																			</select>
+																		</td>
+																	</tr>
+																</table>
+															</td>
+															<td ng-if="x.type == null" style="width:100%;">
+																
+															</td>
+															<td ng-if="x.type == 1" style="width:100%;"><!-- Select Text -->
+																<input type="text" ng-model="x.availableWords" style="width:100%;" placeholder="Available words separated by commas."/>
+															</td>
+															<td ng-if="x.type == 2" style="width:100%;"><!-- Text -->
+																
+															</td>
+															<td ng-if="x.type == 3" style="width:100%;"><!-- Number -->
+																
+															</td>
+															<td ng-if="x.type == 4" style="width:50%;margin:0px; padding:0px;"><!-- Dictionary -->
+																<table border="0" cellspacing="0" cellpadding="0">
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;">
+																			&nbsp;Dictionaty:&nbsp;
+																			<img	alt='' 
+																				width='16' height='16'
+																				ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+																		</td>
+																		<td>
+																			<select style="width:300px;" 
+																				ng-model="x.dictID"
+																				ng-change="changeDictionary( x.$$hashKey )"
+																				ng-options="option.ID as option.Name for option in existsDictionaries">
+																			</select>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;">
+																			&nbsp;Dictionaty field:&nbsp;
+																			<img	alt='' 
+																				width='16' height='16'
+																				ng-src='{{imgPrefix}}kpodocextension/img/warning.png'/>
+																		</td>
+																		<td>
+																			<select style="width:300px;" 
+																				ng-model="x.dictFieldID"
+																				ng-options="option.ID as option.DisplayAttrName for option in x.dictFields">
+																			</select>
+																		</td>
+																	</tr>
+																	<tr>
+																		<td class="label" style="width:30px!important;border-left:1px solid lightgray;height:17px;">
+																			
+																		</td>
+																		<td>
+																			
+																		</td>
+																	</tr>
+																</table>
+															</td>
+															<td class="label" style="width:30px!important;border-left:1px solid lightgray;vertical-align: middle;">
+																<button class="button" style="width:85px;" type="button"
+																		ng-click="delItem( x.$$hashKey )"
+																		style="vertical-align: middle; padding-left: 5px;">
+																	<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+																			width="16" height="16" style="float: left;margin-left: -7px;">
+																	<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+																</button>
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+											
+											<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="1"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+							
+							<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_modal_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style="width:100%;">
+					</td>
+					<td style="text-align: right;">
+						<button class="button" style="width:75px;" type="button"
+								ng-click="save()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/save.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+						</button>
+					</td>
+					<td style="text-align: right;">
+						<button class="button" style="width:80px;" type="button"
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/icon-close.png"
+									width="16" height="16" style="float: left;margin-left: -7px;">
+							<div style="padding-top:1px;padding-left:0px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

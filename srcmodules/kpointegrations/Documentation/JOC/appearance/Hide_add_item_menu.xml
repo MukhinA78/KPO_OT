@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<livelink Acls='false' appversion='16.2.0' AttributeInfo='false' CallbackHandlerName='{&apos;&apos;}' CategoriesApplied='true' CategoryDependents='true' Content='base64' ContentInline='false' DoingImport='false' ExportCategoriesApplied='true' ExportCategoryDependents='false' ExportNodeDependents='false' ExportObjectTypes='true' ExportUserDependents='false' ExtUserInfo='false' FollowAliases='false' ForImport='true' HandlerName='XmlDependentsExport' NodeInfo='true' ObjectTypes='true' Permissions='false' Schema='false' Scope='sub' src='XmlDependentsExport' UserDependents='true' VersionInfo='all'>
+  <dependents>
+    <NodesExported count='4' nodes='{4004828,4004829,4004830,4004837}'/>
+    <CategoriesApplied>
+    </CategoriesApplied>
+    <ObjectTypes>
+      <ObjectType count='1' nodes='{4004828}' subtype='480' typename='Appearance'/>
+      <ObjectType count='1' nodes='{4004829}' subtype='483' typename='AppearanceFolder'/>
+      <ObjectType count='2' nodes='{4004830,4004837}' subtype='144' typename='Document'/>
+    </ObjectTypes>
+  </dependents>
+<llnode created='2019-10-11T11:10:40' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004828' modified='2019-12-03T14:38:37' name='Hide_add_item_menu' objname='Appearance' objtype='480' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='960691CF-63D5-4E20-963F-F85F7EB8EF49' parentid='4004827' parentname='JOC Operation' parentsubtype='0' parentsubtypename='Folder' size='1' volumeguid=''>
+  <Nickname domain=''></Nickname>
+  <name xml:lang='en'>Hide_add_item_menu</name>
+  <description xml:lang='en'></description>
+  <Components>
+    <Component CFileType='2' CID='4004837' IsEnabled='true' LFileType='2' LID='0' Name='Branding' RFileType='0' RID='0'/>
+    <Component FileType='2' ID='4004837' IsEnabled='false' Name='CustomTop'/>
+    <Component FileType='2' ID='4004830' IsEnabled='true' Name='Header'/>
+    <Component FileType='2' ID='0' IsEnabled='true' Name='LeftPane'/>
+  </Components>
+  <node cacheexpiration='0' catalog='2' childcount='1' comment='' createdate='2019-10-11T11:10:40' createdby='2456784' groupid='1001' groupperm='128' guid='894E025D-1FF0-4847-AFAE-D2AC43CBA2FA' id='4004828' maxversion='-1' modifydate='2019-12-03T14:38:37' name='Hide_add_item_menu' originalid='0' originalvolid='0' parentid='4004827' priority='1' reserved='0' reservedby='0' status='1' subtype='480' systemperm='16777215' type='1' userid='2456784' userperm='128' versionnum='0' volumeid='-2000' worldperm='128'>
+  </node>
+  <llnode created='2019-10-11T11:13:47' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004829' modified='2019-12-03T14:36:52' name='Layout Content' objname='Appearance Workspace Folder' objtype='483' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='894E025D-1FF0-4847-AFAE-D2AC43CBA2FA' parentid='4004828' parentname='Hide_add_item_menu' parentsubtype='480' parentsubtypename='Appearance' size='2' volumeguid=''>
+    <Nickname domain=''></Nickname>
+    <name xml:lang='en'>Layout Content</name>
+    <node cacheexpiration='0' catalog='0' childcount='2' comment='' createdate='2019-10-11T11:13:47' createdby='2456784' groupid='1001' groupperm='128' guid='07F4F0B9-531C-423E-869D-A6239134514B' id='4004829' maxversion='-1' modifydate='2019-12-03T14:36:52' name='Layout Content' originalid='0' originalvolid='0' parentid='4004828' reserved='0' reservedby='0' subtype='483' systemperm='16777215' userid='2456784' userperm='128' versionnum='0' volumeid='-2000' worldperm='128'>
+    </node>
+    <llnode created='2019-10-11T11:13:47' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004830' mimetype='text/plain' modified='2019-12-03T14:36:52' name='Header' objname='Document' objtype='144' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='07F4F0B9-531C-423E-869D-A6239134514B' parentid='4004829' parentname='Layout Content' parentsubtype='483' parentsubtypename='AppearanceFolder' size='160' versionnum='3' volumeguid=''>
+      <Nickname domain=''>N156087</Nickname>
+      <name xml:lang='en'>Header</name>
+      <node cacheexpiration='0' catalog='0' childcount='0' comment='' createdate='2019-10-11T11:13:47' createdby='2456784' extendeddata='A&lt;1,?,&apos;usedInComponents&apos;=A&lt;1,?,&apos;Header&apos;=A&lt;1,?,&apos;id&apos;=&apos;Appearances3687900&apos;,&apos;settingName&apos;=&apos;ID&apos;&gt;&gt;&gt;' groupid='1001' groupperm='36995' guid='5BA6BC55-E82A-4490-85C4-E2395D76DEEC' id='4004830' maxversion='-1' modifydate='2019-12-03T14:36:52' name='Header' originalid='0' originalvolid='0' parentid='4004829' reserved='0' reservedby='0' subtype='144' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='3' volumeid='-2000' worldperm='36995'>
+      </node>
+      <version comment='' createdate='2019-11-26T11:14:06' filecreatedate='2019-11-26T11:14:06' filecreator='' filedatasize='1' filemodifydate='2019-11-26T11:14:06' filename='Header' fileplatform='2' fileressize='0' filetype='html' guid='F7AB2650-0758-42F1-9208-D785B6751329' id='4004832' indexed='0' locked='0' mimetype='text/html' modifydate='2019-11-26T11:14:06' name='1' nodeid='4004830' number='1' owner='2456784' providerid='4004831' providername='OTProvider' vermajor='0' verminor='1'>
+        <content type='base64'>
+IA==
+        </content>
+      </version>
+      <version comment='' createdate='2019-11-26T11:14:07' filecreatedate='2019-11-26T11:14:07' filecreator='' filedatasize='23' filemodifydate='2019-11-26T11:14:07' filename='Header' fileplatform='2' fileressize='0' filetype='html' guid='B3FC04D9-F0E7-405D-B36B-B53755CAE792' id='4004834' indexed='0' locked='0' mimetype='text/html' modifydate='2019-11-26T11:14:07' name='2' nodeid='4004830' number='2' owner='2456784' providerid='4004833' providername='OTProvider' vermajor='0' verminor='2'>
+        <content type='base64'>
+PHA+a25ia2puZmdram5iZmtqbjwvcD4=
+        </content>
+      </version>
+      <version comment='' createdate='2019-11-26T11:14:07' filecreatedate='2019-11-26T11:14:07' filecreator='' filedatasize='160' filemodifydate='2019-11-26T11:14:07' filename='Header' fileplatform='2' fileressize='0' filetype='txt' guid='2333006F-3240-4662-82BC-B4E2E549786D' id='4004836' indexed='0' locked='0' mimetype='text/plain' modifydate='2019-11-26T11:14:07' name='3' nodeid='4004830' number='3' owner='2456784' providerid='4004835' providername='OTProvider' vermajor='0' verminor='3'>
+        <content type='base64'>
+PHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiPg0KICAgICQoZG9jdW1lbnQpLnJlYWR5KGZ1bmN0aW9uICgpIHsNCiAgICAgICAgLy8gSGlkZSAnQWRkIEl0ZW0nIHBhbmVsDQogICAgICAgICQoJyN0QWRkSXRlbVBhbmUnKS5oaWRlKCk7DQoNCiAg
+ICB9KTsNCjwvc2NyaXB0Pg==
+        </content>
+      </version>
+    </llnode>
+    <llnode created='2019-10-11T11:14:25' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4004837' mimetype='text/html' modified='2019-12-03T14:36:52' name='Top Center' objname='Document' objtype='144' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='07F4F0B9-531C-423E-869D-A6239134514B' parentid='4004829' parentname='Layout Content' parentsubtype='483' parentsubtypename='AppearanceFolder' size='0' versionnum='3' volumeguid=''>
+      <Nickname domain=''>N156088</Nickname>
+      <name xml:lang='en'>Top Center</name>
+      <node cacheexpiration='0' catalog='0' childcount='0' comment='' createdate='2019-10-11T11:14:25' createdby='2456784' extendeddata='A&lt;1,?,&apos;usedInComponents&apos;=A&lt;1,?,&apos;Branding&apos;=A&lt;1,?,&apos;id&apos;=&apos;Appearances3687900&apos;,&apos;settingName&apos;=&apos;CID&apos;&gt;,&apos;CustomTop&apos;=A&lt;1,?,&apos;id&apos;=&apos;Appearances3687900&apos;,&apos;settingName&apos;=&apos;ID&apos;&gt;&gt;&gt;' groupid='1001' groupperm='36995' guid='982A8BA6-D47F-4C90-9A70-B7979A2CEBA1' id='4004837' maxversion='-1' modifydate='2019-12-03T14:36:52' name='Top Center' originalid='0' originalvolid='0' parentid='4004829' reserved='0' reservedby='0' subtype='144' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='3' volumeid='-2000' worldperm='36995'>
+      </node>
+      <version comment='' createdate='2019-11-26T11:14:09' filecreatedate='2019-11-26T11:14:09' filecreator='' filedatasize='1' filemodifydate='2019-11-26T11:14:09' filename='Top Center' fileplatform='2' fileressize='0' filetype='html' guid='AB11E839-789F-48CF-ABF5-46D211534468' id='4004839' indexed='0' locked='0' mimetype='text/html' modifydate='2019-11-26T11:14:09' name='1' nodeid='4004837' number='1' owner='2456784' providerid='4004838' providername='OTProvider' vermajor='0' verminor='1'>
+        <content type='base64'>
+IA==
+        </content>
+      </version>
+      <version comment='' createdate='2019-11-26T11:14:10' filecreatedate='2019-11-26T11:14:10' filecreator='' filedatasize='13' filemodifydate='2019-11-26T11:14:10' filename='Top Center' fileplatform='2' fileressize='0' filetype='html' guid='A37E282B-4E7E-4250-8EE0-E41501DCE945' id='4004841' indexed='0' locked='0' mimetype='text/html' modifydate='2019-11-26T11:14:10' name='2' nodeid='4004837' number='2' owner='2456784' providerid='4004840' providername='OTProvider' vermajor='0' verminor='2'>
+        <content type='base64'>
+PHA+MTExMjIyPC9wPg==
+        </content>
+      </version>
+      <version comment='' createdate='2019-11-26T11:14:10' filedatasize='0' filename='Top Center' fileplatform='0' fileressize='0' filetype='html' guid='2E7C6CED-3828-45F3-AEB9-B8ECAE92B45D' id='4004843' indexed='0' locked='0' mimetype='text/html' modifydate='2019-11-26T11:14:10' name='3' nodeid='4004837' number='3' owner='2456784' providerid='4004842' providername='ZeroByte' vermajor='0' verminor='3'>
+        <content type='base64'>
+        </content>
+      </version>
+    </llnode>
+  </llnode>
+</llnode>
+</livelink>

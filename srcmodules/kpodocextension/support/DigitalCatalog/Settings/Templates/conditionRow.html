@@ -1,0 +1,56 @@
+<div class="div-table" style="width:100%;">
+	<div class="div-table-row">
+		<div class="row-cell" style="width:20%;">
+			<select style="width:98%;" 
+				ng-change="changeAndOr()"
+				ng-model="ngModel.andOr">
+				<option value="">...</option>
+				<option value="and">and</option>
+				<option value="or">or</option>
+			</select>
+		</div>
+		<div class="row-cell" style="width:20%;">
+			<select style="width:98%;" 
+				ng-model="ngModel.category"
+				ng-change="changeCategory()"
+				ng-options="option.id as option.name for option in categories">
+				<option value="">...</option>
+			</select>
+		</div>
+		<div class="row-cell" style="width:20%;">
+			<select style="width:98%;" 
+				ng-model="ngModel.attribute"
+				ng-change="changeAttribute()"
+				ng-options="option.ID as option.DisplayName for option in attributes">
+				<option value="">...</option>
+			</select>
+		</div>
+		<div class="row-cell" style="width:20%;">
+			<select style="width:98%;"
+				ng-change="changeCondition()"
+				ng-model="ngModel.condition">
+				<option value="">...</option>
+				<option value="eq">=</option>
+				<option value="noeq">!=</option>
+				<option value="more">></option>
+				<option value="moreeq">>=</option>
+				<option value="less"><</option>
+				<option value="lesseq"><=</option>
+				<option value="contain">contain</option>
+			</select>
+		</div>
+		<div class="row-cell" style="width:20%;">
+			<attribute-field
+				ng-model="attr"
+				prefix="prefix"
+				change-value-call-back="changeValueCallBack( attr.values[ 0 ] )"
+				img-prefix="imgPrefix"
+				modal-scope="appScope.modalScope"
+				app-model="appModel"
+				app-scope="appScope"
+				dirty="false"
+				readonly="false">
+			</attribute-field>
+		</div>
+	</div>
+</div>

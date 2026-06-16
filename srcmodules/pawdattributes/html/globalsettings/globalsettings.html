@@ -1,0 +1,103 @@
+;String 	img = .Img()
+;String		urlPrefix = .Url()
+;Dynamic	existsClassifications = .fExistsClassifications 
+;Dynamic	settings = .settings
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdattributes/globalSettings/app.css" />
+<center>
+	<div ng-app="App" ng-controller="mainCtrl" style="width:80%">
+		<div ng-style="style()" maincontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="80%">
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">
+						<tr><td class="tblForeground">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr valign="center">
+					<td valign="center" class="label">
+						&nbsp;&nbsp;Post-Award main classification&nbsp;&nbsp;
+					</td>
+					<td style="width:100%;">
+						<select style="width:100%;"
+							required
+							ng-model="settings.classMain"
+							ng-options="option.value as option.name for option in existsClassifications">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr valign="center">
+					<td valign="center" class="label">
+						&nbsp;&nbsp;Post-Award CON classification&nbsp;&nbsp;
+					</td>
+					<td style="width:100%;">
+						<select style="width:100%;"
+							required
+							ng-model="settings.classCON"
+							ng-options="option.value as option.name for option in existsClassifications">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr valign="center">
+					<td valign="center" class="label">
+						&nbsp;&nbsp;Post-Award COC classification&nbsp;&nbsp;
+					</td>
+					<td style="width:100%;">
+						<select style="width:100%;"
+							required
+							ng-model="settings.classCOC"
+							ng-options="option.value as option.name for option in existsClassifications">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr valign="center">
+					<td align="center" class="label">
+						&nbsp;&nbsp;Post-Award POC classification&nbsp;&nbsp;
+					</td>
+					<td style="width:100%;">
+						<select style="width:100%;" 
+							required
+							ng-model="settings.classPOC"
+							ng-options="option.value as option.name for option in existsClassifications">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+			<table border="0" cellspacing="0" cellpadding="0" width="80%">
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground">
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center">
+						<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</div>
+		
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+<script>
+	var	urlPrefix = "`urlPrefix`";
+	var existsClassifications = `%LWeb.ToJSON( existsClassifications )`;
+	var settings = `%LWeb.ToJSON( settings )`;
+	var translates = {
+		successfullySaved: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	};
+</script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pawdattributes/globalSettings/app.js"></script>
+

@@ -1,0 +1,184 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+            
+            @for (loc of locales; track $index) {
+                <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                    <mat-label>AttrName_{{loc}} <b style="color:red">*</b></mat-label>
+                    <table cellspacing="0" cellpaddinf="0">
+                        <tr>
+                            <td style="width:100%;padding:0px;">
+                                <input matInput [ngModel]="data[`AttrName_${loc}`]" (ngModelChange)="data[`AttrName_${loc}`] = $event">
+                            </td>
+                            <td style="padding:0px;">
+                                <mat-icon *ngIf="data[`AttrName_${loc}`]" aria-hidden="false" fontIcon="close"></mat-icon>
+                            </td>
+                        </tr>
+                    </table>
+                </mat-form-field>
+            }
+
+            <mat-form-field style="width: 100%;margin:0px;">
+                <mat-label>Attribute Type</mat-label>
+                <mat-select [ngModel]="data.AttrType" (ngModelChange)="data.AttrType = $event;">
+                    @for (type of dictionaryTypes; track type) {
+                    <mat-option [value]="type.id">{{type.text}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field style="width: 100%;margin:0px;">
+                <mat-label>Display Type</mat-label>
+                <mat-select [ngModel]="data.AttrDisplayType" (ngModelChange)="data.AttrDisplayType = $event;">
+                    @for (type of dictionaryDisplayTypes; track type) {
+                    <mat-option [value]="type.id">{{type.text}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Field Divider</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [ngModel]="data.AttrValuesDivider" (ngModelChange)="data.AttrValuesDivider = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.AttrValuesDivider" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Date Format</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [disabled]="data.AttrType != 'Date'" [ngModel]="data.DateFormat" (ngModelChange)="data.DateFormat = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.DateFormat" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Display Order</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput type="number" [ngModel]="data.DisplayOrder" (ngModelChange)="data.DisplayOrder = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.DisplayOrder" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Internal Attribute Name <b style="color:red">*</b></mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [ngModel]="data.InternalAttrName" (ngModelChange)="data.InternalAttrName = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.InternalAttrName" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Sort Order</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput type="number" [ngModel]="data.SortOrder" (ngModelChange)="data.SortOrder = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.DisplayOrder" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-slide-toggle *ngIf="mode=='edit'" [ngModel]="data.IsAPrimaryKey" (ngModelChange)="data.IsAPrimaryKey = $event" [disabled]="true" style="margin:10px">Is a Primary Key</mat-slide-toggle>
+            <mat-slide-toggle *ngIf="mode=='new'" [ngModel]="data.IsAPrimaryKey" (ngModelChange)="data.IsAPrimaryKey = $event" [disabled]="false" style="margin:10px">Is a Primary Key</mat-slide-toggle>
+            <mat-slide-toggle [ngModel]="data.IsFiltering" (ngModelChange)="data.IsFiltering = $event" [disabled]="false" style="margin:10px">Is Filtering</mat-slide-toggle>
+            <br>
+            <mat-slide-toggle [ngModel]="data.IsOrdering" (ngModelChange)="data.IsOrdering = $event" [disabled]="false" style="margin:10px">Is Ordering</mat-slide-toggle>
+            <mat-slide-toggle [ngModel]="data.IsRequired" (ngModelChange)="data.IsRequired = $event" [disabled]="false" style="margin:10px">Is Required</mat-slide-toggle>
+            <br>
+            <mat-slide-toggle [ngModel]="data.IsShowInAttribute" (ngModelChange)="data.IsShowInAttribute = $event" [disabled]="false" style="margin:10px">Show in Attribute</mat-slide-toggle>
+            <mat-slide-toggle [ngModel]="data.IsShowInChoice" (ngModelChange)="data.IsShowInChoice = $event" [disabled]="false" style="margin:10px">Show in Choice</mat-slide-toggle>
+            <br>
+            <mat-slide-toggle [ngModel]="data.IsShowInFacet" (ngModelChange)="data.IsShowInFacet = $event" [disabled]="false" style="margin:10px">Show in Facet</mat-slide-toggle>
+            <mat-slide-toggle [ngModel]="data.IsShowInTable" (ngModelChange)="data.IsShowInTable = $event" [disabled]="false" style="margin:10px">Show in Table</mat-slide-toggle>
+            <br>
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Reference Dictionary</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput  [disabled]="data.AttrType != 'DictRef'" type="number" [ngModel]="data.refDictId" (ngModelChange)="data.refDictId = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.refDictId" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Reference ECM Object</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [disabled]="data.AttrType != 'ObjectRef'" type="number" [ngModel]="data.refRootObj" (ngModelChange)="data.refDictId = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.refRootObj" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" style="width:100%;margin:0px;">
+                <mat-label>Reference ECM Subtype</mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [disabled]="data.AttrType != 'ObjectRef'" type="number" [ngModel]="data.refSubtypeId" (ngModelChange)="data.refDictId = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="data.refSubtypeId" aria-hidden="false" fontIcon="close"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+        </div>
+
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window" (click)="close()" matTooltip="Close window">Close</button>&nbsp;
+                <button mat-raised-button aria-label="Save"  (click)="save()" matTooltip="Save data">Save</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>

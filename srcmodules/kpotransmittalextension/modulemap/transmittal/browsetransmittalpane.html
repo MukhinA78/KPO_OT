@@ -1,0 +1,571 @@
+;;webscript BrowseTransmittalPane( Object prgCtx, Dynamic request, Dynamic data, Boolean trueUser, Boolean headerRequired = FALSE)
+
+	<!-- File: kpotransmittalextension::transmittal/browsetransmittalpane.html -->
+
+	;Assoc		displayParams
+	;Assoc		times
+	;Date		recentDate
+	;Object		cb
+	;Object		info
+	;Record		nodeRec
+	;Object		browse
+	;Object		open
+
+	;Object		run
+	;Object		view
+	;Object		fetch
+	;Object		webnode
+	;Object		llnode
+	;RecArray 	promotedCmds
+	;Record		promotedCmd
+	;Record		originalNodeRec
+	;Object		originalWebNode
+	;DAPINODE	node
+
+	;String		img = .IMG()
+	;Date		now = prgCtx.fDBConnect.Now()
+	;Dynamic 	pfx = $Kernel.ModuleSubsystem.GetItem( "webdoc" ).SupportPrefix()
+	;Frame		modifiedImageCallbackRegistry = $WebNode.ModifiedImageCallbackRegistry
+	;Object		factory = $Kernel.Factory
+	;Object		webNodes = $WebNode.WebNodes
+	;Object		webNodeUtils = $WebNode.WebNodeUtils
+	;RecArray	contents = data.transmittaldocuments
+	;String		htmlPrefix = .HtmlPrefix()
+
+	;Record		row = undefined
+	;Dynamic	original = undefined
+	;Dynamic	version = undefined
+	;String		func = ""
+
+	// variables for the color settings
+
+	;Object		webUtils = $WebLL.WebUtils
+	;Assoc		styles = webUtils.DisplayStylesGet( prgCtx )
+	;Integer	rowfactor = 1
+	;String versionlink1, docDescr
+	;String repDocDescr = undefined
+	;//TL Script
+	<style>
+		.pic_button {
+			margin-left: 4px;
+		}
+		.pic_button:hover {
+			box-shadow: rgba(255, 255, 255, 0.8) 0 0 1px 2px,  rgba(0, 144, 237, 0.4) 0 0 2px 3px ;
+			border-radius: 2px;
+			cursor: pointer;
+			
+		}
+		.pic_gray_button {
+			margin-left: 4px;
+		}
+	</style>
+	<script>
+		function setReturnCode(value, originalID, renditionID) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setReturnCode',
+				data: { 
+					value: value,
+					originalID: originalID, 
+					renditionID: renditionID
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+					alert(msg.errMsg);				
+				}
+			}) 
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+		
+		function doReview(taskId, docName) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setReviewMark',
+				data: { 
+					taskId: taskId,
+					docName: docName
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+					alert(msg.errMsg);	 			
+				}
+				else {
+					window.location.reload()
+					//$(document.getElementById(docName + 'R')).parent().parent().html('<img src="`img`checkgrey.gif">')
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+		
+		function doConsolidate(taskId, docName) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setConsolidateMark',
+				data: { 
+					taskId: taskId,
+					docName: docName
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+					alert(msg.errMsg);	 			
+				}
+				else {
+					window.location.reload()
+					//$(document.getElementById(docName + 'C')).parent().parent().html('<img src="`img`checkgrey.gif">')
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+		
+		function doApprove(taskId, docName) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setApproveMark',
+				data: { 
+					taskId: taskId,
+					docName: docName
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+					alert(msg.errMsg);	 			
+				}
+				else {
+					window.location.reload()
+					//$(document.getElementById(docName + 'A')).parent().parent().html('<img src="`img`checkgrey.gif">')
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+	</script>
+	
+	;if Length( contents ) > 0
+
+	;;call <htmlPrefix + "box.html">( "BEGIN" )
+
+
+		;if headerRequired
+
+			;displayParams.class = ''
+			;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+			<TABLE STYLE="background-repeat: repeat-x" BACKGROUND="`img`fon-table-header-gray.gif" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+			<TR>
+				<TD WIDTH="1%"><IMG SRC="`img`spacer.gif" ALT="" HEIGHT="28" WIDTH="1"></TD>
+				<TD CLASS="browseBoxHeader" COLSPAN="`data.walk?'8':'9'`">
+					&nbsp;`[Transmittal_HTMLLabel.TransmittalDocuments]`
+				</TD>
+			</TR>
+			</TABLE>
+
+			;;call <htmlPrefix + "box.html">( "END_SECTION" )
+		;end
+
+		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+		<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" WIDTH="100%">
+
+			<TR CLASS="browseListHeader">
+
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderType" SCOPE="colgroup" NOWRAP>&nbsp;&nbsp;<A HREF="`data.sortURLTransType`">`[Task_HTMLLabel.Type]`</A>`%LwebUtils.SortIndicatorGet( request, 'subtype', 'SortTransDocs' )`&nbsp;&nbsp;</TD>
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderName" SCOPE="colgroup" NOWRAP>&nbsp;<A HREF="`data.sortURLTransName`">`[TRANSMITTAL_HTMLLABEL.Name]`</A>`%LwebUtils.SortIndicatorGet( request, 'name', 'SortTransDocs' )`&nbsp;</TD>
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderName" SCOPE="colgroup" NOWRAP>`[TRANSMITTALEXTENSION_HTMLLABEL.DocumentTitle]`</TD>
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				//;TL
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x;padding-left: 20px" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderName" SCOPE="colgroup" NOWRAP>`[TRANSMITTALEXTENSION_HTMLLABEL.DocumentSatus]`</TD>
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				//;TL End
+				
+				//<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderName" SCOPE="colgroup" NOWRAP>`[TRANSMITTAL_HTMLLABEL.DownloadVersion]`</TD>
+				//<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderSize" SCOPE="colgroup" NOWRAP>`[TRANSMITTAL_HTMLLABEL.Version]`</TD>
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderDate" SCOPE="colgroup" NOWRAP><A HREF="`data.sortURLTransModifyDate`">`[Task_HTMLLabel.Modified]`</A>`%LwebUtils.SortIndicatorGet( request, 'modifydate', 'SortTransDocs' )`&nbsp;</TD>
+				
+				;//TL
+				;if data.isApprovalTask
+					<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+					<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderDate" SCOPE="colgroup" NOWRAP>`[TRANSMITTALEXTENSION_HTMLLABEL.StatusCode]`</TD>
+				;end
+				;//TL End
+				
+				//;TL
+				<TD WIDTH="1%" CLASS="cellDivider" STYLE="BACKGROUND-REPEAT: no-repeat" BACKGROUND="`img`table-header-divider.gif"><IMG HEIGHT="19" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+				<TD STYLE="BACKGROUND-REPEAT: repeat-x" BACKGROUND="`img`fon-table-header-blue.gif" CLASS="browseListHeaderDate" SCOPE="colgroup" NOWRAP>`[TRANSMITTALEXTENSION_HTMLLABEL.Action]`</TD>
+				//;TL End
+				
+
+			</TR>
+
+			;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+			;Integer i //TL
+			;Boolean forReview //TL
+			;Dynamic status //TL
+			;Record r //TL
+			;Object	llcompound = $LLIAPI.LLNodeSubsystem.GetItem($TypeCompoundDoc) //TL
+			;Dynamic docCategory //TL
+			;Integer returnCodeAttrId //TL
+			;Dynamic returnCodeValue //TL
+			;Dynamic cat //TL
+			;Boolean actionDoneR = false //TL
+			;Integer actionProcessR = 0 //TL
+			;Boolean actionDoneC = false //TL
+			;Boolean actionDoneA = false //TL
+			;Integer consolidatedBy, approvedBy, reviewedBy
+			;Object	lltasklist	= $LLIAPI.LLNodeSubsystem.GetItem( $TypeTaskList ) //TL
+			;RecArray tasks //TL
+			;Integer tasksRCount, tasksReviewed //TL
+			;Assoc taskExtData //TL
+			;Real a, b, percents
+			;Boolean isConsolidated = false
+			;String titleForTasks, lineBreak = "&#10;" //TL
+			;Boolean reviewedUserInAssignedUsers = false //TL
+			;//TL
+			;DAPINODE taskList = DAPI.GetNodeByID(prgCtx.fDSession.fSession, data.nodeRec.ParentID)
+			;if IsNotError(taskList)
+				;status = lltasklist.nodeListContents(taskList, 'DTree')
+				;if status.ok
+					;tasks = status.contents
+				;end
+			;end
+			;//TL End
+			
+			;//scheduler.debugbreak()
+			;for row in contents
+				
+				;//TL
+				;forReview = false 
+				;actionDoneC = false
+				;actionDoneA = false
+				;actionDoneR = false
+				;consolidatedBy = 0
+				;approvedBy = 0
+				;reviewedBy = 0
+				;for i = 1 to Length(request.node.pExtendedData.reviewDocs)
+					;if request.node.pExtendedData.reviewDocs[i].Name == row.Name
+						;forReview = true
+						;if IsFeature(request.node.pExtendedData.reviewDocs[i], 'isConsolidated')
+							;actionDoneC = true
+							;if IsFeature(request.node.pExtendedData.reviewDocs[i], "consolidatedBy")
+								;consolidatedBy = request.node.pExtendedData.reviewDocs[i].consolidatedBy
+							;end 
+
+						;end
+						;if IsFeature(request.node.pExtendedData.reviewDocs[i], 'isApproved')
+							;actionDoneA = true
+							;if IsFeature(request.node.pExtendedData.reviewDocs[i], "approvedBy")
+								;approvedBy = request.node.pExtendedData.reviewDocs[i].approvedBy
+							;end 
+						;end 
+						;if IsFeature(request.node.pExtendedData.reviewDocs[i], 'isReviewed')
+							;actionDoneR = true
+							;if IsFeature(request.node.pExtendedData.reviewDocs[i], "reviewedBy")
+								;reviewedBy = request.node.pExtendedData.reviewDocs[i].reviewedBy
+							;end 
+						;end
+					;end 
+				;end
+				;//TL End
+
+				;rowfactor ^= 1
+
+				;node = DAPI.GetNodeByID( prgCtx.DapiSess(), row.GenerationID )
+				;webNode = webNodes.GetItem( node.pSubType )
+				;nodeRec = webNodeUtils.NodeToWebNode( node )
+				;open = webNode.Cmd( 'open' )
+				;//necessary to open revision according this task
+				;Assoc neworiginal = $KPOTRANSMITTALEXTENSION.Utils.CheckCompoundVers (prgCtx, row)
+				;original = DAPI.GetNodeByID( prgCtx.DSession().fSession, row.DataID )
+			
+				;Assoc DocTitleAttrs = KPODOCEXTENSION::Utils::DocUtils.getAttr_DocTitleEn(request.prgCtx, original)
+				;Assoc DocProjectName = KPODOCEXTENSION::Utils::DocUtils.getAttr_ProjectName(request.prgCtx, original)
+				;if (DocTitleAttrs.ok) && (DocProjectName.ok)
+				//;scheduler.debugbreak()
+					;repDocDescr = Str.Replace(DocTitleAttrs.value, DocProjectName.value+'. ', ' ')
+					;if (repDocDescr)
+						;docDescr = repDocDescr
+					;else
+						;docDescr = DocTitleAttrs.value
+					;end
+					;docDescr = Str.Trim(docDescr)
+				;end
+				;if ( IsError( original ) )
+					;continue
+				;end
+				
+				;//TL
+				;tasksRCount = 0
+				;tasksReviewed = 0
+				;isConsolidated = false
+				;titleForTasks = ""
+				;if IsDefined(tasks)
+					;for r in tasks
+						;reviewedUserInAssignedUsers = false
+						;taskExtData = Str.StringToValue(r.ExtendedData)
+						;if taskExtData.RoleKey == 'R'
+							;for i = 1 to Length(taskExtData.reviewDocs)
+								;if taskExtData.reviewDocs[i].Name == original.pName 
+									;titleForTasks += r.Name + ": "	
+									;Assoc assignedUser
+									;for assignedUser in taskExtData.Discipline.llusers
+										;titleForTasks += $LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, assignedUser.ID ) + ", "
+										;if IsFeature(taskExtData.reviewDocs[i], "reviewedBy") && taskExtData.reviewDocs[i].reviewedBy == assignedUser.ID
+											;reviewedUserInAssignedUsers = true
+										;end
+									;end
+									;titleForTasks = titleForTasks[:-3] //crop last ", "
+									;tasksRCount += 1					
+									;if IsFeature(taskExtData.reviewDocs[i], 'isReviewed')
+										;tasksReviewed += 1
+										;if IsFeature(taskExtData.reviewDocs[i], "reviewedBy")
+											;if !reviewedUserInAssignedUsers || (length(taskExtData.Discipline.llusers) > 1 && reviewedUserInAssignedUsers)
+												// not the same reviewed and assigned user or show one reviewed user of multi assigned 
+												;titleForTasks += " - Reviewed by " + $LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, taskExtData.reviewDocs[i].reviewedBy )
+											;else
+												;titleForTasks += " - Reviewed" //the same reviewed and assigned ONE user
+											;end										
+										;else
+											;titleForTasks += " - Reviewed" //not set reviewedBy
+										;end
+									;end
+									;titleForTasks += lineBreak
+									;break
+								;end
+							;end
+						;end
+						;if taskExtData.RoleKey == 'F' || taskExtData.RoleKey == 'A'
+							;for i = 1 to Length(taskExtData.reviewDocs)
+								;if taskExtData.reviewDocs[i].Name == original.pName 
+									;if IsFeature(taskExtData.reviewDocs[i], 'isConsolidated')
+										;isConsolidated = true
+									;end
+								;end
+							;end
+						;end
+					;end
+					;if length(titleForTasks) > 10
+						;titleForTasks = titleForTasks[:-(length(lineBreak)+1)] //crop last lineBreak
+					;end
+				;end
+				;a = tasksReviewed
+				;b = tasksRCount
+				;if b != 0
+					;percents = a / b * 100
+				;else
+					;percents = 100
+				;end
+				;//TL End
+
+				;originalWebNode = webNodes.GetItem( original.pSubType )
+
+				;if ( webNodes.GetItem( original.pSubType ).Versioned() )
+					;version = DAPI.GetVersion( original, row.VersionNum )
+					;if ( IsNotError( version ) && IsDefined( row.ExAtt1 ) && Length( row.ExAtt1 ) > 0 )
+						;version = DAPI.GetRendition( version, row.ExAtt1 )
+					;end
+
+					;if ( IsNotError( version ) )
+						;originalNodeRec = webNodeUtils.NodeToWebNode( original, version )
+					;else
+						;originalNodeRec = webNodeUtils.NodeToWebNode( original )
+					;end
+				;else
+					;originalNodeRec = webNodeUtils.NodeToWebNode( original )
+				;end
+
+				;//TL color for Row
+				;if forReview
+				<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`" style="background-color:antiqueWhite">
+				;else
+				<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+				;end
+				;//TL End
+				
+					;//TL replace link
+					;Dynamic originalNodeRec1 = webNodeUtils.NodeToWebNode( original )
+					;browse = webNode.Cmd( 'browse' )
+					<!--TD CLASS="browseItemType" NOWRAP>`%Lopen.DisabledUnescapedLink( prgCtx, request, nodeRec, originalWebNode.IMG( originalNodeRec ) )`</TD-->
+					<TD CLASS="browseItemType" NOWRAP>`%Lbrowse.DisabledUnescapedLink( prgCtx, request, originalNodeRec1, originalWebNode.IMG( originalNodeRec1 ) )`</TD>
+					;if(row.SubType==136)
+						; versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=outline",.URL(),row.DisplayVersion )
+					;else
+						;versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=%3&vernum=%4",.URL(),original.pID,"download",row.DisplayVersion )
+					;end
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+
+					;//TL replace link
+					<!--TD CLASS="browseItemName" SCOPE="rowgroup">&nbsp;`%Lopen.DisabledLink( prgCtx, request, nodeRec, original.pName )`</TD-->
+					<TD CLASS="browseItemName" SCOPE="rowgroup">&nbsp;
+						<A href="`.URL()`?func=ll&objid=`original.pID`&objaction=browse" target="_blank">`original.pName`</A>
+					</TD>
+					
+				//Document Title
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					<TD style="text-align: left" CLASS="browseItemSize" NOWRAP>`docDescr`&nbsp;</a></TD>
+			
+				//Document Status
+					;//TL
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>					
+					<TD CLASS="browseItemName" NOWRAP style="padding-left:20px">
+						<div style="width:10px;display:inline-block">
+							;if isConsolidated
+								<img src="`img`bullet.gif">
+							;end
+						</div>
+							;if tasksRCount == 0
+								;;call <$Kernel.ModuleSubsystem.getItem( 'task' ).HTMLPrefix() + 'percent_thermometer.html'>( percents )
+								<span title='`%LtitleForTasks`'>`Str.Format( '%1', $LLIApi.FormatPkg.RealToPercentage(percents))`</span>
+							;else
+								;;call <$Kernel.ModuleSubsystem.getItem( 'task' ).HTMLPrefix() + 'percent_thermometer.html'>( percents )
+								<span title='`%LtitleForTasks`'>`Str.Format( '%1 (%2)', $LLIApi.FormatPkg.RealToPercentage(percents), $LLIApi.FormatPkg.StringItemsGet(tasksRCount, [Task_HTMLLabel.TaskSingular], [Task_HTMLLabel.TasksPlural]))`</span>
+							;end
+						</TD>
+					;//TL End
+						
+					//;if( row.SubType!=136 )
+					//	<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>					
+					//	<TD CLASS="browseItemSize" NOWRAP><a href=`versionlink1`>Download Version</a></TD>
+					//;else		
+					//	<TD colspan='2'><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					//;end
+					
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+					<TD CLASS="browseItemSize" NOWRAP>`row.DisplayVersion`&nbsp;</a></TD>
+
+
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>					
+					<TD CLASS="browseItemDate" NOWRAP>`$WebDsp.HTMLPkg.FmtDate(row.ModifyDate,TRUE)`</TD>
+					;//TL
+					;if data.isApprovalTask && forReview
+						<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+						<TD CLASS="browseItemDate" NOWRAP>
+							;returnCodeValue = ''
+							;status = llcompound.NodeCategoriesGet(original)
+							;if IsNotError(status)
+								;docCategory = status 
+								;for cat in Assoc.Keys( docCategory.AttrData.fDefinitions )
+									;for i = 1 to Length( docCategory.AttrData.fDefinitions.( cat ).Children )
+										;if docCategory.AttrData.fDefinitions.( cat ).Children[i].DisplayName == 'Return Code'
+											;returnCodeAttrId = docCategory.AttrData.fDefinitions.( cat ).Children[i].ID
+											;returnCodeValue = docCategory.AttrData.fData.( cat ).Values[1].( returnCodeAttrId ).Values[1]
+											;break
+										;end				
+									;end
+								;end
+							;end
+							;status = CAPI.Exec(prgCtx.fDBConnect.fConnection, 'select * from KPO_EDPM_ReturnCodes')
+								;if trueUser
+									<select class="statusCode" onchange="setReturnCode(this.value, `original.pID`, `node.pID`)">
+								;else
+									<select class="statusCode" disabled="disabled" onchange="setReturnCode(this.value, `original.pID`, `node.pID`)">
+								;end
+								;if returnCodeValue == ''
+									<option value="" selected></option>
+								;else
+									<option value="" selected></option>
+								;end
+								;for r in status
+									;if r.Attr_RecordID == returnCodeValue
+										<option value="`r.Attr_RecordID`" selected>`r.Attr_Code` - `r.Attr_Description`</option>
+									;else
+										<option value="`r.Attr_RecordID`">`r.Attr_Code` - `r.Attr_Description`</option>
+									;end
+								;end
+							</select>
+						</TD>
+					;elseif data.isApprovalTask
+						<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>
+						<TD CLASS="browseItemDate" NOWRAP></TD>
+					;end
+					;//TL End
+					
+					;//TL 
+					<TD><IMG SRC="`img`px.gif" WIDTH="2" HEIGHT="24" BORDER="0" ALT=""></TD>					
+					;if forReview
+						<TD CLASS="browseItemDate" NOWRAP>
+							;if !data.isApprovalTask && !data.isConsolidateTask
+								;if !actionDoneR
+									;if trueUser
+									<a htef="#" onclick="doReview(`data.nodeRec.DataID`, '`original.pName`')"><img src="`img`check.gif"  class="pic_button" title="`[TRANSMITTALEXTENSION_MESSAGE.MarkAsReviewed]`" id="`original.pName`R"></a>
+									;end
+								;else
+									;if reviewedBy > 0
+										<img title="Reviewed by `$LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, reviewedBy )`" src="`img`checkgrey.gif" class="pic_gray_button">
+									;else
+										;if trueUser
+										<img src="`img`checkgrey.gif" class="pic_gray_button">
+										;end
+									;end
+								;end
+							;end
+							;if data.isConsolidateTask
+								;if !actionDoneC
+									;if trueUser
+									<a htef="#" onclick="doConsolidate(`data.nodeRec.DataID`, '`original.pName`')"><img src="`img`check.gif" class="pic_button" title="`[TRANSMITTALEXTENSION_MESSAGE.MarkAsConsolidated]`" id="`original.pName`C"></a>
+									;end
+								;else
+									;if consolidatedBy > 0
+										<img title="Consolidated by `$LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, consolidatedBy )`" src="`img`checkgrey.gif" class="pic_gray_button">
+									;else
+										;if trueUser
+										<img src="`img`checkgrey.gif" class="pic_gray_button">
+										;end
+									;end
+								;end
+							;end
+							;//scheduler.debugbreak()
+							;if data.isApprovalTask
+								;if !actionDoneA && isConsolidated
+									;if trueUser
+									<a htef="#" onclick="doApprove(`data.nodeRec.DataID`, '`original.pName`')"><img src="`img`check.gif" class="pic_button" title="`[TRANSMITTALEXTENSION_MESSAGE.MarkAsApproved]`" id="`original.pName`A"></a>
+									;end
+								;else
+									;if approvedBy > 0
+										<img title="Approved by `$LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, approvedBy )`" src="`img`checkgrey.gif" class="pic_gray_button">
+									;else
+										;if trueUser
+										<img src="`img`checkgrey.gif" class="pic_gray_button">
+										;end
+									;end
+								;end
+							;end
+						</TD>
+					;else
+						<TD CLASS="browseItemDate" NOWRAP></TD>
+					;end
+					;//TL End
+				
+				</TR>
+				;;call <htmlPrefix + "list.html">( "Thin_Line" )
+		   ;end
+
+
+
+	// End this table creates outer library view
+	</TD>
+	</TR>
+	</TABLE>
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+	;;call <htmlPrefix + "box.html">( "END" )
+
+	;end
+
+
+	<!-- End File: kpotransmittalextension::transmittal/browsetransmittalpane.html -->
+;;end

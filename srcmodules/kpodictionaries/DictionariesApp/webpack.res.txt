@@ -1,0 +1,47 @@
+asset [1m[33mdictionaries_app.js[39m[22m [1m[33m1.12 MiB[39m[22m [1m[33m[compared for emit][39m[22m [1m[32m[minimized][39m[22m [1m[33m[big][39m[22m (name: dictionaries_app.js) 1 related asset
+runtime modules 919 bytes 5 modules
+cacheable modules 1.13 MiB
+  modules by path [1m./node_modules/[39m[22m 8.15 KiB
+    modules by path [1m./node_modules/style-loader/dist/runtime/*.js[39m[22m 5.84 KiB 6 modules
+    modules by path [1m./node_modules/css-loader/dist/runtime/*.js[39m[22m 2.31 KiB
+      [1m./node_modules/css-loader/dist/runtime/noSourceMaps.js[39m[22m 64 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+      [1m./node_modules/css-loader/dist/runtime/api.js[39m[22m 2.25 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  modules by path [1m./dist/dictionaries-app/browser/[39m[22m 1.13 MiB
+    modules by path [1m./dist/dictionaries-app/browser/*.js[39m[22m 1.12 MiB
+      [1m./dist/dictionaries-app/browser/polyfills.js[39m[22m 33.8 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+      + 2 modules
+    modules by path [1m./dist/dictionaries-app/browser/*.css[39m[22m 2.18 KiB
+      [1m./dist/dictionaries-app/browser/styles.css[39m[22m 1.15 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+      ./node_modules/css-loader/dist/cjs.js![1m./dist/dictionaries-app/browser/styles.css[39m[22m 1.03 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+[1m./dist/dictionaries-app/browser/ sync[39m[22m 160 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+
+[1m[33mWARNING[39m[22m in [1m./dist/dictionaries-app/browser/main.js[39m[22m [1m[32m1:573-580[39m[22m
+[1mCritical dependency: require function is used in a way in which dependencies cannot be statically extracted[39m[22m
+
+[1m[33mWARNING[39m[22m in [1m./dist/dictionaries-app/browser/main.js[39m[22m [1m[32m1:702-709[39m[22m
+[1mCritical dependency: require function is used in a way in which dependencies cannot be statically extracted[39m[22m
+
+[1m[33mWARNING[39m[22m in [1mconfiguration
+The [1m[31m'mode' option has not been set[39m[22m[1m, webpack will fallback to 'production' for this value.
+[1m[32mSet 'mode' option to 'development' or 'production'[39m[22m[1m to enable defaults for each environment.
+You can also set it to 'none' to disable any default behavior. Learn more: https://webpack.js.org/configuration/mode/[39m[22m
+
+[1m[33mWARNING[39m[22m in [1masset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets: 
+  dictionaries_app.js (1.12 MiB)[39m[22m
+
+[1m[33mWARNING[39m[22m in [1mentrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  dictionaries_app.js (1.12 MiB)
+      dictionaries_app.js
+[39m[22m
+
+[1m[33mWARNING[39m[22m in [1mwebpack performance recommendations: 
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/[39m[22m
+
+2 warnings have detailed information that is not shown.
+Use 'stats.errorDetails: true' resp. '--stats-error-details' to show it.
+
+webpack 5.101.3 compiled with [1m[33m6 warnings[39m[22m in 5651 ms

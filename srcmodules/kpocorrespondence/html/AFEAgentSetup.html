@@ -1,0 +1,256 @@
+<html>
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Object	prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Dynamic data = .fResponse.data
+
+<head>
+`%L.Styles()`
+<title>`[KPOCORRESPONDENCE.HeaderSettings]`</title>
+
+
+
+
+
+<script type="text/javascript">
+function StartAgentNow(){    
+	$("#ajaxloader").show();
+	$.ajax	({
+		type: "POST",
+		url: "`.Url()`",
+		data: "func=kpocorrespondence.StartAFEAgentNow",
+		success: function(response, status, xhr){ 
+		    var ct = xhr.getResponseHeader("content-type") || "";
+		    if (ct.indexOf('html') > -1) {
+		      alert("Error dispatching request. You maybe need to log in...");
+		    }
+		    if (ct.indexOf('json') > -1) {
+		    	if(response.ok){
+		      		alert( response.value );
+		      	} else {
+		      		alert( response.errMsg);
+		      	}
+		    }
+		    $("#ajaxloader").hide();
+		  },
+		error: function (jqXHR, exception) {
+	        var msg = '';
+	        if (jqXHR.status === 0) {
+	            msg = 'Not connect.\n Verify Network.';
+	        } else if (jqXHR.status == 404) {
+	            msg = 'Requested page not found. [404]';
+	        } else if (jqXHR.status == 500) {
+	            msg = 'Internal Server Error [500].';
+	        } else if (exception === 'parsererror') {
+	            msg = 'Requested JSON parse failed.';
+	        } else if (exception === 'timeout') {
+	            msg = 'Time out error.';
+	        } else if (exception === 'abort') {
+	            msg = 'Ajax request aborted.';
+	        } else {
+	            msg = 'Uncaught Error.\n' + jqXHR.responseText;
+	        }
+	        alert(msg);
+	        $("#ajaxloader").hide();
+    	}
+  	});
+}
+function proverka(input) {
+    ch = input.value.replace(/[^\d,]/g, ''); 	//��������� ������� ������ ����� � �������   
+    input.value = ch; 							// ����������� � ����� ����� ��������
+};
+
+
+	
+	function browseFolder()
+	{
+		var w;
+		var windowWidth = 800,
+			windowHeight = 600,
+			dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left,
+			dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top,
+			screenwidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width,
+			screenheight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height,
+			leftpos = ( ( screenwidth / 2 ) - ( windowWidth / 2 ) ) + dualScreenLeft,
+			toppos = ( ( screenheight / 2 ) - ( windowHeight / 2 ) ) + dualScreenTop;
+		w = window.open("`.URL()`?func=ll&objAction=targetBrowse" + 
+		"&headerLabel=`[KPOCORRESPONDENCE.SelectFolder]`" +
+		"&formname=configForm" + 
+		"&fieldprefix=rootfolder" + 
+		"&selectScreen={0}" , //node subtypes, folders only
+		"SelectWidget",
+		'height=' + windowHeight + ',width=' + windowWidth + ',left=' + leftpos + ', top=' + toppos + ', resizable=yes, scrollbars=yes, menubar=no');
+		if ( w.focus )
+		{
+			w.focus();
+		}
+	}
+
+</script>  
+
+</head>
+<body>
+;;call <webAdminPrefix + 'masthead.html'>( [KPOCORRESPONDENCE.HeaderSettings] )
+
+//for pretty view
+<CENTER>
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+	<TR><TD class="tblBackground">	
+		<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+			<TR><TD class="tblForeground">	
+			
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+	<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpocorrespondence.AFEAgentSetupUpdate">
+	<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=kpocorrespondence.AFEAgentSetup">
+	
+	// ******* Header default settings
+	<tr class="adminBoxTitleBar">
+		<td COLSPAN="3">
+			 `[KPOCORRESPONDENCE.General]`
+		</td>
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ****** root folder
+	<tr>
+		<td class="label" COLSPAN="2">
+			&nbsp;`[KPOCORRESPONDENCE.RootFolder]`:
+		</td>
+		<td CLASS="valueStatic">
+			<INPUT TYPE="HIDDEN" NAME="rootfolder_PathSaved" VALUE="`data.rootfolder_PathSaved`">
+			//<INPUT TYPE="HIDDEN" NAME="rootfolder_Name" VALUE="`data.rootfolder_Name`">
+			<INPUT TYPE="HIDDEN" NAME="rootfolder_ID" VALUE="`data.rootfolder_ID`">
+			<INPUT CLASS="valueEditable" TYPE="TEXT" ID="rootfolder_Path" NAME="rootfolder_Path" VALUE="`data.rootfolder_PathSaved`" SIZE="60" READONLY>									
+			<INPUT CLASS="button" TYPE="BUTTON" NAME="Button" VALUE="`[WebClassification_HTMLLabel.BrowseLivelinkDDD]`" ONCLICK="browseFolder();">
+		</td>
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// **** logging
+	<tr>
+		<td class="label" COLSPAN="2">
+			&nbsp;`[KPOCORRESPONDENCE.ExtendedLogging]`:
+		</td>
+		<td CLASS="valueStatic">
+			<INPUT TYPE="CHECKBOX" NAME="ExtendedLog" `data.ExtendedLog`>
+			<a style="vertical-align:top;" href="/OTCS/cs.exe?func=kpocorrespondence.AFEAgentLogDownload">C:\OPENTEXT\logs\afeagent.txt</a>
+		</td>
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ******* Agent Setting
+	<TR class="adminBoxTitleBar">
+		<TD COLSPAN="3">
+			`[KPOCORRESPONDENCE.AgentSetup]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" COLSPAN="2" style="color:#990000;">
+			&nbsp;`[KPOCORRESPONDENCE.EnableAgent]`:
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="enable" `.fScheduleEnabled`>
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" COLSPAN="2" >
+		      &nbsp;`[KPOCORRESPONDENCE.OnTheseDays]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_0" `.fDMask.(0)`>`[WebNotify_HTMLLabel.Sun]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_1" `.fDMask.(1)`>`[WebNotify_HTMLLabel.Mon]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_2" `.fDMask.(2)`>`[WebNotify_HTMLLabel.Tues]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_3" `.fDMask.(3)`>`[WebNotify_HTMLLabel.Wed]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_4" `.fDMask.(4)`>`[WebNotify_HTMLLabel.Thurs]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_5" `.fDMask.(5)`>`[WebNotify_HTMLLabel.Fri]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_6" `.fDMask.(6)`>`[WebNotify_HTMLLabel.Sat]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" ROWSPAN="3">
+		    &nbsp;`[KPOCORRESPONDENCE.AtTheseHours]`
+		</TD>
+		<TD class="label" STYLE="width: 5">
+		    &nbsp;`[KPOCORRESPONDENCE.AM]`
+		</TD>
+		<TD NOWRAP COLSPAN="3">				
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_0"  `.fHMask.(0)` >12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_1"  `.fHMask.(1)` >01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_2"  `.fHMask.(2)` >02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_3"  `.fHMask.(3)` >03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_4"  `.fHMask.(4)` >04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_5"  `.fHMask.(5)` >05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_6"  `.fHMask.(6)` >06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_7"  `.fHMask.(7)` >07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_8"  `.fHMask.(8)` >08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_9"  `.fHMask.(9)` >09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_10" `.fHMask.(10)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_11" `.fHMask.(11)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" STYLE="width: 5">
+		    &nbsp;`[KPOCORRESPONDENCE.PM]`
+		</TD>
+		<TD NOWRAP>
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_12" `.fHMask.(12)`>12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_13" `.fHMask.(13)`>01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_14" `.fHMask.(14)`>02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_15" `.fHMask.(15)`>03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_16" `.fHMask.(16)`>04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_17" `.fHMask.(17)`>05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_18" `.fHMask.(18)`>06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_19" `.fHMask.(19)`>07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_20" `.fHMask.(20)`>08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_21" `.fHMask.(21)`>09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_22" `.fHMask.(22)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_23" `.fHMask.(23)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+		    &nbsp;`[KPOCORRESPONDENCE.AtTheseMinutes]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_0"  `.fMMask.(0)` >00
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_1"  `.fMMask.(1)` >05
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_2"  `.fMMask.(2)` >10
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_3"  `.fMMask.(3)` >15
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_4"  `.fMMask.(4)` >20
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_5"  `.fMMask.(5)` >25
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_6"  `.fMMask.(6)` >30
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_7"  `.fMMask.(7)` >35
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_8"  `.fMMask.(8)` >40
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_9"  `.fMMask.(9)` >45
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_10" `.fMMask.(10)`>50
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_11" `.fMMask.(11)`>55
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+		    &nbsp;`[WebNotify_HTMLLabel.Action]`:
+		</TD>
+		<TD>			
+			<INPUT class="button" TYPE="SUBMIT" value="`[KPOCORRESPONDENCE.SAVE]`">
+			<INPUT class="button" TYPE="RESET" value="`[KPOCORRESPONDENCE.RESET]`">			
+			<INPUT class="button" TYPE="BUTTON" ONCLICK="StartAgentNow();" value="`[KPOCORRESPONDENCE.STARTNOW]`">
+			//display:none;
+			<IMG id="ajaxloader" style="display:none; margin-bottom: -4px;" src="`.ModStylesPrefix()`ajax-loader.gif">
+		</TD>
+	</TR>
+	
+	</FORM>
+</TABLE>
+
+</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+<br>
+;;call <webAdminPrefix + "adminfoot.html">
+</body>
+</html>

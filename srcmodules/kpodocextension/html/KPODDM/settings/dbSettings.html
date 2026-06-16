@@ -1,0 +1,149 @@
+<!-- File: kpodocextension/html/kpoddm/settings/dbSettings.html -->
+;String img = .img()
+;String urlPrefix = .Url()
+
+;String htmlPrefix = .HTMLPrefix()
+;String nextUrl = urlPrefix + "?func=admin.index"
+;String webAdminPrefix = .ModHTMLPrefix("webadmin")
+;String thisModulePrefix = .ModHTMLPrefix("kpodocextension")
+
+;Assoc DBData = .fDBData
+
+;//Scheduler.DebugBreak()
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+<center>
+	<div ng-app="myApp" ng-controller="dbSettingsCtrl">
+		<table border="0" cellspacing="0" cellpadding="0" width="90%">
+			<tr>
+				<td class="tblBackground">
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">
+						<tr>
+							<td class="tblForeground">
+
+								<table width="100%" border="0" cellspacing="0" cellpadding="0">
+									<thead>
+										<tr class="adminBoxTitleBar">
+											<td colspan="8">
+												KPODDM database objects
+											</td>
+										</tr>
+										<tr>
+											<td colspan="8" class="label" style="padding: 8px;">
+												Current schema: <b>{{ schemaName }}</b>
+											</td>
+										</tr>
+										<tr class="horizontalCellDivider">
+											<td class="labelHorizontalDivider" colspan="8">
+												<img height="1" alt="" src="`img`spacer.gif" width="1" border="0">
+											</td>
+										</tr>
+										<tr class="label">
+											<td align="center">#</td>
+											<td align="center">Type</td>
+											<td align="center">Schema</td>
+											<td align="center">Object name</td>
+											<td align="center">Status</td>
+											<td align="center">Description</td>
+											<td align="center">Install</td>
+											<td align="center">Drop</td>
+										</tr>
+									</thead>
+
+									<tbody ng-repeat="x in names | toArray | orderBy:'order':false">
+										<tr class="horizontalCellDivider">
+											<td class="labelHorizontalDivider" colspan="8">
+												<img height="1" alt="" src="`img`spacer.gif" width="1" border="0">
+											</td>
+										</tr>
+										<tr>
+											<td align="center" class="label">{{ x.order }}</td>
+											<td align="center" class="label">{{ x.DBObjectType }}</td>
+											<td align="center">{{ x.SchemaName }}</td>
+											<td align="center">
+												<b>{{ x.DBObjectName }}</b>
+											</td>
+											<td align="center">
+												<span ng-if="x.isExists"><b>Installed</b></span>
+												<span ng-if="x.isAbsent">Not installed</span>
+											</td>
+											<td align="left" style="padding: 4px;">
+												{{ x.Description }}
+											</td>
+											<td align="center" class="label">
+												<button class="button"
+														ng-disabled="x.isExists || !x.CanInstall"
+														ng-click="runScriptObject(x.InstallScriptName)">
+													Install
+												</button>
+											</td>
+											<td align="center" class="label">
+												<button class="button"
+														ng-disabled="x.isAbsent || !x.CanDrop"
+														ng-click="runScriptObject(x.DeleteScriptName)">
+													Drop
+												</button>
+											</td>
+										</tr>
+									</tbody>
+
+									<tr class="horizontalCellDivider">
+										<td class="labelHorizontalDivider" colspan="8">
+											<img height="1" alt="" src="`img`spacer.gif" width="1" border="0">
+										</td>
+									</tr>
+
+									<tr class="adminBoxTitleBar">
+										<td colspan="8">
+											KPODDM database service operations
+										</td>
+									</tr>
+
+									<tr>
+										<td colspan="8" align="center" style="padding: 8px;">
+											<input type="button"
+												   class="button"
+												   value="Install / update all"
+												   ng-click="runHandler(commands.installAllFunc, 'Install / update all KPODDM DB objects?')" />
+											
+											<input type="button"
+												   class="button"
+												   value="Run seed data"
+												   ng-click="runCommand(commands.seedDataScript, 'Run KPODDM seed data scripts?')" />
+											
+											<input type="button"
+												   class="button"
+												   value="Run migrations"
+												   ng-click="runCommand(commands.runMigrationsScript, 'Run KPODDM migration scripts?')" />
+											
+											<input type="button"
+												   class="button"
+												   value="Drop all"
+												   ng-click="runHandler(commands.dropAllFunc, 'Drop all KPODDM DB objects from current schema?')" />
+										</td>
+									</tr>
+								</table>
+
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+
+<script>
+	var jQ = $;
+	var dbData = `%LWeb.ToJSON(DBData)`;
+	var urlPrefix = "`.Url()`";
+</script>
+
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpodocextension/kpoddm/db/configureDB.js"></script>
+<!-- End File: kpodocextension/html/kpoddm/settings/dbSettings.html -->

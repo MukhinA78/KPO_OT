@@ -1,0 +1,123 @@
+;;webscript formslist( Assoc data )
+	<!-- File: kpowfextention/wflinkslist.html -->
+	<!-- RequestHandler: formwfpaint.FormsList -->
+
+	;;oscript{
+		Assoc		link
+		Integer		index
+		List		links
+		String		header
+		String		linkPath
+		
+		Assoc		styles = $WebLL.WebUtils.DisplayStylesGet( .fprgCtx )
+		Integer		rowfactor = 1
+		String		img = .Img()
+		String		myURL = $WEBDSP.HTMLPkg.ArgsToUrl( .fArgs )
+		Boolean	checked = false
+		if Type( data.links ) == Assoc.AssocType
+			links = {data.links}
+		else
+			links = data.links
+		end
+				
+		//
+		// Give a nice title and
+		// A link to add a form
+		//
+		
+		linkPath = Str.Format( '%1?func=kpodocwfextention.wflinkAdd&MapID=%2&NewLink=1&NextURL=%3', \
+							.URL(), \
+							.fArgs.MapID, \
+							Web.Escape( myURL ) )
+	;;}
+
+	<TABLE CLASS="infoTable" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+		<TR>
+			<TD CLASS="tblForeground">
+				<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0" BACKGROUND="`img`tab-sub-inactive.gif">
+					<TR>
+						<TD WIDTH="100%" ALIGN="RIGHT" VALIGN="MIDDLE" NOWRAP>
+							<A HREF="`linkPath`"><IMG SRC="`.ModImg('formwf')`add_form_but.gif" WIDTH="26" HEIGHT="21" BORDER="0" ALT="`[KPOWFEXTENTION.AddANewLink]`"></A>
+						</TD>
+					</TR>
+				</TABLE>
+			</TD>
+		</TR>
+
+		<TR>
+			<TD>
+
+	//
+	// List all the forms with links for editing
+	//
+
+				<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+					<TR CLASS="browseListHeader" VALIGN="CENTER">
+
+						<TD CLASS="browseListHeaderType" NOWRAP>&nbsp;`[KPOWFEXTENTION.LinkSettingsActive]`&nbsp;</TD>
+
+						<TD CLASS="cellDivider"></TD>
+						<TD CLASS="browseListHeaderName" NOWRAP>&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkName]`&nbsp;</TD>
+
+						<TD CLASS="cellDivider"></TD>
+						<TD CLASS="browseListHeaderLeftText" NOWRAP>&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkURL]`&nbsp;</TD>
+
+						<TD CLASS="cellDivider"></TD>
+						<TD CLASS="browseListHeaderLeftText" NOWRAP>&nbsp;`[KPOWFEXTENTION.LinkSettingsLockTaskButtons]`&nbsp;</TD>
+
+						<TD CLASS="cellDivider"></TD>
+						<TD CLASS="browseListHeaderLeftText" NOWRAP>&nbsp;`[KPOWFEXTENTION.LinkSettingsInviseTaskButtons]`&nbsp;</TD>
+					</TR>
+
+					;;call <.HTMLPrefix() + "list.html">( "Thick_Line" )
+
+
+	;for link in links
+		;rowfactor ^= 1
+			
+		;linkPath = Str.Format( "%1?func=kpodocwfextention.wflinkEdit&MapID=%2&Index=%3&NextURL=%4&paneindex=%5", \
+		;					.URL(), \
+		;					.fArgs.MapID, \
+		;					link.ID, \
+		;					Web.Escape( myURL ), \
+		;					.fTab )
+
+					<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+						;checked = (link.LinkActive)?[KPOWFEXTENTION.Yes]:[KPOWFEXTENTION.No]
+						<TD CLASS="browseItemType" VALIGN="CENTER" NOWRAP>
+							`checked`
+						</TD>
+						
+
+						<TD><IMG SRC="`img`px.gif" WIDTH="1"></TD>
+						<TD NOWRAP>
+							&nbsp;<A HREF="`linkPath`">`link.linkName`</A>
+						</TD>
+						
+						<TD><IMG SRC="`img`px.gif" WIDTH="1"></TD>
+						<TD NOWRAP>
+							&nbsp;`link.linkURL`
+						</TD>
+
+						;checked = (link.LinkLockBtn)?[KPOWFEXTENTION.Yes]:[KPOWFEXTENTION.No]
+						<TD><IMG SRC="`img`px.gif" WIDTH="1"></TD>
+						<TD CLASS="valueStatic" NOWRAP>
+							`checked`
+						</TD>
+						
+						;checked = (link.LinkInviseBtn)?[KPOWFEXTENTION.Yes]:[KPOWFEXTENTION.No]
+						<TD><IMG SRC="`img`px.gif" WIDTH="1"></TD>
+						<TD CLASS="valueStatic" NOWRAP>
+							`checked`
+						</TD>
+						
+					</TR>
+	;end
+				</TABLE>
+
+			</TD>
+		</TR>
+	</TABLE>
+
+	<!-- End File: kpowfextention/wflinkslist.html -->
+;;end

@@ -1,0 +1,46 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.silver.min.css" />
+<link rel="stylesheet" href="`img`kpointegrations/reports/report.css" />
+<script src="`img`sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="`img`sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="`img`kpointegrations/correports/stackholderReport.js"></script>
+
+<div class="form">
+
+	<div class="label-wrapper">
+		<h4 ><label for="">Document Type: </label></h4>
+		<input 	id = "text_`.fDocTypeAttr.ID`" 
+				attrid = "`.fDocTypeAttr.ID`"
+				placeholder = "`.fDocTypeAttr.DisplayName`..." 
+				class="combobox_attr" />
+	</div>
+	<div class="label-wrapper">
+		<h4 ><label for="">Year: </label></h4>
+		<input id="intpopup_`.fYearAttr.ID`" class="intpopup_attr" attrid="`.fYearAttr.ID`"/>
+	</div>
+	<div class="label-wrapper">
+		<h4 ><label for="">Top: </label></h4>
+		<input id="top_recs" class="intpopup_attr"/>
+	</div>
+	<button id="run" class="k-primary" style="margin-left: 20px;">RUN</button>
+	<div>
+		<button id="exportToPDF" class="k-primary">Export to PDF</button>
+		<button id="exportToImage" class="k-primary" style="margin-left: 20px;">Export to Image</button>
+	</div>
+</div>
+<div id="data" style="margin-top: 20px;"></div>
+<div id="errorMessage"></div>
+
+<script type="text/javascript">
+	
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		imgPrefix:"`img`",
+		categoryID:`.fArgs.category`,
+		docTypeAttr: `%LWeb.ToJSON(.fDocTypeAttr)`,
+		yearAttr:`%LWeb.ToJSON(.fYearAttr)`
+	};
+</script>

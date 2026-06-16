@@ -1,0 +1,48 @@
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/merge/app.css" />
+
+<center>
+	<div ng-app="myApp" ng-controller="customersCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>	
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+						<tr><td class="tblForeground" align = "center">
+			<div ng-if="gv.errMsg == ''">
+				<input type="button" class="button" ng-click="startMerge()" value="Start merge">
+				<input type="button" class="button" ng-click="goToPreviewPage()" value="Go to previous page">
+			</div>
+			<div ng-if="gv.errMsg != ''" style="color:red;">
+				<b>{{gv.errMsg}}</b>
+			</div>
+			</td></tr></table></td></tr></table>
+		</div>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+<script>
+
+	var nU = '`%L.fArgs.nextUrl`';
+	var gv_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img: "`img`",
+		nextUrl : ( nU ) ? (nU) : '', 
+		coverID : `( .fArgs.coverID ) ? .fArgs.coverID : 0`,
+		masterID : `( .fArgs.masterID ) ? .fArgs.masterID : 0`,
+		errMsg : `( .fArgs.errMsg ) ? ("'"+.fArgs.errMsg + "'" ) : ''''''`
+	}
+
+</script>
+<script src="`img`sscommon\js\libs\jquery.cookie.js"></script> 
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+
+<script src="`img`kpodocextension\merge\app.js"></script>

@@ -1,0 +1,141 @@
+
+<div class="div-table" style="width:100%;">
+	<div class="div-table-row" style="width:100%;">
+		<div class="div-table-col" style="width:100%;">
+			<div class="scoreRowHeader" style="height: 30px; vertical-align: middle;padding-top: 5px;text-align: center;">
+				<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+					<tr>
+						<td>
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/attachment.png"
+									width="20" height="20" style="padding-right:10px;padding-top:5px;">
+						</td>
+						<td>
+							<b style="font-weight: 600;color: blue!important;">Documents&nbsp;</b>
+						</td>
+						<td>
+							<button class="button" style="width:200px;" type="button" ng-if="!readonly"
+									ng-click="addAtachments()"
+									style="vertical-align: middle; padding-left: 5px;">
+								<img	ng-src="{{imgPrefix}}kpodocextension/img/add.png"
+										width="16" height="16" style="float: left;margin-left:-10px;">
+								<div style="padding-top:1px;padding-left:0px;float: right;">Add Supporting Materials</div>
+							</button>
+						<td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div id="filesList" class="div-table-row">
+		<div style="height: 100%; padding:0px; min-width:600px; min-height:200px;overflow-y: scroll; overflow-y: auto;" maincontent ng-style="filesContainer()">
+			<div class="table div-table-striped files custom-fi-preview">
+				<div class="row div-table-row">
+					<div ng-repeat="x in pathData" class="row-cell" style="vertical-align: middle; padding: 0px!important;">
+						<table cellspacing="0" cellpadding="0" border="0" style="height:30px!important;">
+							<tr>
+								<td style="white-space:nowrap;">
+									<a href="#" ng-click="backAttachmentContainerTo( x.id, x.name )" rel="noopener"><b>{{x.name}}</b></a>
+								</td>
+								<td ng-if="x.id != pathData[ pathData.length - 1 ].id" style="padding-left: 10px;">
+									<img	ng-src="{{imgPrefix}}kpodocextension/DigitalCatalog/img/arrow-right-blue.png"
+										width="10" height="10" style="float: left;margin-left:-10px;">
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="vertical-align: middle;width:100%;">
+					</div>
+				</div>
+			</div>
+			<div class="table div-table-striped files custom-fi-preview" >
+				<div ng-repeat="x in filesList" class="row hovered div-table-row-striped">
+					<div ng-if="x.SubType==144" class="row-cell" style="vertical-align: middle;" ng-click="clickLink( '?func=ll&objaction=overview&objid=' + x.DataID )">
+						<span ng-bind-html="x.Img"></span>
+					</div>
+					<div ng-if="x.SubType==144" class="row-cell" style="width:40%;">
+						<p class="_name"><a href="{{urlPrefix}}?func=ll&objaction=overview&objid={{x.DataID}}" target="_blank" rel="noopener">{{x.Name}}</a></p>
+					</div>
+					<div ng-if="x.SubType==0" class="row-cell" style="vertical-align: middle;" ng-click="changeAttachmentContainer( x.DataID, x.Name )">
+						<span ng-bind-html="x.Img"></span>
+					</div>
+					
+					<div ng-if="x.SubType==0" class="row-cell" style="width:40%;">
+						<p class="_name"><a href="#" ng-click="changeAttachmentContainer( x.DataID, x.Name )" rel="noopener">{{x.Name}}</a></p>
+					</div>
+					<div ng-if="x.SubType==0" class="row-cell" style="width:14%;">
+					</div>
+					<div ng-if="x.SubType==0" class="row-cell" style="width:14%;">
+					</div>
+					<div ng-if="x.SubType==0" class="row-cell" style="width:14%;">
+					</div>
+					<div ng-if="x.SubType==0" class="row-cell" style="width:14%;">
+					</div>
+					<div ng-if="x.SubType==144 && isadmin" class="row-cell" style="width:14%;">
+						<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+							<tr>
+								<td>
+									<img	ng-src="{{imgPrefix}}kpodocextension/img/rocket.png"
+											ng-click="runWTM( x.DataID )"
+											width="16" height="16" style="padding-right:10px;padding-top:5px;">
+								</td>
+								<td>
+									<p class="_name"><a href="#" ng-click="runWTM( x.DataID )">run WTM</a></p>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div ng-if="x.SubType==144" class="row-cell" style="width:14%;">
+						<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+							<tr>
+								<td>
+									<img	ng-src="{{imgPrefix}}kpodocextension/img/download.png"
+											ng-click="clickLink( '?func=ll&objaction=download&objid=' + x.DataID + '&viewType=1' )"
+											width="16" height="16" style="padding-right:10px;padding-top:5px;">
+								</td>
+								<td>
+									<p class="_name"><a href="{{urlPrefix}}?func=ll&objaction=download&objid={{x.DataID}}&viewType=1" target="_blank" rel="noopener">Download</a></p>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div ng-if="x.SubType==144" class="row-cell" style="width:14%;">
+						<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+							<tr>
+								<td>
+									<img	ng-src="{{imgPrefix}}kpodocextension/img/open.png"
+											ng-click="clickLink( '?func=Edit.Edit&NodeID=' + x.DataID + '&uiType=1&viewType=1&ReadOnly=true&nextUrl=#' )"
+											width="16" height="16" style="padding-right:10px;padding-top:5px;">
+								</td>
+								<td>
+									<p class="_name"><a style="color:gray;" href="{{urlPrefix}}?func=Edit.Edit&NodeID={{x.DataID}}&uiType=1&viewType=1&ReadOnly=true&nextUrl=#" target="_blank" rel="noopener">Open in Desktop</a></p>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div ng-if="x.SubType==144" class="row-cell" style="width:14%;">
+						<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block;">
+							<tr>
+								<td>
+									<img	ng-src="{{imgPrefix}}kpodocextension/img/edit_blue.png"
+											ng-click="clickLink( '?func=Edit.Edit&NodeID=' + x.DataID + '&uiType=1&viewType=1&nextUrl=#' )"
+											width="16" height="16" style="padding-right:10px;padding-top:5px;">
+								</td>
+								<td>
+									<p class="_name"><a style="color:gray;" href="{{urlPrefix}}?func=Edit.Edit&NodeID={{x.DataID}}&uiType=1&viewType=1&nextUrl=#" target="_blank" rel="noopener">Edit in Desktop</a></p>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div class="row-cell" style="text-align: end;">
+						<button class="button" type="button" ng-if="!readonly"
+								ng-click="deleteFile( x.DataID, x.$$hashKey )"
+								style="vertical-align: middle; padding: 2px 5px!important;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/delete.png"
+									width="16" height="16" style="float: left;">
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

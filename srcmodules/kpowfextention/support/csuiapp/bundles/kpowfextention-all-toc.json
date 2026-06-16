@@ -1,0 +1,1 @@
+{"modules":["workflow/widgets/workitem/workitem/impl/footer.view","workflow/utils/workitem.extension.controller","kpowfextention/nls/lang","kpowfextention/nls/root/lang","kpowfextention/utils/loader","css!kpowfextention/controllers/taskfooter.extension","kpowfextention/controllers/taskfooter.extension.controller","bundles/kpowfextention-all"]}

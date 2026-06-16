@@ -1,0 +1,29 @@
+;string img = .Img()
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+
+<script>
+	var objId = `.fObjID`;
+	var url = "`.Url()`";
+	var r = confirm( "You are about to delete the (    `.fNodeName`   ) node. " + 
+					 "It will be deleted permanently without the possibility of recovery. Proceed?");
+	if (r == true) {
+		Promise.resolve( $.ajax( {
+			type: "POST",
+			url: url,
+			data: {
+				"func"	:	"kpointegration.deleteNodeSADModeProcess",
+				'objID'	:	objId
+			}
+		} ) )
+		.then( function( res ) {
+			console.log( res );
+			if( res.ok ) {
+				alert( res.message )
+			} else {
+				alert( res.errMsg )
+			}
+		} )
+	} else {
+	  alert( "Action rejected." );
+	}
+</script>

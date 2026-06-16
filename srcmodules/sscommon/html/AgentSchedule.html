@@ -1,0 +1,97 @@
+;;webscript AgentSchedule( Integer agentID, Assoc schedule )
+	;String	img = .Img()
+	// ******* Agent Setting
+	<TR class="adminBoxTitleBar">
+		<TD COLSPAN="3">
+			`[SSCOMMON_AGENT.AgentSchedule]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" COLSPAN="2" style="color:#990000;">
+			&nbsp;`[SSCOMMON_AGENT.EnableAgent]`:
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="enable" `schedule.fScheduleEnabled`>
+			(ID=`agentID`)
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" COLSPAN="2" >
+			&nbsp;`[SSCOMMON_AGENT.OnTheseDays]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_0" `schedule.fDMask.(0)`>`[WebNotify_HTMLLabel.Sun]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_1" `schedule.fDMask.(1)`>`[WebNotify_HTMLLabel.Mon]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_2" `schedule.fDMask.(2)`>`[WebNotify_HTMLLabel.Tues]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_3" `schedule.fDMask.(3)`>`[WebNotify_HTMLLabel.Wed]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_4" `schedule.fDMask.(4)`>`[WebNotify_HTMLLabel.Thurs]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_5" `schedule.fDMask.(5)`>`[WebNotify_HTMLLabel.Fri]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_6" `schedule.fDMask.(6)`>`[WebNotify_HTMLLabel.Sat]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" ROWSPAN="3">
+			&nbsp;`[SSCOMMON_AGENT.AtTheseHours]`
+		</TD>
+		<TD class="label" STYLE="width: 5">
+			&nbsp;`[SSCOMMON_AGENT.AM]`
+		</TD>
+		<TD NOWRAP COLSPAN="3">
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_0"  `schedule.fHMask.(0)` >12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_1"  `schedule.fHMask.(1)` >01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_2"  `schedule.fHMask.(2)` >02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_3"  `schedule.fHMask.(3)` >03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_4"  `schedule.fHMask.(4)` >04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_5"  `schedule.fHMask.(5)` >05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_6"  `schedule.fHMask.(6)` >06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_7"  `schedule.fHMask.(7)` >07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_8"  `schedule.fHMask.(8)` >08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_9"  `schedule.fHMask.(9)` >09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_10" `schedule.fHMask.(10)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_11" `schedule.fHMask.(11)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" STYLE="width: 5">
+			&nbsp;`[SSCOMMON_AGENT.PM]`
+		</TD>
+		<TD NOWRAP>
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_12" `schedule.fHMask.(12)`>12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_13" `schedule.fHMask.(13)`>01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_14" `schedule.fHMask.(14)`>02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_15" `schedule.fHMask.(15)`>03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_16" `schedule.fHMask.(16)`>04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_17" `schedule.fHMask.(17)`>05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_18" `schedule.fHMask.(18)`>06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_19" `schedule.fHMask.(19)`>07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_20" `schedule.fHMask.(20)`>08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_21" `schedule.fHMask.(21)`>09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_22" `schedule.fHMask.(22)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_23" `schedule.fHMask.(23)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+			&nbsp;`[SSCOMMON_AGENT.AtTheseMinutes]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_0"  `schedule.fMMask.(0)` >00
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_1"  `schedule.fMMask.(1)` >05
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_2"  `schedule.fMMask.(2)` >10
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_3"  `schedule.fMMask.(3)` >15
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_4"  `schedule.fMMask.(4)` >20
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_5"  `schedule.fMMask.(5)` >25
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_6"  `schedule.fMMask.(6)` >30
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_7"  `schedule.fMMask.(7)` >35
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_8"  `schedule.fMMask.(8)` >40
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_9"  `schedule.fMMask.(9)` >45
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_10" `schedule.fMMask.(10)`>50
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_11" `schedule.fMMask.(11)`>55
+		</TD>
+	</TR>
+;;end

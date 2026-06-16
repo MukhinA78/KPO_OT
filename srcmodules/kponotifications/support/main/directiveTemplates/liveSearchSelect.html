@@ -1,0 +1,9 @@
+<div>
+	<div style='float:left;'>
+		<img ng-src='{{selectedImg}}'/>
+		&nbsp;<input type='hidden' ng-model='id'/>
+	</div>
+	<input type='text' readonly ng-model='name' id='{{nameId}}' autocomplete='off' ng-disabled='blocked' placeholder='{{placeholder}}' ng-blur='blur' ng-style='{ width: width }'/>
+	<div class='menuIcon' style='float:right;margin-left:4px;'><img ng-src='/img/kponotifications/img/down.png' width='16' height='16' ng-click='collapse()'/>
+	</div>
+</div>

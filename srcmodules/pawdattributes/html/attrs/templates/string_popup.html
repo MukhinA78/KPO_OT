@@ -1,0 +1,18 @@
+;;webscript string_popup( String fieldName, String img )
+	<select
+		style="width:100%;"
+		id="`fieldName`_searchAttr_{{attr.category}}_{{attr.attribute}}"
+		name="`fieldName`_searchAttr_{{attr.category}}_{{attr.attribute}}"
+		class="`fieldName`_searchAttr `fieldName`_searchField"
+		data-category="{{attr.category}}"
+		data-attribute="{{attr.attribute}}"
+		data-type="{{attr.type}}"
+		data-defvalues="{{attr.defvalues}}"
+		data-showinsearch="{{attr.showinsearch}}"
+		data-requiredfield="{{attr.requiredfield}}">
+		<option>...</option>
+		{{#each attr.valueslist}}
+			<option value="{{this}}">{{this}}</option>
+		{{/each}}
+	</select>
+;;end

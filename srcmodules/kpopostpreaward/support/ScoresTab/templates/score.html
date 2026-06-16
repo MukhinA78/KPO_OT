@@ -1,0 +1,192 @@
+<div ng-class="ngModel.contentIsDisabled?'disabled':''" class="scoreTable" maincontent ng-style="stylew( null )">
+	<div class="div-table">
+		<div class="div-table-row">
+			<div class="div-table-col">
+				<div class="scoreRowHeader" maincontent ng-style="stylew( null )" align="center">
+					<!--<b><p ng-bind-html="title" class="scoreRowHeaderTxt" maincontent ng-style="stylew( null )" style="padding-top: 5px; margin: 0px;height: 25px;vertical-align: middle;"></p></b>-->
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td  style="padding:4px;">
+								&nbsp;&nbsp;<img width='25' height='12' ng-src='{{headerSrc}}' style="margin:5px;"/>&nbsp;&nbsp;
+							</td>
+							<td  style="padding:4px;">
+								<b ng-bind-html="ngModel.title" class="scoreRowHeaderTxt" 
+									maincontent ng-style="stylefull()" style="margin: 0px;height: 25px;vertical-align: middle;">
+								</b>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class="div-table-row">
+			<div class="div-table-col" style="width:200px;height:45px;">
+				<div class="scoreRowDescription">
+					<div style="padding-top:15px;"><b>Score:</b></div>
+				</div>
+			</div>
+			<div class="div-table-col" maincontent ng-style="stylew( 200 )">
+				<table width="100%" cellspacing="0" cellpadding="0" border="0">
+					<tr>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							1
+						</td>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							2
+						</td>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							3
+						</td>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							4
+						</td>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							5
+						</td>
+						<td align="center" style="padding:5px;font-weight: bold;">
+							N/A
+						</td>
+						<td width="400px"></td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:5px 10px 5px 5px;">
+							<input	type="checkbox" name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-1"
+									data-score="1"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 1 )"/>
+						</td>
+						<td align="center" style="padding:5px 10px 5px 5px;;">
+							<input	type="checkbox"
+									name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-2"
+									data-score="2"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 2 )"/>
+						</td>
+						<td align="center" style="padding:5px 10px 5px 5px;;">
+							<input	type="checkbox"
+									name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-3"
+									data-score="3"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 3 )"/>
+						</td>
+						<td align="center" style="padding:5px 10px 5px 5px;;">
+							<input	type="checkbox"
+									name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-4"
+									data-score="4"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 4 )"/>
+						</td>
+						<td align="center" style="padding:5px 10px 5px 5px;;">
+							<input	type="checkbox"
+									name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-5"
+									data-score="5"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 5 )"/>
+						</td>
+						<td align="center" style="padding:5px 10px 5px 5px;;">
+							<input	type="checkbox"
+									name="scores-row-{{scoreId}}"
+									id="scores-checkbox-{{scoreId}}-0"
+									data-score="0"
+									ng-class="( readOnly )?'disabled':''"
+									ng-click="clickScore( scoreId, 0 )"/>
+						</td>
+						<td></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div class="div-table-row" align="left">
+			<div class="div-table-col" style="width:200px;height:52px;">
+				<div class="scoreRowDescription">
+					<div style="padding-top:15px;">
+						
+						<b>Comments:</b>
+						<button class="button"
+							ng-click="showCommentsHisory()"
+							style="vertical-align: middle; padding: 2px 5px!important; pointer-events: all;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+						</button>
+						<button class="button"
+								ng-click="editComment()"
+								ng-class="( readOnly )?'disabled':''"
+								style="vertical-align: middle; padding: 2px 5px!important;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/edit.png"
+									width="16" height="16" style="float: left;">
+						</button>
+					</div>
+				</div>
+			</div>
+			
+			<div class="div-table-col" maincontent ng-style="stylew( 200 )">
+				<textarea
+					maincontent ng-style="stylewh( 210, 50 )" style="margin-left:2px;"
+					ng-model="ngModel.comments"
+					ng-class="( readOnly )?'disabled':''"
+					ng-change="changeComment()">
+				</textarea>
+			</div>
+		</div>
+		<div class="div-table-row">
+			<div class="div-table-col" style="width:200px;height:52px;">
+				<div class="scoreRowDescriptionBottom">
+					<div style="padding-top:15px;">
+						
+						<b>Actions:</b>
+						<button class="button"
+							ng-click="showActionsHisory()"
+							style="vertical-align: middle; padding: 2px 5px!important; pointer-events: all;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+									width="16" height="16" style="float: left;">
+						</button>
+						<button class="button"
+								ng-click="editActions()"
+								ng-class="( readOnly )?'disabled':''"
+								style="vertical-align: middle; padding: 2px 5px!important;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/edit.png"
+									width="16" height="16" style="float: left;">
+						</button>
+					</div>
+				</div>
+			</div>
+			<div class="div-table-col" maincontent ng-style="stylew( 200 )">
+				<textarea
+					maincontent ng-style="stylewh( 210, 50 )" style="margin-left:2px;"
+					ng-model="ngModel.actions"
+					ng-class="( readOnly )?'disabled':''"
+					ng-change="changeAction()">
+				</textarea>
+			</div>
+		</div>
+		<div class="div-table-row">
+			<div class="div-table-col scoreRowFooter" maincontent ng-style="stylewh( 10, 45 )">
+				
+				<div style="float: right;padding-top:5px;" ng-class="( readOnly )?'disabled':''">
+					<button class="bbtn"
+							ng-click="addFiles()"
+							style="vertical-align: middle; padding-left: 5px;">
+						<img	ng-src="{{imgPrefix}}kpopostpreaward/img/add.png"
+								width="16" height="16" style="float: left;">
+						<div style="padding-top:1px;padding-left:5px;float: right;">Add files</div>
+					</button>
+				</div>
+				
+				<div ng-if="ngModel.file.fileID" style="float: right;padding-top:5px; pointer-events: all;">
+					<button class="bbtn"
+							ng-click="showFiles()"
+							style="vertical-align: middle; padding-left: 5px;">
+						<img	ng-src="{{imgPrefix}}kpopostpreaward/img/List.png"
+								width="16" height="16" style="float: left;">
+						<div style="padding-top:1px;padding-left:5px;float: right;">Files list</div>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

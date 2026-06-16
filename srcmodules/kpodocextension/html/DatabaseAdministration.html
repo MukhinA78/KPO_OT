@@ -1,0 +1,53 @@
+<html>
+	;string htmlPrefix = .ModHTMLPrefix('webadmin')
+	;string img = .Img()
+	;dynamic databaseTables = .fResponse
+	;string url = .Url()
+	<head>
+		`%L.Styles()`
+		<title>Database administration</title>
+		<META http-equiv=Content-Type content="text/html; charset=windows-1251">
+	</head>
+	<script type="text/javascript">
+		function TableAccess_DatabaseSchema(tName, tAction) {
+			var answer = confirm("Are you sure you want to " + tAction + " table " + tName + " in the database?");
+			if (answer){
+				$.ajax({
+					type: "POST", 
+					url: "`url`", 
+					data: "func=kpodocex.DatabaseAdministration&action=" + tAction + "&table=" + tName, 
+					success: function(result){ 
+						if (result.ok){
+							window.location.reload();
+						} else {
+							alert("ERROR: " + result.errMsg);
+						}
+					}
+				});
+			}
+		}
+	</script>
+	<body bgColor="#ffffff" >
+		;;call <htmlPrefix + 'masTHead.html'>('Database administration')
+		<table width='600' border='0' cellspacing='2' cellpadding='2'>
+			<tr bgcolor = 'gray'>
+				<td width='100%'><font color='white' size='2'>&nbsp;Table name&nbsp;</font></td>
+				<td nowrap='true'><font color='white' size='2'>&nbsp;Status&nbsp;</font></td>
+				<td nowrap='true'><font color='white' size='2'>&nbsp;Action&nbsp;</font></td>
+			</tr>
+			;assoc table
+			;for table in databaseTables
+			<tr>
+				<td width='100%'><font size='2'>`table.name`</font></td>
+				<td nowrap='true'><font size='2'>`table.status`</font></td>
+				<td nowrap='true'>
+					<a href='#' onclick='TableAccess_DatabaseSchema("`table.name`","`table.action`")'>
+						<font size='2'>`table.action`</font>
+					</a>
+				</td>
+			</tr>
+			;end
+		</table>
+		;;call <htmlPrefix + 'adminfoot.html'>
+	</body>
+</html>

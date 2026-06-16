@@ -1,0 +1,26 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File:pawdattributes/pawdattributes_date_edit.html -->
+	
+	;Assoc		theAssoc = data.myAssoc
+	;Dynamic	timeField
+	;String		img = .Img()
+	
+	;if IsDefined( theAssoc )
+		;timeField = theAssoc.timeField
+	;end
+	// Includes time field
+	<tr>
+		<td class="label" colspan="2" nowrap><label for="TimeField">&nbsp;`[WebAttribute_HTMLLabel.IncludeTimeField_]`&nbsp;</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><img heught="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td class="valueStatic" nowrap><input type="checkbox" id="TimeField" name="TimeField" value="1" `timeField?'checked':''`></td>
+	</tr>	
+	;Assoc		displayParams
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">	
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: File:pawdattributes/pawdattributes_date_edit.html -->
+;;end

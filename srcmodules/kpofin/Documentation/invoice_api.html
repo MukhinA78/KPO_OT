@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+</head>
+<body>
+    <script>
+        
+        // Get a OTCSTicket
+        function GetOTCSTicket(){
+            var techPass = document.getElementById("techPass").value;
+            if (techPass.length == 0) {
+                techPass = "SAPSync162#";
+                //alert("Tech passord not set!");
+                //return;
+            }
+            var formData = { username: document.getElementById("techUser").value, password: techPass};
+            var host = document.getElementById("host").value;
+            var url = host + '/otcs/cs.exe/api/v1/auth';
+            var jqxhr = $.ajax({
+                    url: url,
+                    type: "POST",
+                    contentType: "application/x-www-form-urlencoded",
+                    data: formData,
+            });
+            
+            return jqxhr;
+        }
+
+        function AjaxCall(url, method, headers, formData){
+            return $.ajax({
+                    url: url,
+                    type: method,
+                    headers:headers, // required
+                    contentType: "application/x-www-form-urlencoded", // required
+                    data: formData,
+                }).done(function(data){
+                    console.log(data);
+                })
+                .fail(function(data){
+                    console.log(data.responseJSON.error);
+                });
+        }
+        
+        var fileInBase64 = "";
+
+        function getBase64() {
+            var file = document.getElementById("TheFile").files[0];
+            console.log("Filename: " + file.name);
+            console.log("Type: " + file.type);
+            console.log("Size: " + file.size + " bytes");
+                if (file) {
+                var filereader = new FileReader();
+                filereader.readAsDataURL(file);
+                filereader.onload = function (evt) {
+                    fileInBase64 = evt.target.result;
+                    console.log(fileInBase64.substr(0, 100));
+                    fileInBase64 = fileInBase64.replace('data:', '').replace(/^.+,/, '');
+                    console.log(fileInBase64.substr(0, 100));
+                }
+            }
+        }
+
+        
+        function UploadInvoiceDocument(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/UploadInvoiceDocument/${PostingYear}/${FI}`;
+                var file = document.getElementById("TheFile").files[0];
+                
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                    fileContent: fileInBase64,
+                                    fileName: file.name,
+                                    fileType: file.type
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        } 
+
+        function UploadTravelDocument(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var EmployeeID = document.getElementById("EmployeeID").value;
+                var TravelRequestId = document.getElementById("TravelRequestId").value;
+                var DocumentType = document.getElementById("DocumentType").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/UploadTravelDocument/${EmployeeID}/${TravelRequestId}/${DocumentType}`;
+                var file = document.getElementById("TheFile").files[0];
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                    fileContent: fileInBase64,
+                                    fileName: file.name,
+                                    fileType: file.type,
+                                    displayName: document.getElementById("displayName").value
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }   
+
+        function ChangeInvoiceStatus(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/ChangeInvoiceStatus/${PostingYear}/${FI}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                Status: document.getElementById("Status").value
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+        function UpdateInvoiceOffset(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/UpdateInvoiceOffset/${PostingYear}/${FI}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value,
+                                isOffset: document.getElementById("IsOffset").checked
+                                }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function getInvoicesByVendorCode(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var vendorCode = document.getElementById("vendorCode").value;
+                var InvoiceDateYear = document.getElementById("InvoiceDateYear").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/getInvoicesByVendorCode/${InvoiceDateYear}/${vendorCode}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function getTravelDocuments(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var EmployeeID = document.getElementById("EmployeeID").value;
+                var TravelRequestId = document.getElementById("TravelRequestId").value;
+                var DocumentType = document.getElementById("DocumentType").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/getTravelDocuments`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value};
+               
+                if (EmployeeID.length > 0){
+                    bodyData.EmployeeID = EmployeeID;
+                }
+                if (TravelRequestId.length > 0){
+                    bodyData.TravelRequestId = TravelRequestId;
+                }
+                if (DocumentType.length > 0){
+                    bodyData.DocumentType = DocumentType;
+                }
+              
+                var formData = bodyData; //without body and JSON.stringify for GET requests
+                AjaxCall(url, "GET", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+
+        function SetInvoiceFI(){
+            GetOTCSTicket().done(function(data) {
+                //console.log(data.ticket);
+                var host = document.getElementById("host").value;
+                var DataID = document.getElementById("DataID").value;
+                var PostingYear = document.getElementById("PostingYear").value;
+                var FI = document.getElementById("FI").value;
+                var url = host + `/otcs/cs.exe/api/v2/fin/SetInvoiceFI/${DataID}/${FI}/${PostingYear}`;
+
+                var bodyData = {userAcc: document.getElementById("userAcc").value, DepartmentCode:  document.getElementById("DepartmentCode").value }; 
+                var formData = {body: JSON.stringify(bodyData)}; // required for POST request
+                AjaxCall(url, "POST", {'OTCSTicket': data.ticket}, formData);
+                })
+            .fail(function(data) {
+                console.log(data.responseJSON.error);
+            });
+        }
+       
+    </script>
+    <p>Host:<input type="text" id="host" value="https://tstdoc22.kio.kz"></p>
+    <h3>AUTH</h3>
+    Tech user:&nbsp;<input type="text" value="WF-BATCH" id="techUser">&nbsp;Pass:&nbsp;<input type="text" value="" id="techPass">
+    <hr>
+    <h3>FIN</h3>
+    <p><input type="text" value="2021" id="PostingYear">&nbsp;<input type="text" value="51000000120" id="FI">&nbsp;<input type="text" value="VoropM" id="userAcc"></p> 
+    <p><input type="button" value="UploadInvoiceDocument" onclick="UploadInvoiceDocument()">&nbsp;<input type="file" id="TheFile" onchange="getBase64()"/></p> 
+    <p><input type="button" value="UploadTravelDocument" onclick="UploadTravelDocument()">&nbsp;EmployeeID:<input type="text" value="0005003235" id="EmployeeID">&nbsp;TravelRequestId:<input type="text" value="0000015416" id="TravelRequestId">
+        &nbsp;DocumentType:<input type="text" value="1" id="DocumentType">&nbsp;displayName:<input type="text" value="" id="displayName"></p>
+    <p><input type="button" value="getTravelDocuments" onclick="getTravelDocuments()"></p>
+    <p><input type="button" value="ChangeInvoiceStatus" onclick="ChangeInvoiceStatus()">&nbsp;<input type="text" value="New Invoice" id="Status"></p> 
+    <p><input type="button" value="UpdateInvoiceOffset" onclick="UpdateInvoiceOffset()">&nbsp;<input type="checkbox" id="IsOffset" checked>&nbsp;<label for="IsOffset">Is Offset</label></p> 
+    <p><input type="button" value="getInvoicesByVendorCode" onclick="getInvoicesByVendorCode()">&nbsp;vendorCode:<input type="text" value="0005003235" id="vendorCode">&nbsp;InvoiceDateYear:<input type="text" value="2024" id="InvoiceDateYear"></p> 
+    <p><input type="button" value="SetInvoiceFI" onclick="SetInvoiceFI()">&nbsp;DataID:<input type="text" value="" id="DataID">&nbsp;DepartmentCode:<input type="text" value="D101" id="DepartmentCode"></p> 
+    <hr>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.mobile.min.css" />
+
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+;String		urlPrefix			= .Url()
+;String	img = .img()
+
+<style>
+
+  label {
+    display: inline-block;
+    width: 100px;
+    text-align: right;
+	font-size: 15px;
+  }
+</style>
+
+
+<html>
+<head>
+    <title></title>
+   
+</head>
+<body>
+    
+<div class="k-d-flex k-justify-content-center" style="padding-bottom: 10px;">
+	<div class="k-w-300"> 
+		<label for="projects">Project:</label>
+		<input style="width: 800px" id="projects"/>
+		<input 	id="addPR"
+				style="margin-left:50px; color:#2E3D98; height:25px" 
+				class="k-button k-button-icontext k-grid-add" 
+				type="button" 
+				value="Add new Project" />
+	</div>
+</div>
+<div id="discDiv"   class="k-d-flex k-justify-content-center" style="padding-bottom: 10px;">
+	<div class="k-w-300"> 
+		<label for="discipline">Discipline:</label>
+		<input style="width: 800px"  id="discipline" />
+		
+	</div>
+</div>
+<div hidden id="grid" >
+</div>
+
+<script src="`img`KPOTRANSMITTALEXTENSION/DisciplineDict/main.js"></script>
+</body>
+</html>

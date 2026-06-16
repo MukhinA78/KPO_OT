@@ -1,0 +1,20 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpointegrations" )
+<center>
+	<input type="file" class="button" id="uploadedFile"/>
+	<input type="button" class="button" value="Call AddSignatureInfo" onClick="AddSignatureInfo()">
+	<input type="button" class="button" value="Call GetSignatureInfo" onClick="GetSignatureInfo()">
+	<input type="button" class="button" value="Get OTCS ticket" onClick="GetOTCSTicket()">
+</center>
+<script>
+	var gvars = {
+		url: "`urlPrefix`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`kpointegrations/eds/apitest/app.js"></script>

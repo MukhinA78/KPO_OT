@@ -1,0 +1,246 @@
+;;webscript void WorkflowUserStep( Record event, Dynamic obj, Assoc taskData )
+
+	;;oscript{
+		
+		// This email is sent by an EventProcessor.
+		Assoc		buttonInfo
+		Assoc		attachment
+		Integer		i
+		List		buttonList
+		String		s
+		
+		Boolean		delegate = False
+		Boolean		review = False
+		Integer		pDelegate = $WFPDelegate
+		Integer		pReview = $WFPReview
+		Integer		pDisposition = $WFPDisposition
+
+		Record	 	taskInfo = obj.taskStatus
+		Integer		workid = taskInfo.SubWorkTask_WorkID
+		Integer		subworkid = taskInfo.SubWorkTask_SubWorkID
+		Integer		taskid = taskInfo.SubWorkTask_TaskID
+		Assoc		permData = taskInfo.SubWorkTask_UserData.PERMFLAGS
+		Dynamic		formatPkg = .fFormatPkg
+		
+		String		livelinkUrl = .fLivelinkUrl
+		String		personalAssignmentsUrl = Web.Escape( livelinkUrl + '?func=Personal.Assignments' )
+
+		// email address to perform actions.
+		String		actionEmail = $eLink.Constants.DYNAMIC_ADDRESS_PREFIX + 'wfdisp.%1.%2.%3.%4@%5'
+		String		sendOnActionEmail = $eLink.Constants.DYNAMIC_ADDRESS_PREFIX + 'wfsendon.%1.%2.%3@%4'
+
+		String		editTaskURL = obj.openUrl
+		String		helpUrl = Str.Format( '%1?func=help.index&keyword=work.EditTaskHeader', livelinkUrl )
+		
+		// Is "Authenticate" required or Work package not done?
+		if ( obj.Authenticate || obj.WrkPkgNotDone )
+		
+			// Yes. Should ask user to go online to complete the tasks.
+		else
+
+			// No. Add the action buttons.
+			
+			if ( IsDefined( permData ) )
+				delegate = ( ( permData.PERMISSIONS & pDelegate ) == pDelegate )
+				review = ( ( permData.PERMISSIONS & pReview ) == pReview )
+			end
+
+			if ( IsDefined( permData ) ) && ( ( permData.PERMISSIONS & pDisposition ) == pDisposition )
+
+				i = 1
+
+				for s in permData.Dispositions
+					buttonInfo = Assoc.CreateAssoc()
+
+					buttonInfo.Value = s
+					buttonInfo.email = Str.Format( actionEmail, \
+									workid, subworkid, taskid, i, .fConfig.virtualHostName )
+
+					buttonList = { @buttonList, buttonInfo }
+
+					i += 1
+				end
+			else
+
+				buttonInfo.Value = [WebWork_HTMLLabel.SendOnButtonLabel]
+				buttonInfo.email = Str.Format( sendOnActionEmail, \
+											workid, subworkid, taskid, .fConfig.virtualHostName )
+				buttonList = { @buttonList, buttonInfo }
+			end
+		end
+	;;}
+
+<!DOCTYPE html>
+
+<html>
+
+<!-- File: workflowuserstep-email.html -->
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	// Add the css section.
+	;;call <$Kernel.ModuleSubsystem.GetItem("kpojoc").HTMLPrefix() + 'eLinkTemplates\\' + "css_workflowemail.html">( Undefined )
+</head>
+
+<body>
+	//Dear User,
+	;if isFeature(obj, 'Performer')
+		
+		<div class="labelgreen">
+			Dear `obj.Performer.FirstName`,<br/><p>
+		</div>
+		<p>
+	;end
+	<div class="labelgreen">
+		;String introSpeach = $KPOJOC.ResolutionsUtils.getIntroSpeach(event, obj, taskData)
+		`%LintroSpeach`
+	</div>
+		<div class="message">
+			<!--`%LStr.Format( [ELINK_HTMLLABEL.YourActionIsRequestedForWorkflowStep1], taskInfo.SubWorkTask_Title, taskInfo.SubWork_Title )`<p>-->
+		</div>
+		
+		;if ( obj.Authenticate )
+			<div class="links">
+				`%LStr.Format( [ELINK_HTMLLABEL.CompleteTaskByGoingToTheAHref1OnlineTaskPage], editTaskURL )`
+			</div>
+			<p>
+			
+			// Are there any required attribute or form to be finished before this task can be performed?
+		;elseif ( obj.WrkPkgNotDone )
+			
+			// Yes. Ask user to go online to finish the required form or attribute.
+			<div class="messagebold">
+				`obj.WrkPkgMessage`
+			</div>
+			<p>
+			<div class="message">
+				`%L[ELINK_HTMLLABEL.PleasePerformThisStepOnlineByClickingLinkBelow]`
+			</div>
+			<p>
+			<div class="links">
+				`%LStr.Format( [ELINK_HTMLLABEL.WorkflowStepPage1PerformThisStepOnline], editTaskURL )`
+			</div>
+			<p>			
+			
+		;elseif ( Length( buttonList ) > 0 )
+		
+			;if ( Length( buttonList ) > 1 )
+				<div class="message">
+					<!--`[ELINK_HTMLLABEL.ChooseFromOneOfTheActionButtonsBelowAndPressSend]` (Please do not add your email signature)-->
+				</div>
+			;else
+				<div class="message">
+					<!--`[ELINK_HTMLLABEL.ClickOnTheActionButtonBelowAndPressSend]` (Please do not add your email signature)-->
+				</div>
+			;end
+			
+			<p>
+			
+			<div>
+			<table class="buttonarea" cellpadding="15">
+			
+			<tr><td class="td1">
+			;for buttonInfo in buttonList
+				;String	subject = Str.Format( '%1: %2 (%3)', buttonInfo.Value, taskInfo.SubWork_Title, [ELINK_HTMLLABEL.PressSendToConfirmThisAction] )
+				
+				;String	emailUri = Str.Format( '%1?subject=%2', buttonInfo.email, Web.Escape( subject ) )
+				<!-- <a class="buttn" href="mailto:`emailUri`">`buttonInfo.Value`...</a> -->
+				<a class="buttn" href="mailto:`emailUri`">`buttonInfo.Value`</a>
+			;end
+			
+			;if ( delegate || review )
+				<p>
+				<div class="links">
+					`%LStr.Format( [ELINK_HTMLLABEL.OtherActionsCanBePerformedFromWorkflowStepPage], editTaskURL )`
+				<div class="links">
+			;end
+
+			</td></tr>
+			</table>
+			</div>
+		;end
+	<p>
+
+
+	// Display General instruction
+	
+	;Assoc	instructions = .iWorkflowUtil.GetInstructions( .fPrgCtx, taskInfo )
+	
+	; if ( instructions.ok )
+		; if ( Length( instructions.taskInst ) > 0 )
+		<p>
+		<div class="label">
+			`[ELINK_HTMLLABEL.Instructions]`
+		</div>
+		<div class="links">
+			`%Linstructions.taskInst`
+			<p>
+		</div>
+		; end
+	;end
+
+	// Display due date.
+	;if ( IsDefined( taskInfo.SubWork_DateDue_Max ) )
+		<p>
+		<div class="label">
+			`[ELINK_HTMLLABEL.DueDate]`
+		</div>
+		<div class="links">
+			`%LformatPkg.FormatDate( taskInfo.SubWork_DateDue_Max, formatPkg.GetHTMLDateWithTimeFormatString() )`
+		</div>		
+	;end
+
+	// Display comments for each step.
+	// Can the user see the comments?
+	;if ( IsDefined( taskData.Comments ) )
+	
+	<p>
+	<hr size="1" color="silver">
+	<p>
+
+	<a name="comments"></a>
+
+	<div class="label">`[ELINK_HTMLLABEL.Comments]`</div>
+	<p>
+	
+	<table class="audittable" cellspacing="0" cellpadding="3">
+		<tr>
+			<th>
+				`[ELINK_HTMLLABEL.Date]`
+			</th>
+			<th align="left">
+				`[ELINK_HTMLLABEL.Step]`
+			</th>
+			<th align="left" nowrap>
+				`[ELINK_HTMLLABEL.Performer]`
+			</th>
+			<th align="left">
+				`[ELINK_HTMLLABEL.CommentsLabel]`
+			</th>
+		</tr>
+		
+		; Record	r
+		
+		;for r in taskData.Comments
+		<tr>
+			<td class="td2" align="center">
+				`%LformatPkg.FormatDate( r.DateSaved, formatPkg.GetHTMLDateWithTimeFormatString() )`&nbsp;
+			</td>
+			<td class="td2">
+				`r.StepName`&nbsp;
+			</td>
+			<td class="td2">
+				`r.UserName`&nbsp;
+			</td>
+			<td class="td2">
+				`%Lr.Comments`&nbsp;
+			</td>
+		</tr>
+		;end
+	</table>
+	;end
+	<div class="messagebox">`[ELINK_HTMLLABEL.AutomaticallyGeneratedEmailDoNotReply]`</div>
+	
+</body>
+</html>
+;;end

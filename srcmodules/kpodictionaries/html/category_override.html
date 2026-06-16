@@ -1,0 +1,183 @@
+;;webscript category( Record request, Assoc response, String key, Assoc template )
+	
+	<!-- File: kpodictionaries/category_override.html -->
+	
+	;Assoc		data = response.data
+	;Assoc		checkVal
+	
+	;Object		thisComp	= $WebSBroker.GUIComponentSubsystem.GetItem( 'category' )
+	;Object		prgCtx		= .fPrgCtx
+	
+	;String		additionalRootAttrs
+	;String		objectAction = request.objAction
+	;String		brokerHtmlPrefix = data.htmlPrefix
+	;String		brokerSupportPrefix = data.supportPrefix
+	;String		img = .Img()
+	;String		formName = 'infoFrm'
+	;String		jsHere
+	;String		s
+	;String		catName
+	;String		catId
+	;String		catBoolean = ""
+	;String		setName = ""
+	
+	;RecArray	components = template.( key ).components
+	
+	;Boolean	noJava = data.noJava
+	;Boolean	deletedCat = FALSE
+	;Boolean	upgradeCat = FALSE
+	;Boolean	emptyCat
+	
+	;if objectAction != 'info'
+		;objectAction = 'searchPrompt'
+		;formName = 'searchFrm'
+	;end
+	
+	;Record		element
+	;Integer	compLength = Length( components )
+	
+	<!-- OVERRIDE -->
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />
+	<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/css/restful.css" />
+	<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+	<!-- OVERRIDE -->
+	
+	// load necessary javascript
+	;;call <brokerHtmlPrefix + 'jsaddattributescategory.html'>( key, objectAction )
+	
+	// load necessary javascript
+	;;call <brokerHtmlPrefix + 'jsdaterange.html'>( key, objectAction )
+	;;call <brokerHtmlPrefix + 'jsduplicatecategory.html'>( key, objectAction )
+	
+	<INPUT TYPE="HIDDEN" NAME="`key+'_RowNum'`" VALUE="">
+	<INPUT TYPE="HIDDEN" NAME="`key+'_SubRowNum'`" VALUE="">
+	<INPUT TYPE="HIDDEN" NAME="`key+'_CategoryId'`" VALUE="">
+	<INPUT TYPE="HIDDEN" NAME="`key+'_SetName'`" VALUE="">
+	
+	// Go through template, draw each category in sequence
+	;for element in components
+		
+		;emptyCat = TRUE
+		
+		// Get category name wrt. user's MLM language preference
+		;checkVal = $WebSBroker.TemplateUtil.GetNameByID( prgCtx, element.catId )
+		
+		;if ( checkVal.ok )
+			;catName = checkVal.name
+		;else
+			;echo( Str.Format( '%1.catgory.html: Failed to get specific category name.. defaulting to in template name for: %2', OS.Name( this ), element ) )
+			;catName = element.catName
+		;end
+		
+		;catId = Str.String( element.catId )
+		
+		;if IsFeature( element, 'catBoolean' )
+			;catBoolean = element.catBoolean
+		;else
+			;catBoolean = "AND"
+		;end
+		
+		// Test template category version against category definition
+		;checkVal = $WEBSBROKER.TemplateUtil.CheckForCategoryUpgrade( prgCtx, element )
+		
+		;upgradeCat = checkVal.upgrade
+		;deletedCat = checkVal.deleted
+		
+		// display category boolean option (if more than 1 category)
+		;if element != components[ 1 ]
+			<DIV ID="catConnect" STYLE="padding: 3px">
+				<SPAN CLASS="important">
+					<SELECT NAME="`key`_`catId`_boolean" TITLE="`[WebSBroker_HTMLLabel.BooleanOperator]`">
+						<OPTION VALUE="Or" `( Str.Upper( catBoolean ) == 'OR' ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Orop]`</OPTION>
+						<OPTION VALUE="And" `( Str.Upper( catBoolean ) == 'AND' ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Andop]`</OPTION>
+						<OPTION VALUE="And-Not" `( Str.Upper( catBoolean ) == 'AND-NOT' ) ? " SELECTED" : ""`>`[WebSBroker_HTMLLabel.Notop]`</OPTION>
+					</SELECT>
+				</SPAN>
+			</DIV>
+		;end
+		
+		<TABLE CLASS="paddedSubTbl" WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0" ID="category">
+			<TR>
+				<TD STYLE="padding: 0px">
+					<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0" BACKGROUND="`img`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+						<TR>
+							<TH VALIGN="BOTTOM" SCOPE="colgroup" ALIGN="left">
+								`Str.Format( [WebSBroker_HTMLLabel.Category1], catName )`
+								// Test for category upgrade or deletion icons
+								;if ( upgradeCat )
+									<IMG SRC="`img`upgradable.gif" ALT="`[WebAttribute_AltTextLabel.Upgradable]`" TITLE="`[WebAttribute_AltTextLabel.Upgradable]`" BORDER="0">
+								;elseif ( deletedCat )
+									<IMG SRC="`img`required.gif" ALT="`[WEBSBROKER_HTMLLABEL.DeletedCategory]`" TITLE="`[WEBSBROKER_HTMLLABEL.DeletedCategory]`" BORDER="0">
+								;end
+							</TH>
+							
+							// Get additional searchable root attributes that are currently disabled
+							;additionalRootAttrs = $WebSBroker.AttributeUtil.GetAdditionalAttrsMenu( element.RootAttrs.Children )
+							
+							;if Length( additionalRootAttrs ) > 0
+								<TD ALIGN="right">
+									;s = Str.Format( "%1_add_%2_%3", key, catId, setName )
+									;if ( noJava )	// section 508
+										<SELECT READONLY NAME="`s`" TITLE="`[WebSBroker_HTMLLabel.ChooseAdditionalAttributes]`" ONBLUR="if ( selectedIndex != 0 ) { `key`jsaddattributes(`catId`,'`setName`') }" ONKEYPRESS="if ( window.event.keyCode == 13 ) {  `key`jsaddattributes(`catId`,'`setName`') }">
+									;else
+										<SELECT READONLY NAME="`s`" TITLE="`[WebSBroker_HTMLLabel.ChooseAdditionalAttributes]`" ONCHANGE="`key`jsaddattributes(`catId`,'`setName`')" >
+									;end	// section 508
+									<OPTION VALUE="" SELECTED>`[WebSBroker_HTMLLabel.AdditionalAttributes]`</OPTION>
+									`%LadditionalRootAttrs`
+									</SELECT>
+								</TD>
+								;emptyCat = FALSE
+							;end
+							
+							// close-out button
+							<TD ALIGN="RIGHT" WIDTH="1%" VALIGN="MIDDLE">
+							   	<A HREF="javascript:jsupdategui( document.`formName`, '`objectAction`', '`key`', `catId`, 0 )">
+							   	<IMG SRC="`brokerSupportPrefix + 'close-out.gif'`" WIDTH="20" HEIGHT="17" BORDER="0" ALT="`[WebSBroker_HTMLLabel.RemoveComponent]`" TITLE="`[WebSBroker_HTMLLabel.RemoveComponent]`"></A>
+							</TD>
+							// help button
+							<TD ALIGN="RIGHT" WIDTH="1%" VALIGN="MIDDLE">
+							  	<A HREF="javascript:openSearchHelpWindow( `thisComp.GetSearchHelpKey()` )" TARGET="_self"><IMG SRC="`brokerSupportPrefix + '16x_help.gif'`" WIDTH="16" HEIGHT="16" ALT="`thisComp.AltHelpText( prgCtx )`" TITLE="`thisComp.AltHelpText( prgCtx )`" BORDER="0"></A>
+							</TD>
+						</TR>
+					</TABLE>
+				</TD>
+			</TR>
+			// Dark divider row
+			<TR CLASS="tblBackground">
+				<TD STYLE="padding: 0px"><IMG SRC="`img`spacer.gif" HEIGHT="1" WIDTH="1" ALT="" BORDER="0"></TD>
+			</TR>
+			
+			// Test for category upgrade or deletion messages
+			;if ( upgradeCat )
+				<TR>
+					<TD WIDTH="100%" ALIGN="CENTER">
+						;String jsHere = Str.Format( "<A HREF=""javascript:jsupgrade( document.%1, '%2', '%3', %4, 2 )"">%5</A>", formName, objectAction, key, catId, [WEBSBROKER_HTMLLABEL.Here] )
+						<SPAN CLASS="explanatoryText">`%LStr.Format( [WEBSBROKER_HTMLLABEL.ThisCategoryHasBeenModifiedInTheCategoriesVolumeClick1ToUpgradeThisComponentToTheMostRecentCategoryDefinition], jsHere )`</SPAN>
+					</TD>
+				</TR>
+			;elseif ( deletedCat )
+				<TR>
+					<TD WIDTH="100%" ALIGN="CENTER">
+						<SPAN CLASS="explanatoryText">`%L[WEBSBROKER_HTMLLABEL.ThisCategoryHasBeenDeletedFromTheCategoriesVolumeAndIsNoLongerAssignedToAnyObjectsPleaseRemoveThisComponent]`</SPAN>
+					</TD>
+				</TR>
+			;end
+			
+			// List of attributes
+			// ***[ ATTRIBUTE EXTENSIONS ]***********************************************************
+			
+			;String		pmeBrokerHtmlPrefix = $Kernel.ModuleSubsystem.GetItem( "kpodictionaries" ).HTMLPrefix()
+			
+			// **************************************************************************************	
+			<TR>
+				<TD WIDTH="100%">
+					;;call <pmeBrokerHtmlPrefix + 'complexattributes.html'>( {}, request, element, key, emptyCat )
+				</TD>
+			</TR>
+			
+		</TABLE>
+		
+	;end // for
+	
+	<!-- End File: kpodictionaries/category_override.html -->
+;;end

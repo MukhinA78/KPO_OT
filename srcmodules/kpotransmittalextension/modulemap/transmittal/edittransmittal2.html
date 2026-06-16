@@ -1,0 +1,1149 @@
+<!-- File kpotransmittalextension::transmittal/edittransmittal2.html -->
+
+	;Assoc			tbArgs
+	;List			version
+	;DAPIVERSION	rendition
+	;Record			release
+	;Dynamic 		relRendition
+	;String			versionValue
+	;String			versionLabel
+	;Record			nodeRec
+	;Object			open
+	;Object			webNode
+	;Assoc			times
+	;Object			webAttribute
+	;Dynamic		value
+	;Record			rec
+	;Boolean        CompoundDoc = false
+	;Integer		rowIndex
+	;Record			fakeRequest
+	;Integer		i
+	;Integer		j
+	;String			fieldName
+	;Dynamic		func
+	;Dynamic	original = undefined
+	;DAPINODE ReleaseNode = undefined
+	;Dynamic Releasecmp = undefined
+	;Dynamic nodeVersion= undefined
+	;String versionlink1
+	
+	
+	;Record			request			= .fData.request
+	;Assoc			response		= .fData.response
+	;Assoc			data			= .fData.response.DocumentsData
+	;Assoc			schema			= data.schema
+	;String			commonAttrHtml	= "commonattr.html"
+	;Object			prgCtx			= request.PrgCtx
+	;Object			webNodeUtils	= $WebNode.WebNodeUtils
+	;Object			webNodes		= $WebNode.WebNodes
+	;String			img				= .IMG()
+	;Integer		rowFactor		= 1
+	;Date			now				= prgCtx.fDbConnect.Now()
+	;String    edit = 'false'
+	;if ( IsFeature( request, "edit" ) && IsDefined( request.edit ) && request.edit =='true' )
+	;  edit = Str.String(request.edit)
+	;end
+	;String			nextURL			= Str.Format( '%1?func=transmittal.EditTransmittal&objId=%2&viewType=1&cacheID=%3&redirection=true&edit=%4', .URL(), request.objId, response.data.cacheID , edit)
+	;List			documentTypes	= $Transmittal.DocumentTypeSubsystem.GetItems()
+	;List			subtypes		= response.TransListData.SubTypes
+	;List 			keys	
+	;Integer		noOfDocs		= 0
+	;if !IsFeature( data, 'docmaapings' )
+	;data.docmaapings = response.TransListData.doc_mapping
+	;keys = Assoc.keys(data.docmaapings)
+	;end
+	;Boolean		MSIE = $WebLL.WebUtils.MSIEclient( request )
+	;String			style = ""
+	;Dynamic 		key
+    ;Integer	refreshInterval = IsFeature( this, "fRefreshInterval" ) && IsDefined( .fRefreshInterval ) ? .fRefreshInterval : 180
+	;if MSIE
+		;style = "width: 110px"
+	;end
+
+	;List selectors = {} //TL
+	;Assoc returned
+
+	;if ( IsUndefined( subTypes ) )
+		;subTypes = {}
+		;for i = 1 to Length( documentTypes )
+			;subTypes = { @subTypes, @$LLIAPI.LLNodeSubsystem.GetSubTypesByApplType( documentTypes[ i ].fApplType ) }
+		;end
+	;end
+
+	// Allow folders to be selected.
+	;subTypes = List.SetAdd( subTypes, $TypeFolder )
+
+	// Allow collections to be selected.
+	;subTypes = List.SetAdd( subTypes, $TypeCollection )
+	
+	// Allow Binders to be selected.
+	;subTypes = List.SetAdd( subTypes, 31066 )
+	
+	// Allow Business Workspaces to be selected.	
+	;subTypes = List.SetAdd( subTypes, 848 )
+
+	;data.FormName = 'EditForm'
+	
+	;String     ddateformat = $Kernel.Systempreferences.GetPrefLocale('ShortDateFormat')
+	;ddateformat = Str.ReplaceAll(ddateformat, "%d", "dd")
+	;ddateformat = Str.ReplaceAll(ddateformat, "%m", "mm")
+	;ddateformat = Str.ReplaceAll(ddateformat, "%y", "yy")
+	;ddateformat = Str.ReplaceAll(ddateformat, "%Y", "yyyy")
+	
+	;String dueDate = ""
+	;if IsFeature(data , "dueDatefieldName")
+		;dueDate = data.dueDatefieldName
+	;end
+	<!-- <META HTTP-EQUIV="Refresh" CONTENT="`refreshInterval`; URL=`nextUrl`" > -->
+	<script type="text/javascript" src="`img`checkall.js"></script>
+	<script>
+		 function autoRefresh()
+		 {
+			  $("#this").on('load',"`nextUrl`");// a function which will load data from other file after x seconds
+		 } 
+		  setInterval('autoRefresh()', 60000); // refresh div after 60 secs
+	</script>
+	<script type="text/javascript">
+	<!--
+		var c;
+		var rowNumber,contactRowNumber;
+		var listOfObjects = [];
+		var	listOfUpdatedContacts = [];
+		var listOfRows = [];
+		var listOfUpdatedContactRows = [];
+		var headerFlag = false;
+		var recipFlag = false;
+		var documentFlag = false;
+		var nodeID,recipNodeID;
+
+		;tbArgs.HeaderLabel = [TRANSMITTAL_HTMLLABEL.SelectItem]
+		;tbArgs.extParams = '&multiSelect=documents'
+
+		;if ( IsDefined( response.TransListData.browseroot_id ) && response.TransListData.browseroot_id > 0 )
+			;tbArgs.objStr = Str.Format( "objID=%1", response.TransListData.browseroot_id )
+		;else
+			;tbArgs.objStr = Str.Format( "objType=%1", $TypeVolLibrary )
+		;end
+		;tbArgs.screenStr = Str.Format( "selectScreen=%1", Str.String( subTypes ) )
+
+		;;call <.HTMLPrefix() + "targetbrowsedialog.html">( tbArgs )
+
+		function CreateHiddenInput( name, value )
+		{
+			var	input	= document.createElement( 'input' );
+			input.type = 'hidden';
+			input.value = value;
+			input.name = name;
+			return input;
+		}
+
+		//TL rewrite function to allow WorkPacks
+		/*function AddDocuments( nodeArray )
+		{
+			documentFlag = true;
+			for ( var i = 0; i < nodeArray.length; i += 1 )
+			{
+				document.EditForm.appendChild( CreateHiddenInput( 'newNode', nodeArray[ i ] ) );
+			}
+			document.EditForm.appendChild( CreateHiddenInput( 'documentFlag', documentFlag ) );
+			document.EditForm.submit();
+		}*/
+		
+		function AddDocuments( nodeArray )
+		{
+			var check
+			documentFlag = true;
+			for ( var i = 0; i < nodeArray.length; i += 1 )
+			{
+				check = checkNode(nodeArray[ i ]);
+				console.log(check)
+				if ( check.wp ) {
+					for ( j = 0; j < check.wpNodes.length; j++ ) {
+						document.EditForm.appendChild( CreateHiddenInput( 'newNode', check.wpNodes[ j ] ) );
+						console.log(check.wpNodes[ j ]);
+					}				
+				}
+				else {
+					document.EditForm.appendChild( CreateHiddenInput( 'newNode', nodeArray[ i ] ) );
+				}
+			}
+			document.EditForm.appendChild( CreateHiddenInput( 'documentFlag', documentFlag ) );
+			document.EditForm.submit();
+		}
+		
+		function checkNode(nodeID) {
+			var check
+			$.ajax({
+				url: baseURL + '?func=kpotransext.getWorkPackNodes',
+				dataType: 'json',
+				async: false,
+				data: {
+					nodeID: nodeID
+				},
+				success: function(result) {
+					if (result.ok) {
+						check = result;
+					}
+					else {
+						check = { 'wp': false };
+					}
+				},
+				error: function(result) {
+					console.log(result);
+					check = { 'wp': false };
+				}
+			});
+			return check
+		}
+
+		function TransferNodesFromSearch( nodeList )
+		{
+			AddDocuments( nodeList.split( ',' ) );
+		}
+
+		function ChangeVersion( index )
+		{
+			var	input	= document.getElementById( 'node_ChangeVersion_' + index );
+
+			input.value = '1';
+			updateNodeList('node_ChangeVersion_' + index);
+			document.EditForm.submit();
+		}
+
+		function UpdateDocumentCheck(event, nodeID) {
+	
+			let docid = event.value;
+			let checkBoxStatus = event.checked;
+			
+			$.ajax({
+				url: baseURL + '?func=kpotransext.SetReturnedDocument',
+				dataType: 'json',
+				async: true,
+				data: {
+					docid: 		docid,
+					transid:	nodeID,
+					isreturned:	checkBoxStatus
+				},
+				success: function(result) {
+					if (result.ok == false) {
+					window.alert(result.errMsg);
+					}
+				},
+				error: function(result) {
+					window.alert(result.errMsg);
+				}
+			});
+		}
+
+
+
+		function tb_DoSelection( nodeList )
+		{
+			nodeList 	= decodeURI( nodeList );
+			nodeList	= nodeList.replace( /{/, '' );
+			nodeList	= nodeList.replace( /}/, '' );
+			AddDocuments( nodeList.split( ',' ) );
+		}
+
+		function DoSearch()
+		{
+			var url;
+			;if ( IsDefined( response.searchtemplate_name ) && Length( response.searchtemplate_name ) > 0 )
+				;if ( IsDefined( response.transListData.searchtemplate_id ) && response.transListData.searchtemplate_id > 0 )
+					url	= '`.URL()`?func=ll&objId=`response.transListData.searchtemplate_id`&objAction=info';
+				;end
+			;else
+				url	= '`.URL()`?func=ll&objType=258&objAction=searchprompt';
+			;end
+
+			var	w	= window.open( url, "search", "width=1200,height=600,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+			if ( w.focus )
+			{
+				w.focus();
+			}
+		}
+
+		function AddAttachment()
+		{
+			var	url	= '`.URL()`?func=ll&objId=`request.objId`&objAction=AddAttachment';
+
+			var	w	= window.open( url, "AddAttachment", "width=640,height=480,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+			if ( w.focus )
+			{
+				w.focus();
+			}
+		}
+
+		function DeleteRows( theForm, theName )
+		{
+			var	theForm	= document.EditForm;
+			var	len		= theForm.elements.length;
+			var	count	= 0;
+
+			for ( var i = 0; i < len; i += 1 )
+			{
+				var e = theForm.elements[ i ];
+				if ( e.name == theName && e.checked )
+				{
+					count += 1;
+					var name = "#"+e.id;
+					rowId = $(name).parent().parent().attr("id");
+					
+				    if( document.getElementById(rowId).style.display != "none" )
+				    {
+				    
+				    document.EditForm.appendChild( CreateHiddenInput( 'delNode', e.id.substr( 7 ) ) );
+				    
+				    // Hiding the document row
+				    document.getElementById(rowId).style.display  = "none";
+				    
+				     // Hide next horizontel divider
+				    document.getElementById(rowId).nextSibling.nextSibling.setAttribute("id", "removeRow");
+				    $("#removeRow").remove();
+				    
+				    // Update the number of docs 
+				    var ndocs = document.getElementById("NoOfDocs");
+					if(ndocs.innerHTML != 0)
+						ndocs.innerHTML =ndocs.innerHTML-1;
+					}
+				}
+			}
+			if ( count == 0 )
+			{
+				alert( '`[WEBDSP_HTMLLABEL.PleaseSelectAtLeastOneItem]`' );
+			}
+		}
+
+		function fetchDueDate(sDueDatePrefix){
+			if($("#_datepicker_"+sDueDatePrefix).length > 0){
+				return $("#_datepicker_"+sDueDatePrefix).val();
+			}
+			else{
+				var dd =$("#"+sDueDatePrefix+"_day").val();
+				var mm =$("#"+sDueDatePrefix+"_month").val();
+				var yyyy =$("#"+sDueDatePrefix+"_year").val();
+				return mm+"/"+dd+"/"+yyyy;
+			}
+		}
+		
+		function updateDueDate(sDueDatePrefix)
+		{	
+			if ($("form[name='EditForm']").find(".browseItemCheck").find("input:checked").length == 0 ) {
+				alert( '`[WEBDSP_HTMLLABEL.PleaseSelectAtLeastOneItem]`' );
+			}
+			else {
+				var fieldids = [],
+					ddate = "`dueDate`",
+					res = ddate.split("_"),
+					fieldName = "",
+					nodeid;
+				$("form[name='EditForm']").find(".browseItemCheck").find("input:checked").each(function (i, ob) { 
+					nodeid = this.id.split("_");
+					if (res.length === 5) {
+						fieldName = "document_" + res[1] + "_" + res[2] + "_" + res[3] + "_" + nodeid[1];
+					}
+					else if (res.length === 7) {
+						fieldName = "document_" + res[1] + "_" + res[2] + "_" + res[3] + "_" + nodeid[1] + "_" + res[5] + "_" + res[6];
+					}
+					
+					fieldids.push(fieldName);
+				});
+				var ddate = fetchDueDate(sDueDatePrefix);
+				SetDate(ddate, fieldids);	
+			}
+		}
+
+		function updateDueDate1(){
+			updateDueDate("DueDate1");
+		}
+
+		function updateDueDate2(){
+			updateDueDate("DueDate2")
+		}
+		
+		function updateNodeList(nodeName){
+			//TL Replace IE aoes not support .includes for strings
+			//if(nodeName.includes("document")||nodeName.includes("node_ChangeVersion")	)
+			var nameParts, numberPart;
+			var nameParts, numberPart;
+			var _el;
+			if( nodeName.indexOf("document") > -1 || nodeName.indexOf("node_ChangeVersion") > -1	)
+			{	
+				documentFlag = true;
+				nameParts = nodeName.split('_');
+				numberPart = nameParts[ nameParts.length - 1 ];
+				rowNumber = numberPart;
+				//rowNumber = nodeName[nodeName.length-1];
+				_el = document.getElementById( "nodeID_" + rowNumber );
+				if( _el ) {
+					nodeID = document.getElementById("nodeID_" + rowNumber).getAttribute("value");
+					//TL Replace IE aoes not support .includes for arrays
+					//if(!listOfObjects.includes(nodeID) && !listOfRows.includes(rowNumber)){
+					if(!listOfObjects.indexOf(nodeID) > -1 && !(listOfRows.indexOf(rowNumber) > -1)){
+						listOfObjects.push(nodeID); 
+						listOfRows.push(rowNumber);
+						document.EditForm.appendChild( CreateHiddenInput( 'Updatednodes', nodeID ) );
+						document.EditForm.appendChild( CreateHiddenInput( 'Updatedrows', rowNumber ) );
+						document.EditForm.appendChild( CreateHiddenInput( 'documentFlag', documentFlag ) );
+					}
+				}
+			}
+			//TL Replace IE aoes not support .includes
+			//else if(nodeName.includes("recip")) {
+			else if(nodeName.indexOf("recip") > -1) {
+				recipFlag = true;
+				nameParts = nodeName.split('_');
+				numberPart = nameParts[ nameParts.length - 1 ];
+				rowNumber = numberPart;
+				//rowNumber = nodeName[nodeName.length-1];
+				_el = document.getElementById("recipnodeID_"+rowNumber);
+				if( _el ) {
+					recipNodeID = document.getElementById("recipnodeID_"+rowNumber).getAttribute("value");
+					//TL Replace IE aoes not support .includes for arrays
+					//if(!listOfUpdatedContacts.includes(recipNodeID)){
+					if(!listOfUpdatedContacts.indexOf(recipNodeID) > -1){
+						listOfUpdatedContacts.push(recipNodeID); 
+						listOfUpdatedContactRows.push(rowNumber);
+						document.EditForm.appendChild( CreateHiddenInput( 'Updatedcontactnodes', recipNodeID ) );
+						document.EditForm.appendChild( CreateHiddenInput( 'Updatedcontactrows', rowNumber ) );
+						document.EditForm.appendChild( CreateHiddenInput( 'recipFlag', recipFlag ) );
+					}
+				}
+			}
+			//TL Replace IE does not support .includes
+			//else if(nodeName.includes("header")){
+			else if(nodeName.indexOf("header") > -1){
+				headerFlag = true;
+			}
+		}
+		
+	//TL
+		function openAddDocNumbersDlg(objID){
+			var dlg = $('<div>');
+			
+			var clipboardInput = $('<div id="myClipboardPane" style="border:1px solid grey;padding:5px" contenteditable="true" onkeypress="return false">')
+			clipboardInput.html('Please click this field and press Ctrl+V');			 				 
+			clipboardInput.appendTo(dlg);
+			clipboardInput.on('paste', function (e) {
+		        $('#loadingImg').show();
+		        var buf = window.clipboardData ?
+		            window.clipboardData.getData('text') :
+		            (e.originalEvent || e).clipboardData.getData('text/plain');
+		       
+		       	setTimeout( (function(buf) {
+				    return function() {
+				        parseClipboardData(buf);
+				    };
+				})(buf),1);
+		       
+		       return false;
+		    });
+			
+			var br = $('<br>');
+			br.appendTo(dlg);
+			
+			var loadingImg = $('<div id="loadingImg" style="text-align:center; display:none">')
+			loadingImg.html('<img src="`img`kpotransmittalextension/loading_circle-sm.gif">');
+			loadingImg.appendTo(dlg);
+			
+			var clipboardOutput = $('<div id="myPasteData" style="border:1px solid grey; min-height:50px; display:none">');
+			clipboardOutput.appendTo(dlg);
+		    
+		    function parseClipboardData(buf){
+				   
+				buf = buf.replace(' ', '');
+				buf = buf.replace(/\r/g, '');
+				buf = buf.replace(/\t/g, '\n');
+				var els = buf.split("\n");
+				
+				els = unique(els); 				
+				$.ajax({  
+					type: 'POST',  
+					url: baseURL,   
+					data: { 
+						func: "kpotransext.getDocumentsData", 
+						documents: els 
+					},
+					success: function(res, textStatus){	
+						$('#myPasteData').html(res);
+						$('#selectAll').click(function(){
+							if ($('#selectAll').prop('checked')) {
+								$('#documents').find('input[type="checkbox"]').each(function(){$(this).prop('checked', true)});
+							}
+							else {
+								$('#documents').find('input[type="checkbox"]').each(function(){$(this).prop('checked', false)});
+							}
+						});
+						$('#loadingImg').hide()
+						$('#myPasteData').show();					
+					},
+					error: function(e)
+					{			
+						alert( 'Some unexpected error during retrieving documents data!' );
+						console.log(e);
+					}
+				});						
+			}
+		
+
+			function unique(arr) {
+				var result = [];
+			
+				nextInput:
+				for (var i = 0; i < arr.length; i++) {
+			    	var str = arr[i]; 
+			    	for (var j = 0; j < result.length; j++) { 
+			        	if (result[j] == str) continue nextInput; 
+			      	}
+			    result.push(str);
+			}
+			
+			  return result;
+			}
+			
+			dlg.dialog( {
+			    buttons: { 
+			    	"Ok": function(){
+			    		if ($('#documents') != undefined) {
+			    			var docArray = [];
+				    		$('#documents').find('input[type="checkbox"]').each(function(){
+				    			if ($(this).prop('checked') && $(this).attr('id') != 'selectAll') {
+				    				docArray.push(parseInt($(this).attr('id'), 10));
+				    			}
+				    		});
+				    		AddDocuments(docArray);
+				    	}
+			    	},
+			    	"Cancel": function(){
+			    		$(this).dialog("close"); 	    	
+			    	} 
+			    },
+			    close: function (event, ui) {
+			    	$(this).remove(); 
+			    },
+			    width:400,
+			    resizable: false,
+			    title: "Add documents",
+			    modal: true
+			});
+		} //TL end
+		
+	%//-->
+	</script>
+
+	
+		<tr id="doc_tabbar_heading">
+			<td class = "transheading">				
+				<B>`[TRANSMITTAL_HTMLLABEL.TransmittalDocuments]`</B>
+				<div style="padding: 0 1.0em;width: auto;overflow:visible;float: right;">					
+					<a class="toolbar-menu-seperator" href="#" title="`[TRANSMITTAL_HTMLLABEL.ShowAll]`" onclick="javascript:hideOrShowAllRows(event,'doc_tabbar');">
+					    <span id="doc_showAllRowsID">`[TRANSMITTAL_HTMLLABEL.ShowAll]`</span>
+					</a>
+					<img src="`img`style/images/sidebarpanel_collapse.png" Class="docbutton"  NAME="Search123" DEFAULT="true" ONCLICK="hideOrShow(event,'doc_tabbar');" >				
+				</div>
+			</td>
+		</tr>
+	;if ( response.modifyable )
+		<tr id="doc_tabbar0">
+			<td>
+				<div id="MultiOperationBar1" class="browseMultiSelectColor">
+					<div id="MultiDetailOperations" class="MultiDetailOperations">
+						<input class="multiButton remove-button" onmouseup="this.style.backgroundImage='url( `img`del.gif )';" onmousedown="this.style.backgroundImage='url( `img`del2.gif )'; c=true;" onmouseover="if(c)this.style.backgroundImage='url( `img`del2.gif )';" onmouseout="this.style.backgroundImage='url( `img`del.gif )';" type="button" name="Delete" value="`[TRANSMITTAL_HTMLLABEL.RemoveButtonLabel]`" onclick="javascript:DeleteRows( document.EditForm, 'nodeID' );"/>
+					</div>
+					;if IsFeature(data , "dueDatefieldName")
+						<div id="MultiDetailOperations" class="MultiDetailOperations">
+							<label for="DueDate1" class="DueDateLabel">`[TRANSMITTAL_LABEL.ModifyDueDate]`</label>
+							 ;;call <.HTMLPrefix() + 'datefield.html'>( 'DueDate1', Date.Now(), false , true ,undefined, "updateDueDate1")
+						</div>
+					;end
+					<div id="tAddItemPane">
+						<!-- TL Extension Start-->
+						<div class="toolbar-additem-label-button">
+							<a class="toolbar-menu-seperator" href="#" title="`[TRANSMITTALEXTENSION_HTMLLABEL.AddFromClipboard]`" onclick="javascript:openAddDocNumbersDlg(`request.objId`);">
+							    <span class="ico-doc-add">`[TRANSMITTALEXTENSION_HTMLLABEL.AddFromTransmittal]`</span>
+							</a>
+						</div>
+						<!-- TL Extension end-->
+						;//TL seems unnecessary in KPO solution
+						<!-- 
+						<div class="toolbar-additem-label-button">
+							<a class="toolbar-menu-seperator" href="#" title="`[TRANSMITTAL_HTMLLABEL.AddFromDesktop]`" onclick="javascript:AddAttachment();">
+							    <span class="ico-doc-add">`[TRANSMITTAL_HTMLLABEL.AddFromDesktop]`</span>
+							</a>
+						</div>  -->
+						<div class="toolbar-additem-label-button">
+							<a class="toolbar-menu-seperator" href="#" title="`[WEBNODE_HTMLLABEL.Browse]`" onclick="javascript:doSelectItem( 'EditForm', 'tb' );">
+							    <span class="ico-doc-add">`[WEBNODE_HTMLLABEL.Browse]`</span>
+							</a>
+						</div>
+						<div class="toolbar-additem-label-button">
+							<a href="#" title="`[WEBNODE_HTMLLABEL.Search]`" onclick="javascript:DoSearch();">
+							    <span class="ico-doc-add">`[WEBNODE_HTMLLABEL.Search]`</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</td>
+		</tr>
+
+	;end
+
+	<tr id="doc_tabbar1">
+		<td>
+		<DIV id="doc_tabbar_div">
+			<table id="documentsTable" width="100%" cellspacing="0" cellpadding="0" border="0">
+			<tr class="browseListHeader">
+				;if ( response.modifyable )
+					<td class="browseListHeaderCheck" scope="colgroup" style="white-space: nowrap;">
+						<input type="checkbox" name="top_checkbox" value="checkbox" title="`[WEBDOC_HTMLLABEL.SelectDeselectAll]`" onClick="javascript:ToggleAll( this, 'nodeID' );" />
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				;end
+				<td class="browseListHeaderType" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[Project_HTMLLabel.Type]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderName" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[Project_HTMLLabel.Name]`&nbsp;<img src="`img`sort-up.gif" alt="`[WEBLL_HTMLLABEL.AscendingSort]`" />&nbsp;
+				</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderNumber" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[WEBDOC_HTMLLABEL.Version]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+
+				;if ( IsDefined( schema ) )
+					;for i = 1 to Length( schema.Children )
+						; for key  in Assoc.keys(data.docmaapings)
+							;if(key == schema.Children[i].ID)
+								<td class="browseListHeaderText" scope="colgroup" style="white-space: nowrap;">
+									&nbsp;`schema.Children[ i ].DisplayName`
+									;if ( schema.Children[ i ].Required )
+										<img style="height: 12px; width: 12px; border: none;" alt="`[WEBATTRIBUTE_ALTTEXTLABEL.Required]`" src="`img`required.gif" />
+									;end
+									&nbsp;
+								</td>
+								<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+							;end
+						;end
+					;end
+				;end
+
+				<td class="browseListHeaderSize" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[Project_HTMLLabel.Size]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderDate" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;`[Project_HTMLLabel.Modified]`&nbsp;
+				</td>
+				<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+				<td class="browseListHeaderCheck" scope="colgroup" style="white-space: nowrap;">
+					&nbsp;Returned&nbsp;
+				</td>
+			</tr>
+
+			// If there are no documents, then display this message.
+			;if ( IsUndefined( data.Documents ) || Length( data.Documents ) == 0 )
+				<tr id="docNoItemTR">
+					<td colspan="100">
+						<div class="transbrowseNoItems">`[WEBNODE_HTMLLABEL.ThereAreNoItemsToDisplay_]`</div>
+					</td>
+				</tr>
+			;end
+
+			;rowIndex = 1
+			;for rec in data.Documents
+				;if ( IsFeature(rec, "NodeRec") && IsDefined( rec.NodeRec ))
+					;nodeRec = rec.NodeRec
+					;if ( IsFeature(nodeRec, "subtype") && IsDefined( nodeRec ))
+						;webNode = webNodes.GetItem( nodeRec.subtype )
+					;end
+					;open = webNode.Cmd( "open" )
+					;else
+					;nodeRec = Undefined
+				;end
+
+				;rowFactor ^= 1
+				;if ( IsDefined( rec.Error ) && Length(rec.Error) )
+					<tr style="background: #fff000;" title="`rec.Error`" id="`rec.Name`_`rec.RowID`">
+				;elseif ( rec.New )
+					<tr style="background: #d5fff3;" id="`rec.Name`_`rec.RowID`">
+				;else
+					<tr class="browseRow`rowFactor + 1`" id = "`rec.Name`_`rec.RowID`">
+				;end
+					;if ( response.modifyable )
+						<td class="browseItemCheck">
+							<input type="checkbox" name="nodeID" id="nodeID_`rowIndex`" value="`rec.DataID`" title="`%LStr.Format( [WEBDOC_HTMLLABEL.SelectDeselect1], rec.Name )`" onclick="javascript:Toggle( 'top_checkbox', this, 'nodeID' );" />
+							<input type="hidden" name="node_DataID" value="`rec.DataID`" />
+							<input type="hidden" name="node_RowID" value="`rec.RowID`" />
+							<input type="hidden" name="node_GenerationID" value="`rec.GenerationID`" />
+							<input type="hidden" name="node_FormID" value="`rec.FormID`" />
+							<input type="hidden" name="node_ChangeVersion" id="node_ChangeVersion_`rowIndex`" value="0" />
+						</td>
+						<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					;end
+					;noOfDocs = noOfDocs + 1
+					<td class="browseItemType">
+						;if (IsFeature(rec, "rnodeRec") && IsDefined(rec.rnodeRec))					
+							<!--<img style="height: 16px; width: 16px; border: none;" alt="`nodeRec.TypeName`" src="`rec.rNodeRec.GIF`" />-->
+							&nbsp;`%LwebNode.IMG(  rec.rNodeRec, FALSE )`&nbsp;							
+						;else	
+							;if ( IsDefined( nodeRec ))
+								<img style="height: 16px; width: 16px; border: none;" alt="`nodeRec.TypeName`" src="`nodeRec.GIF`" />
+							;end
+						;end	
+				
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemName" style="white-space: nowrap;">
+					;if (IsFeature(rec, "rnodeRec") && IsDefined(rec.rnodeRec) && !Length(rec.releases) )			
+						;Object			webNode = $WebNode.WebNodes.GetItem( rec.rnodeRec.SubType )
+						;Object			openren =  webNode.Cmd( 'ViewRendition', 'rendition' )
+						;Object			htmlPkg = $WebDsp.HTMLPkg
+						;String			nextUrl = Web.Escape( htmlPkg.ArgsToURL( request ) )
+						
+						;if IsDefined( openren )
+								;if ( Length(rec.Versions ) > 0 )
+							;Integer v
+							;for v = 1 to length(rec.versions)
+								;if IsDefined(rec.vnum)
+									;if rec.Versions[v][1].pName == rec.vnum
+										;if Type(rec.Versions[Str.StringToInteger(rec.vnum)]) == ListType										
+											;version =rec.Versions[v]
+										;else											
+											;version ={rec.Versions[v]}		
+										;end										
+									;end
+								;else
+									;version =rec.Versions[length(rec.Versions)]
+								;end	
+							;end	
+								
+					 			;Dynamic ver
+								;if Type(version[1]) == ListType
+								;ver =  version[1][2]
+								;else
+								; ver =  version[2]
+								;end
+								
+								;for rendition in ver
+									;if  rec.rnodeRec.VerType == rendition.pType
+										//Fix for TRANS-2408 (Displaying modified date and size of rendition node.
+										;nodeVersion = rendition
+										`%Lopen.Link( request, rec.rnodeRec, rec.rNodeRec.Name )`
+										;func = Str.Format('?func=ll&objAction=RenditionFunctionsMenu&objId=%1&vertype=%2&vernum=%3&nexturl=%4', rec.rnodeRec.dataID, Web.Escape( rendition.pType ),  rec.rnodeRec.version, nextUrl )
+										;;call <.HTMLPrefix() + "functionmenusnip.html">( rendition.pID, '', func )
+										;break
+									;end
+								;end								
+								
+							;end			
+						;end
+						</td>					
+					;else
+
+						;if (IsDefined(  rec.DataID) && rec.DataID > 0 )
+							; versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=%3&vernum=%4",.URL(), rec.DataID,"download",rec.VersionNum )
+							;if ( IsDefined( nodeRec )&&(nodeRec.SubType!=136) )
+								<!--&nbsp;`%Lopen.DisabledLink( prgCtx, request, nodeRec, nodeRec.name )`-->
+								&nbsp;<a href=`versionlink1`>`nodeRec.name`</a>
+								<!--<TD CLASS="browseItemSize" NOWRAP><a href=`versionlink1`>`nodeRec.name`</a></TD>-->
+								;;call <.HTMLPrefix() + "functionmenusnip.html">( nodeRec.dataID, "nextUrl=" + Web.Escape( nextUrl ) )
+								;times.PrgCtx = prgCtx
+								`%LwebNodeUtils.ModifiedIMG( now, nodeRec, times )`
+								;else
+
+								;if Length( rec.Releases > 0 )
+									;for release in rec.Releases
+										;if( IsUndefined(rec.Major) && IsUndefined(rec.Minor) && Length(rec.Releases) == 1 )
+											; versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=outline", .URL(), release.NodeRec.DataID )
+										
+										;elseif( release.NodeRec.Major == rec.Major && release.NodeRec.Minor == rec.Minor )
+											;versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=outline",.URL(), release.NodeRec.DataID )
+										
+										;elseif ( IsUndefined(rec.Major) && IsUndefined(rec.Minor) && release.NodeRec.DataID == rec.VersionNum )
+										    ; versionlink1 = Str.Format("%1?func=ll&objid=%2&objaction=outline", .URL(), release.NodeRec.DataID )
+										; end
+									;end
+									
+								;end
+								
+								&nbsp;<a href=`versionlink1`>`nodeRec.name`</a>
+								;;call <.HTMLPrefix() + "functionmenusnip.html">( rec.VersionNum, "nextUrl=" + Web.Escape( nextUrl ) )
+								;if (nodeRec.SubType ==136)
+										;CompoundDoc = true
+								;end
+							;end
+						;end
+						</td>
+					;end
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemNumber" style="white-space: nowrap;">
+						;if ( response.modifyable )
+							;if ( IsUndefined( rec.Versions ) && IsUndefined( rec.Releases ) )
+								<input type="hidden" name="node_Version" value="" />
+								`rec.DisplayVersion`
+							;else
+								<select name="node_Version" onchange="javascript:ChangeVersion( `rowIndex` );">
+									;if ( Length( rec.Versions ) > 0 )
+										;for version in rec.versions
+											;if ( nodeRec.IsMajorMinor )
+												;versionLabel = Str.Format( '%1.%2', version[ 1 ].pVerMajor, version[ 1 ].pVerMinor )
+												;versionValue = Str.Format( '%1:%2.%3', version[ 1 ].pNumber, version[ 1 ].pVerMajor, version[ 1 ].pVerMinor )
+											;else
+												;versionLabel = Str.String( version[ 1 ].pNumber )
+												;versionValue = Str.Format( '%1:%1', version[ 1 ].pNumber )
+											;end
+											;if response.TransListData.rendition == 0 && response.TransListData.send_parent == 1 && (IsDefined(rec.rnodeRec))																							
+												;for rendition in version[ 2 ]
+													<option value="`versionValue`:`rendition.pType`" `%L( rendition.pNumber == rec.VersionNum && rendition.pType == rec.VerType ) ? 'selected="selected"' : ''`>`versionLabel` [`rendition.pType`]</option>
+													;if( rendition.pNumber == rec.VersionNum && rendition.pType == rec.VerType )
+														;nodeVersion = rendition
+													;end
+												;end
+												<option value="`versionValue`" `%L( version[ 1 ].pNumber == rec.VersionNum && version[ 1 ].pType == rec.VerType ) ? 'selected="selected"' : ''`>`versionLabel`</option>
+												;if(  version[ 1 ].pNumber == rec.VersionNum &&  version[ 1 ].pType == rec.VerType )
+													;nodeVersion = version[ 1 ]
+												;end				
+											;else
+												<option value="`versionValue`" `%L( version[ 1 ].pNumber == rec.VersionNum && version[ 1 ].pType == rec.VerType ) ? 'selected="selected"' : ''`>`versionLabel`</option>
+													;if(  version[ 1 ].pNumber == rec.VersionNum &&  version[ 1 ].pType == rec.VerType )
+														;nodeVersion = version[ 1 ]
+													;end
+												;for rendition in version[ 2 ]
+													<option value="`versionValue`:`rendition.pType`" `%L( rendition.pNumber == rec.VersionNum && rendition.pType == rec.VerType ) ? 'selected="selected"' : ''`>`versionLabel` [`rendition.pType`]</option>
+													;if( rendition.pNumber == rec.VersionNum && rendition.pType == rec.VerType )
+														;nodeVersion = rendition
+													;end
+												;end
+											;end	
+										;end
+									;elseif Length( rec.Releases > 0 )
+										;for release in rec.Releases
+											<option value="`release.NodeRec.DataID`:`release.NodeRec.Major`.`release.NodeRec.Minor`" `%L( release.NodeRec.Major == rec.Major && release.NodeRec.Minor == rec.Minor ) ? 'selected="selected"' : ''`>`release.NodeRec.Name`</option>
+					
+											;for relRendition in release.Renditions
+													
+													<option value="`release.NodeRec.DataID`:`release.NodeRec.Major`.`release.NodeRec.Minor`:`relRendition.pName`" `%L( release.NodeRec.Major == rec.Major && release.NodeRec.Minor == rec.Minor && relRendition.pNAME == rec.VerType ) ? 'selected="selected"' : ''`>`release.NodeRec.Name` [`relRendition.pName`]</option>											
+											;end
+										;end
+									;end
+								</select>
+							;end
+						;else
+							`rec.DisplayVersion`
+						;end
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+
+					// Output form fields which are in the template related to the transmittal list.
+					// The values are mapped from cat/att data, but should also be editable if the transmittal
+					// is editable.
+
+					;if ( IsDefined( schema ) )
+						// ADN does some stuff with the request to figure out what we are editing.
+						// Since we are not actually editing the Transmittal, just use the template ID
+
+						;Assoc	tmp
+						;tmp = Assoc.FromRecord( request )
+						;tmp.CacheID = data.SchemaCacheID
+						;tmp.ObjId = response.transListData.doc_template_id
+						;fakeRequest = Assoc.ToRecord( tmp )						
+						
+						;//TL Extension Start
+						;Integer CatID
+						;DAPINODE document
+						;Object attrData
+						;String Title, TitleEn, TitleRu, separator, ProjectNameValue, ProjectNameRUValue
+						;String returnCode
+						;Dynamic status
+						;Integer j
+						;Integer returnCodeAttrId
+						;String currentPrimaryKey
+						;Integer dictionaryValue
+						;String dictionaryTableName
+						;List cat
+						;CatID = $KPOTRANSMITTALEXTENSION.Utils.GetCategoryIDByDocID(prgCtx, nodeRec.DataID);
+						;if IsDefined(CatID)
+							;document = DAPI.GetNodeById(prgCtx.DapiSess(), DAPI.BY_DATAID, nodeRec.DataID)
+							;attrData = $KPOTRANSMITTALEXTENSION.AttrData.New( prgCtx, nodeRec.DataID, document.pVersionNum )
+							;attrData.DBGet()	
+							;TitleEn = attrData.ValueGetByAttrName(CatID, [TRANSMITTALEXTENSION_ATTRNAME.TitleEnglish])[ 1 ]
+							;TitleRu = attrData.ValueGetByAttrName(CatID, [TRANSMITTALEXTENSION_ATTRNAME.TitleRussian])[ 1 ]
+							;ProjectNameValue = attrData.ValueGetByAttrName(CatID, [TRANSMITTALEXTENSION_ATTRNAME.ProjectName], true)[ 1 ]
+							;ProjectNameRUValue = attrData.ValueGetByAttrName(CatID, [TRANSMITTALEXTENSION_ATTRNAME.ProjectNameRU])[ 1 ]
+							;if (IsDefined(TitleEn) && IsDefined(TitleRu))
+								;separator = ' / '
+							;else
+								;separator = ''
+							;end
+							;Title = (IsDefined(ProjectNameValue) ? ProjectNameValue + '. ' : '') + (IsDefined(TitleEn) ? TitleEn : '') + separator + (IsDefined(ProjectNameRUValue) ? ProjectNameRUValue + '. ' : '') + (IsDefined(TitleRu) ? TitleRu : '')
+						;end
+						;for cat in Assoc.Keys( attrData.fDefinitions )
+							;for j = 1 to Length( attrData.fDefinitions.( cat ).Children )
+								;if attrData.fDefinitions.( cat ).Children[j].DisplayName == [TRANSMITTALEXTENSION_ATTRNAME.ReturnCode]
+									;returnCodeAttrId = attrData.fDefinitions.( cat ).Children[j].ID
+									;dictionaryTableName = attrData.fDefinitions.( cat ).Children[j].DictionaryTableName	
+									;currentPrimaryKey = attrData.fDefinitions.( cat ).Children[j].CurrentPrimaryKey	
+									;dictionaryValue = attrData.fData.( cat ).Values[1].( returnCodeAttrId ).Values[1]
+									;status = KPODOCEXTENSION::Utils::DictionaryUtils.getRecordAttrValue(prgCtx, [TRANSMITTALEXTENSION_ATTRDICT.ReturnCodeAtrCode], dictionaryTableName, currentPrimaryKey, dictionaryValue)
+									;if status.ok
+										;returnCode = status.value
+										;//status = KPODOCEXTENSION::Utils::DictionaryUtils.getRecordAttrValue(prgCtx, [TRANSMITTALEXTENSION_ATTRDICT.ReturnCodeAtrDescription], dictionaryTableName, currentPrimaryKey, dictionaryValue)
+										;//if status.ok
+											;//returnCode += ' - ' + status.value 
+										;//end
+									;end
+								;end				
+							;end
+						;end		
+																		
+						;for i = 1 to Length( schema.Children )
+							;if (schema.Children[ i ].DisplayName == [TRANSMITTALEXTENSION_ATTRNAMEFORM.Title])
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = {}
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = List.SetAdd(rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values, Title)
+							;end
+							;if (schema.Children[ i ].DisplayName == [TRANSMITTALEXTENSION_ATTRNAME.ReturnCode])
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = {}
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = List.SetAdd(rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values, returnCode)
+							;end
+							;if (schema.Children[ i ].DisplayName == 'TitleEn')
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = {}
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = List.SetAdd(rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values, TitleEn)
+								;selectors = List.SetAdd(selectors, Str.Format( 'input[name="document_1_1_%1_%2"]', schema.Children[ i ].ID, rowIndex))
+								;selectors = List.SetAdd(selectors, Str.Format( 'textarea[name="document_1_1_%1_%2"]', schema.Children[ i ].ID, rowIndex))
+							;end
+							;if (schema.Children[ i ].DisplayName == 'TitleRu')
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = {}
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = List.SetAdd(rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values, TitleRu)
+								;selectors = List.SetAdd(selectors, Str.Format( 'input[name="document_1_1_%1_%2"]', schema.Children[ i ].ID, rowIndex))
+								;selectors = List.SetAdd(selectors, Str.Format( 'textarea[name="document_1_1_%1_%2"]', schema.Children[ i ].ID, rowIndex))
+							;end
+							;if (schema.Children[ i ].DisplayName == 'Separator')
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = {}
+								;rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values = List.SetAdd(rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values, separator)
+								;selectors = List.SetAdd(selectors, Str.Format( 'input[name="document_1_1_%1_%2"]', schema.Children[ i ].ID, rowIndex))
+							;end
+						;end	
+						//TL Extension End
+						//;scheduler.debugbreak() 
+						;for i = 1 to Length( schema.Children )
+							; for key  in Assoc.keys(data.docmaapings)
+								;if(key == schema.Children[i].ID)	
+									<td class="browseItemText" style="white-space: nowrap;">
+										;if ( schema.Children[ i ].Type == $AttrTypeSet )
+											<table cellspacing="0" cellpadding="0" border="0" style="margin: 2px 0px;">
+												;for j = 1 to Length( schema.Children[ i ].Children )
+													<tr>
+														<td style="white-space: nowrap;">
+															&nbsp;`schema.Children[ i ].Children[ j ].DisplayName`:
+															;if ( schema.Children[ i ].Children[ j ].Required )
+																<img style="height: 12px; width: 12px; border: none;" alt="`[WEBATTRIBUTE_ALTTEXTLABEL.Required]`" src="`img`required.gif" />
+															;end
+															&nbsp;
+														</td>
+														<td style="white-space: nowrap;">
+															;if (rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values[ 1 ].( schema.Children[ i ].Children[ j ].ID ).Values[ 1 ] == "?")
+																;value = ''														
+																;fieldName = Str.Format( "document_1_1_%1_%2_%3_1", schema.Children[ i ].ID, rowIndex, schema.Children[ i ].Children[ j ].ID )
+																;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, !response.modifyable )														
+															;else
+															;List values = rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values[ 1 ].( schema.Children[ i ].Children[ j ].ID ).Values													
+															;if Length(values) > 0
+																<table cellspacing="0" cellpadding="0" border="0" style="margin: 2px 0px;">
+																	;for value in values
+																		<tr>
+																		<td style="white-space: nowrap;">
+																		;fieldName = Str.Format( "document_1_1_%1_%2_%3_1", schema.Children[ i ].ID, rowIndex, schema.Children[ i ].Children[ j ].ID )
+																		;if value == '' || !IsDefined(value)
+																		;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, !response.modifyable )	
+																		;else
+																			// Removing date conversion for Type 301 to resolve Trans-2142
+																			;if ( schema.Children[ i ].Children[ j ].Type == 12 || schema.Children[ i ].Children[ j ].Type == 13 || schema.Children[ i ].Children[ j ].Type == 10058)
+																				;value = Date.DateToString(value,$Kernel.Systempreferences.GetPrefLocale('ShortDateFormat'))
+																			;end
+																			;if (IsDefined( data.docmaapings ) && Length(data.docmaapings) > 0)
+																				; for key  in Assoc.keys(data.docmaapings)
+																
+																					;if(key == schema.Children[i].ID)	
+																				
+																							; if Type(data.docmaapings.(key))== ListType AND Length(data.docmaapings.(key)[1]) == 0		
+																								;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, false )	
+																							 ;else														 
+																								;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, false )	
+																							;end					
+																					;end													
+																				;end
+																			;else
+																				;if(schema.Children[ i ].Children[ j ].Type == 14)
+																					;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )
+																				;else
+																					<;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, response.modifyable )
+																				;end
+																			;end
+																		;end
+																		</td>
+																		</tr>
+																	;end
+																</table>
+															;else
+																;value = ''														
+																;fieldName = Str.Format( "document_1_1_%1_%2_%3_1", schema.Children[ i ].ID, rowIndex, schema.Children[ i ].Children[ j ].ID )
+																;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ].Children[ j ], value, fieldName, response.modifyable )														
+															;end
+															
+															;end
+															
+														</td>
+													</tr>
+												;end
+											</table>
+										;else
+											;if (rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values[ 1 ] == "?")
+												;value = ''																			
+												;fieldName = Str.Format("document_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )
+												;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )											
+											;else
+												;List values = rec.FormData.DataAssoc.Values[ 1 ].( schema.Children[ i ].ID ).Values										
+		
+											//	;Scheduler.DebugBreak();
+												;if Length(values) > 0
+													<table cellspacing="0" cellpadding="0" border="0" style="margin: 2px 0px;">
+														;for value in values
+															<tr>
+															<td style="white-space: nowrap;">
+															;fieldName = Str.Format("document_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )
+															;if value == '' || !IsDefined(value)
+																;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )
+															;else
+																// Removing date conversion for Type 301 to resolve Trans-2142
+																;if ( schema.Children[ i ].Type == 10058)
+																	;value = Date.DateToString(value,$Kernel.Systempreferences.GetPrefLocale('ShortDateFormat'))
+																;end
+																;if (schema.Children[ i ].Type == 10130 || schema.Children[ i ].Type == 300)
+																	;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )
+																;elseif (IsDefined( data.docmaapings ) && Length(data.docmaapings) > 0)
+																	//; for key  in Assoc.keys(data.docmaapings)
+																
+																		//;if(key == schema.Children[i].ID)	
+																
+																			; if Type(data.docmaapings.(key))== ListType AND Length(data.docmaapings.(key)[1]) == 0		
+																				;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, false )
+																			 ;else														 
+																				;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, false )
+																			;end					
+																		//;end													
+																	//;end
+																;else
+																	;if(schema.Children[ i ].Type == 14)
+																		;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )
+																	;else
+																		;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable)
+																	;end
+																;end			
+															;end
+															</td>
+															</tr>
+														;end
+													</table>
+												;else
+													;value = ''																				
+													;fieldName = Str.Format("document_1_1_%1_%2", schema.Children[ i ].ID, rowIndex )
+													;;call <.ModHTMLPrefix() + commonAttrHtml>( request.PrgCtx, fakeRequest, data, schema, schema.Children[ i ], value, fieldName, !response.modifyable )												
+												;end
+																						
+											;end
+											
+										</td>
+										<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+									;end
+								;end
+							;end
+
+						;end
+					;end
+
+					<td class="browseItemSize" style="white-space: nowrap;">
+						;if ( IsDefined( nodeVersion ) )
+							;String	size
+							;Long	filesize = nodeVersion.pFILEDATASIZE
+							;size = $LLIAPI.FormatPkg.ToByteString( filesize )
+							`size`		
+						;elseif ( IsFeature(nodeRec, "Size") && IsDefined( nodeRec ) )
+							`nodeRec.Size`
+						;end
+					</td>
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemDate" style="white-space: nowrap;">
+						;if ( IsDefined( nodeVersion ) )
+							`.FmtDate( nodeVersion.pMODIFYDATE, TRUE )`
+						;elseif ( IsFeature(nodeRec, "ModifyDate") && IsDefined( nodeRec ) )
+							`.FmtDate( nodeRec.ModifyDate, TRUE )`
+						;end
+					</td>
+				///////////////
+				//Add check for Return
+				/////////////
+ 
+				; returned = $KPOTRANSMITTALEXTENSION.Utils.CheckReturnedDoc(prgCtx, response.TransData.trans_id ,rec.DataID);
+					<td><img style="height: 24px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+					<td class="browseItemChek" style="white-space: nowrap;">
+						;if (returned.ok)
+							<input style="margin-left: 40%" type="checkbox" name="Return_checkbox" value="`rec.DataID`" title="Select/Deselect All" ONCLICK="javascript:UpdateDocumentCheck(event.target, `request.objId`); " checked >
+						;else
+							<input style="margin-left: 40%" type="checkbox" name="Return_checkbox" value="`rec.DataID`" title="Select/Deselect All" ONCLICK="javascript:UpdateDocumentCheck(event.target, `request.objId`); " >
+						;end
+					</td>
+				</tr>
+				;;call <.HTMLPrefix() + "list.html">( "Thin_Line" )
+
+				;rowIndex += 1
+			;end
+
+			</table>
+			<script>
+					$(document).ready(function() {
+					var indexes = [];
+					$('#doc_tabbar_div .browseListHeaderText').each(function(i) {
+						if($(this).html().indexOf('TitleEn') > -1 || $(this).html().indexOf('TitleRu') > -1 || $(this).html().indexOf('Separator') > -1) {
+							$(this).hide().next().hide();
+							indexes.push(i);
+						}
+					});
+					;if Length(selectors) > 0 
+					$('`%LStr.Join(selectors, ', ')`').each(function() {
+						$(this).parent().parent().parent().parent().parent().hide().next().hide();
+					});
+					;end
+					$('textarea[name^="document_1_1_3_"]').each(function(){$(this).trigger('change')});
+				});
+			</script>
+			
+		</DIV>	
+		</td>
+	</tr>
+
+	;if ( response.modifyable )
+
+		<tr id="doc_tabbar2">
+			<td>
+			    <div class="browseMultiSelectColor">
+				    <div id="MultiDetailOperationsBottom" class="MultiDetailOperations">
+					    <input class="multiButton remove-button" onmouseup="this.style.backgroundImage='url( `img`del.gif )';" onmousedown="this.style.backgroundImage='url( `img`del2.gif )'; c=true;" onmouseover="if(c)this.style.backgroundImage='url( `img`del2.gif )';" onmouseout="this.style.backgroundImage='url( `img`del.gif )';" type="button" name="Delete" value="`[TRANSMITTAL_HTMLLABEL.RemoveButtonLabel]`" onclick="javascript:DeleteRows( document.EditForm, 'nodeID' );"/>
+				    </div>
+					;if IsFeature(data , "dueDatefieldName")
+						<div id="MultiDetailOperations" class="MultiDetailOperations">
+							<label for="DueDate2" class="DueDateLabel">`[TRANSMITTAL_LABEL.ModifyDueDate]`</label>
+							 ;;call <.HTMLPrefix() + 'datefield.html'>( 'DueDate2', Date.Now(), false , true ,undefined, "updateDueDate2")
+						</div>
+					;end
+					<div class="transmultiButton">	
+							<input type="hidden" name="maxRowID" value="`noOfDocs`" />						
+						<label>`[TRANSMITTAL_HTMLLABEL.NoOfDocs]`</label><label id="NoOfDocs"> `noOfDocs` </label>
+					</div>
+			    </div>
+			</td>
+		</tr>
+	;end
+
+<!-- End File kpotransmittalextension::transmittal/edittransmittal2.html -->

@@ -1,0 +1,575 @@
+;Dynamic	emailTemplatesData = .fEmailTemplatesData
+<div ng-app="notificationsApp" id="agentNotificationsCtrl" ng-controller="agentNotificationsCtrl">
+	<form name="settingsForm" ng-submit="saveSettings()">
+		<div class="contentDiv1" id="contentDiv1">
+			<table border="1" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+				<tr valign="middle">
+					<td align="center" nowrap bgcolor="#999999">
+						&nbsp;&nbsp;
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[SSCOMMON.AgentIsActive]`
+						</font>
+						&nbsp;&nbsp;
+					</td>
+					<td>
+						<table>
+							<tr>
+								<td width="20">
+									<input type="checkbox" ng-model="extData.isActive">
+								</td>
+								<td align="left">
+									&nbsp;&nbsp;<b style="color:red;">`[PMEDOCSNOTIFICATIONS_LABEL.requireCSRestart]`</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>			
+				<tr valign="middle">
+					<td align="center" nowrap bgcolor="#999999">
+						&nbsp;&nbsp;
+						<font size="2" face="{{tr.SansSerif}}" color="#FFFFFF">
+							`[PMEDOCSNOTIFICATIONS_LABEL.cs_urlPrefix]`
+						</font>
+						&nbsp;&nbsp;
+					</td>
+					<td class="padding5" align="left">
+						<table width="100%">
+							<tr>
+								<td width="20">
+									<img src="/img/required.gif" style="margin-right:5px;">
+								</td>
+								<td style="padding-right:5px;">
+									<input type="text" ng-model="extData.cs_urlPrefix" style="width:100%; " required>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>	
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">						
+						<font size="2" face="{{tr.SansSerif}}" color="#FFFFFF">
+							{{tr.emailTemplate}}
+						</font>
+					</td>
+					<td class="padding5" align="left">
+						<table width="100%">
+							<tr>
+								<td width="20">
+									<img src="/img/required.gif" style="margin-right:5px;">
+								</td>
+								<td>
+									<select	style="width:100%;" 
+											ng-model="extData.emailTemplateID" 
+											ng-options="tmpl.TemplateID as tmpl.Name for tmpl in emailTemplatesData" required>
+										<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									&nbsp;&nbsp;&nbsp;<b style="color:red;">{{tr.emailTemplateDescription}}</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="middle">
+					<td align="center" nowrap bgcolor="#999999">
+						
+					</td>
+					<td width="100%" align="center" nowrap bgcolor="#666666">
+						<font size="2" FACE="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[PMEDOCSNOTIFICATIONS_LABEL.SettingsSchedAgent]`
+						</font>
+					</td>
+				</tr>
+				<tr valign="top">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[SSCOMMON.Days]`
+						</font>
+					</td>
+					<td>
+						<input type="checkbox" ng-model="DMask['0']">`[WebNotify_HTMLLabel.Sun]`
+						<input type="checkbox" ng-model="DMask['1']">`[WebNotify_HTMLLabel.Mon]`
+						<input type="checkbox" ng-model="DMask['2']">`[WebNotify_HTMLLabel.Tues]`
+						<input type="checkbox" ng-model="DMask['3']">`[WebNotify_HTMLLabel.Wed]`
+						<input type="checkbox" ng-model="DMask['4']">`[WebNotify_HTMLLabel.Thurs]`
+						<input type="checkbox" ng-model="DMask['5']">`[WebNotify_HTMLLabel.Fri]`
+						<input type="checkbox" ng-model="DMask['6']">`[WebNotify_HTMLLabel.Sat]`
+					</td>
+				</tr>
+				<tr>
+					<td rowspan="2" align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[SSCOMMON.Hours]`
+						</font>
+					</td>
+					<td nowrap>				
+						<input type="checkbox" ng-model="HMask['0']" >00
+						<input type="checkbox" ng-model="HMask['1']" >01
+						<input type="checkbox" ng-model="HMask['2']" >02
+						<input type="checkbox" ng-model="HMask['3']" >03
+						<input type="checkbox" ng-model="HMask['4']" >04
+						<input type="checkbox" ng-model="HMask['5']" >05
+						<input type="checkbox" ng-model="HMask['6']" >06
+						<input type="checkbox" ng-model="HMask['7']" >07
+						<input type="checkbox" ng-model="HMask['8']" >08
+						<input type="checkbox" ng-model="HMask['9']" >09
+						<input type="checkbox" ng-model="HMask['10']">10
+						<input type="checkbox" ng-model="HMask['11']">11
+					</td>
+				</tr>
+				<tr>
+					<td nowrap>
+						<input type="checkbox" ng-model="HMask['12']">12
+						<input type="checkbox" ng-model="HMask['13']">13
+						<input type="checkbox" ng-model="HMask['14']">14
+						<input type="checkbox" ng-model="HMask['15']">15
+						<input type="checkbox" ng-model="HMask['16']">16
+						<input type="checkbox" ng-model="HMask['17']">17
+						<input type="checkbox" ng-model="HMask['18']">18
+						<input type="checkbox" ng-model="HMask['19']">19
+						<input type="checkbox" ng-model="HMask['20']">20
+						<input type="checkbox" ng-model="HMask['21']">21
+						<input type="checkbox" ng-model="HMask['22']">22
+						<input type="checkbox" ng-model="HMask['23']">23
+					</td>
+				</tr>
+				<tr valign="top">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[SSCOMMON.Minutes]`
+						</font>
+					</td>
+					<td>
+						<input type="checkbox" ng-model="MMask['0']">00
+						<input type="checkbox" ng-model="MMask['1']">05
+						<input type="checkbox" ng-model="MMask['2']">10
+						<input type="checkbox" ng-model="MMask['3']">15
+						<input type="checkbox" ng-model="MMask['4']">20
+						<input type="checkbox" ng-model="MMask['5']">25
+						<input type="checkbox" ng-model="MMask['6']">30
+						<input type="checkbox" ng-model="MMask['7']">35
+						<input type="checkbox" ng-model="MMask['8']">40
+						<input type="checkbox" ng-model="MMask['9']">45
+						<input type="checkbox" ng-model="MMask['10']">50
+						<input type="checkbox" ng-model="MMask['11']">55
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						
+					</td>
+					<td width="100%" align="center" nowrap bgcolor="#666666">
+						<font size="2" FACE="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[PMEDOCSNOTIFICATIONS_LABEL.SettingsDefinedAttributes]`
+						</font>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeReminderToKPO]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td>
+									&nbsp;&nbsp;<label for="ReminderToKPOCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="ReminderToKPOCategory" 
+										ng-model="extData.attrDefData.ReminderToKPO.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('ReminderToKPO', extData.attrDefData.ReminderToKPO.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="contractNumberAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										ng-model="extData.attrDefData.ReminderToKPO.attribute" 
+											name="ReminderToAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in ReminderToKPOAttributeList" 
+											style="width:100%;" required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeReminderToPublic]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td>
+									&nbsp;&nbsp;<label for="ReminderToPublicCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="ReminderToPublicCategory" 
+										ng-model="extData.attrDefData.ReminderToPublic.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('ReminderToPublic', extData.attrDefData.ReminderToPublic.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="ReminderToPublicAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										ng-model="extData.attrDefData.ReminderToPublic.attribute" 
+											name="ReminderToPublicAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in ReminderToPublicAttributeList" 
+											style="width:100%;" required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeRevisionDeadlineKPO]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td>
+									&nbsp;&nbsp;<label for="RevisionDeadlineKPOCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="RevisionDeadlineKPOCategory" 
+										ng-model="extData.attrDefData.RevisionDeadlineKPO.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('RevisionDeadlineKPO', extData.attrDefData.RevisionDeadlineKPO.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="RevisionDeadlineKPOAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										ng-model="extData.attrDefData.RevisionDeadlineKPO.attribute" 
+											name="RevisionDeadlineKPOAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in RevisionDeadlineKPOAttributeList" 
+											style="width:100%;" required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeRevisionDeadlinePublic]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr> 
+								<td>
+									&nbsp;&nbsp;<label for="RevisionDeadlinePublicCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="RevisionDeadlinePublicCategory" 
+										ng-model="extData.attrDefData.RevisionDeadlinePublic.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('RevisionDeadlinePublic', extData.attrDefData.RevisionDeadlinePublic.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="RevisionDeadlinePublicAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										ng-model="extData.attrDefData.RevisionDeadlinePublic.attribute" 
+											name="RevisionDeadlinePublicAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in RevisionDeadlinePublicAttributeList" 
+											style="width:100%;" required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" style="width:250px;word-wrap:break-word;white-space: normal;">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeIssueDate]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td>
+									&nbsp;&nbsp;<label for="IssueDateKPOCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="IssueDateKPOCategory" 
+										ng-model="extData.attrDefData.IssueDateKPO.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('IssueDateKPO', extData.attrDefData.IssueDateKPO.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="IssueDateAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+											ng-model="extData.attrDefData.IssueDateKPO.attribute" 
+											name="IssueDateKPOAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in IssueDateKPOAttributeList" 
+											style="width:100%;"  required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" style="width:250px;word-wrap:break-word;white-space: normal;">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.AtributeIssueDatePublic]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td>
+									&nbsp;&nbsp;<label for="IssueDatePublicCategory">`[PMEDOCSNOTIFICATIONS_LABEL.category]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+										name="IssueDatePublicCategory" 
+										ng-model="extData.attrDefData.IssueDatePublic.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange('IssueDatePublic', extData.attrDefData.IssueDatePublic.category)"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td>
+									&nbsp;&nbsp;<label for="IssueDatePublicAttribute">`[PMEDOCSNOTIFICATIONS_LABEL.attribute]`:</label>&nbsp;&nbsp;
+								</td>
+								<td><img src="/img/required.gif" style="margin-right:5px;"></td>
+								<td width="50%">
+									<select 
+											ng-model="extData.attrDefData.IssueDatePublic.attribute" 
+											name="IssueDatePublicAttribute" 
+											ng-options="attr.ID as attr.DisplayName for attr in IssueDatePublicAttributeList" 
+											style="width:100%;"  required>
+											<option value="">...</option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						
+					</td>
+					<td width="100%" align="center" nowrap bgcolor="#666666">
+						<font size="2" FACE="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							`[PMEDOCSNOTIFICATIONS_LABEL.ExtRecivedSettings]`
+						</font>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" style="width:250px;word-wrap:break-word;white-space: normal;">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.SendCopyToAddress]`
+						</font>
+					</td>
+					<td class="padding5">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td style="padding-right:5px">
+									<input type="email" ng-model="extData.sendCopyTo" style="width:100%;">
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999">
+						
+					</td>
+					<td width="100%" align="center" nowrap bgcolor="#666666">
+						<font size="2" FACE="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+							For test
+						</font>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" style="width:250px;word-wrap:break-word;white-space: normal;">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.SendToAddressForTest]`
+						</font>
+					</td>
+					<td class="padding5" style="width:100%;">
+						<table  border="0" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+							<tr>
+								<td align="right" style="width:50%;">
+									<div ng-class="{disableBlock: extData.isTestDisabled}">
+										Enabled
+									</div>
+								</td>
+								<td align="left" style="width:50%;">
+									<div ng-class="{disableBlock: extData.isTestDisabled}">
+										<input type="hidden" id="newUser_ID">
+										<input type="hidden" id="newUser_Name">
+										<input type="hidden" id="newUser_SavedName">
+										<input type="checkbox" ng-model="extData.isTest" ng-disabled="extData.isTestDisabled">
+									</div>
+								</td>								
+								<td align="center" nowrap>
+									<img src="`.Img()`add-row.gif" style="margin:3px;" ng-click="addUserForTest()">
+								</td>
+							</tr>
+							<tr>
+								<td align="center" colspan="3">
+									<table border="1" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">										
+										<tbody ng-repeat="x in extData.testUsers">
+											<tr valign="center">
+												<td style="width:100%;padding-right:3px;">
+													<input type="text" ng-model="x.name" style="width:100%;margin-right:10px;" readonly>
+												</td>
+												<td>
+													<img alt="" src="`.Img()`guy_select.gif" style="margin-left:3px;margin-right:3px;" ng-click="selectTestUser( x.$$hashKey )"/>
+												</td>
+												<td align="center" nowrap bgcolor="#999999">
+													<img alt="" src="`.Img()`delete-row.gif" ng-click="deleteTestUser( x.$$hashKey )" style="margin-left:3px;"/>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr valign="center">
+					<td align="center" nowrap bgcolor="#999999" style="width:250px;word-wrap:break-word;white-space: normal;">
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						`[PMEDOCSNOTIFICATIONS_LABEL.ForcedToSendNotification]`
+						</font>
+					</td>
+					<td class="padding5" style="width:100%;">
+						<table  border="0" cellspacing="0" cellpadding="0" style="border-color:lightgray;">
+							<tr>
+								<td align="right">
+									&nbsp;&nbsp;`[PMEDOCSNOTIFICATIONS_LABEL.StartDate]`&nbsp;&nbsp;
+								</td>
+								<td align="left">
+									<input	class="valueEditable" readonly 
+											type="text" 
+											id="DateFromSelector" 
+											name="DateFromSelector"
+											ng-model="dateFrom" 
+											placeholder="`[PMEDOCSNOTIFICATIONS_LABEL.DateFrom]`" size="17">
+								</td>								
+								<td align="center" nowrap>
+									&nbsp;&nbsp;<input type="button" value="`[PMEDOCSNOTIFICATIONS_LABEL.Send]`" ng-click="forcedSend()">
+									&nbsp;&nbsp;<input type="button" value="`[PMEDOCSNOTIFICATIONS_LABEL.clearGroup]`" ng-click="clearDate()">
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<table width="100%">
+			<tr>
+				<td colspan="2" align="center">
+					<input type="submit" value="`[PMEDOCSNOTIFICATIONS_LABEL.SAVE]`">
+					<input type="button" value="`[PMEDOCSNOTIFICATIONS_LABEL.STARTNOW]`" ng-click="runAgent()">
+				</td>
+			</tr>
+		</table> 
+	</form>
+	<modal-message directive-scope="modalScope"><modal-message>
+</div>
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/mapping/css/app.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`pmedocsnotifications/settings/app.css" />
+<script>
+	var	categoriesList = `%LWeb.toJSON(.fExistsCategories )`,
+		emailTemplatesData = ( `%LWeb.toJSON( emailTemplatesData )` ) ? `%LWeb.toJSON( emailTemplatesData.data )` : [],
+		urlPrefix = "`.Url()`",
+		tr = {
+			emailTemplateDescription: "`[PMEDOCSNOTIFICATIONS_LABEL.emailTemplateDescription]`",
+			emailTemplate			: "`[PMEDOCSNOTIFICATIONS_LABEL.emailTemplate]`",
+			badAgentConf			: "`[PMEDOCSNOTIFICATIONS_LABEL.SAVE]`",
+			dataSuccessfullySaved	: "`[PMEDOCSNOTIFICATIONS_LABEL.dataSuccessfullySaved]`",
+			AgentStarted	: "`[PMEDOCSNOTIFICATIONS_LABEL.AgentStarted]`",
+			SelectUser	: "`[PMEDOCSNOTIFICATIONS_LABEL.SelectUser]`",
+			areYouShure	: "`[PMEDOCSNOTIFICATIONS_LABEL.areYouShure]`",
+			MissingStartDate : "`[PMEDOCSNOTIFICATIONS_LABEL.MissingStartDate]`",
+			caledar: {
+				monthNamesShort:[ '`[WebDsp_HTMLLabel.Jan]`', '`[WebDsp_HTMLLabel.Feb]`', '`[WebDsp_HTMLLabel.Mar]`', '`[WebDsp_HTMLLabel.Apr]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.Jun]`', '`[WebDsp_HTMLLabel.Jul]`', '`[WebDsp_HTMLLabel.Aug]`', '`[WebDsp_HTMLLabel.Sep]`', '`[WebDsp_HTMLLabel.Oct]`', '`[WebDsp_HTMLLabel.Nov]`', '`[WebDsp_HTMLLabel.Dec]`' ],
+				monthNames:[ '`[WebDsp_HTMLLabel.January]`', '`[WebDsp_HTMLLabel.February]`', '`[WebDsp_HTMLLabel.March]`', '`[WebDsp_HTMLLabel.April]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.June]`', '`[WebDsp_HTMLLabel.July]`', '`[WebDsp_HTMLLabel.August]`', '`[WebDsp_HTMLLabel.September]`', '`[WebDsp_HTMLLabel.October]`', '`[WebDsp_HTMLLabel.November]`', '`[WebDsp_HTMLLabel.December]`' ],
+				dayNamesMin:[ '`[WebDsp_HTMLLabel.Su]`', '`[WebDsp_HTMLLabel.Mo]`', '`[WebDsp_HTMLLabel.Tu]`', '`[WebDsp_HTMLLabel.We]`', '`[WebDsp_HTMLLabel.Th]`', '`[WebDsp_HTMLLabel.Fr]`', '`[WebDsp_HTMLLabel.Sa]`' ],
+				dayNamesShort:[ '`[WebDsp_HTMLLabel.Sun]`', '`[WebDsp_HTMLLabel.Mon]`', '`[WebDsp_HTMLLabel.Tue]`', '`[WebDsp_HTMLLabel.Wed]`', '`[WebDsp_HTMLLabel.Thu]`', '`[WebDsp_HTMLLabel.Fri]`', '`[WebDsp_HTMLLabel.Sat]`' ],
+				dayNames:[ '`[WebDsp_HTMLLabel.Sunday]`', '`[WebDsp_HTMLLabel.Monday]`', '`[WebDsp_HTMLLabel.Tuesday]`', '`[WebDsp_HTMLLabel.Wednesday]`', '`[WebDsp_HTMLLabel.Thursday]`', '`[WebDsp_HTMLLabel.Friday]`', '`[WebDsp_HTMLLabel.Saturday]`' ],
+				prevText: "`[WEBNODE_HTMLLABEL.Previous]`",
+				nextText: "`[WEBNODE_HTMLLABEL.Next]`",
+				closeText: "`[PMEDOCSNOTIFICATIONS_LABEL.Close]`",
+				nowText: "`[PMEDOCSNOTIFICATIONS_LABEL.Now]`",
+				timeText:  "`[PMEDOCSNOTIFICATIONS_LABEL.timeText]`",
+				hourText: "`[PMEDOCSNOTIFICATIONS_LABEL.hourText]`",
+				minuteText:  "`[PMEDOCSNOTIFICATIONS_LABEL.minuteText]`"
+			}
+		};
+</script>
+<script src="`.Img()`sscommon/js/libs/jquery.ui.datepicker-ru.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery-ui-timepicker-addon.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery.mask.js"></script>
+<script src="`.Img()`sscommon/js/libs/moment.js"></script>	
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/lodash.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`.Img()`pmedocsnotifications/settings/app.js"></script>

@@ -1,0 +1,5 @@
+package KPOPOSTPREAWARD::InitiateWorkflowMapHandlers
+
+public Object InitiateWorkflowMapHandlers inherits WFINITIATEFROMITEM::InitiateWorkflowMapHandlers
+
+end

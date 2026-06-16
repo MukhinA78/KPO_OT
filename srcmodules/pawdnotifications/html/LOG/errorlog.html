@@ -1,0 +1,102 @@
+;Dynamic 	logDatArray = .fLogDatArray;
+;string img = .Img()
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`pawdnotifications/sendlog/app.css" />
+<center>
+	<div ng-app="errApp" ng-controller="errCtrl" style="width:90%">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+			<table width="100%">
+				<tr class="adminBoxTitleBar">
+					<td><input type="text" ng-model="messageFilter" placeholder="`[PAWD_NOTIFICATIONS.Message]`"></td>
+					<td>
+						<input	class="valueEditable" readonly 
+								type="text" 
+								id="DateFromSelector" 
+								name="DateFromSelector"
+								ng-model="dateFrom" 
+								placeholder="`[PAWD_NOTIFICATIONS.DateFrom]`" size="17">
+					</td>
+					<td>
+						<input	class="valueEditable" readonly 
+								type="text" 
+								id="DateToSelector" 
+								name="DateToSelector" 
+								ng-model="dateTo" 
+								placeholder="`[PAWD_NOTIFICATIONS.DateTo]`" size="17">
+					</td>
+					<td><input type="button" class="button" ng-click="getFilteredDocNameData()" value="`[PAWD_NOTIFICATIONS.find]`"></td>
+					<td><input type="button" class="button" ng-click="clearFiltered()" value="`[PAWD_NOTIFICATIONS.clearGroup]`"></td>
+					<td width="100%"></td>
+				</tr>
+			</table>
+		</td></tr></table></td></tr></table>
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			
+			<table class="Content"  border="0" cellspacing="0" cellpadding="0" width="100%">
+				<thead align="center" style="background: #999999">
+					<tr height="40">
+						<td align="center" nowrap bgcolor="#666666"><font SIZE="4" FACE="`[WebDsp_Font.SansSerif]`" COLOR="#FFFFFF">`[PAWD_NOTIFICATIONS.RecordID]`</font></td>
+						<td align="center" nowrap bgcolor="#666666"><font SIZE="4" FACE="`[WebDsp_Font.SansSerif]`" COLOR="#FFFFFF">`[PAWD_NOTIFICATIONS.Message]`</font></td>
+						<td align="center" nowrap bgcolor="#666666"><font SIZE="4" FACE="`[WebDsp_Font.SansSerif]`" COLOR="#FFFFFF">`[PAWD_NOTIFICATIONS.ErrorDate]`</font></td>					
+					</tr>
+				</thead>
+				<tbody ng-repeat="x in logRecords">
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="3"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr>
+						<td align="center">
+							{{ x.ID }}
+						</td>
+						<td style="width:80%;word-wrap:break-word;white-space: normal;">
+							{{ x.Message }}
+						</td>
+						<td align="center">
+							{{ x.ErrorDate }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+			<table>
+				<tr class="adminBoxTitleBar">
+					<td style="width:100%; color:#ffffff;">&nbsp&nbsp`[PAWD_NOTIFICATIONS.totalRecords]`:&nbsp;&nbsp;<b>{{countRecords}}</b></td>
+					<td ><img class="margin5" src="`.Img()`pawdnotifications/img/2_left_20.png" ng-click="firstPage();"></td>
+					<td ><img class="margin5" id="prevPage" src="`.Img()`pawdnotifications/img/left_20.png" ng-click="prevPage();"></td>
+					<td ><input size="3" readonly value="{{currentPage}}" style="text-align:center;"></input></span></td>
+					<td ><input readonly value="{{pageOfStr}}" style="text-align:center;"></input></td>
+					<td ><img class="margin5" src="`.Img()`pawdnotifications/img/right_20.png" ng-click="nextPage();"></td> 
+					<td ><img class="margin5" src="`.Img()`pawdnotifications/img/2_right_20.png" ng-click="lastPage();"></td>
+					<td ><img class="margin5" src="`.Img()`pawdnotifications/img/refresh_20.png" ng-click="refresh();"></td>
+					<td ><img class="margin5" src="`.Img()`pawdnotifications/img/delete_all_20.png" ng-click="deleteAll();"></td>
+				</tr>
+			</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>
+</center>
+<script src="`.Img()`sscommon/js/libs/jquery.ui.datepicker-ru.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery-ui-timepicker-addon.js"></script>
+<script src="`.Img()`sscommon/js/libs/jquery.mask.js"></script>
+<script src="`.Img()`sscommon/js/libs/moment.js"></script>	
+<script> 
+	var urlPrefix = '`.Url()`';
+	var jQ = $;
+	var dataRecords		= `%LWeb.ToJSON(logDatArray)`;
+	var currentPage		= `.fCurrentPage`;
+	var countRecords	= `.fCountRecords`;
+	var pageCount		= `.fPageCount`;
+	var	tr = {
+			incorrectFilterInterval: "`[PAWD_NOTIFICATIONS.incorrectFilterInterval]`"
+	}
+</script>
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/lodash.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`.Img()`pawdnotifications/errorlog/app.js"></script>

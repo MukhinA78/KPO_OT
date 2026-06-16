@@ -1,0 +1,78 @@
+<td align="center" nowrap class="label" style="border-right: solid 1px lightgray;vertical-align:middle;">
+	&nbsp;&nbsp; Schedule:&nbsp;&nbsp;
+</td>
+<td style="padding:0px;" colspan="2">
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr valign="top">
+			<td align="center" nowrap class="label" style="border-right: solid 1px lightgray;vertical-align:middle;">
+				{{gv.tr.Days}}:
+			</td>
+			<td>
+				<input type="checkbox" ng-model="data.agent.DMask['0']">{{gv.tr.Sun}}
+				<input type="checkbox" ng-model="data.agent.DMask['1']">{{gv.tr.Mon}}
+				<input type="checkbox" ng-model="data.agent.DMask['2']">{{gv.tr.Tues}}
+				<input type="checkbox" ng-model="data.agent.DMask['3']">{{gv.tr.Wed}}
+				<input type="checkbox" ng-model="data.agent.DMask['4']">{{gv.tr.Thurs}}
+				<input type="checkbox" ng-model="data.agent.DMask['5']">{{gv.tr.Fri}}
+				<input type="checkbox" ng-model="data.agent.DMask['6']">{{gv.tr.Sat}}
+			</td>
+		</tr>
+		<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+		<tr>
+			<td rowspan="2" align="center" nowrap class="label" style="vertical-align:middle;">
+				{{gv.tr.Hours}}:
+			</td>
+			<td nowrap>
+				<input type="checkbox" ng-model="data.agent.HMask['0']" >00
+				<input type="checkbox" ng-model="data.agent.HMask['1']" >01
+				<input type="checkbox" ng-model="data.agent.HMask['2']" >02
+				<input type="checkbox" ng-model="data.agent.HMask['3']" >03
+				<input type="checkbox" ng-model="data.agent.HMask['4']" >04
+				<input type="checkbox" ng-model="data.agent.HMask['5']" >05
+				<input type="checkbox" ng-model="data.agent.HMask['6']" >06
+				<input type="checkbox" ng-model="data.agent.HMask['7']" >07
+				<input type="checkbox" ng-model="data.agent.HMask['8']" >08
+				<input type="checkbox" ng-model="data.agent.HMask['9']" >09
+				<input type="checkbox" ng-model="data.agent.HMask['10']">10
+				<input type="checkbox" ng-model="data.agent.HMask['11']">11
+			</td>
+		</tr>
+		<tr>
+			<td nowrap>
+				<input type="checkbox" ng-model="data.agent.HMask['12']">12
+				<input type="checkbox" ng-model="data.agent.HMask['13']">13
+				<input type="checkbox" ng-model="data.agent.HMask['14']">14
+				<input type="checkbox" ng-model="data.agent.HMask['15']">15
+				<input type="checkbox" ng-model="data.agent.HMask['16']">16
+				<input type="checkbox" ng-model="data.agent.HMask['17']">17
+				<input type="checkbox" ng-model="data.agent.HMask['18']">18
+				<input type="checkbox" ng-model="data.agent.HMask['19']">19
+				<input type="checkbox" ng-model="data.agent.HMask['20']">20
+				<input type="checkbox" ng-model="data.agent.HMask['21']">21
+				<input type="checkbox" ng-model="data.agent.HMask['22']">22
+				<input type="checkbox" ng-model="data.agent.HMask['23']">23
+			</td>
+		</tr>
+		<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+		<tr valign="top">
+			<td align="center" nowrap class="label" style="border-right: solid 1px lightgray;vertical-align:middle;">
+				{{gv.tr.Minutes}}:
+			</td>
+			<td>
+				<input type="checkbox" ng-model="data.agent.MMask['0']">00
+				<input type="checkbox" ng-model="data.agent.MMask['1']">05
+				<input type="checkbox" ng-model="data.agent.MMask['2']">10
+				<input type="checkbox" ng-model="data.agent.MMask['3']">15
+				<input type="checkbox" ng-model="data.agent.MMask['4']">20
+				<input type="checkbox" ng-model="data.agent.MMask['5']">25
+				<input type="checkbox" ng-model="data.agent.MMask['6']">30
+				<input type="checkbox" ng-model="data.agent.MMask['7']">35
+				<input type="checkbox" ng-model="data.agent.MMask['8']">40
+				<input type="checkbox" ng-model="data.agent.MMask['9']">45
+				<input type="checkbox" ng-model="data.agent.MMask['10']">50
+				<input type="checkbox" ng-model="data.agent.MMask['11']">55
+			</td>
+		</tr>
+	</table>
+</td>
+

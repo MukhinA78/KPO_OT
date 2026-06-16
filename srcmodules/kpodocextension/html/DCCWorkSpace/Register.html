@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.mobile.min.css" />
+<link rel="stylesheet" href="/img/kpodocextension/css/reports.css" />
+
+
+<div id="tabstrip"">
+	<div class="content" style="overflow: hidden;">
+		<div id="reportMRR" style="width: 1000%;">
+			<div style="float: left; width: 500px; height: 100px;">
+				<h4 class="label-wrapper"><label for="wfName">Supplier Number</label></h4>
+				<input id="supplier_number"  style="width: 300px;" /><br>
+
+				<h4 class="label-wrapper"><label  for="transmittal_number">Transmittal Number</label></h4>
+				<input id="transmittal_number"  title="carTask" style="width: 285px;"/><br>
+			</div>
+			<div style="float: left; width: 400px; height: 100px;">
+				<h4 class="label-wrapper"><label for="rtv_number">RTN Number</label></h4>
+				<input id="rtv_number"  style="width: 218px;" /><br>
+	
+				<h4 class="label-wrapper"><label for="vdr_number">VDR Number</label></h4>
+				<input id="vdr_number" style="width: 220px;" />
+			</div>
+			<div style="float: left; width: 400px; height: 100px;">
+				<h4 class="label-wrapper"><label for="complete_Number">Complete Number</label></h4>
+				<input id="complete_Number"  style="width: 240px;" /><br>
+	
+				<h4 class="label-wrapper"><label for="revision">Revision KPO</label></h4>
+				<input id="revision"  style="width: 265px;" />
+			</div>
+			
+			<button id="RegisterStart" class="k-primary" style="margin-top: 55px; margin-left: 55px;">Generate</button>
+		</div>
+	
+	</div>
+	
+			<div id="mainGrid"  style="margin-top: 10px; display: flex">
+				
+					<div id="detailData" class="detailGrid invisible">
+							<div id="frame"></div>
+					</div>
+					<div id="Data" class="Data hide-contact-panel" style="flex: none; width: 100%"></div>
+				
+			</div>
+	
+</div>
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="/img/kpodocextension/js/registerDCC.js"></script>

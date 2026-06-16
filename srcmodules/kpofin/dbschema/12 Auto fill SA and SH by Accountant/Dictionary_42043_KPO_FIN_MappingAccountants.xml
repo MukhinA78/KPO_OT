@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<dictionary id="42043" type="0" table="KPO_FIN_MappingAccountants">
+
+<name>
+
+<lang code="_en_US" name="FIN Mapping Accountants" description="FIN Mapping Accountants">
+
+</lang>
+
+<lang code="_ru_RU" name="FIN Mapping Accountants" description="FIN Mapping Accountants">
+
+</lang>
+
+</name>
+
+<attributes>
+
+<attribute name="Attr_RecordID" type="Integer" displayOrder="0" required="0" filtering="0" showInTable="0" showInChoice="0" showInAttribute="0" displayType="0" divider="" ordering="0" pk="1" refDict=""  refSubType="" showInFacet="0" sortOrder="10000" dateFormat="" rootRef="" dbDataType="numeric(10, 0)" defaultValue="NULL" isNull="NO" >
+
+<lang code="_en_US" name="ID">
+
+</lang>
+
+<lang code="_ru_RU" name="ID">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_Acc" type="Integer" displayOrder="1" required="1" filtering="1" showInTable="1" showInChoice="0" showInAttribute="0" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="bigint" defaultValue="(NULL)" isNull="YES" >
+
+<lang code="_ru_RU" name="Accountant">
+
+</lang>
+
+<lang code="_en_US" name="Accountant">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_SA" type="Integer" displayOrder="2" required="1" filtering="1" showInTable="1" showInChoice="0" showInAttribute="0" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="bigint" defaultValue="(NULL)" isNull="YES" >
+
+<lang code="_ru_RU" name="Senior Accountant">
+
+</lang>
+
+<lang code="_en_US" name="Senior Accountant">
+
+</lang>
+
+</attribute>
+
+<attribute name="Attr_SH" type="Integer" displayOrder="3" required="1" filtering="1" showInTable="1" showInChoice="0" showInAttribute="0" displayType="1" divider="" ordering="1" pk="0" refDict=""  refSubType="" showInFacet="1" sortOrder="10000" dateFormat="" rootRef="" dbDataType="bigint" defaultValue="(NULL)" isNull="YES" >
+
+<lang code="_ru_RU" name="Section Head">
+
+</lang>
+
+<lang code="_en_US" name="Section Head">
+
+</lang>
+
+</attribute>
+
+</attributes>
+
+</dictionary>
+

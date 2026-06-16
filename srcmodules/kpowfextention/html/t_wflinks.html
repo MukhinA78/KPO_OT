@@ -1,0 +1,154 @@
+;;webscript t_forms( Dynamic data )
+	<!-- File: kpowfextention/t_wflinks.html -->
+
+	;;oscript{
+		Assoc		form,formItem,formData
+		Dynamic		item,value
+		Integer		i,where
+		List		availableForms,formNames,newForms
+		String		checked1, checked2, checked3, name
+
+		Assoc		styles = $WebLL.WebUtils.DisplayStylesGet( .fprgCtx )
+		Integer		rowfactor = 1
+		
+		Dynamic		Links = data.work
+		
+		Record		theTask = data.taskInfo
+		Assoc		theLinks = Assoc.CreateAssoc()
+
+		String		imgPrefix = .IMG()
+		String		img = .IMG()
+		
+		Boolean	checked = false
+
+		Links = data.work
+		
+		if IsFeature(theTask.CUSTOMDATA, 'WFLINKS')
+			theLinks = theTask.CUSTOMDATA.WFLINKS
+		end
+		
+		if !IsFeature( theLinks, 'LinkActive' )
+				theLinks.LinkActive 	= FALSE
+				theLinks.LinkName 		= ''
+				theLinks.LinkURL 		= ''
+				theLinks.LinkLockBtn 	= FALSE
+				theLinks.LinkHideBtn 	= FALSE
+		end
+		
+	;;}
+
+	<TABLE CLASS="infoTable" BORDER="0" CELLSPACING="1" CELLPADDING="0">
+		<TR>
+			<TD CLASS="tblForeground">
+
+	<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+								// activate
+								;checked = (theLinks.LinkActive)?'checked':''
+								<TR>
+									<TD CLASS="label" NOWRAP>
+										<LABEL FOR="Title">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsActive]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkActive" NAME="LinkActive" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// link name
+								<TR>
+									<TD CLASS="label" NOWRAP valign="TOP">
+										<LABEL FOR="Description">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkName]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkName" NAME="LinkName" SIZE="35" VALUE="`theLinks.linkName`" MAXLENGTH="235" ONCHANGE="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// URL link
+								<TR>
+      								<TD CLASS="label" NOWRAP >
+										<LABEL FOR="RoleType">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLinkURL]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueEditable" TYPE="TEXT" ID="LinkURL" NAME="LinkURL" SIZE="254" VALUE="`theLinks.linkURL`" MAXLENGTH="254" ONCHANGE="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// block accessibility
+								;checked = (theLinks.LinkLockBtn)?'checked':''
+								<TR>
+      								<TD CLASS="label" NOWRAP >
+										<LABEL FOR="MapFlags">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsLockTaskButtons]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkLockBtn" NAME="LinkLockBtn" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+								<TR CLASS="horizontalCellDivider">
+									<TD CLASS="labelHorizontalDivider"><IMG height=1 alt="" src="`.Img()`spacer.gif" width=1 border=0></TD>
+									<TD CLASS="valueHorizontalDivider" COLSPAN="5"><IMG height=1 alt="" src="`.Img()`tbl-divider-hor.gif" width=3 border=0></TD>
+								</TR>
+								
+								// block visibility
+								;checked = (theLinks.LinkHideBtn)?'checked':''
+								<TR>
+      								<TD CLASS="label" NOWRAP>
+										<LABEL FOR="WorkflowType">
+											&nbsp;`[KPOWFEXTENTION.LinkSettingsInviseTaskButtons]`&nbsp;
+										</LABEL>
+									</TD>
+									<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG height=1 alt="" src="`img`spacer.gif" width=2 border=0></TD>
+
+									<TD>
+										<INPUT CLASS="valueStatic" TYPE="CHECKBOX" ID="LinkHideBtn" NAME="LinkHideBtn" `checked` ONCLICK="markTaskEditDirty();">
+									</TD>
+								</TR>
+							</TABLE>
+	// End content of table
+
+			</TD>
+		</TR>
+		<TR >
+			<TD>
+
+	<TABLE WIDTH="100%" CELLPADDING="0" CELLSPACING="0" BORDER="0" BACKGROUND="`imgPrefix`fon-table-header-gray.gif" STYLE="background-repeat: repeat-x;">
+		<TR>
+			<TD><IMG SRC="`imgPrefix`spacer.gif" HEIGHT="28" WIDTH="1"></TD>
+				<TD ALIGN="CENTER">
+				<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[WebWFP_HTMLLabel.AddToWorkflowDefinitionButtonLabel]`" ONCLICK="document.myForm.submit()">
+			</TD>
+		</TR>
+	</TABLE>
+
+			</TD>
+		</TR>
+	</TABLE>
+
+	<!-- End File: kpowfextention/t_wflinks.html -->
+;;end

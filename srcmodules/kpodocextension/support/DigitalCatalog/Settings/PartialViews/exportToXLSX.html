@@ -1,0 +1,100 @@
+<div ng-app="dcApp" ng-controller="ExportToXLSXCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()" 
+			maincontent>
+		<center>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="BoxTitleBar">
+							<td colspan="9">
+								<b>Add New Attribute</b>
+								<button class="button" style="width:70px;" type="button"
+										ng-click="addRowToMap()"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/add.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Add</div>
+								</button>
+							</td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="x in attributesMap">
+						<tr>
+							<td class="label"><!-- Document Type -->
+								Document Type:
+							</td>
+							<td><!-- Document Type -->
+								<select style="width:100%; min-width:190px;" 
+										name="XLSXDocument"
+										ng-model="x.documentType"
+										ng-options="option.id as option.name for option in documentTypes">
+								</select>
+							</td>
+							<td class="label"><!-- Category -->
+								Category:
+							</td>
+							<td><!-- Category -->
+								<select style="width:100%; min-width:190px;" 
+										name="XLSXCategory"
+										ng-model="x.categoryID"
+										ng-change="changeCategory( x.$$hashKey )"
+										ng-options="option.DataID as option.Name for option in existsCategories">
+								</select>
+							</td>
+							<td class="label"><!-- Attribute Type -->
+								Attribute Type:
+							</td>
+							<td><!-- Attribute Type-->
+								<select style="width:100%; min-width:190px;" 
+										name="XLSXAttributeType"
+										ng-model="x.AttributeType"
+										ng-change="changeAttrType( x.$$hashKey )"
+										ng-options="option.id as option.name for option in attrTypes">
+								</select>
+							</td>
+							<td class="label"><!-- Attribute -->
+								Attribute:
+							</td>
+							<td><!-- Attribute -->
+								<select style="width:100%; min-width:190px;" 
+										name="XLSXAttribute"
+										ng-model="x.AttributeID"
+										ng-options="option.ID as option.DisplayName for option in x.attributes">
+								</select>
+							</td>
+							<td style="width:80px; text-align: center;padding:0px!important;vertical-align:middle;"  class="label"><!-- Delete button -->
+								<button class="button" style="width:90px;" type="button"
+										ng-click="delMapRow( x.$$hashKey )"
+										style="vertical-align: middle; padding-left: 5px;">
+									<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/delete.png"
+											width="16" height="16" style="float: left;margin-left: -7px;">
+									<div style="padding-top:1px;padding-left:0px;float: right;">Delete</div>
+								</button>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="9"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+			</td></tr></table></td></tr></table>
+		</center>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar">
+			<td style="width:50%"></td>
+			<td>
+				<button class="button" style="width:80px;" type="button"
+						ng-click="saveSettings()"
+						style="vertical-align: middle; padding-left: 5px;">
+					<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+							width="16" height="16" style="float: left;margin-left: -7px;">
+					<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+				</button>
+			</td>
+			<td style="width:50%"></td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,118 @@
+<div ng-app="finApp" ng-controller="SAPSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			id="DataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;SAP system:&nbsp;&nbsp;
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="SAPSystem"
+								ng-model="settings.SAPSystem"
+								type="text"/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;SAP FM:&nbsp;&nbsp;
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="SAPFM"
+								ng-model="settings.SAPFM"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCall()">
+					</td>
+				</tr>
+
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td align="center" nowrap class="label">
+						Input param name:
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="InputParamName"
+								ng-model="settings.InputParamName"
+								type="text"/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						Output param name ( table ):
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="OutputParamName"
+								ng-model="settings.OutputParamName"
+								type="text"/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						Output param name 2 ( string ):
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="OutputParamName2"
+								ng-model="settings.OutputParamName2"
+								type="text"/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;Data for test SAP call:&nbsp;&nbsp;
+					</td>
+					<td>
+						<table border="0" cellspacing="0" cellpadding="0">
+							<thead>
+								<tr>
+									<td>
+										Contract number
+									</td>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>
+										<input type="text" ng-model="settings.TestContractNumber">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+			</table>
+			
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" value="Save" ng-click="saveSettings()">
+		</td></tr>
+	</table>
+</div>

@@ -1,0 +1,67 @@
+<!-- File: KPOPOSTPREAWARD/start/index.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\datetimepicker-master\jquery.datetimepicker.css">
+<link rel="stylesheet" href="`.ModStylesPrefix()`start\app.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\jsgrid-1.5.3\dist\jsgrid.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\jsgrid-1.5.3\dist\jsgrid-theme.min.css" />
+
+<br>
+<center>
+	<div ng-app="startApp" ng-controller="mainCtrl" style="width:100%;">
+		<div class="modal-dialog"></div>
+		<center>
+		<div style="overflow-x:hidden;overflow-y:auto; display: table!important;" ng-style="style()" maincontent>
+			<div class="tablePanel" ng-style="styleTable()" maincontent>
+				<div id="GridPanelID"></div>
+			</div>
+			
+			<div class="footerPanel" ng-style="styleFooter()" maincontent>
+				<button type="button" class="bbtn"ng-click="start()">Find Contracts</button>
+				<!--
+				<button type="button" class="bbtn"ng-click="goToBack()">Back</button>
+				<button type="button" class="bbtn"ng-click="exportToExel()">Export to Exel</button>
+				-->
+			</div>
+		</div>
+		</center>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<confirm-dialog 
+			id="confirmDialog"
+			header-text		=	"Create New Feedback"
+			class-prefix	=	"modal"
+			e-height		=	"220"
+			e-width			=	"800"
+			img-prefix		=	"`img`"
+			message-scope	=	"modalScope"
+			directive-scope =	"confirmScope">
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"></iframe>
+	</div>
+</center>
+
+<script src="`img`sscommon\js\libs\datetimepicker-master\build\jquery.datetimepicker.full.js"></script>
+<script src="`img`sscommon\js\libs\angular-1.8.2\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\moment.js"></script>
+<script src="`img`sscommon\js\libs\jsgrid-1.5.3\dist\jsgrid.min.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`.ModStylesPrefix()`start\app.js"></script>
+<script src="`.ModStylesPrefix()`start\directives.js"></script>
+<script src="`img`sscommon\js\libs\xlsx.full.min.js"></script>
+<script>
+	var g_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		nextUrl : "`%LnextUrl`",
+		img: "`img`",
+		feedBackRootFolderID: `.feedBackRootFolderID`,
+		tr: {
+		}
+	}
+</script>
+<!-- End File: KPOPOSTPREAWARD/start/index.html -->

@@ -1,0 +1,390 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_doclink_integer_edit.html -->
+	
+	;Assoc		displayParams, myAssoc = data.myAssoc
+	;displayParams.colspanLblHorDvdr = 2
+	;String		img = .Img()
+	;String		calHTML	= $Kernel.ModuleSubsystem.GetItem( "pawdattributes" ).HTMLPrefix()
+	;Assoc		ExistsCat = $SSCOMMON.Utils.GetCategoriesList( prgCtx )
+	;Dynamic	allClass = $SSCommon.Utils.getClassificationsList( prgCtx )
+	;Dynamic	existsClassifications = ( allClass.ok ) ? allClass.value : {}
+	;Dynamic	makeCrossLink, withVersions, parentClassifications, defaultParentID, ExistsCatData = {}
+	;String		attrsForSearch = "[]"
+	;String		attrsForDisplayed = "[]"
+	;if( ExistsCat.ok )
+	;	ExistsCatData = ExistsCat.value;
+	;end
+	
+	;if IsDefined( myAssoc )
+	;	attrsForSearch = ( myAssoc.attrsForSearch ) ?  myAssoc.attrsForSearch : "[]"
+	;	attrsForDisplayed = (myAssoc.attrsForDisplayed) ? myAssoc.attrsForDisplayed : "[]"
+	;	withVersions = ( isFeature( myAssoc, 'withVersions') )?myAssoc.withVersions:false
+	;	makeCrossLink = ( isFeature( myAssoc, 'makeCrossLink') )?myAssoc.makeCrossLink:false
+	;	parentClassifications = myAssoc.parentClassifications
+	;	defaultParentID = myAssoc.defaultParentID
+	;end
+	<link rel="stylesheet" type="text/css" href="`img`pawdattributes/attrs/css/pawdattributes_doclink_integer.css">
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="defaultParentID">
+					&nbsp;Root ID by default:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<input type="text" name="defaultParentID" id="withVersions" value="`defaultParentID`">
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="withVersions">
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SearchWithVersion]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				;if( withVersions )
+				<input type="checkbox" name="withVersions" id="withVersions" onChange="javascript:$('#withVersions').val( $('#withVersions').prop('checked') )" value="`withVersions`" checked>
+				;else
+				<input type="checkbox" name="withVersions" id="withVersions" onChange="javascript:$('#withVersions').val( $('#withVersions').prop('checked') )" value="`withVersions`">
+				;end
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="makeCrossLink"> 
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.MakeCrossLink]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				;if( makeCrossLink )
+				<input type="checkbox" name="makeCrossLink" id="makeCrossLink" onChange="javascript:$('#makeCrossLink').val( $('#makeCrossLink').prop('checked') )" value="`makeCrossLink`" checked>
+				;else
+				<input type="checkbox" name="makeCrossLink" id="makeCrossLink" onChange="javascript:$('#makeCrossLink').val( $('#makeCrossLink').prop('checked') )" value="`makeCrossLink`">
+				;end
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="parentClassifications">
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SearchParentClassifications]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<select style="width:100%;" id="parentClassifications" name="parentClassifications">
+					<option>...</option>
+					;Dynamic cl
+					;for cl in existsClassifications 
+						;if( parentClassifications == cl.value )
+							<option value="`cl.value`" selected>`cl.name`</option>
+						;else
+							<option value="`cl.value`">`cl.name`</option>
+						;end
+					;end
+				</select>
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="parentClassifications">
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeForDisplayedValue]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td ng-controller="displayAttrsCtrl">
+				
+				<input type="hidden" id="attrsForDisplayed" name="attrsForDisplayed"  style="width:100%;" value="`attrsForDisplayed`">
+				<div style="width:100%;height:100%;">
+					<table border="1" cellspacing="1" cellpadding="1" width="100%">
+						<thead>
+							<tr style="background: #666666;">
+								<td colspan="4" width="100%" align="left">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+										`[PAWDATTRIBUTES_HTML_LABEL.AttributeForDisplayedValue]`
+									</font>
+								</td>
+								<td align="right">
+									<img	alt=""	src="`img`add-row.gif"	ng-click="addDisplayedAttrsRow()" />
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="setting in displayedsettings">
+							<tr valign="center" style="background-color: #FFFFFF;">
+								<td width="25%" style="padding-left:3px;padding-right:3px;">
+									`[PAWD_PATCHES.CategoryXLATEMsg]`
+									<select 
+										ng-model="setting.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange( setting.$$hashKey )"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td width="25%" style="padding-left:3px;padding-right:3px;">
+									`[PAWD_PATCHES.AttributeXLATEMsg]`
+									<select 
+										ng-model="setting.attribute"
+										ng-options="attr.ID as attr.DisplayName for attr in setting.attributeList" 
+										ng-change="attributeChange( setting.$$hashKey )"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td width="25%" style="padding-left:3px;padding-right:3px;">
+									`[PAWDATTRIBUTES_HTML_LABEL.OrderingValueValueXLATEMsg ]`
+									<input type="number" style="width:98%;" ng-model="setting.ordering" ng-change="orderingChange( setting.$$hashKey )"/>
+								</td>
+								<td width="25%" style="padding-left:3px;padding-right:3px;">
+									`[PAWDATTRIBUTES_HTML_LABEL.Divider]`
+									<input style="width:98%;" ng-model="setting.delimiter" ng-change="delimiterChange( setting.$$hashKey )"/>
+								</td>
+								<td align="right">
+									<img alt="" src="`.Img()`delete-row.gif" ng-click="delDisplayedAttrsRow( setting.$$hashKey )"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="AttrDisplayLen">
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttrsForSearchXLATEMsg]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td ng-controller="searchAttrsCtrl">
+			
+				<input type="hidden" id="attrsForSearch" name="attrsForSearch"  style="width:100%;" value="`attrsForSearch`">
+				<div style="width:100%;height:100%;">
+					<table border="1" cellspacing="1" cellpadding="1" width="100%">
+						<thead>
+							<tr style="background: #666666;">
+								<td colspan="3" width="100%" align="left">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+										`[PAWDATTRIBUTES_HTML_LABEL.AttrsForSearchXLATEMsg]`
+									</font>
+								</td>
+								<td align="right">
+									<img	alt=""	src="`img`add-row.gif"	ng-click="addsearchsettingsRow()" />
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="setting in searchsettings">
+							<tr valign="center" style="background-color: #FFFFFF;">
+								<td width="33%" style="padding-left:3px;padding-right:3px;">
+									`[PAWD_PATCHES.CategoryXLATEMsg]`
+									<select 
+										ng-model="setting.category" 
+										ng-options="cat.DataID as cat.Name for cat in categoriesList"
+										ng-change="categoryChange( setting.$$hashKey )"
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td width="33%" style="padding-left:3px;padding-right:3px;">
+									`[PAWD_PATCHES.AttributeXLATEMsg]`
+									<select 
+										ng-model="setting.attribute"
+										ng-options="attr.ID as attr.DisplayName for attr in setting.attributeList" 
+										ng-change="attributeChange( setting.$$hashKey )"  
+										style="width:100%;" required>
+										<option value="">...</option>
+									</select>
+								</td>
+								<td width="34%" style="padding-left:3px;padding-right:3px;">
+									<table>
+										<tr>
+											<td>
+												`[PAWDATTRIBUTES_HTML_LABEL.ShowInSearchXLATEMsg]`
+											</td>
+											<td>
+												<input	type="checkbox" 
+														ng-model="setting.showinsearch"
+														ng-change="changeShowinsearch( setting.$$hashKey )">
+											</td>
+											<td>
+												`[PAWDATTRIBUTES_HTML_LABEL.RequiredFieldXLATEMsg]`
+											</td>
+											<td>
+												<input	type="checkbox"
+														ng-model="setting.requiredfield"
+														ng-change="changeRequired( setting.$$hashKey )">
+											</td>
+											<!-- ** -->
+											<!-- 
+											<td>
+												`[PAWDATTRIBUTES_HTML_LABEL.AndXLATEMsg]`
+											</td>
+											<td>
+												<input	type="radio" 
+														name="{{setting.$$hashKey}}_oRAnd" 
+														ng-model="setting.orAnd"
+														ng-change="changeOrAnd( setting.$$hashKey )"
+														value="and">
+											</td>
+											<td>
+												`[PAWDATTRIBUTES_HTML_LABEL.OrXLATEMsg]`
+											</td>
+											<td>
+												<input	type="radio" 
+														name="{{setting.$$hashKey}}_oRAnd"
+														ng-model="setting.orAnd"
+														ng-change="changeOrAnd( setting.$$hashKey )"
+														value="or">
+											</td>
+											-->
+										</tr>
+									</table>
+									<div ng-class="{disableBlock: setting.showinsearch}">
+										<table border="1" cellspacing="1" cellpadding="1" width="100%">
+											<thead>
+												<tr style="background: #666666;">
+													<td colspan="2" width="100%" align="left">
+														<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+															`[PAWDATTRIBUTES_HTML_LABEL.AttrsDefaultValuesXLATEMsg]`
+														</font>
+													</td>
+													<td align="right">
+														<img	alt=""	src="`img`add-row.gif"	ng-click="addDefaultValueRow( setting.$$hashKey )" />
+													</td>
+												</tr>
+											</thead>
+											<tbody ng-repeat="defv in setting.defaults">
+												<tr valign="center" style="background-color: #FFFFFF;">
+													<td width="100%" colspan="2" style="padding-left:3px;padding-right:3px;">
+														<div ng-if="setting.type==600">
+															<!--
+															<input 
+																ng-model="defv.value" 
+																ng-change="attributeDefChange( setting.$$hashKey, defv.$$hashKey )"
+																numbers-only
+																type="text" style="width:98%">
+															-->	
+															<!--
+															<live-search id="liveSearch_{{setting.$$hashKey}}_{{defv.$$hashKey}}" type="text"
+															  live-search-callback="mySearchCallback( setting.$$hashKey, defv.$$hashKey, null )"
+															  live-search-select-callback="dictionaryValueSelectCallback( setting.$$hashKey, defv.$$hashKey )"
+															  live-search-item-template="<b>( {{result.id}} ) <strong>{{result.name}}</strong></b>"
+															  live-search-select="fullName"
+															  live-search-query="defv.query"
+															  ng-init="livesearchInitValue( setting.$$hashKey, defv.$$hashKey )"
+															  ng-model="defv.value" >
+															</live-search>
+															-->
+															<live-search 
+																id="liveSearch_{{setting.$$hashKey}}_{{defv.$$hashKey}}" type="text"
+															  	live-search-callback="mySearchCallback( setting.$$hashKey, defv.$$hashKey, null )"
+															  	live-search-select-callback="dictionaryValueSelectCallback( setting.$$hashKey, defv.$$hashKey )"
+															  	live-search-item-template="<b><strong>{{result.name}}</strong></b>"
+															  	live-search-select="fullName"
+															  	live-search-query="defv.query"
+															  	blocked="setting.showinsearch"
+															  	ng-init="livesearchInitValue( setting.$$hashKey, defv.$$hashKey )"
+															  	ng-model="defv.value" >
+															</live-search>
+														</div>
+														<div ng-if="setting.type==2 || setting.type==640 || setting.type==641">
+															<input 
+																ng-model="defv.value" 
+																ng-change="attributeDefChange( setting.$$hashKey, defv.$$hashKey )"
+																isNumber
+																ng-disabled="setting.showinsearch"
+																type="number" style="width:98%">
+														</div>
+														<div ng-if="setting.type==-1 || setting.type==650 || setting.type==651 || setting.type==660 || setting.type==680 || setting.type==690 || setting.type==631">
+															<input 
+																ng-model="defv.value" 
+																ng-change="attributeDefChange( setting.$$hashKey, defv.$$hashKey )"
+																ng-disabled="setting.showinsearch"
+																type="text" style="width:98%">
+														</div>
+														<div ng-if="setting.type==-7 || setting.type==630">
+															<input 
+	       														readonly
+																ng-model="defv.value" 
+																id="date_{{setting.$$hashKey}}_{{defv.$$hashKey}}"
+																ng-change="attributeDefChange( setting.$$hashKey, defv.$$hashKey )"
+																ng-click="clickDateField( setting.$$hashKey, defv.$$hashKey )"
+																ng-disabled="setting.showinsearch"
+																type="text" style="width:98%">
+														</div>
+														<div ng-if="setting.type==14 || setting.type==615"> <!-- User -->
+															<table width="100%">
+																<tr>
+																	<td width="100%">
+																		<input type="hidden" ng-model="defv.value"></input>
+																		<input	type="text"
+																				ng-model="defv.viewvalue"
+																				readonly
+																				ng-disabled="setting.showinsearch"
+																				style="width:100%;"></input>
+																	</td>
+																	<td>
+																		<img alt="" src="`.Img()`guy_select.gif" ng-click="selectUser( setting.$$hashKey, defv.$$hashKey )"/>
+																	</td>
+																</tr>
+															</table>
+														</div>
+														<div ng-if="setting.type==616 || setting.type==10"> <!-- String popup  -->
+															<select 
+																ng-model="defv.value" 
+																ng-change="attributeDefChange( setting.$$hashKey, defv.$$hashKey )"
+																type="text" style="width:98%"
+																ng-disabled="setting.showinsearch"
+																ng-options="option.value as option.name for option in setting.valueslist">
+																<option value="">...</option>
+															</select>
+														</div>
+													</td>
+													<td align="right">
+														<img alt="" src="`.Img()`delete-row.gif" ng-click="delDefValuesRow( setting.$$hashKey, defv.$$hashKey )"/>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</td>
+								<td align="right">
+									<img alt="" src="`.Img()`delete-row.gif" ng-click="delsearchsettingsRow( setting.$$hashKey )"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr> 
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<input type="hidden" name="changedUserField_ID">
+	<input type="hidden" name="changedUserField_Name">
+	<input type="hidden" name="changedUserField_SavedName">
+	<script>
+		var	commonData = {
+			"urlPrefix":"`.Url()`",
+			"categoriesList": ( `%LWeb.ToJSON(ExistsCatData)` ) ? `%LWeb.ToJSON(ExistsCatData)` : [],
+			"selectUserXLATEMsg": "`[PAWDATTRIBUTES_HTML_LABEL.SelectUserXLATEMsg]`",
+			"initAttrsSettings": `%LattrsForSearch`,
+			"initAttrsForDisplayedSettings": `%LattrsForDisplayed`,
+			"monthNamesShort":[ '`[WebDsp_HTMLLabel.Jan]`', '`[WebDsp_HTMLLabel.Feb]`', '`[WebDsp_HTMLLabel.Mar]`', '`[WebDsp_HTMLLabel.Apr]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.Jun]`', '`[WebDsp_HTMLLabel.Jul]`', '`[WebDsp_HTMLLabel.Aug]`', '`[WebDsp_HTMLLabel.Sep]`', '`[WebDsp_HTMLLabel.Oct]`', '`[WebDsp_HTMLLabel.Nov]`', '`[WebDsp_HTMLLabel.Dec]`' ],
+			"monthNames":[ '`[WebDsp_HTMLLabel.January]`', '`[WebDsp_HTMLLabel.February]`', '`[WebDsp_HTMLLabel.March]`', '`[WebDsp_HTMLLabel.April]`', '`[WebDsp_HTMLLabel.May]`', '`[WebDsp_HTMLLabel.June]`', '`[WebDsp_HTMLLabel.July]`', '`[WebDsp_HTMLLabel.August]`', '`[WebDsp_HTMLLabel.September]`', '`[WebDsp_HTMLLabel.October]`', '`[WebDsp_HTMLLabel.November]`', '`[WebDsp_HTMLLabel.December]`' ],
+			"dayNamesMin":[ '`[WebDsp_HTMLLabel.Su]`', '`[WebDsp_HTMLLabel.Mo]`', '`[WebDsp_HTMLLabel.Tu]`', '`[WebDsp_HTMLLabel.We]`', '`[WebDsp_HTMLLabel.Th]`', '`[WebDsp_HTMLLabel.Fr]`', '`[WebDsp_HTMLLabel.Sa]`' ],
+			"dayNamesShort":[ '`[WebDsp_HTMLLabel.Sun]`', '`[WebDsp_HTMLLabel.Mon]`', '`[WebDsp_HTMLLabel.Tue]`', '`[WebDsp_HTMLLabel.Wed]`', '`[WebDsp_HTMLLabel.Thu]`', '`[WebDsp_HTMLLabel.Fri]`', '`[WebDsp_HTMLLabel.Sat]`' ],
+			"dayNames":[ '`[WebDsp_HTMLLabel.Sunday]`', '`[WebDsp_HTMLLabel.Monday]`', '`[WebDsp_HTMLLabel.Tuesday]`', '`[WebDsp_HTMLLabel.Wednesday]`', '`[WebDsp_HTMLLabel.Thursday]`', '`[WebDsp_HTMLLabel.Friday]`', '`[WebDsp_HTMLLabel.Saturday]`' ],
+			"prevText": "`[WEBNODE_HTMLLABEL.Previous]`",
+			"nextText": "`[WEBNODE_HTMLLABEL.Next]`"
+		}
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_doclink_integer_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_doclink_integer_edit.html -->
+;;end

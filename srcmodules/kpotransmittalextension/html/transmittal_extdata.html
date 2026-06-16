@@ -1,0 +1,501 @@
+<!-- File: kpotransmittalextension/transmittal_extdata.html -->
+	
+	;String			img				= .IMG()
+	;String			urlPrefix 		= .Url();
+
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />
+	<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+
+	<style>
+
+		.x-tree-icon-leaf {
+
+		    background-image: url("`img`webdoc/cd.gif");
+		}
+		
+		.x-border-layout-ct {
+			background-color: white;
+		}
+		
+		.x-panel-body-default {
+			border-color: lightgrey;
+		}
+		
+		.x-panel-default {
+			border-color: lightgray;
+		}
+		
+		.x-grid-body {
+			border-color: lightgray;
+		}
+		
+		.x-panel-header-default-top {
+			background-color: linen;
+			background-image: none;
+		}
+	</style>
+
+	<script>
+
+	Ext.onReady(function(){
+
+		var valuesRtn = "`Web.ToJSON(.fReturnValues)`";
+		valuesRtn = valuesRtn.replaceAll('\u0022','');
+		var values = JSON.parse(valuesRtn.replaceAll('&quot;','"'));
+		/*var docsRtn = "`Web.ToJSON(.fReturnValues.docs)`";
+		var docs = JSON.parse(docsRtn.replaceAll('&quot;','"'));*/
+		var docs = values.docs;
+		//var idDDM = `.fReturnValues.idDDM`;
+		var idDDM = values.idDDM;
+		//var ProjectID = `.fReturnValues.transHeaderData.ProjectID`;
+		var ProjectID = values.transHeaderData.ProjectID;
+		//var nameDDM = "`.fReturnValues.nameDDM`";
+		var nameDDM = values.nameDDM;
+		/*var	transHeaderDataRtn = "`Web.ToJSON(.fReturnValues.transHeaderData)`";
+		var transHeaderData = JSON.parse(transHeaderDataRtn.replaceAll('&quot;','"'));*/
+		var transHeaderData = values.transHeaderData;
+		var urlPrefix = '`urlPrefix`';
+		
+		var divAttrText = '<div id="attrDiv">';
+		
+		divAttrText += '<table>';
+		divAttrText += '<tr>';
+		
+		divAttrText += '<td>';//name
+		divAttrText += '<label for="attrDDM" style="margin: 20px; font-size: 12px; font-weight: bold;">DDM:</label>'; //TODO properties file
+		divAttrText += '<input type="text" id="attrDDM" style="border: none; font-size: 12px; margin-right: 20px;" value="' + nameDDM + '" readonly>'; 
+		divAttrText += '</td>';
+		
+		divAttrText += '<td>';//open link
+		divAttrText += '<a href="/otcs/cs.exe?func=Edit.Edit&nodeid=' + idDDM + '&ReadOnly=True" title="Open in Excel" target="frOpenExcel" style="margin-right: 10px;">Open in Excel</a>'
+		divAttrText += '<iframe name="frOpenExcel" style="display: none;"></iframe>'
+		divAttrText += '</td>';
+		
+		divAttrText += '<td>';//edit link
+		divAttrText += '<a href="/otcs/cs.exe?func=Edit.Edit&nodeid=' + idDDM + '" title="Edit in Excel" target="frEditExcel">Edit in Excel</a>'
+		divAttrText += '<iframe name="frEditExcel" style="display: none;"></iframe>'
+		divAttrText += '</td>';
+		
+		divAttrText += '</tr>';
+		divAttrText += '</table>';
+		divAttrText += '</div>';
+		
+		var panelAttributes = Ext.create('Ext.panel.Panel', { 
+			//layout : 'border',
+			title: 'Transmittal Attributes',
+			id: 'attrPanel', 
+			width: 1175,
+			height: 100, 
+			region: 'north', 
+			html: divAttrText,
+
+			buttons: [
+			{
+				text: 'Update Tasks by DDM', 
+				handler: function() { 
+ 
+					Ext.define('TaskDiffer', {
+
+								extend: 'Ext.data.Model',
+								fields: [
+									{
+										name: 'docname',
+										type: 'string'
+									},
+									{
+										name: 'discipline',
+										type: 'string'
+									},
+									{
+										name: 'role',
+										type: 'string'
+									},
+									{
+										name: 'event',
+										type: 'string'
+									}/*,
+									{
+										name: 'ok',
+										type: 'string'
+									}*/
+								]
+
+							});
+					
+					var tasksDiff = Ext.create('Ext.data.Store', {
+								pageSize: 10,
+								autoLoad : true,
+								model: 'TaskDiffer', 
+								proxy: {
+									type: 'ajax', 
+									extraParams: {
+										"transmittalID"	: "`.fTransmittalID`",
+										"idDDM": idDDM,
+										"ProjectID": ProjectID
+									},
+									url : "`urlPrefix`" + '?func=kpotransext.checkDDM', //Define server side request handler that return data
+									reader: {
+										type: 'json',
+										root: 'data' 
+									}
+								},
+								listeners:{
+									load: function(store){
+										//console.log('!!!');
+										if (store.data.items.length == 0){
+											alert('There are no differences between the latest version of DDM and Transmittal TaskList.'); //TODO properties file
+											diffWindow.close();
+											
+										}
+									}
+								}
+							});
+					//tasksDiff.reload();
+					
+						var diffWindow = Ext.create('Ext.window.Window', {
+								    title: 'Changes',
+								    height: 200,
+								    width: 600,
+								    layout: 'fit',
+									modal: true,
+								    items: {  
+								        xtype: 'grid',
+								        border: true,
+								        columns: [
+												{
+													header: 'Document Name', 
+													dataIndex: 'docname'
+												},
+												{
+													header: 'Discipline', 
+													dataIndex: 'discipline'
+												},
+												{
+													header: 'Role', 
+													dataIndex: 'role'
+												},
+												{
+													header: 'Event', 
+													dataIndex: 'event'
+												}/*,
+												{
+													header: 'ok', 
+													dataIndex: 'ok'
+												}*/
+												],   
+								        store: tasksDiff
+								    },
+									buttons: [
+												{
+													text: 'Submit',
+													handler: function () {
+														/*alert('Submitted');
+														diffWindow.html = "Update";
+														diffWindow.update(diffWindow.html);*/
+														
+														$.ajax({
+															/*url: baseURL + '?func=kpotransext.submitUpdateTransmittalTasksByDDM',
+															dataType: 'json',*/
+															//method: 'POST',
+															type: "POST",
+															url: urlPrefix,
+															async: false,
+															data: {
+																func			: "kpotransext.submitUpdateTransmittalTasksByDDM",
+																transmittalID	: "`.fTransmittalID`",
+																changesData		: JSON.stringify(diffWindow.items.items[0].store.proxy.reader.jsonData.data),
+																updateTasks		: JSON.stringify(diffWindow.items.items[0].store.proxy.reader.jsonData.updateTasks)
+															},
+															success: function(result) {
+																diffWindow.close();
+																if (result.errMsg != ''){	
+																	alert(result.errMsg);
+																}else {
+																	alert('Update successful'); //TODO properties file
+																}
+																console.log(result);
+															},
+															error: function(result) {
+																console.log(result);
+																
+															}
+														});
+													}
+												},
+												{
+													text: 'Cancel',
+													handler: function () {
+														diffWindow.close();
+													}
+												}
+											],
+									listeners:{
+											/*beforeshow: function(t, eOpts){
+												tasksDiff.load();
+												//console.log('!!');
+												//alert('!!!');
+											}*//*,
+											afterrender: function(t, eOpts){
+												tasksDiff.load();
+												console.log('!!');
+												//alert('!!!');
+											}*/
+									}
+						});
+						
+						/*tasksDiff.load();
+						if (tasksDiff.data.length == 0) {
+							alert('There are no differences between the latest version of DDM and Transmittal TaskList.'); //TODO properties file
+						} else {*/
+						diffWindow.show();
+
+					//}
+				}
+			}
+			]
+		});
+		
+		var panelExtraDataDocs = Ext.create('Ext.panel.Panel', { 
+			layout : 'border',
+			title: 'Documents',
+			id: 'rightPanel1', 
+			width: 975,
+			height: 240, 
+			region: 'north', 
+			html:'Choose a Compound Document' //TODO properties file 
+			//bodyStyle: 'text-align: left; font-size: 15px;' 
+		});
+
+		
+		var panelExtraDataTasks = Ext.create('Ext.panel.Panel', { 
+			layout : 'border',
+			id: 'rightPanel2', 
+			width: 975, 
+			height: 240, 
+			region: 'south'/*, 
+			html:'Tasks'*/ //TODO properties file 
+			//bodyStyle: 'text-align: left; font-size: 15px;' 
+		});
+
+		var menustore = Ext.create('Ext.data.TreeStore', {
+	        root: {
+	            text:"Documents", //TODO properties file
+	            expanded: true,
+	            children: docs
+	        }
+	    });
+
+	    var tree = Ext.create('Ext.tree.Panel', {
+	        title: 'Compound Documents', //TODO properties file
+			id: 'docsTree',
+	        store: menustore,
+	        width: 200,
+	        rootVisible: false,
+	        region: 'west',
+			listeners: {
+				select: {
+					fn: function (view, record, item, index, e) {
+
+							var rightPanel1 = Ext.getCmp('rightPanel1');
+
+							var strID = record.data.id;
+
+							rightPanel1.html = '<div id="childDocsTable" style="height: 200px; width: 970px; overflow: scroll;"></div>'
+							rightPanel1.html += '<iframe id="childDocsBrowse" name="childDocsBrowse" ' + "" + 'src="`.Url()`?func=ll&objId=' + record.data.id.toString().replace(' ','') + '&objAction=browse&sort=name"' + ' style="/*height: 100%; width: 100%;*/display: none;"' + '></iframe>'
+							
+							rightPanel1.update(rightPanel1.html);
+
+							var rightPanel2 = Ext.getCmp('rightPanel2');
+							rightPanel2.update('');
+
+							Ext.define('Task', {
+
+								extend: 'Ext.data.Model',
+								idProperty: 'TaskID',
+								fields: [
+									{
+										name: 'TaskID',
+										type: 'int'
+									},
+									{
+										name: 'TaskName',
+										type: 'string'
+									},
+									{
+										name: 'Role',
+										type: 'string'
+									},
+									{
+										name: 'Discipline',
+										type: 'string'
+									},
+									{
+										name: 'strPerformersNames',
+										type: 'string'
+									},
+									{
+										name: 'DateAssigned',
+										type: 'date'
+									},
+									{
+										name: 'DateCompleted',
+										type: 'date'
+									},
+									{
+										name: 'TaskStatus',
+										type: 'string'
+									},
+									{
+										name: 'isreturned',
+										type: 'bool'
+									}
+								]
+
+							});
+							
+							var tasksData = Ext.create('Ext.data.Store', {
+								pageSize: 10,
+								autoLoad : true,
+								model: 'Task', //Reference to data model for grid
+								proxy: {
+									type: 'ajax', //Get data from server using Ajax
+									extraParams: {
+										"transmittalID"	: "`.fTransmittalID`",
+										"compdocID"		: strID
+									},
+									url : "`urlPrefix`" + '?func=kpotransext.getTasksListByCompoundID', //Define server side request handler that return data
+									reader: {
+										type: 'json',
+										totalProperty: 'totalCount',
+										root: 'data' //Root struct in JSON responce
+									}
+								}
+							});
+
+							var TasksGrid = Ext.create('Ext.grid.Panel', {
+								title: 'Tasks', //TODO properties file
+								store: tasksData,
+								autoScroll: true, //not work
+								autoHeight: true,
+								columns: [
+									{
+									header: 'Title', //TODO properties file
+									dataIndex: 'TaskName'
+									//,variableRowHeight: true
+									//,cellWrap: true
+									//,height: 100
+									},
+									{
+									header: 'Role', //TODO properties file
+									dataIndex: 'Role'
+									},
+									{
+									header: 'Discipline', //TODO properties file
+									dataIndex: 'Discipline'
+									//,variableRowHeight: true
+									},
+									{
+									header: 'Performers', //TODO properties file
+									dataIndex: 'strPerformersNames'
+									//,variableRowHeight: true
+									},
+									{
+									header: 'Assigned', //TODO properties file
+									dataIndex: 'DateAssigned',
+									xtype:'datecolumn',
+									format: 'd.m.Y g:i A'
+									},
+									{
+									header: 'Completed', //TODO properties file
+									dataIndex: 'DateCompleted',
+									xtype:'datecolumn',
+									format: 'd.m.Y g:i A'
+									},
+									{
+									header: 'Status', //TODO properties file
+									dataIndex: 'TaskStatus'
+									},
+									{
+									header: 'Icon', //TODO properties file
+									dataIndex: 'isreturned'
+									},
+									{
+									header: '', 
+									xtype : 'actioncolumn',
+									items : [
+											{
+												icon: "`img`webdoc/i.gif",
+												tooltip : 'Comments',
+												handler : function (grid, rowIndex, colIndex, item, e, record) {
+													var data = record.data;
+													
+													alert('Comments');
+											
+												}
+											}
+										]
+									}
+								],
+								renderTo: "rightPanel2-body"
+
+							});
+
+							TasksGrid.store.sort({property: 'Role', direction: 'ASC'});
+
+							let timer = setInterval(() => {
+
+	    						$("#childDocsTable")[0].innerHTML = '';
+								if ($('#childDocsBrowse').contents().find('#BrowsePageRowPagingSectionCellHeader').length > 0){
+									$("#childDocsTable")[0].innerHTML += $('#childDocsBrowse').contents().find('#BrowsePageRowPagingSectionCellHeader')[0].innerHTML; 	
+								}
+								$("#childDocsTable")[0].innerHTML += $('#childDocsBrowse').contents().find('#browseCoreDiv')[0].innerHTML;
+
+								$('.browseListHeaderCheck').each(function(){
+									$(this)[0].style.display = "none";
+								
+								});
+
+								$('.browseItemCheck').each(function(){
+									$(this)[0].style.display = "none";
+								
+								});
+							
+							    clearInterval(timer);
+							  }, 100);
+
+							
+                        }
+				}
+			}
+			
+	    });
+
+		var panelExtraData = Ext.create('Ext.panel.Panel', { 
+			layout : 'border',
+			id: 'rightPanel', 
+			width: 976, 
+			region: 'east',
+			items : [panelExtraDataDocs,panelExtraDataTasks]
+ 
+		});
+
+
+	    Ext.create('Ext.panel.Panel', {
+	        layout : 'border',
+			id: 'mainPanel',
+	        width: 1200,
+	        height: 600,
+	        padding:10,
+	        items : [panelAttributes,tree,panelExtraData],
+	        renderTo: 'docsPanel'
+	    });
+	});
+
+
+	</script>
+
+	<div id = "docsPanel" />
+
+<!-- End File: kpotransmittalextension/transmittal_extdata.html -->
+
+//TODO all columns names to properties file

@@ -1,0 +1,92 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;{{title}}<span style="color:cornflowerblue">&nbsp;{{dictionary.dysplay_name}}</span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon aria-hidden="false" fontIcon="close" (click)="close()" matTooltip="Close window" style="cursor: default;"></mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+            <table style="width: 100%;" cellspacing="0" cellpadding="0">
+                <tr *ngFor="let rec of recordArray;">
+                    <td *ngIf="!rec.IsAPrimaryKey && 
+                        ( rec.InternalDataType=='String' || rec.InternalDataType=='string' )">
+                        <mat-form-field class="full-width"  style="width:100%;margin:0px;">
+                            <mat-label>{{rec.DisplayAttrName}}</mat-label>
+                            <table cellspacing="0" cellpaddinf="0">
+                                <tr>
+                                    <td style="width:100%;padding:0px;">
+                                        <input matInput [ngModel]="rec.value" (ngModelChange)="rec.value = $event">
+                                    </td>
+                                    <td style="padding:0px;">
+                                        <mat-icon *ngIf="rec.value" aria-hidden="false" fontIcon="close" matTooltip="Clear field" (click)="clearField(rec)"></mat-icon>
+                                    </td>
+                                </tr>
+                            </table>
+                        </mat-form-field>
+                    </td>
+
+                    <td *ngIf="!rec.IsAPrimaryKey && 
+                        ( rec.InternalDataType=='Date' || rec.InternalDataType=='date' )">
+                        <mat-form-field class="full-width"  style="width:100%;margin:0px;">
+                            <mat-label>{{rec.DisplayAttrName}}</mat-label>
+                            <input matInput [matDatepicker]="picker" [ngModel]="rec.value" (ngModelChange)="rec.value = convertDate($event)">
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                        </mat-form-field>
+                    </td>
+
+                    <td *ngIf="!rec.IsAPrimaryKey && ( rec.InternalDataType=='UserAndGroups')">
+                        
+                        <app-user-group-field  [model]="rec" (modelChange)="rec.value = $event">
+                        </app-user-group-field>
+                    </td>
+                    <td *ngIf="!rec.IsAPrimaryKey && ( rec.InternalDataType=='DictRef')">
+                        
+                        <app-dictionary-ref-field  [model]="rec" (modelChange)="rec.value = $event">
+                        </app-dictionary-ref-field>
+                    </td>
+                    <td *ngIf="!rec.IsAPrimaryKey && ( rec.InternalDataType=='Integer' || rec.InternalDataType=='integer' || rec.InternalDataType=='number')">
+                        <mat-form-field class="full-width"  style="width:100%;margin:0px;">
+                            <mat-label>{{rec.DisplayAttrName}}</mat-label>
+                            <table cellspacing="0" cellpaddinf="0">
+                                <tr>
+                                    <td style="width:100%;padding:0px;">
+                                        <input matInput [ngModel]="rec.value" type="number" (ngModelChange)="rec.value = $event">
+                                    </td>
+                                    <td style="padding:0px;">
+                                        <mat-icon  *ngIf="rec.value" aria-hidden="false" fontIcon="close" matTooltip="Clear field" (click)="clearField(rec)"></mat-icon>
+                                    </td>
+                                </tr>
+                            </table>
+                        </mat-form-field>
+                    </td>
+                    <td *ngIf="!rec.IsAPrimaryKey && ( rec.InternalDataType=='Boolean' || rec.InternalDataType=='boolean')">
+                        <table width="400">
+                            <tr>
+                                <td width="400">
+                                    <mat-label>{{rec.DisplayAttrName}}</mat-label>
+                                </td>
+                                <td>
+                                    <mat-slide-toggle [ngModel]="rec.value" (ngModelChange)="rec.value = $event"></mat-slide-toggle>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window"(click)="save()" matTooltip="Save data">Save</button>&nbsp;
+                <button mat-raised-button aria-label="Close window"(click)="close()" matTooltip="Close window">Close</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>

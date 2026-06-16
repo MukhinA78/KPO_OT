@@ -1,0 +1,87 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_table_select_edit.html -->	
+	;Assoc		displayParams, myAssoc = data.myAssoc
+	;String		attrRecordsData = "[]", img = .Img(), htmlPrefix = .HTMLPrefix();
+	;String		calHTML	= $Kernel.ModuleSubsystem.GetItem( "pawdattributes" ).HTMLPrefix()
+	//	Text maximum length.
+	;Integer	displayLen = 32;
+	;Integer	maxLen = 32
+	;if IsDefined( myAssoc )
+		;maxLen = myAssoc.Length
+		;attrRecordsData = ( isDefined(myAssoc.attrRecordsData) && myAssoc.attrRecordsData != "" ) ? myAssoc.attrRecordsData : "[]"
+		;displayLen = myAssoc.DisplayLen
+	;end
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrLength" id="AttrLength" value="`Str.ValueToString( maxLen )`" size="8" maxlength="4"></td>
+	</tr>	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	;//scheduler.debugbreak()
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrDisplayLen" id="AttrDisplayLen" value="`Str.ValueToString( displayLen )`" size="8" maxlength="4"></td>
+	</tr>
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="parentClassifications">
+					&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeRecordsData]`:
+				</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td ng-controller="strKeyPopUpCtrl">
+				
+				<input type="hidden" id="attrRecordsData" name="attrRecordsData"  style="width:100%;" value="`attrRecordsData`">
+				<div style="width:100%;height:100%;">
+					<table border="1" cellspacing="1" cellpadding="1" width="100%">
+						<thead>
+							<tr style="background: #666666;">
+								<td colspan="2" width="100%" align="left">
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+										`[PAWDATTRIBUTES_HTML_LABEL.AttributeRecordsData]`
+									</font>
+								</td>
+								<td align="right">
+									<img	alt=""	src="`img`add-row.gif"	ng-click="addRow()" />
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="rec in attrRecordsData">
+							<tr valign="center" style="background-color: #FFFFFF;">
+								<td width="50%" style="padding-left:3px;padding-right:3px;">
+									`[PAWDATTRIBUTES_HTML_LABEL.Key]`:<br>
+									<input ng-model="rec.key" ng-change="recordsChange()" style="width:90%;">
+								</td>
+								<td width="50%" style="padding-left:3px;padding-right:3px;">
+									`[PAWDATTRIBUTES_HTML_LABEL.ParameterValueXLATEMsg]`:<br>
+									<input ng-model="rec.value" ng-change="recordsChange()" style="width:90%;">
+								</td>
+								<td align="right">
+									<img alt="" src="`.Img()`delete-row.gif" ng-click="delRow( rec.$$hashKey )"/>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</td>
+		</tr>
+		;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<script>
+		var g_vars = {
+			attrRecordsData: JSON.parse('`%LattrRecordsData`')
+		}
+	</script>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_str_key_puopup_select_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_table_select_edit.html -->
+;;end

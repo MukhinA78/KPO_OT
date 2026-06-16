@@ -1,0 +1,236 @@
+<div ng-app="finApp" ng-controller="SAPSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+			ng-style="style()"
+			id="DataContent"
+			datacontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground" style="padding:0px;">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;SAP system:&nbsp;&nbsp;
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="SAPSystem"
+								ng-model="settings.SAPSystem"
+								type="text"/>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td align="center" nowrap class="label">
+						&nbsp;&nbsp;Data for test SAP call:&nbsp;&nbsp;
+					</td>
+					<td>
+						<table border="0" cellspacing="0" cellpadding="0">
+							<thead>
+								<tr>
+									<td>
+										BUKRS
+									</td>
+									<td>
+										BELNR(FI)
+									</td>
+									<td>
+										GJAHR(Year)
+									</td>
+									<td>
+										<input class="button" type="button" value="Add" ng-click="addNewRow()">
+									</td>
+								</tr>
+							</thead>
+							<tbody ng-repeat="row in testInputData">
+								<tr>
+									<td>
+										<input type="text" ng-model="row.BUKRS">
+									</td>
+									<td>
+										<input type="text" ng-model="row.BELNR">
+									</td>
+									<td>
+										<input type="text" ng-model="row.GJAHR">
+									</td>
+									<td align="center">
+										<input	class="button"
+											type="button"
+											ng-click="delRow(row.$$hashKey)"
+											value="Delete">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+
+				<tr>
+					<td align="center" nowrap class="label">
+						FM for sync data:
+					</td>
+					<td>
+						<input	style="width:300px;"
+								name="SAPFM"
+								ng-model="settings.SAPFM"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCall()">&nbsp;
+						Input param:
+						<input	style="width:120px;"
+								name="InputParamName"
+								ng-model="settings.InputParamName"
+								type="text"/>&nbsp;
+						Output param:
+						<input	style="width:120px;"
+								name="OutputParamName"
+								ng-model="settings.OutputParamName"
+								type="text"/>&nbsp;
+						Batch size:
+						<input	style="width:50px;"
+								name="BatchSize"
+								ng-model="settings.BatchSize"
+								type="number"/
+								min="1"> - for agent "Fill clear and archived date"
+					</td>
+				</tr>
+
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						Add supporting date to SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMDateAddSupportingEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMDateAddSupporting"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCallDates(settings.SAPFMDateAddSupporting, testDates.DateAddSupporting)">&nbsp;
+						with date: <input type="date" ng-model="testDates.DateAddSupporting">
+						
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						From user date to SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMDateFromUserEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMDateFromUser"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCallDates(settings.SAPFMDateFromUser, testDates.DateFromUser)">&nbsp;
+						with date: <input type="date" ng-model="testDates.DateFromUser">
+						
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						To Treasury date to SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMDateToTreasuryEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMDateToTreasury"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCallDates(settings.SAPFMDateToTreasury, testDates.DateToTreasury)">&nbsp;
+						with date: <input type="date" ng-model="testDates.DateToTreasury">
+						
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						To Archive date to SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMDateToArchiveEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMDateToArchive"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCallDates(settings.SAPFMDateToArchive, testDates.DateToArchive)">&nbsp;
+						with date: <input type="date" ng-model="testDates.DateToArchive">
+						
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						Get Reference from SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMGetInvoiceRefEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMGetReference"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCall2(settings.SAPFMGetReference, testFI, testPY, settings.GetRefOutputParam )">&nbsp;
+						FI:<input type="text" ng-model="testFI">
+						Posting Year:<input type="text" ng-model="testPY">
+						Output Param Name:<input type="text" ng-model="settings.GetRefOutputParam">
+						
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						Get Invoice date from SAP:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.SAPFMGetInvoiceDateEnable" title="enable / disable" style="vertical-align: text-top;">&nbsp;
+						<input	style="width:267px;"
+								name="SAPFM"
+								ng-model="settings.SAPFMGetInvoiceDate"
+								type="text"/>
+						<input class="button" type="button" value="Test call" ng-click="testCall2(settings.SAPFMGetInvoiceDate, testFI, testPY, settings.GetInvDateOutputParam )">&nbsp;
+						FI:<input type="text" ng-model="testFI">
+						Posting Year:<input type="text" ng-model="testPY">
+						Output Param Name:<input type="text" ng-model="settings.GetInvDateOutputParam">
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr>
+					<td align="center" nowrap class="label">
+						For ChangeInvoiceStatus service:
+					</td>
+					<td>
+						<input type="checkbox" ng-model="settings.ChangeInvoiceStatusMode" style="vertical-align: text-top;">&nbsp;
+						<b>Strict mode.</b> Checks the change in the location of the compound after the status change. If the status has changed, but the location of the compound has not, the service will return an error.	
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.img}}spacer.gif" width="1" border="0"></td></tr>
+				
+			</table>
+			
+		</td></tr></table></td></tr></table>
+	</div>
+	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar"><td>
+			<input class="button" type="button" value={{tr.Save}} ng-click="saveSettings()">
+		</td></tr>
+	</table>
+
+</div>

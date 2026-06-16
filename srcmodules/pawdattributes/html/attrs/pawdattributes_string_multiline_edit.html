@@ -1,0 +1,50 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: webattribute/attreditmultiline.html -->
+	
+	;Assoc		displayParams
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	
+	//	Text maximum number of rows.
+	
+	;Integer	maxRows = 3
+	
+	;if IsDefined( myAssoc )
+		;maxRows = myAssoc.Rows
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap><label for="AttrRows">&nbsp;`[WebAttribute_HTMLLabel.Rows_]`&nbsp;</label></td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+		<td><input class="valueEditable" type="text" id="AttrRows" name="AttrRows" value="`Str.ValueToString( maxRows )`" size="8" maxlength="4"></td>
+	</tr>
+	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	
+	//	maximum number of columns.
+	
+	;Integer	maxColumns = 32
+	
+	;if IsDefined( myAssoc )
+		;maxColumns = myAssoc.Columns
+	;end
+	
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrColumns">&nbsp;`[WebAttribute_HTMLLabel.Columns_]`&nbsp;</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" WIDTH="2" BORDER="0"></td>
+		<td><input class="valueEditable" type="text" id="AttrColumns" name="AttrColumns" value="`Str.ValueToString( maxColumns )`" size="8" maxlength="4"></td>
+	</tr>
+	
+	;;call <.HTMLPrefix() + "list.html">( "Horizontal_Divider", displayParams )
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	
+	<!-- End File: webattribute/attreditmultiline.html -->
+;;end
+

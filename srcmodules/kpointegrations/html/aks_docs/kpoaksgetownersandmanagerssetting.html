@@ -1,0 +1,131 @@
+;string img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpointegrations" )
+;Dynamic	existsCategories		= .fExistsCategories
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpointegrations/aks_docs/app.css" />
+<center>
+	<div ng-app="aksDocsApp" ng-controller="mainCtrl" style="width:90%;">
+		<form name="SettingsForm">
+			<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;`[KPOINTEGRATIONS_HTML_LABEL.DocumentOwnerAttribute]`:&nbsp;&nbsp;
+						</td>
+						<td>
+							<table style="width:100%;">
+								<tr>
+									<td style="width:34%;">
+										<label for="DocumentOwnerAttribute">
+											`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`:
+										</label>
+										<select style="width:100%;" 
+											required
+											id="DocumentOwnerAttribute"
+											ng-model="settings.DocumentOwner.CategoryID"
+											ng-change="changeCategory( 'DocumentOwner', true )"
+											ng-options="option.DataID as option.Name for option in existsCategories">
+											<option value="">...</option>
+										</select>
+									</td>
+									<td style="width:33%;">
+										<label for="DocumentOwnerCategory">
+											`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`:
+										</label>
+										<select style="width:100%;" 
+											required
+											id="DocumentOwnerCategory"
+											ng-model="settings.DocumentOwner.AttributeID"
+											ng-change="changeAttribute( 'DocumentOwner', true )"
+											ng-options="option.ID as option.DisplayName for option in settings.DocumentOwner.AttrsInCategory">
+											<option value="">...</option>
+										</select>
+									</td>
+									<td style="width:33%;">
+										<label for="DocumentOwnerCategory">
+											`[KPOINTEGRATIONS_HTML_LABEL.DictionaryField]`: 
+										</label>
+										<select style="width:100%;" 
+											required 
+											id="DocumentOwnerDictField"
+											ng-model="settings.DocumentOwner.DictField"
+											ng-options="option.ID as option.DisplayAttrName for option in settings.DocumentOwner.DictionaryFields">
+											<option value="">...</option>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;`[KPOINTEGRATIONS_HTML_LABEL.ServiceUrlOwners]`:&nbsp;&nbsp;
+						</td>
+						<td style="padding-right:3px;">
+							<input type="text" ng-model="settings.urlOwners" style="width:100%;">
+						</td>
+					</tr>
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;`[KPOINTEGRATIONS_HTML_LABEL.ServiceUrlManagers]`:&nbsp;&nbsp;
+						</td>
+						<td style="padding-right:3px;">
+							<input type="text" ng-model="settings.urlManagers" style="width:100%;">
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;`[KPOINTEGRATIONS_HTML_LABEL.UserName]`:&nbsp;&nbsp;
+						</td>
+						<td>
+							<input type="text" ng-model="settings.login">
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					<tr>
+						<td align="center" nowrap class="label">
+							&nbsp;&nbsp;`[KPOINTEGRATIONS_HTML_LABEL.UserPassword]`:&nbsp;&nbsp;
+						</td>
+						<td>
+							<input type="text" ng-model="settings.password">
+						</td>
+					</tr>
+					<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</table>
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr class="adminBoxTitleBar">
+						<td colspan="2" align="center">
+							<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+						</td>
+					</tr>
+				</table>
+				</td></tr></table></td></tr></table>
+			</div>
+		</form>
+		<modal-message directive-scope="modalScope"><modal-message>
+	</div>
+</center>
+<script>	
+	var	gvars = { 
+		"url" : "`.Url()`",
+		"existsCategories" : `%LWeb.ToJSON( existsCategories )`,
+		"settings" : `%Lweb.toJSON( .fSettings )`
+	};	
+	var translates = {
+			successfullySaved	: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpointegrations/aks_docs/app.js"></script>

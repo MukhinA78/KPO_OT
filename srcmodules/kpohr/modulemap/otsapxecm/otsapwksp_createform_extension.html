@@ -1,0 +1,736 @@
+;;webscript SAPBusinessObjectSelect( Record request, Assoc data )
+<!-- File: otsapwksp_createform_extension.html -->
+<!-- Standard Workspace CREATE FORM Extension -->
+
+;Boolean	isWizard = FALSE
+;if IsFeature( request, 'objAction' ) && Str.Lower(request.objAction) == 'wizard'
+	;IsWizard = TRUE
+;end
+;assoc kpoHRsettings
+;integer employeeTemplateID
+;Boolean	isDocTemplate = FALSE	// true, if document is being create as template (in document templates volume)
+;isDocTemplate = data.parentIsInDoctemplateVolume
+
+;if data.displayExtension && ( isDocTemplate || IsWizard )
+
+	// must be the same as defined in WebNodeAction ActionCallbacks - CREATE
+	;Object		prgCtx = .fPrgCtx
+	;Integer	fWebScriptOrder = 1
+	
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;Assoc		displayParams
+	;Assoc		options
+	
+	;Assoc		sap_info = UNDEFINED
+	;List		reference_types = UNDEFINED
+	;Assoc		callbackResponses = .fResponse.callbackResponses
+	
+	;Dynamic	refType
+	;Integer	refTypeID = UNDEFINED
+
+	;String		sapObjectID
+	;String		sapObjectDescription
+	;Boolean	isEarlyScenario = FALSE
+	
+	;Assoc		result
+	;String		selected = ""
+	;List		refs
+	;Assoc		refInfo
+	;Object		workspaceType = $OTSAPWKSP.WorkspaceTypes.GetItem( request.objType )
+
+	;reference_types = data.reference_types
+
+	;String userLangCode  = UAPI.GetUserLanguage( prgCtx.fDBConnect.fLogin )
+	
+	;String metadataLanguages = ""
+	;Dynamic retMetadata = $LLIApi.LanguagePkg.GetMetadataLanguagesEnabled( prgCtx )
+	;if ( IsNotError( retMetadata ) )
+		;RecArray languages = retMetadata.metadataLanguages
+		;List languageCodes = { }
+		;Record language
+		;for language in languages
+			;languageCodes = List.SetAdd( languageCodes, language.LanguageCode )
+		;end
+		;metadataLanguages = $webll.JSONUtils.EscapeStringForJSON( $webll.JSONUtils.ToJSON( languageCodes ) )
+	;end
+	
+	
+	<!-- Extend CreateForm - common part -->
+
+	<SCRIPT>
+
+		addSubmitActionFunc( 'otsapwkspSubmitAddItem' );
+
+		;// Check if the business reference data are properly filled.
+		function xECMCheckSubmit( theForm ) {
+			theForm.IS_EARLY_SCENARIO_YESNO.value = theForm.IS_EARLY_SCENARIO.checked ? "1" : "0" ;
+				// SAPRM-7478: set for caching; using IS_EARLY_SCENARIO (checkbox) fails because it is undefined if unchecked
+			var ok = checkReferenceType( theForm );
+			if (ok) {
+				ok = checkWorkspaceReference( theForm );
+			}
+			return ok;
+		}
+		
+		function checkReferenceType( theForm ) {
+			;if workspaceType.IsReferenceTypeRequired( prgCtx, request.objId )
+				if ( theForm.reference_type.value == "NONE" ) {
+					alert( "`%D[OTSAPWKSP_ERROR.ReferenceTypeNotSelected]`")
+					return false;
+				}
+			;end
+			return true;
+		}
+
+		// called by the Create form when the user clicks the add button
+		function otsapwkspSubmitAddItem(theForm) {
+		    var cont = true;
+	        
+	        cont = xECMCheckSubmit( theForm );
+	        	    
+		    return cont;
+		}
+
+		function changedRefType() {
+			$('input[name=SAP_OBJECT_ID]').val('');
+			$('input[name=SAP_OBJECT_DESCR]').val('');
+		}
+
+		function initializeFormFromCache() {
+			;if OS.IsFeature( this, 'fResponse' ) && Type( this.fResponse ) == Assoc.AssocType
+				;if IsDefined( this.fResponse.cacheAssoc )
+					;// values may already be defined by wizard, can happen when going back in the wizard
+					;Assoc cache = this.fResponse.cacheAssoc
+					
+					;if IsDefined( cache.reference_type ) && cache.reference_type != 'NONE'
+						;refTypeID = Str.StringToValue( cache.reference_type )
+					;end
+					
+					;if IsDefined( cache.SAP_OBJECT_ID )
+						;sapObjectID = cache.SAP_OBJECT_ID
+						document.CreateForm.SAP_OBJECT_ID.value = `Str.JString(sapObjectID)`;
+					;end
+					
+					;if IsDefined( cache.SAP_OBJECT_DESCR )
+						;sapObjectDescription = cache.SAP_OBJECT_DESCR
+						document.CreateForm.SAP_OBJECT_DESCR.value = `Str.JString(sapObjectDescription)`;
+					;end
+					
+					;if IsDefined( cache.IS_EARLY_SCENARIO_YESNO )
+						;isEarlyScenario = cache.IS_EARLY_SCENARIO_YESNO == "1"
+					;end
+;//scheduler.debugbreak()
+					;if( $KPOHR )
+						;kpoHRsettings =$KPOHR.Utils.GetEmployeeRegisterSettings( prgCtx )
+						;if( !isError( kpoHRsettings ) && isFeature( kpoHRsettings, "employeeTemplateWS_ID" ) && isDefined( kpoHRsettings.employeeTemplateWS_ID ) )
+							;employeeTemplateID = str.stringToInteger( str.string( kpoHRsettings.employeeTemplateWS_ID ) )
+						;end
+						
+						;if ( ( employeeTemplateID in Assoc.Keys( data.templateId2ReferenceTypeMap ) )<=0 )
+							document.CreateForm.IS_EARLY_SCENARIO.checked = `isEarlyScenario`;
+						;end
+					;else
+						document.CreateForm.IS_EARLY_SCENARIO.checked = `isEarlyScenario`;
+					;end
+					
+				;end
+			;end
+		}
+
+	</SCRIPT>
+
+	;options = Assoc{
+	;			"type":"Hidden",
+	;			"values":
+	;				{ Assoc{ "name":"IS_DOCTEMPLATE", "value": isDoctemplate },
+	;				  Assoc{ "name":"IS_EARLY_SCENARIO_YESNO", "value":"0" } }
+	;			}
+
+	`%L.HTMLControl( options )`
+
+	
+	;if isDocTemplate
+		<!-- Extend CreateForm for usage in document template volume -->
+	
+		<SCRIPT LANGUAGE="JavaScript">
+			function checkWorkspaceReference( theForm ) {
+				return true;
+			}
+		</SCRIPT>
+	
+		;if IsDefined( reference_types )
+	 		<TR>
+				<TD CLASS="label" NOWRAP VALIGN="TOP"><LABEL FOR="reference_type">`[OTSAPWKSP_LABEL.REFERENCETYPE]`:</LABEL></TD>
+				<TD CLASS="labelVerticalDividerRight"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+				<TD HEIGHT="28" WIDTH="100%">
+
+					;refInfo = Assoc{
+					;			"value": [OTSAPWKSP_LABEL.SelectReferenceType],
+					;			"key": "NONE",
+					;			"selected": TRUE 
+					;		 }
+
+					;refs = List.SetAdd( refs, refInfo )
+					
+					;for refType in reference_types
+						;if Length(refs) > 0 && refTypeID == refType.id
+							;refs[1].selected = FALSE
+						;end
+					
+						;refInfo =  Assoc{
+						;			"value": Web.EscapeHTML(refType.name),
+						;			"key": refType.id,
+						;			"selected": ( Length( refs ) == 0 ) ? TRUE : refTypeID == refType.id
+						;		 }
+						;refs = List.SetAdd( refs,refInfo )
+						
+					;end
+
+					;options = Assoc{
+					;			"type":"Select",
+					;			"id": "reference_type",
+					;			"name": "reference_type",
+					;			"label": "",
+					;			"onChange": "changedRefType",
+					;			"values": refs
+					;		 }
+					`%L.HTMLControl( options )`
+
+				</TD>
+			</TR>
+	
+			;;call <htmlPrefix + "list.html">( "Horizontal_Divider" )	
+		;end
+	
+		;options = Assoc{
+		;			"type":"Hidden",
+		;			"values":
+		;				{ Assoc{ "name":"SAP_OBJECT_ID", "value": "" },
+		;				  Assoc{ "name":"SAP_OBJECT_DESCR", "value":"" },
+		;				  Assoc{ "name":"IS_EARLY_SCENARIO", "value":"" } }
+		;		}
+
+		`%L.HTMLControl( options )`
+	
+	;else
+		;if IsWizard
+			<!-- Extend CreateForm for usage outside of document template volume -->
+			
+			;Assoc templateId2BOTypeMap = data.templateId2BOTypeMap
+			;Assoc templateId2ReferenceTypeMap = data.templateId2ReferenceTypeMap
+			;Assoc templateId2ReferenceTypeNameMap = data.templateId2ReferenceTypeNameMap
+			;Assoc templateId2ReferenceTypeActiveMap = data.templateId2ReferenceTypeActiveMap
+		
+			;sap_info = data.sap_info
+		
+			<SCRIPT LANGUAGE="JavaScript">
+				
+				var refTypeIsActive = false;
+			
+				function checkWorkspaceReference( theForm ) {
+					var busRefRequired = false;
+
+					// a Business Object must be selected if the template has a Workspace type
+
+					// Ideal Configuration
+					if ( document.CreateForm.reference_type.value != 'NONE' && refTypeIsActive == true ) {
+						busRefRequired = true;
+
+					// No Available BO for Search/Early Scenario only
+					}else if ( document.CreateForm.reference_type.value != 'NONE' && document.CreateForm.id_bo_type.value == 'NONE' ) {
+						busRefRequired = true;
+					}
+
+					;if workspaceType.IsReferenceTypeRequired( prgCtx, request.objId )
+						// workspace type always requires a SAP Object specified
+						busRefRequired = true;
+					;end
+					
+					if ( busRefRequired	) {
+						if ( theForm.SAP_OBJECT_ID.value == "" ) {
+							if ( ! theForm.IS_EARLY_SCENARIO.checked ) {
+								alert( "`%D[OTSAPWKSP_INFO.YouMustSpecifyABusinessReferenceUnlessYouSelectExplicitlyToSpecifyItLater]`")
+								return false;
+							}
+						}
+					}
+					return true;
+				}
+		
+				// opens a popup window and calls the URL for theSelectSapObject request handler
+				function searchForSapObject()
+				{
+			    	var id_bo_type = document.CreateForm.id_bo_type.value;
+			    	
+			        var w = window.open("`.URL()`?func=otsapxecm.SelectSapObject&id_bo_type=" + id_bo_type + "&formName=NotUsed&isWorkspace=true", "SelectWidget", "width=800,height=640,resizable=yes,menubar=no,scrollbars=yes,toolbar=no")
+		
+			        if (w.focus)
+			       	{
+			            w.focus();
+				    }
+				}
+				
+				
+				function resetLanguages() {
+					var allLanguages = eval( eval( "`metadataLanguages`" ) );
+					for (var idx=0; idx<allLanguages.length; idx++) {
+						var field = document.getElementById( "name_" + allLanguages[idx] );
+						if (field != null) {
+							field.value = "";
+						}
+					}
+				}
+				
+				function changedRefScenario(theForm) {
+					if (theForm.IS_EARLY_SCENARIO.checked) {
+						theForm.SAP_OBJECT_ID.value = "";
+						theForm.SAP_OBJECT_DESCR.value = "";
+						document.getElementById("TemplateChanged").value = "true";
+					} else {
+						setSelectedBusinessObject();
+					}
+					setNameState();
+				}
+				
+				// called from otsapxecm_selectsapobject_spi.html when a business object is selected and popup disappears
+				var _id_bo;
+				var _workspace_name;
+				var _name_resolved = false;
+				var _default_name;
+				var _multilingual_names = [];
+				
+				function otDeepCopy(obj) {
+					if (Object.prototype.toString.call(obj) === '[object Array]') {
+						var out = [], i = 0, len = obj.length;
+						for ( ; i < len; i++ ) {
+							out[i] = arguments.callee(obj[i]);
+						}
+						return out;
+					}
+					if (typeof obj === 'object') {
+						var out = {}, i;
+						for ( i in obj ) {
+							out[i] = arguments.callee(obj[i]);
+						}
+						return out;
+					}
+					return obj;
+				}
+
+				function setSapObjectName( id, workspace_name, ref_name, multilingual_names, unresolved ) {
+					// store values in global variables so that the values can be reused later in repeated calls of setSelectedBusinessObject
+					_id_bo = id;
+					_workspace_name = workspace_name;
+					_name_resolved = !unresolved;
+					_multilingual_names = otDeepCopy(multilingual_names);
+					
+					setSelectedBusinessObject();
+					setNameState();
+				}
+				
+				function setSelectedBusinessObject() {
+					if (_id_bo && _workspace_name && _multilingual_names) {
+						if (_name_resolved) {
+							resetLanguages();
+							document.CreateForm.name.value = _workspace_name;
+							for (var idx = 0; idx < _multilingual_names.length; idx++ ) {
+								var langCode = _multilingual_names[idx].LANG;
+								var field = document.getElementById( "name_" + langCode );
+								if (field != null) {
+									var langValue = _multilingual_names[idx].VALUE;
+									field.value = langValue != null ? langValue : "";
+									if (langCode == "`userLangCode`" && langValue != "") {
+										document.CreateForm.name.value = langValue;
+									}
+								}
+							}
+						}
+						document.CreateForm.SAP_OBJECT_ID.value = _id_bo;
+						document.CreateForm.SAP_OBJECT_DESCR.value = _name_resolved ? _workspace_name : `Str.JString([OTSAPWKSP_ADMIN.WorkspaceReferenceSelected])`.replace("%1",_id_bo);
+						if (document.CreateForm.IS_EARLY_SCENARIO.checked) {
+							document.CreateForm.IS_EARLY_SCENARIO.checked = false;
+						}
+						document.getElementById("TemplateChanged").value = "true";
+					}
+				}
+
+				var refTypeLookup = new Array();
+				var boTypeLookup = new Array();
+				var refTypeNameLookup = new Array();
+				var refTypeActiveLookup = new Array();
+				var refTypeConfig = {};
+				;// Initialize lookup table (template - reference type)
+				;Assoc reference_types_used
+				;Integer templateId
+				;for templateId in Assoc.Keys( templateId2ReferenceTypeMap )
+					;if IsDefined( templateId2ReferenceTypeMap.(templateId) )
+						;reference_types_used.(templateId2ReferenceTypeMap.(templateId)) = true
+						refTypeLookup['`templateId`'] = `templateId2ReferenceTypeMap.(templateId)`;
+						boTypeLookup['`templateId`'] = `templateId2BOTypeMap.(templateId)`;
+						refTypeNameLookup['`templateId`'] = "`templateId2ReferenceTypeNameMap.(templateId)`";
+						refTypeActiveLookup['`templateId`'] = `templateId2ReferenceTypeActiveMap.(templateId)`;
+					;else
+						refTypeLookup['`templateId`'] = "NONE";
+						refTypeNameLookup['`templateId`'] = "";
+						refTypeActiveLookup['`templateId`'] = false;
+					;end
+				;end
+
+				;Assoc refTypeConfig
+				;for refTypeConfig in reference_types
+					;if IsDefined(reference_types_used.(refTypeConfig.id))
+						refTypeConfig[`refTypeConfig.id`] = { id: `refTypeConfig.id`, name: "`refTypeConfig.name`", generateNameEarly: `refTypeConfig.generateNameEarly`, generateDesc: `refTypeConfig.generateDesc`};
+					;end
+				;end
+					
+
+				function clearSelectedBusinessObject() {
+					_id_bo = "";
+					_workspace_name = "";
+					_name_resolved = false;
+					for (var idx = 0; idx < _multilingual_names.length; idx++ ) {
+						_multilingual_names[idx].VALUE = "";
+					}
+					document.CreateForm.SAP_OBJECT_ID.value = "";
+					document.CreateForm.SAP_OBJECT_DESCR.value = "";
+					setElementStates();
+				}
+				
+				function clearRefTypeName() {
+					var lbRefTypeName = document.getElementById('lbRefTypeName');
+	                while (lbRefTypeName.childNodes.length > 0) {
+	       		    	var c = lbRefTypeName.firstChild;
+	               		lbRefTypeName.removeChild(c);
+	               	}
+				}
+					
+				function setElementStates() {
+					if ( document.CreateForm.reference_type.value == 'NONE' && refTypeIsActive == false) {
+						document.CreateForm.SAP_OBJECT_DESCR.disabled = true;
+						document.CreateForm.SAP_OBJECT_DESCR.style.backgroundColor="#DDDDDD";
+						document.CreateForm.IS_EARLY_SCENARIO.disabled = true;
+						document.CreateForm.btSelectSapObject.disabled = true;
+					} else if ( refTypeIsActive == false ) {
+						hideWkspReferenceSection();
+						document.CreateForm.SAP_OBJECT_DESCR.disabled = false;
+						document.CreateForm.SAP_OBJECT_DESCR.style.backgroundColor="";
+						document.CreateForm.IS_EARLY_SCENARIO.disabled = false;
+						document.CreateForm.btSelectSapObject.disabled = true;
+					} else {
+						showWkspReferenceSection();
+						document.CreateForm.SAP_OBJECT_DESCR.disabled = false;
+						document.CreateForm.SAP_OBJECT_DESCR.style.backgroundColor="";
+						document.CreateForm.IS_EARLY_SCENARIO.disabled = false;
+						document.CreateForm.btSelectSapObject.disabled = false;
+					}
+				}
+	
+				function xECMOnLoad() {
+					initializeFormFromCache();
+					
+					// when classification changes and the reference type changes then the business object must be cleared.
+					if (typeof(document.CreateForm.templatelist) != 'undefined' ) {
+						if (document.CreateForm.templatelist.addEventListener) {
+							document.CreateForm.templatelist.addEventListener("change", changeReferenceType, false);
+						} else if (document.CreateForm.templatelist.attachEvent) {
+							document.CreateForm.templatelist.attachEvent('onchange', changeReferenceType);
+						}
+					}
+	
+					var radio = document.getElementsByName("creationType");
+					for (idx=0;idx < radio.length;idx++)
+					{
+						// when template changes and the reference type changes then the business object must be cleared.
+						if (radio[idx].addEventListener) {
+							radio[idx].addEventListener("click", templateSelected, false);
+						} else if (radio[idx].attachEvent) {
+							radio[idx].attachEvent('onclick', templateSelected);
+						}
+					}
+					templateSelected();
+				}
+	
+	
+				// event handler: user selected another classification -> invalidate SAP object selection and reference type
+				function changeReferenceType() {
+					document.CreateForm.SAP_OBJECT_ID.value = "";
+					document.CreateForm.SAP_OBJECT_DESCR.value = "";
+					document.CreateForm.reference_type.value = 'NONE';
+					clearRefTypeName();
+					
+					var clicked = false;
+					var radio = document.getElementsByName("creationType");
+					for (idx=0;idx < radio.length;idx++)
+					{
+						if (radio[idx].checked) {
+							radio[idx].click();
+							clicked = true;
+							break;
+						}
+					}
+					if (clicked == false) {
+						setElementStates();
+						setNameState();
+					}	
+				}
+				
+				var oldRefType;
+				var oldBOType;
+				var savedIsEarly = false;
+		
+				function hideWkspReferenceSection() {
+					if ($("#IS_EARLY_SCENARIO").is(":visible")) {
+						savedIsEarly = $("#IS_EARLY_SCENARIO").prop('checked');
+						$(".wksp_reference_section").hide();
+						$("#wksp_reference_divider").hide();
+						$("#IS_EARLY_SCENARIO").prop('checked', true);
+					}
+				}
+				
+				function showWkspReferenceSection() {
+					if (!$("#IS_EARLY_SCENARIO").is(":visible")) {
+						$(".wksp_reference_section").show();
+						$("#wksp_reference_divider").show();
+						$("#IS_EARLY_SCENARIO").prop('checked', savedIsEarly);
+					}
+				}
+				
+				function hideNameHint() {
+					var is_early = !$("#IS_EARLY_SCENARIO").is(":visible") || $("#IS_EARLY_SCENARIO").is(":checked");
+					$("#name").parent().children().each(function(idx,el) {
+						if ($(el).attr("id")==="nameGenerateHint") {
+							$(el).css("display","none")
+						} else if (!is_early && _name_resolved) {
+							if (el.tagName==="INPUT") {
+								$(el).css("display","");
+								el.readOnly = true;
+							} else {
+								$(el).css("display","none")
+							}
+						} else {
+							if (el.tagName==="INPUT") {
+								$(el).css("display","");
+								el.readOnly = false;
+							} else {
+								$(el).css("display","");
+							}
+						}
+					});
+				}
+		
+				function showNameHint() {
+					if ($("#nameGenerateHint").length===0) {
+						$("#name").parent().prepend("<span id='nameGenerateHint' style='display:none; padding-left: 2px; padding-right: 2px;'>`Web.EscapeHTML([OTSAPWKSP_ADMIN.WorkspaceNameWillBeGenerated])`<input type='text' id='nameGenerateInput' size='1' maxlength='1' style='width: 0px; visibility: hidden;'/></span>");
+					}
+					$("#name").parent().children().each(function(idx,el) {
+						$(el).attr("id")==="nameGenerateHint"? $(el).css("display","") : $(el).css("display","none");
+					});
+					if (!document.CreateForm.name.value) {
+						document.CreateForm.name.value = _default_name;
+					}
+				}
+
+				function showDescHint() {
+					if ($("#descGenerateHint").length===0) {
+						$("#comment").parent().prepend("<span id='descGenerateHint' style='display:none; padding-left: 2px; padding-right: 2px;'>`Web.EscapeHTML([OTSAPWKSP_WARNING.WorkspaceDescriptionIsGeneratedAutomatically])`<input type='text' id='descGenerateInput' size='1' maxlength='1' style='width: 0px; visibility: hidden;'/></span>");
+					}
+					$("#comment").parent().children().each(function(idx,el) {
+						$(el).attr("id")==="descGenerateHint"? $(el).css("display","") : $(el).css("display","none");
+					});
+				}
+
+				function hideDescHint() {
+					$("#comment").parent().children().each(function(idx,el) {
+						if ($(el).attr("id")==="descGenerateHint") {
+							$(el).css("display","none")
+						} else {
+							if (el.tagName==="INPUT") {
+								$(el).css("display","");
+								el.readOnly = false;
+							} else {
+								$(el).css("display","");
+							}
+						}
+					});
+				}
+				function setNameState() {
+					if (!$("#IS_EARLY_SCENARIO").is(":visible") || $("#IS_EARLY_SCENARIO").is(":checked"))
+					{
+						if (oldRefType && refTypeConfig[oldRefType] && refTypeConfig[oldRefType].generateNameEarly) {
+							showNameHint();
+						} else {
+							hideNameHint();
+						}
+					} else {
+						if (_name_resolved || !_id_bo)
+						{
+							hideNameHint();
+						}
+						else
+						{
+							showNameHint();
+						}
+					}
+				}
+
+				function setDescState() {
+						if (oldRefType && refTypeConfig[oldRefType] && refTypeConfig[oldRefType].generateDesc) {
+							showDescHint();
+						} else {
+							hideDescHint();
+						}
+				}
+	
+				function templateSelected() {
+					_default_name = document.CreateForm.name.value;
+					var tStr = "";
+					var radio = document.getElementsByName("creationType");
+					for (idx=0;idx < radio.length;idx++)
+					{
+						if (radio[idx].checked) {
+							tStr = radio[idx].value;
+							break;
+						}
+					}
+					var templateId = "";
+					var prefixLength = "NewFromTemplate".length;
+					if ( tStr.length > prefixLength ) {
+						var tRightStr = tStr.substring(prefixLength);
+						var i = tRightStr.indexOf('_');
+						if (i >= 0) {
+							templateId = tRightStr.substring(0, i);
+						}
+					}
+					
+					if ( templateId != "") {
+						var newRefType = 'NONE';
+						var newBOType = 'NONE';
+						refTypeIsActive = false;
+						if (typeof(refTypeLookup[templateId]) != 'undefined' ) {
+							newRefType = refTypeLookup[templateId];
+							newBOType = boTypeLookup[templateId];
+							if (refTypeActiveLookup[templateId] == true) {
+								refTypeIsActive = true;
+							}
+							if (oldRefType == newRefType && oldBOType == newBOType) {
+								setSelectedBusinessObject();	// set workspace name from previous selection
+							} else {
+								clearSelectedBusinessObject();
+							}
+							oldRefType = newRefType;
+							oldBOType = newBOType;
+							
+						}
+
+						if (refTypeIsActive == true)
+						{
+							document.CreateForm.reference_type.value = newRefType;
+							document.CreateForm.id_bo_type.value = newBOType;
+						}
+						else if (newRefType != "NONE")
+						{
+							document.CreateForm.reference_type.value = newRefType;
+							document.CreateForm.id_bo_type.value = 'NONE';
+						}
+						else
+						{
+							document.CreateForm.reference_type.value = 'NONE';
+							document.CreateForm.id_bo_type.value = 'NONE';
+							clearRefTypeName();
+						}
+						
+						if ( document.CreateForm.reference_type.value != newRefType ) {
+							document.CreateForm.SAP_OBJECT_ID.value = "";
+							document.CreateForm.SAP_OBJECT_DESCR.value = "";
+						}
+						clearRefTypeName();
+						if (typeof(refTypeLookup[templateId]) != 'undefined')
+						{
+							var text = refTypeNameLookup[templateId];
+							if (refTypeIsActive == false)
+							{
+								text = text + " `%D[OTSAPWKSP_INFO.NotEnabled]`";
+				    	    }
+							$('#lbRefTypeName').append(text) 
+			    	    } else {
+			    	    	
+			    	    	;//CMF does not allow us to filter templates that do not have an ENABLED Workspace Type
+			    	    	var text = "`%D[OTSAPWKSP_INFO.WorkspaceTypeOnTemplate]`"  + " `%D[OTSAPWKSP_INFO.NotEnabled]`";
+							var textNode  = document.createTextNode(text);
+							var lbRefTypeName = document.getElementById('lbRefTypeName');
+			    	        lbRefTypeName.appendChild(textNode)
+			    	    }
+	
+					} else {
+						document.CreateForm.reference_type.value == 'NONE';
+						clearSelectedBusinessObject();
+						clearRefTypeName();
+					}
+	
+					setElementStates();
+					setNameState();
+                    setDescState();
+
+					if (typeof metadataOverlay != 'undefined') {
+						var originalOverlay = metadataOverlay;
+						metadataOverlay = function xecmMetadataOverlay(controlId) {
+							if (controlId!=="name" || $("#nameGlobalLink").is(":visible")) {
+								return originalOverlay.prototype.constructor.apply(this,arguments);
+							}
+						};
+					}
+				}
+		
+		
+			</SCRIPT>
+		
+			;if IsDefined( reference_types )
+				<INPUT TYPE="hidden" NAME="reference_type" VALUE="NONE" />
+				<INPUT TYPE="hidden" NAME="id_bo_type" VALUE="NONE" />
+			;end
+			;//scheduler.debugbreak()
+			;boolean hideRefernceSection = false
+			;if( $KPOHR )
+				;kpoHRsettings =$KPOHR.Utils.GetEmployeeRegisterSettings( prgCtx )
+				;if( !isError( kpoHRsettings ) && isFeature( kpoHRsettings, "employeeTemplateWS_ID" ) && isDefined( kpoHRsettings.employeeTemplateWS_ID ) )
+					;employeeTemplateID = str.stringToInteger( str.string( kpoHRsettings.employeeTemplateWS_ID ) )
+				;end
+				
+				;if ( ( employeeTemplateID in Assoc.Keys( data.templateId2ReferenceTypeMap ) )>0 )
+				;	hideRefernceSection = true;
+				;end
+			;end
+			;if IsDefined( sap_info )
+				<TR class="wksp_reference_section" `( hideRefernceSection )? "style='visibility:collapse'" : ''`> 
+					<TD CLASS="label" NOWRAP VALIGN="TOP" rowspan="2"><LABEL FOR="SAP_OBJECT_DESCR">&nbsp;`[OTSAPWKSP_LABEL.SAPOBJECT]`:&nbsp;</LABEL></TD>
+					<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+					<TD HEIGHT="28" WIDTH="100%">
+					    <input type="hidden" name="SAP_OBJECT_ID" value="`sapObjectID`"/>
+					    <INPUT CLASS="valueEditable" readonly TYPE="TEXT" NAME="SAP_OBJECT_DESCR" VALUE="`sapObjectDescription`" SIZE="64" MAXLENGTH="250" ONKEYPRESS="return checkTabKey()">
+						<INPUT CLASS="button" TYPE="BUTTON" NAME="btSelectSapObject" VALUE="`%D[OTSAPWKSP_LABEL.ButtonSelectSapObject]`" ONCLICK="searchForSapObject();">
+						<span id=lbRefTypeName></span>
+					</TD>
+				</TR>
+				<TR  class="wksp_reference_section" `( hideRefernceSection )? "style='visibility:collapse'" : ''`>
+					<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+					;String checked
+					;if isEarlyScenario || hideRefernceSection
+						;checked = "checked"
+					;end
+					<TD HEIGHT="28"><INPUT style="vertical-align:middle;" TYPE="checkbox" NAME="IS_EARLY_SCENARIO" ID="IS_EARLY_SCENARIO" VALUE="true" `checked` OnClick="changedRefScenario(this.form)">`[OTSAPWKSP_LABEL.BusinessReferenceWillBeProvidedLater]`</INPUT></TD>
+				</TR>
+		
+				;displayParams.colspanValHorDvdr = '2'
+				;displayParams.TRTags = "id='wksp_reference_divider'"
+				;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+			;end
+		
+		;end
+	;end
+	
+;end
+    
+<!-- File: otsapwksp_createform_extension.html -->
+
+;;end

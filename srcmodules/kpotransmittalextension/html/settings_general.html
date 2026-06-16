@@ -1,0 +1,270 @@
+<HTML>
+
+;STRing		htmlPrefix = .ModHTMLPrefix( 'webadmin' )
+;String		img = .Img()
+
+//Style Support
+`%L.Styles()`
+
+<style type="text/css">
+	
+	.btnInline
+	{
+		border: solid 1px #ccc;       
+		font-size:11pt;
+		cursor:pointer;
+	}
+
+	.btnInline:hover
+	{
+		background-color:#AFEEEE
+	}
+
+	.cs-form-cell.control-cell {
+		padding-left: 0px;
+	}
+
+</style>
+
+<BODY ONLOAD="onLoadFunction()">
+
+;;call <htmlPrefix + 'masTHead.html'>([TRANSMITTALEXTENSION_ADMLABEL.TransmittalSettings])
+
+;if .fNeedSave
+	<div style="color:red">`[TRANSMITTALEXTENSION_ADMMESSAGE.SaveDefaults]`</div>
+	<br/>
+;end
+	;assoc options
+	<table cellpadding="0" cellspacing="0" border="0" width="500px">
+		<tbody>
+			<tr valign="TOP">
+				<td style="border:1px solid black">			
+				<form NAME="FormUsersProxy" ACTION="`.URL()`" METHOD="post" ENCTYPE="multipart/form-data" style="margin:0" >
+					<INPUT TYPE="hidden" NAME="func" VALUE="kpotransext.generalsettingssave"/>
+					
+					<table width="100%" border="0" cellspacing="1" cellpadding="0">
+						<tr >
+							<td>
+								<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="2" width="100%">
+									<TR class="tblBackground" style="height:30px;font-weight:bold;font-size:12px">
+										<TD style="border-bottom: 1px solid black;">`[TRANSMITTALEXTENSION_ADMHTMLLABEL.SettingsParameter]`</TD>
+										<TD style="border-bottom: 1px solid black;">`[TRANSMITTALEXTENSION_ADMHTMLLABEL.SettingsValue]`</TD>										
+									</TR>
+									
+									<TR>
+										<TD style="padding-top: 5px;">`[TRANSMITTALEXTENSION_HTMLLABEL.AdminGroup]`</TD>
+										<TD style="padding-top: 5px;">
+											`%L.HTMLControl( Assoc{ "type" : "GridCellStart" } )`
+
+												;options = Assoc{
+												;			"type" : "SelectUserGroup",
+												;			"dialogTitle" : "Select Administrators Group",
+												;			"id" : "AdminGroup",
+												;			"name" : "AdminGroup",
+												;			"formName" : "FormUsersProxy", 
+												;			"labelledBy":"AdminGroup_Name",
+												;			"noGroups" : FALSE,
+												;			"noUsers" : TRUE,
+												;			"value_id" :  IsFeature(.fGeneralSettings, "AdminGroup_ID") ? .fGeneralSettings.AdminGroup_ID : '0',
+												;			"value" : IsFeature(.fGeneralSettings, "AdminGroup_Name") ? .fGeneralSettings.AdminGroup_Name : "",
+												;			"includeDeletedUsers" : FALSE }
+												`%L.HTMLControl( options )`
+											`%L.HTMLControl( Assoc{ "type" : "GridCellEnd" } )`
+										</TD>
+									</TR>
+
+									<TR>
+										<TD style="padding-top: 5px;">`[TRANSMITTALEXTENSION_HTMLLABEL.ReviewGroup]`</TD>
+										<TD style="padding-top: 5px;">
+											`%L.HTMLControl( Assoc{ "type" : "GridCellStart" } )`
+
+												;options = Assoc{
+												;			"type" : "SelectUserGroup",
+												;			"dialogTitle" : "Select Reviewers Group",
+												;			"id" : "ReviewGroup",
+												;			"name" : "ReviewGroup",
+												;			"formName" : "FormUsersProxy", 
+												;			"labelledBy":"ReviewGroup_Name",
+												;			"noGroups" : FALSE,
+												;			"noUsers" : TRUE,
+												;			"value_id" :  IsFeature(.fGeneralSettings, "ReviewGroup_ID") ? .fGeneralSettings.ReviewGroup_ID : '0',
+												;			"value" : IsFeature(.fGeneralSettings, "ReviewGroup_Name") ? .fGeneralSettings.ReviewGroup_Name : "",
+												;			"includeDeletedUsers" : FALSE }
+												`%L.HTMLControl( options )`
+											`%L.HTMLControl( Assoc{ "type" : "GridCellEnd" } )`
+										</TD>
+									</TR>
+
+									<TR>
+										<TD style="padding-top: 5px;">`[TRANSMITTALEXTENSION_HTMLLABEL.ApproveGroup]`</TD>
+										<TD style="padding-top: 5px;">
+											`%L.HTMLControl( Assoc{ "type" : "GridCellStart" } )`
+
+												;options = Assoc{
+												;			"type" : "SelectUserGroup",
+												;			"dialogTitle" : "Select Approvers Group",
+												;			"id" : "ApproveGroup",
+												;			"name" : "ApproveGroup",
+												;			"formName" : "FormUsersProxy", 
+												;			"labelledBy":"ApproveGroup_Name",
+												;			"noGroups" : FALSE,
+												;			"noUsers" : TRUE,
+												;			"value_id" :  IsFeature(.fGeneralSettings, "ApproveGroup_ID") ? .fGeneralSettings.ApproveGroup_ID : '0',
+												;			"value" : IsFeature(.fGeneralSettings, "ApproveGroup_Name") ? .fGeneralSettings.ApproveGroup_Name : "",
+												;			"includeDeletedUsers" : FALSE }
+												`%L.HTMLControl( options )`
+											`%L.HTMLControl( Assoc{ "type" : "GridCellEnd" } )`
+										</TD>
+									</TR>
+
+									<TR>
+										<TD style="padding-top: 5px;">`[TRANSMITTALEXTENSION_HTMLLABEL.DCCGroup]`</TD>
+										<TD style="padding-top: 5px;">
+											`%L.HTMLControl( Assoc{ "type" : "GridCellStart" } )`
+
+												;options = Assoc{
+												;			"type" : "SelectUserGroup",
+												;			"dialogTitle" : "Select DCC Group",
+												;			"id" : "DCCGroup",
+												;			"name" : "DCCGroup",
+												;			"formName" : "FormUsersProxy", 
+												;			//"label":"",
+												;			"labelledBy":"DCCGroup_Name",
+												;			"noGroups" : FALSE,
+												;			"noUsers" : TRUE,
+												;			"value_id" :  IsFeature(.fGeneralSettings, "DCCGroup_ID") ? .fGeneralSettings.DCCGroup_ID : '0',
+												;			"value" : IsFeature(.fGeneralSettings, "DCCGroup_Name") ? .fGeneralSettings.DCCGroup_Name : "",
+												;			"includeDeletedUsers" : FALSE }
+												`%L.HTMLControl( options )`
+											`%L.HTMLControl( Assoc{ "type" : "GridCellEnd" } )`
+										</TD>
+									</TR>
+									
+									<TR>
+										<TD style="padding-top: 5px;">`[TRANSMITTALEXTENSION_ADMHTMLLABEL.DCCMailbox]`</TD>
+										<TD style="padding-top: 5px;">
+											<INPUT TYPE="TEXT" ID="DCCMailBox" NAME="DCCMailBox" VALUE="`.fGeneralSettings.DCCMailBox`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>`[TRANSMITTALEXTENSION_ADMHTMLLABEL.DDMDocumentsColumn]`</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="DDMDocColumn" NAME="DDMDocColumn" VALUE="`.fGeneralSettings.DDMDocColumn`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>ECM Status</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="ECMStatus" NAME="ECMStatus" VALUE="`.fGeneralSettings.ECMStatus`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>Issue date (Fact)</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="IssueDateFact" NAME="IssueDateFact" VALUE="`.fGeneralSettings.IssueDateFact`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>Revision Review Date</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="RevisionReviewDate" NAME="RevisionReviewDate" VALUE="`.fGeneralSettings.RevisionReviewDate`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>Planned Progress</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="PlannedProgress" NAME="PlannedProgress" VALUE="`.fGeneralSettings.PlannedProgress`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>Current Progress</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="CurrentProgress" NAME="CurrentProgress" VALUE="`.fGeneralSettings.CurrentProgress`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>KPO RTV</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="KPORTV" NAME="KPORTV" VALUE="`.fGeneralSettings.KPORTV`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>RTV Date</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="RTVDate" NAME="RTVDate" VALUE="`.fGeneralSettings.RTVDate`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>Current user</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="CurrentUser" NAME="CurrentUser" VALUE="`.fGeneralSettings.CurrentUser`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>`[TRANSMITTALEXTENSION_ADMHTMLLABEL.DDMDisciplinesRow]`</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="DDMDisciplineRow" NAME="DDMDisciplineRow" VALUE="`.fGeneralSettings.DDMDisciplineRow`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>`[TRANSMITTALEXTENSION_ADMHTMLLABEL.DDMDisciplinesFirstColumn]`</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="DDMDisciplineFirstColumn" NAME="DDMDisciplineFirstColumn" VALUE="`.fGeneralSettings.DDMDisciplineFirstColumn`">
+										</TD>
+									</TR>
+									<TR>
+										<TD>SMTP Server</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="SMTPServer" NAME="SMTPServer" VALUE="`.fGeneralSettings.SMTPServer`">
+										</TD>
+									</TR>
+									<TR> 
+										<TD>SMTP Port</TD>
+										<TD>
+											<INPUT TYPE="TEXT" ID="SMTPPort" NAME="SMTPPort" VALUE="`.fGeneralSettings.SMTPPort`">
+										</TD>
+									</TR>
+									<TR> 
+										<TD>Descriptions</TD>
+										<TD>
+											<textarea rows="3" cols="45" ID="Descriptions" NAME="Descriptions">`.fGeneralSettings.Descriptions`</textarea>
+										</TD>
+									</TR>
+									<TR> 
+										<TD>Check PDF signatures</TD>
+										<TD>
+											<INPUT TYPE="CHECKBOX" ID="CheckPDFsignatures" NAME="CheckPDFsignatures" `.fGeneralSettings.CheckPDFsignatures ? 'checked' : ''`>
+											<label>DebugMode:
+											<INPUT TYPE="CHECKBOX" ID="PDFSignDebugMode" NAME="PDFSignDebugMode" `.fGeneralSettings.PDFSignDebugMode ? 'checked' : ''`>
+											</label>
+										</TD>
+									</TR>
+								</TABLE>	
+							</td>	
+						</tr>
+					
+					
+						<tr>
+							<td style="text-align: center; height: 30px;" class="buttonBar cellDivider" style="padding:5px">							
+								<input class="saveButton" type="SUBMIT" value="`[TRANSMITTALEXTENSION_ADMHTMLLABEL.Save]`" border="5"	/>						
+								<input class="saveButton" type="BUTTON" value="`[TRANSMITTALEXTENSION_ADMHTMLLABEL.Reset]`" border="5"
+									onclick = "window.location = '`.URL() + "?func=kpotransext.generalsettings"`'"/>
+							</td>
+						</tr>
+						
+					</table>
+					
+					</form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+<br/>
+<br/>
+
+
+;;call <htmlPrefix + 'adminfoot.html'>
+	
+</BODY>
+</HTML>
+

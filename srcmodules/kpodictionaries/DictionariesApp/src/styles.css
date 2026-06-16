@@ -1,0 +1,27 @@
+
+html, body { height: 100%; overflow:hidden;}
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.mastheadIndentTable{padding:0px!important;}
+
+
+app-root * {
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-size: 14px; 
+}
+
+span.mat-mdc-menu-item-text {
+    font-family: Roboto, "Helvetica Neue", sans-serif !important;
+    font-size: 16px !important;
+}
+
+.mdc-text-field, .mdc-text-field--filled, 
+.mat-mdc-text-field-wrapper, .mdc-text-field--invalid, .mdc-text-field--focused,
+.ng-tns-c1205077789-1,
+.ng-tns-c1205077789-2,
+.ng-tns-c1205077789-3 {
+  background-color: rgba(209, 210, 253, 0.651) !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: 5px !important; /* Adjust the value as needed */
+}

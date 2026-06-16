@@ -1,0 +1,15 @@
+<table>
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="Classification_{{g.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.classification}}</b></label>
+				<select ng-model='g.classificationID'
+						id='Classification_{{g.$$hashKey}}'
+						ng-options='t.value as t.name for t in availableClassifications'
+						style='width:450px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+	</tr>
+</table>

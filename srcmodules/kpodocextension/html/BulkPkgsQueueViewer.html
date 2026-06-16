@@ -1,0 +1,561 @@
+;Dynamic item
+;string img = .Img()
+;String ctime = Date.DateToString(Date.now(),'%H:%M')
+;String htmlPrefix = .ModHTMLPrefix( 'webadmin' ) 			// AdminHome Page
+;String htmlPrefix1 = .HTMLPrefix() 						// user name in table like system user name view
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/queue/app.css">
+<!--tabs START-->
+<div id="tabs">
+	<ul>
+		<li id="tab1"><a href="#tabs-1">`[KPODOCEXTENSION.Queue_Packages]`</a></li>
+		<li id="tab2"><a href="#tabs-2">`[KPODOCEXTENSION.Processed_Packages]`</a></li>
+	</ul>
+
+<!--tabs-1 START-->
+<div id="tabs-1">
+	<div id="111">
+			<button class="button" id="refrshpage" name="Refresh" class="btncursor" type="button" onclick="location.href='`.URL()`?func=kpodocex.BulkPkgsQueueViewer';"> Refresh Table </button>
+			<!--<button id="runupload" name="Runupload" class="btncursor" type="button" onclick="location.href='`.URL()`?func=kpodocex.BulkPkgsQueueRunupload';"> Run Upload </button>-->
+		<div id="rcA">Rows Count:  
+			<span id="rowcounterA">xxx</span>
+		</div>
+ 	</div>
+ 	
+	<table id="TableA" class="stTable" border="0" cellpadding="0" cellspacing="0">
+	<thead>
+		<tr class="browseListHeader">
+			<td id="tableAH1" class="browseListHeaderName">
+				`[KPODOCEXTENSION.Package_Name]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td id="tableAH2" class="browseListHeaderName">
+				`[KPODOCEXTENSION.User_Name]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="70" id="tableAH3" class="browseListHeaderName">
+				<div align="center">`[KPODOCEXTENSION.Create_date]`</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="70" id="tableAH4" class="browseListHeaderName">
+				<div align="center">`[KPODOCEXTENSION.Start_date]`</div> 
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="70" id="tableAH5" class="browseListHeaderName">
+				<div align="center">`[KPODOCEXTENSION.End_date]`</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="55" id="tableAH9" class="browseListHeaderName">
+				<div align="center">Document count</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="55" id="tableAH10" class="browseListHeaderName">
+				<div align="center">Set<br>count</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>			
+			
+			<td width="100" id="tableAH6" class="browseListHeaderName">
+				<select id="slctsts" onchange="filterRowsByStatus(this.value)" style="width:100%">
+					<option value="ALL">-----ALL-----</option>
+					<option value="WAITING">WAITING</option>
+					<option value="ERROR">ERROR</option>
+					<option value="SKIPPED">SKIPPED</option>
+					<option value="PROCESSING">PROCESSING</option>
+					<option value="STOPPED">STOPPED</option>
+				</select>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="200" id="tableAH7" class="browseListHeaderName">
+				`[KPODOCEXTENSION.Restart_Option]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="200" id="tableAH8" class="browseListHeaderName">
+				`[KPODOCEXTENSION.Remove_Option]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+		</tr>
+	</thead>
+	<tbody id="pq_tbody">
+	
+	<!-- CYCLE 1 FOR LIGHT PKGS (BULK_UPLOAD_SETTING) -->
+	;for item in .DataA
+	
+	;if (.CurUser!=item.USERID&&(item.STATUS!='WAITING'&&item.STATUS!='PROCESSING'&&item.STATUS!='STOPPED'))&&(!.fprgctx.fDbConnect.HasByPassPerm())
+		;continue
+	;end
+	;if (item.DOC_CNT==item.SET_CNT)&&(.fSetCount <= item.SET_CNT)&&	\
+		;(	(.fTimeFrom<.fTimeTo && ctime>.fTimeFrom && ctime<.fTimeTo)||	\
+		;	(.fTimeFrom>=.fTimeTo && (ctime>.fTimeFrom||ctime<.fTimeTo))	) 
+		;continue
+	;end
+	
+	<tr class="browseRow1 STATUS_`item.STATUS` `.CurUser == item.USERID?'my_row':' '`">
+		
+		<td><img src="`img`webdoc/facetvol.gif" alt="Package" border="0">
+			<a class="btncursor"	target="_blank" 
+				href="`.URL()`?func=kpodocex.importDocumentPackages&action=checkPackage&sourceType=local&nextUrl=%2Fotcs%2Flivelink%2Eexe%3Ffunc%3Dll%26objID%3D142814%26objAction%3Dbrowse&packageId=`item.PACKAGE_ID`&viewType=1">
+			`item.PKG_NAME`
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+				
+		<td><img src="`img`guy.gif" alt="User" border="0">
+			<a class="btncursor" 
+				href="#"
+				onclick= "window.open('`.URL()`?func=user.userdialog&userID=`item.USERID`','name','width=600,height=450');return false">
+			//`item.LAST_N`, `item.FIRST_N`, (`item.USERNAME`) // 1 sposob
+			//;;call <htmlPrefix + 'douserdialog.html'>( recNotify.CREATEDBY ) // 2 sposob
+			
+			// user name in table like system user name view
+			;;call <htmlPrefix1 + 'douserdialog.html'>( item.USERID ) 
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>				
+		
+		<td>`item.CR_DT!=Undefined?Date.DatetoString(item.CR_DT, '%d.%m.%Y %H:%M:%S'):''`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+	
+		<td>
+			;if (item.ST_DT!=Undefined)	
+				`Date.DatetoString(item.ST_DT, '%d.%m.%Y %H:%M:%S')`
+			;else	
+				&nbsp;
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>			
+								
+		<td >
+			;if (item.END_DT!=Undefined)	
+				`Date.DatetoString(item.END_DT, '%d.%m.%Y %H:%M:%S')` 
+			;else
+				&nbsp;
+			;end
+		</td>	
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.DOC_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.SET_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td class="`item.STATUS`" align="center">`item.STATUS`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+				
+		<td align="center">
+			;if (item.STATUS == 'ERROR' or item.STATUS == 'SKIPPED')
+				<button id="btnrestart`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size" onclick="opndlg(`item.PACKAGE_ID`, 'restart', '`item.PKG_NAME`');" value="restart">
+					<div class="style_btn_text">
+						<img src="`img`webnode/modified.gif" alt="Restart" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Restart_the_package_in_queue]`
+					</div>
+				</button>
+			;elseif (item.STATUS == 'WAITING')
+				<button id="btnstop`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size" onclick="opndlg(`item.PACKAGE_ID`, 'stop', '`item.PKG_NAME`');" value="stop">
+					<div class="btncursor style_btn_text">
+						<img src="`img`kpodocextension/img/pause.png" alt="Stop" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Stop_the_package_in_queue]`
+					</div>	
+				</button>
+			;elseif (item.STATUS == 'STOPPED')
+				<button id="btnstart`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size" onclick="opndlg(`item.PACKAGE_ID`, 'start', '`item.PKG_NAME`');" value="start">
+					<div class="btncursor style_btn_text">
+						<img src="`img`kpodocextension/img/play.png" alt="Start" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Start_the_package_in_queue]`
+					</div>
+				</button>
+			;else
+				<div>---------------</div>
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+				
+		<td align="center">
+			;if (item.STATUS == 'WAITING' or item.STATUS == 'ERROR' or item.STATUS == 'SKIPPED' or item.STATUS == 'STOPPED')					
+				<button id="btnremove`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_text" onclick="opndlg(`item.PACKAGE_ID`, 'delete', '`item.PKG_NAME`');" value="remove">
+					<div class="style_btn_text">
+						<img src="`img`multifile/failure.gif" alt="Remove" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Remove_the_package_from_queue]`
+					</div>
+				</button>
+			;else
+				<div>---------------</div>
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+	</tr>
+	
+	;end
+	<!-- END OF CYCLE 1 -->
+	
+	<!-- CYCLE 2 FOR BIG PKGS (BULK_UPLOAD_SETTING) -->
+	;for item in .DataA
+	
+	;if item.STATUS!='WAITING'&&item.STATUS!='STOPPED'
+		;continue
+	;end
+	;if !(	(item.DOC_CNT==item.SET_CNT)&&(.fSetCount <= item.SET_CNT)&&	\
+		;(	(.fTimeFrom<.fTimeTo && ctime>.fTimeFrom && ctime<.fTimeTo)||	\
+		;	(.fTimeFrom>=.fTimeTo && (ctime>.fTimeFrom||ctime<.fTimeTo))	)) 
+		;continue
+	;end
+	
+	<tr class="browseRow1 STATUS_`item.STATUS` `.CurUser == item.USERID?'my_row':' '`">
+			
+		<td><img src="`img`webdoc/facetvol.gif" alt="Package" border="0">
+			<a class="btncursor"	target="_blank" 
+				href="`.URL()`?func=kpodocex.importDocumentPackages&action=checkPackage&sourceType=local&nextUrl=%2Fotcs%2Flivelink%2Eexe%3Ffunc%3Dll%26objID%3D142814%26objAction%3Dbrowse&packageId=`item.PACKAGE_ID`&viewType=1">
+			`item.PKG_NAME`
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td><img src="`img`guy.gif" alt="User" border="0"><a class="btncursor" 
+				href="#"
+				onclick= "window.open('`.URL()`?func=user.userdialog&userID=`item.USERID`','name','width=600,height=450');return false">
+			;;call <htmlPrefix1 + 'douserdialog.html'>( item.USERID ) 
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>`item.CR_DT!=Undefined?Date.DatetoString(item.CR_DT, '%d.%m.%Y %H:%M:%S'):''`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>
+			;if (item.ST_DT!=Undefined)
+				`Date.DatetoString(item.ST_DT, '%d.%m.%Y %H:%M:%S')`
+			;else	
+				&nbsp;
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>
+			;if (item.END_DT!=Undefined)
+				`Date.DatetoString(item.END_DT, '%d.%m.%Y %H:%M:%S')` 
+			;else
+				&nbsp;
+			;end
+		</td>	
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.DOC_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.SET_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td class="`item.STATUS`" align="center">`item.STATUS`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">
+			;if (item.STATUS == 'ERROR' or item.STATUS == 'SKIPPED')
+				<button id="btnrestart`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size style_btn_text" onclick="opndlg(`item.PACKAGE_ID`, 'restart', '`item.PKG_NAME`');" value="restart">
+					<div class="style_btn_text">
+						<img src="`img`webnode/modified.gif" alt="Remove" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Restart_the_package_in_queue]`
+					</div>
+				</button>
+			;elseif (item.STATUS == 'WAITING')
+				<button id="btnstop`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size style_btn_text" onclick="opndlg(`item.PACKAGE_ID`, 'stop', '`item.PKG_NAME`');" value="stop">
+					<div class="style_btn_text">
+						<img src="`img`kpodocextension/img/pause.png" alt="Stop" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Stop_the_package_in_queue]`
+					</div>
+				</button>
+			;elseif (item.STATUS == 'STOPPED')
+				<button id="btnstart`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_size style_btn_text" onclick="opndlg(`item.PACKAGE_ID`, 'start', '`item.PKG_NAME`');" value="start">
+					<div class="style_btn_text">
+						<img src="`img`kpodocextension/img/play.png" alt="Start" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Start_the_package_in_queue]`
+					</div>
+				</button>
+			;else
+				<div>---------------</div> 
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">
+			;if (item.STATUS == 'WAITING' or item.STATUS == 'ERROR' or item.STATUS == 'SKIPPED' or item.STATUS == 'STOPPED')					
+				<button id="btnremove`item.PACKAGE_ID`" class="btncursor style_buttons style_btn_text" onclick="opndlg(`item.PACKAGE_ID`, 'delete', '`item.PKG_NAME`');" value="remove">
+					<div class="style_btn_text">
+						<img src="`img`multifile/failure.gif" alt="Remove" border="0" width="12" height="12">
+						&nbsp`[KPODOCEXTENSION.Remove_the_package_from_queue]`
+					</div>
+				</button>
+			;else
+				<div>---------------</div>
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+	</tr>
+	
+	;end
+	<!-- END OF CYCLE 2 -->
+	
+	</tbody>
+	</table>
+	<table id="TableAH" class="stTable" border="0" cellpadding="0" cellspacing="0"></table> <!-- fixed header TableA -->
+</div> 
+<!--tabs-1 END-->
+
+<!--tabs-2 START-->
+<div id="tabs-2">
+	
+	<div>
+		;if (isFeature(.fArgs, "sFrDt") && isFeature(.fArgs, "sToDt") && isDefined(.fArgs.sToDt) && isDefined(.fArgs.sFrDt) )
+			View Processed Packages 
+			from 
+			<input id="viewfilterFromDate" name="FrDt" type="text" value="`.dtpckFrDt`"> 
+			to
+			<input id="viewfilterToDate" name="ToDt" type="text" value="`.dtpckToDt`">
+		;else
+			View Processed Packages 
+			from 
+			<input id="viewfilterFromDate" name="FrDt" type="text" value="`Date.DatetoString(.FilterFromDate, '%d.%m.%Y')`"> 
+			to
+			<input id="viewfilterToDate" name="ToDt" type="text" value="`Date.DatetoString(.FilterToDate, '%d.%m.%Y')`">
+		;end
+			<button class="button" id="btnfltdate" name="DtFlt" class="btncursor" type="button" onclick="btnfltdate();">Apply filter</button>
+		<div id="rcB">Rows Count:  
+			<span id="rowcounterB">xxx</span>
+		</div>
+	</div>
+	
+	<table id="TableB" class="stTable" border="0" cellpadding="0" cellspacing="0">
+	<thead>
+		<tr class="browseListHeader">
+			<td id="tableBH1" class="browseListHeaderName">`[KPODOCEXTENSION.Package_Name]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td id="tableBH2" class="browseListHeaderName">`[KPODOCEXTENSION.User_Name]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td id="tableBH3" class="browseListHeaderName">`[KPODOCEXTENSION.Create_date]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td id="tableBH4" class="browseListHeaderName">`[KPODOCEXTENSION.Start_date]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td id="tableBH5" class="browseListHeaderName">`[KPODOCEXTENSION.End_date]`
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="55" id="tableBH7" class="browseListHeaderName">
+				<div align="center">Document count</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+			
+			<td width="55" id="tableBH8" class="browseListHeaderName">
+				<div align="center">Set<br>count</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>			
+			
+			<td id="tableBH6" class="browseListHeaderName">
+				<div align="center">`[KPODOCEXTENSION.Status]`</div>
+			</td>
+			<td width="1%" class="cellDivider" background="`img`table-header-divider.gif">
+				<img height="19" alt="" src="`img`px.gif" width="2" border="0">
+			</td>
+		</tr>
+	</thead>
+	<tbody class="TableB">
+		
+	<!-- CYCLE FOR PROCESSED PKGS -->
+	;for item in .DataB
+	
+	<tr class="browseRow1">
+		
+		<td><img src="`img`webdoc/facetvol.gif" alt="Package" border="0">
+			<a class="btncursor"	target="_blank" 
+				href="`.URL()`?func=kpodocex.importDocumentPackages&action=checkPackage&sourceType=local&nextUrl=%2Fotcs%2Flivelink%2Eexe%3Ffunc%3Dll%26objID%3D142814%26objAction%3Dbrowse&packageId=`item.PACKAGE_ID`&viewType=1">
+			`item.PKG_NAME`
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td><img src="`img`guy.gif" alt="User" border="0">
+			<a class="btncursor" 
+				href="#"
+				onclick= "window.open('`.URL()`?func=user.userdialog&userID=`item.USERID`','name','width=600,height=450');return false">
+			;;call <htmlPrefix1 + 'douserdialog.html'>( item.USERID ) 
+			</a>
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>
+			;if (item.CR_DT!=Undefined)	
+				`Date.DatetoString(item.CR_DT, '%d.%m.%Y %H:%M:%S')`
+			;else
+				&nbsp;
+			;end
+		</td>	
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>
+			;if (item.ST_DT!=Undefined)
+				`Date.DatetoString(item.ST_DT, '%d.%m.%Y %H:%M:%S')`
+			;else
+				&nbsp;
+			;end
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td>
+			;if (item.END_DT!=Undefined)	
+				`Date.DatetoString(item.END_DT, '%d.%m.%Y %H:%M:%S')`
+			;else
+				&nbsp;
+			;end
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.DOC_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.SET_CNT`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+		
+		<td align="center">`item.STATUS`
+		</td>
+		<td class="cellDivider">
+			<img height="1" alt="" src="`img`px.gif" width="2" border="0">
+		</td>
+	</tr>
+	
+	;end
+	<!-- END OF CYCLE PROCESSED PKGS -->
+		
+	</tbody>
+	</table>
+	<table id="TableBH" class="stTable" border="0" cellpadding="0" cellspacing="0"></table> <!-- fixed header TableB -->	
+</div>
+<!--tabs-2 END-->
+
+</div>
+<!--tabs END-->
+	
+<div id="dialog" title="Confirm Dialog">
+  <p id="mydlg"></p>
+</div>
+
+<form id="myform" action="`.URL()`" class="stform">
+	<input id="func" type="hidden" name="func" value="kpodocex.BulkPkgsQueueViewer">
+	<input id="queue_action" type="hidden" name="action" value="">
+	<input id="pkgnumber" type="hidden" name="pkgnumber" value="">
+	<input id="sfromdate" type="hidden" name="sFrDt" value="">
+	<input id="stodate" type="hidden" name="sToDt" value="">
+	<input id="selTab" type="hidden" name="selTab" value="`%LisFeature(.fArgs,'selTab')?.fArgs.selTab:0`">
+</form>
+
+;;call <htmlPrefix + 'adminfoot.html'>
+<script src="`img`kpodocextension/queue/app.js"></script>

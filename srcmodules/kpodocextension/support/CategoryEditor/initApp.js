@@ -1,0 +1,1 @@
+var app = angular.module('catsApp', ['MavAngularDirectives', 'Directives', 'DirectivesAttributes', 'DirectivesAttributes2', 'DirectivesAttributes3', 'ngSanitize'] );

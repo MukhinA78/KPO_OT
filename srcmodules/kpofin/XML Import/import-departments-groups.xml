@@ -1,0 +1,2618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+	<groups>
+		<group>
+			<groupName>Finance : Invoice : Department approval : General Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>SakpuM</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Public Relations</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SuleiE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Uralsk Office</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Almaty Office</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Legal Affairs</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>YessMi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>ShaimAi</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Astana Office</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production Enhancement</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MakhmS</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Business Governance Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>SakpuM</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MikhaA</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Human Resourses Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>GabduR</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>AbdraMi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>IsniyG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>UmbetMe</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MyrzaA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MukhiZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TureyA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>RazakE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Contract and Procurement Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>YeremG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>IbragU</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Corporate Affairs and HSE Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KirillY</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KonyrG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Government Relations and Corporate Affairs</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSEQ Controllership</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KirillY</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KonyrG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Corporate Environment</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Astana Office - Secretariat</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MakhmS</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Vice General Director BS</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MakhmS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SuleiE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Local Content Development Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>SuleiE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Well Operations</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KukeyM</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MadiyD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SugurA</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Petroleum Engineering</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BisseG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>RabaAi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KanalZ</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Engineering</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Unit 3</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Unit 2</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Export System</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Gathering System</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - KCC</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - KPC</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Maintenance</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Power System Group</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Maintenance Management</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Waste Disposal</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Quality Assurance</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Operations Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Petroleum Engineering London Management</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Power Generation Plant</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Infrastructure and Services</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AbdraMi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TureyA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>RazakE</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>GabduDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SartaAi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MukhiZ</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Integrated Operations Planning</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Production - Export System Atyrau</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development Planning London</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Warehouse</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Loss Prevention P and M Department</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : KATS - Bolshoi Chagan</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : 4th Train Group Aksai</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Geo-Ecological</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BisseG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>RabaAi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KanalZ</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Warehouse and Materials</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>YeremG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>IbragU</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Operations Environment</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Manpower London</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Shutdown and Planning</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Business Services</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Plant Enhancement</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Unit 2 Material Replacement Project - Uralsk</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : ECO-Centre</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BelyaO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YessAm</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BabayDi</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JambuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KireyO</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TarzhA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeleusD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KenzhMar</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : General Projects</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KaziyN</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>StadnM</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Safety</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Security</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Environmental and Health</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Regulatory Affairs</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - Management System</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HSE - SPZ</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Reservs Re-Determination</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Executive Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : KPC Gas Debottlenecking Project</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KhairN</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Unit 2 Project</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>SafiyZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BuleyA</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Sour Gas Liquids Treatment Project Department</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : 5th ICP</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MurtazN</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BuleyA</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : PDD Astana</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : 4TH TRAIN</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Marketing Aksai</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AmrulA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BrukI</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>ProkoD</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Marketing Moscow</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Marketing Transportation</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Marketing London</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : For Problem Invoices Only</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Human Resources</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : General Services</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Procurement and Logistics</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Vendor Development and Qualification</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : IT and T</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>YulayY</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BorchT</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>GibatN</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Information Management</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Services Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : IT London</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : HR Services</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : SAP Project</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Services HSE</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Aksai Consolidation</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Finance and Control</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AbiloA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BakauE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Business Planning</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Tax</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AbiloA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BakauE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Corporate Governance</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Finance Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AbiloA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BakauE</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Budget and Reporting</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development Director</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - Finance Controller</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - Quality Assurance and Control</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - Unit 2</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - KPC</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - Export Pipeline</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - PSG</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - Engineering</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Development - London</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>At current time undefined</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Public Relations</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>DoshaG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Asset Integrity</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KirillY</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KonyrG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : General Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Public Relations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Uralsk Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Almaty Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Legal Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Astana Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production Enhancement</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Business Governance Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Human Resourses Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Contract and Procurement Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Corporate Affairs and HSE Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Government Relations and Corporate Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSEQ Controllership</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Corporate Environment</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Astana Office - Secretariat</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Vice General Director BS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Local Content Development Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Well Operations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Petroleum Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Unit 3</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Unit 2</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Export System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Gathering System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - KCC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - KPC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Maintenance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Power System Group</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Maintenance Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Waste Disposal</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Quality Assurance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Operations Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Petroleum Engineering London Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Power Generation Plant</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Infrastructure and Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Integrated Operations Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Production - Export System Atyrau</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development Planning London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Warehouse</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Loss Prevention P and M Department</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : KATS - Bolshoi Chagan</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : 4th Train Group Aksai</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Geo-Ecological</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Warehouse and Materials</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Operations Environment</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Manpower London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Shutdown and Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Business Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Plant Enhancement</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Unit 2 Material Replacement Project - Uralsk</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : ECO-Centre</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : General Projects</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Safety</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Security</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Environmental and Health</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Regulatory Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - Management System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HSE - SPZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Reservs Re-Determination</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Executive Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : KPC Gas Debottlenecking Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Unit 2 Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Sour Gas Liquids Treatment Project Department</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : 5th ICP</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : PDD Astana</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : 4TH TRAIN</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Marketing Aksai</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Marketing Moscow</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Marketing Transportation</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Marketing London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : For Problem Invoices Only</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Human Resources</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : General Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Procurement and Logistics</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Vendor Development and Qualification</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : IT and T</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Information Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Services Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : IT London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : HR Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : SAP Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Services HSE</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Aksai Consolidation</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Finance and Control</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Business Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Tax</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Corporate Governance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Finance Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Budget and Reporting</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - Finance Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - Quality Assurance and Control</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - Unit 2</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - KPC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - Export Pipeline</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - PSG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Development - London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Public Relations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval : Asset Integrity</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : AP Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>UtepbR</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Accountants</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BayekT</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>ChernIr</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>DavleA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>JumagL</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KadirR</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KairgB</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KaldyG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KalmuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KomanZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KulikS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KuspaG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>RyzhoV</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>VassiMa</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Senior Accountants</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>IskalNu</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KalmuS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BekteD</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Section head</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KhussAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>UtegeN</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Registrators</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>KulikS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>MukasG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Treasury accountant</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>BakisD</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>TukhvG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KuyusA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>PogorV</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>AltynZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>AmantMa</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>GerasI</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Document control specialist</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>AdiloAin</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>ArstaKl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SultaR</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>SegizN</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Only Finance</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : AP Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Section head</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Senior Accountants</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Accountants</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Registrators</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : AP Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Section head</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Senior Accountants</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Accountants</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Department approval</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Registrators</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Only Finance</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+	</groups>
+</content>

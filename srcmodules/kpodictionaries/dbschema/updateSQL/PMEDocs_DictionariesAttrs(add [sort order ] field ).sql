@@ -1,0 +1,7 @@
+IF NOT EXISTS ( SELECT * FROM INFORMATION_SCHEMA.COLUMNS 
+		WHERE TABLE_NAME='PMEDocs_DictionariesAttrs' AND COLUMN_NAME='SortOrder' ) 
+BEGIN 
+	ALTER TABLE [PMEDocs_DictionariesAttrs] 
+		ADD [SortOrder] [int] 
+		CONSTRAINT PMEDocs_DictionariesAttrs_SortOrder_Default DEFAULT 10000 WITH VALUES;
+END;

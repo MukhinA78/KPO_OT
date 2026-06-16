@@ -1,0 +1,425 @@
+;;webscript scores
+	<!-- File: kpodocextension/digitalcatalog/creationwf/index.html -->
+	;Dynamic		request			= .fRequest
+	;Object			prgCtx			= .fPrgCtx
+	;String			htmlPrefix		= .HTMLPrefix()
+	;Assoc			response		= .fResponse
+	;Object			webNode			= request.webNode
+	;Assoc			data			= response.data
+	;Record			nodeRec			= data.nodeRec
+	;String			dirtyFlag		= Undefined
+	;String			superHTMLPrefix	= .Module( 'webnode').HTMLPrefix()
+	;Assoc			displayParams
+	;Integer		rowparity		= 0
+	;String			img				= .Img()
+	;String			urlPrefix		= .Url()
+	;String			nextUrl			= .fArgs.nextUrl
+	;integer		parentNodeID = ( isDefined( nodeRec ) && isFeature( nodeRec, "DataID" ) ) ? nodeRec.DataID : undefined
+	
+	<link rel="stylesheet" href="`img`kpodocextension\DigitalCatalog\CreationWF\app.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\dropzone\dropzone.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\datetimepicker-master\jquery.datetimepicker.css">
+	<link rel="stylesheet" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+	<link rel="stylesheet" href="`img`sscommon\js\libs\jsgrid-1.5.3\dist\jsgrid-theme.min.css" />
+	
+	<table width="100%" cellspacing="0" cellpadding="0" border="0" class="mainBodyContent">
+		<tr>
+			<td>
+			;;call <superHTMLPrefix + 'infotabs.html'>( 'CreationWF', webNode.InfoCmds( prgCtx, nodeRec ), request, nodeRec, dirtyFlag )
+			</td>
+		</tr>
+		
+		;;call <htmlPrefix + "box.html">( "BEGIN_TAB" )
+		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+		
+		<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="1"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+		
+			<td ng-app="ddApp" ng-controller="mainCtrl">
+				
+				<modal-message directive-scope="modalScope"></modal-message>
+				<edit-big-text
+					id="editTextDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/edit.png"
+					name-validator	=	''
+					ng-model		=	"textData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"editTextDialog">
+				</edit-big-text>
+				<upload-files
+					id="uploadFilesDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/add.png"
+					name-validator	=	''
+					server-func		=	"ddcatalog.uploadFile"
+					ng-model		=	"fileData"
+					message-scope	=	"modalScope"
+					directive-scope	=	"uploadFilesDialog">
+				</upload-files>
+				<edit-task-comment
+					id="editTaskCommentDialog"
+					header-text		=	""
+					img-prefix		=	"`img`"
+					extension		=	""
+					header-src		=	"`img`kpodocextension/img/edit.png"
+					message-scope	=	"modalScope"
+					directive-scope	=	"editTaskCommentDialog">
+				</edit-task-comment>
+				<div id="initialContainer" style="display:none;">
+					<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+						
+						<div	ng-if="!( wf.WorkID > 0 )"
+								style="width:100%;height:100%;display: table;align-items: center;text-align: center;">
+							<div style="width:100%;height:100%;display: table-cell; vertical-align: middle;">
+								<h1 style="color:gray;">For create MDR project press button "Initiate WF".</h1>
+							</div>
+						</div>
+						
+						<div ng-if="( wf.WorkID > 0 )" class="panel-container" id="mainLayout"style="border-left:0px!important;border-right:0px!important;border-top:0px!important;">
+							<div class="panel-left resizable" id="panel-left" ng-style="leftPanelContainer()">
+								<!--left panel-->
+								
+								<div id="templatesGrid" ng-style="leftPanel()">
+									<!-- currentTaskID != mainTaskID -->
+									<!--wf.IsGroupStep || WFStatusButtons.length == 0-->
+									<category
+										ng-model="mainAttrs.attrs"
+										prefix="mainPrefix"
+										ext-model="mainAttrs.attrsExt"
+										img-prefix="imgPrefix"
+										readonly="wf.IsGroupStep || WFStatusButtons.length == 0"
+										dirty="dirty"
+										modal-scope="modalScope"
+										app-model="model"
+										edit-text-dialog="editTextDialog"
+										app-scope="$parent">
+									</category>
+									<!--wf.IsGroupStep || currentTaskID != mainTaskID || WFStatusButtons.length == 0-->
+									<category 
+										ng-model="stepAttrs.attrs"
+										prefix="stepPrefix"
+										ext-model="stepAttrs.attrsExt"
+										img-prefix="imgPrefix"
+										dirty="dirty"
+										readonly="wf.IsGroupStep || currentTaskID != mainTaskID || WFStatusButtons.length == 0"
+										data-changed="1==2"
+										modal-scope="modalScope"
+										app-model="model"
+										edit-text-dialog="editTextDialog"
+										app-scope="$parent">
+									</category>
+								</div>
+								<table border="0" cellspacing="0" cellpadding="0" width="100%">
+									<tr><td class="tblBackground" style="border-right:0px!important;border-left:0px!important;border-bottom:0px!important;">
+										<table border="0" cellspacing="1" cellpadding="0" width="100%">
+											<tr><td class="tblForeground">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">
+													<tr class="adminBoxTitleBar">
+														<td style="width:100%;"></td>
+														<td colspan="4" align="center">
+															<button class="button"
+																	ng-disabled="!dirty"
+																	ng-click="saveAttrs()"
+																	class="button"
+																	style="vertical-align: middle; padding-left: 5px; width:80px;">
+																<img	ng-src="`img`kpodocextension/img/save.png"
+																		width="16" height="16" style="float: left;">
+																<div style="padding-top:1px;padding-left:5px;float: right;">Save</div>
+															</button>
+														</td>
+														<td colspan="4" align="center">
+															<button class="button"
+																	ng-disabled="!prevEnabled"
+																	ng-click="showPrevAttrs()"
+																	class="button"
+																	style="vertical-align: middle; padding-left: 5px; width:95px;">
+																<img	ng-src="`img`kpodocextension/img/previos.png"
+																		width="16" height="16" style="float: left;">
+																<div style="padding-top:1px;padding-left:5px;float: right;">Previos</div>
+															</button>
+														</td>
+														<td colspan="4" align="center">
+															<button class="button"
+																	ng-disabled="!nextEnabled"
+																	ng-click="showNextAttrs()"
+																	class="button"
+																	style="vertical-align: middle; padding-right: 5px; width:95px;">
+																<img	ng-src="`img`kpodocextension/img/next.png"
+																		width="16" height="16" style="float: right;">
+																<div style="padding-top:1px;padding-left:5px;float: left;">Next</div>
+															</button>
+														</td>
+													</tr>
+												</table>
+											</td></tr>
+										</table>
+									</td></tr>
+								</table>
+							</div>
+							
+							
+							<!-- VERICAL SPLITTER <<-->
+							
+							
+							<div class="splitter-v" id="splitter-center">
+								<div style="float: right;margin:1px;height:14px;">
+									<img class="hoveredimg"	ng-src="`img`kpodocextension/DigitalCatalog/img/arrow-right.png"
+										ng-click="resizeRight()"
+										width="12" height="12">
+									</div>
+								<div style="float: right;margin:1px;height:14px;">
+									<img class="hoveredimg"	ng-src="`img`kpodocextension/DigitalCatalog/img/arrow-left.png"
+										ng-click="resizeLeft()"
+										width="12" height="12">
+								</div>
+							</div>
+							
+							
+							<!-- VERICAL SPLITTER >>-->
+							
+							
+							<div	class="panel-right well well-sm"
+									id="panel-right"
+									ng-style="rightPanel()" style="display: block;overflow: auto;overflow-x: hidden;min-height: 100px;">
+								
+								
+								<!--WF panel <<-->
+								
+								
+								<work-status
+									wf="wf"
+									message-scope="modalScope"
+									cstatuses="c_statuses"
+									app-scope="$parent">
+								</work-status>
+								
+								
+								<!--WF panel >>-->
+								
+								
+								<!--Attachments panel-->
+								<attachments
+									files-list="filesList"
+									message-scope="modalScope"
+									upload-files-dialog="uploadFilesDialog"
+									readonly="wf.IsGroupStep || WFStatusButtons.length == 0"
+									app-scope="$parent"
+									isadmin="isAdmin"
+									node="nodeID">
+								</attachments>
+								<!--Attachments panel-->
+								<!--right panel-->
+							</div>
+						</div>
+					</div>
+					<table border="0" cellspacing="0" cellpadding="0" width="100%">
+						<tr><td class="tblBackground" style="border:0px!important;">
+							<table border="0" cellspacing="1" cellpadding="0" width="100%">
+								<tr><td class="adminBoxTitleBar" align="center">
+									
+									<table width="100%" border="0" cellspacing="0" cellpadding="0" ng-if="!( wf.WorkID > 0 )">
+										<tr class="adminBoxTitleBar">
+											<td colspan="4" align="center">
+												<input	type="button"
+														class="button"
+														ng-click="initiateMDRWF()"
+														value="Initiate WF" />
+											</td>
+										</tr>
+									</table>
+									
+									<table width="100%" border="0" cellspacing="0" cellpadding="0" ng-if="( wf.WorkID > 0 )">
+										<tr class="adminBoxTitleBar">
+											<!--
+											<td style="min-width:100px;" ng-if = "isAdmin">
+												<a href="`urlPrefix`?func=ddcatalog.settings">
+													Digital catalog
+												</a>
+											</td>
+											-->
+											<td ng-if = "isAdmin" style="text-align: left;">
+												<div class="dropup">
+													<button class="dropbtn">
+														<img	ng-src="`img`kpodocextension/DigitalCatalog/img/Admin1.png"
+															width="20" height="20" style="float: left;">
+														&nbsp;&nbsp;Admin
+													</button>
+													<div class="dropup-content">
+														<a href="#" ng-click="createImmediately()">
+															<img	ng-src="`img`kpodocextension/img/config.png"
+																width="16" height="16" style="float: left;">
+															&nbsp;&nbsp;Create Immediately
+														</a>
+														<a href="#" ng-click="generateDocsXLSXList()" class="odd">
+															<img	ng-src="`img`kpodocextension/img/config.png"
+																width="16" height="16" style="float: left;">
+															&nbsp;&nbsp;Generate XLSX Document List
+														</a>
+														<a href="#" ng-click="generateDocsListZIP()">
+															<img	ng-src="`img`kpodocextension/img/config.png"
+																width="16" height="16" style="float: left;">
+															&nbsp;&nbsp;Generate ZIP Documents
+														</a>
+														<a href="`urlPrefix`?func=ddcatalog.settings" class="odd">
+															<img	ng-src="`img`kpodocextension/img/config.png"
+																width="16" height="16" style="float: left;">
+															&nbsp;&nbsp;Digital catalog
+														</a>
+													</div>
+												</div>
+											</td>
+											
+											<!--
+											<td ng-if = "isAdmin">
+												<button class="button"
+														
+														ng-click="createImmediately()"
+														style="vertical-align: middle; padding-left: 5px; width:150px;">
+													<img	ng-src="`img`kpodocextension/img/config.png"
+															width="16" height="16" style="float: left;">
+													<div style="padding-top:1px;padding-left:5px;float: right;">Create Immediately</div>
+												</button>
+											</td>
+											<td ng-if = "isAdmin">
+												<button class="button"
+														
+														ng-click="generateDocsXLSXList()"
+														style="vertical-align: middle; padding-left: 5px; width:210px;">
+													<img	ng-src="`img`kpodocextension/img/config.png"
+															width="16" height="16" style="float: left;">
+													<div style="padding-top:1px;padding-left:5px;float: right;">Generate XLSX Document List</div>
+												</button>
+											</td>
+											<td ng-if = "isAdmin">
+												<button class="button"
+														
+														ng-click="generateDocsListZIP()"
+														style="vertical-align: middle; padding-left: 5px; width:180px;">
+													<img	ng-src="`img`kpodocextension/img/config.png"
+															width="16" height="16" style="float: left;">
+													<div style="padding-top:1px;padding-left:5px;float: right;">Generate ZIP Documents</div>
+												</button>
+											</td>
+											-->
+											<td style="width:40%;" align="right">
+												<button class="button"
+														ng-disabled="dirty"
+														ng-click="refreshPage()"
+														style="vertical-align: middle; padding-left: 5px; width:130px;">
+													<img	ng-src="`img`kpodocextension/DigitalCatalog/img/refresh.png"
+															width="16" height="16" style="float: left;">
+													<div style="padding-top:1px;padding-left:5px;float: right;">Refresh Page</div> 
+												</button>
+											</td>
+											<td ng-if = "isDCAdmin && wf.WF_Status == 2 && wf.TaskID != ms.stepsOrder[0].stepID" style="width:40%;" align="right">
+												<button class="button"
+														ng-disabled="dirty"
+														ng-click="returnStepBack()"
+														style="vertical-align: middle; padding-left: 5px; width:130px;">
+													<img	ng-src="`img`kpodocextension/DigitalCatalog/img/return.png"
+															width="16" height="16" style="float: left;">
+													<div style="padding-top:1px;padding-left:5px;float: right;">Return Back</div> 
+												</button>
+											</td>
+											<td style="padding:0px;" align="center">
+												<div class="buttonBlock"
+													
+													ng-if="wf.WF_Status == 2 && WFStatusButtons.length > 0">
+													<table border="0" cellspacing="1" cellpadding="0">
+														<tr>
+															<td ng-repeat="x in WFStatusButtons" style="padding:0px;">
+																<input	type="button"
+																		class="button"
+																		ng-disabled="dirty"
+																		ng-click="taskDone( x.xAction, x.Disposition )" 
+																		value="{{x.Value}}"/>
+															</td>
+															<td style="padding:0px;" ng-if="WFStatusButtons.length > 0">
+																<button class="button"
+																		ng-if = "!dataCanged"
+																		ng-disabled="dirty"
+																		ng-click="editTaskComment()"
+																		style="vertical-align: middle; padding-left: 5px; width:160px;">
+																	<img	ng-src="`img`kpodocextension/img/edit_blue.png"
+																			width="16" height="16" style="float: left;">
+																	<div style="padding-top:1px;padding-left:5px;float: right;">Edit task comment</div>
+																</button>
+																<button class="button"
+																		ng-if = "dataCanged"
+																		ng-disabled="dirty"
+																		ng-click="editTaskComment()"
+																		ng-disabled="true"
+																		style="vertical-align: middle; padding-left: 5px; width:150px;">
+																	<img	ng-src="`img`kpodocextension/img/edit_blue.png"
+																			width="16" height="16" style="float: left;">
+																	<div style="padding-top:1px;padding-left:5px;float: right;">Edit task comment</div>
+																</button>
+															</td>
+														</tr>
+													</table>
+												</div>
+											</td>
+											<td style="width:50%;"></td>
+										</tr>
+									</table>
+								</td></tr>
+							</table>
+						</td></tr>
+					</table>
+				</div>
+			</td>
+		<tr>
+		
+		;;call <htmlPrefix + "box.html">( "END_SECTION", displayParams )
+		;;call <htmlPrefix + "box.html">( "END_TAB" )
+	</table>
+	
+	<script>
+		var gv = {
+			nodeID: `nodeRec.DataID`,
+			cs:`%Lweb.toJSON( data.cs )`,
+			ms:`%Lweb.toJSON( data.ms )`,
+			isAdmin:`data.isAdmin`,
+			isDCAdmin:`data.isDCAdmin`,
+			urlPrefix : "`urlPrefix`",
+			imgPrefix : "`img`"
+		};
+	</script>
+	
+	<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+	<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/colResizable.js"></script>
+	<script>
+		var $x = jQuery.noConflict();
+	</script>
+	<script src="`img`sscommon\js\libs\jquery-3.1.1.min.js"></script>
+	<script src="`img`sscommon\js\libs\jquery.resizable.min.js"></script>
+	<script>
+		var jQ = jQuery.noConflict();
+		$ = $x;
+	</script>
+	<script src="`img`sscommon\js\libs\jquery.cookie.js"></script>
+	
+	<script src="`img`sscommon\js\libs\angular.min.js"></script>
+	<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+	<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+	<script src="`img`sscommon\js\libs\bluebird.js"></script>
+	<script src="`img`sscommon\js\libs\moment.js"></script>
+	<script src="`img`sscommon\js\libs\dropzone\dropzone.js"></script>
+	<script src="`img`sscommon\js\libs\datetimepicker-master\build\jquery.datetimepicker.full.js"></script>
+
+	<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+	<script src="`img`sscommon\js\libs\xlsx.full.min.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directives.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes2.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes3.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributesExt.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\initApp.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\model.js"></script>
+	<script src="`img`kpodocextension\DigitalCatalog\CreationWF\app.js"></script>
+	<!-- End File: kpodocextension/digitalcatalog/creationwf/index.html -->
+;;end

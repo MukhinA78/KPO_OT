@@ -1,0 +1,51 @@
+<mat-form-field class="full-width"  style="width:100%;margin:0px;">
+    <mat-label>{{model.DisplayAttrName}}</mat-label>
+    <table cellspacing="0" cellpadding="0">
+        <tr>
+            <td style="width:100%;padding:0px;">
+                <input matInput [ngModel]="model.displayValue"
+                (click)="showHideRefTable()" (ngModelChange)="model.value = $event" readonly="true">
+                <!--<textarea matInput placeholder="Textarea" [ngModel]="model.displayValue"></textarea>-->
+            </td>
+            <td style="padding:0px;">
+                <img class="hoveredimg" src="/img/kpodictionaries/dictsAppV2/assets/images/upDown.png" matTooltip="Show/Hide dictionary data" width="24" height="24" (click)="showHideRefTable()"/>
+            </td>
+            <td style="padding:0px;">
+                <mat-icon  *ngIf="model.value" aria-hidden="false" fontIcon="close" (click)="clearField()" matTooltip="Clear field"></mat-icon>
+            </td>
+        </tr>
+    </table>
+</mat-form-field>
+<div [ngStyle]="refTableStyle()">
+  <div style="border-left: 2px solid rgb(51, 51, 223);border-bottom: 2px solid rgb(51, 51, 223);border-right: 2px solid rgb(51, 51, 223);">
+    <table mat-table [dataSource]="selectedDataSource" class="mat-elevation-z8">
+      <ng-container *ngFor="let column of selectedDictionaryColumns;" [matColumnDef]="column.dataIndex">
+        <th mat-header-cell *matHeaderCellDef>
+
+          <span *ngIf="!column.filtrable">&nbsp;&nbsp;{{column.text}}</span>
+
+          <mat-form-field *ngIf="column.filtrable" style="width:100%;margin:0px;" matTooltip="Input filter value">
+            <mat-label><img src="/img/kpodictionaries/dictsAppV2/assets/images/search.png" width="20" height="20"/>&nbsp;{{column.text}}</mat-label>
+            <table cellspacing="0" cellpaddinf="0">
+              <tr>
+                <td style="width:100%;padding:0px;">
+                  <input matInput (keyup)="filterchanged($event, column)" [ngModel]="column.fVal" (ngModelChange)="column.fVal = $event" (keyup.enter)="filtersApply()" id="ReferenceTableFieldPrefix_{{model.refDictId}}_{{column.dataIndex}}"/>
+                </td>
+                <td style="padding:0px;">
+                  <img src="/img/kpodictionaries/dictsAppV2/assets/images/close2.png"  matTooltip="Clear filter" *ngIf="column.fVal" width="16" height="16" (click)="clearFilter(`ReferenceTableFieldPrefix_${this.model.refDictId}_${column.dataIndex}`, column)"/>
+                </td>
+              </tr>
+            </table>
+          </mat-form-field>
+        </th>
+        <td mat-cell *matCellDef="let element" style="padding-left: 10px;"> {{ element[column.dataIndex] }} </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="selectedDictionaryDisplayedColumns;sticky: true;"></tr>
+      <tr mat-row *matRowDef="let row; columns: selectedDictionaryDisplayedColumns;"
+          (click)="(!dictionarySelection.selected[0] || toString(row) != toString(dictionarySelection.selected[0]))?dictionarySelection.toggle(row):''; selectRecordOfDictionary();" 
+          [ngClass]="{hovered: row.hovered, highlighted: dictionarySelection.isSelected(row)}"
+          (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+      </tr>
+    </table>
+  </div>
+</div>

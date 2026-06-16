@@ -1,0 +1,30 @@
+{
+  "csui/models/server.module/server.module.collection": {
+    "modules": {
+      "kpodocextension": {
+        "version": "1.0"
+      }
+    }
+  },
+  "csui/pages/start/perspective.routing": {
+    "extensions": {
+      "kpodocextension": [
+        "kpodocextension/perspective/kpodocextension/kpodocextension.perspective.router"
+      ]
+    }
+  },
+  "csui/utils/contexts/perspective/perspective.context": {
+    "extensions": {
+      "kpodocextension": [
+        "kpodocextension/perspective/kpodocextension/kpodocextension.perspective.context.plugin"
+      ]
+    }
+  },
+  "csui/models/widget/widget.collection": {
+    "widgets": {
+      "kpodocextension": [
+        "kpodocextension/widgets/ddm"
+      ]
+    }
+  }
+}

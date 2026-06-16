@@ -1,0 +1,22 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\extjs\css\resources\css\ext-all.css" />
+<link rel="stylesheet" type="text/css" href="`img`ssemailsupport\app\app.css" />
+
+<div id="viewport-id" style="width:100%"></div>
+
+<script src="`img`sscommon\js\libs\extjs\js\ext-all-debug.js"/></script>
+<script src="`img`ssemailsupport\app\app.js"></script>
+
+<script>
+	Ext.Loader.setConfig( { enabled:true } );
+	var imgPrefix = "`img`"
+	var urlPrefix = '`urlPrefix`';
+	var gv = {
+		recordsFromToAllXLATEMsg: "`[SSEMAILSUPPORT_LABELS.recordsFromToAllXLATEMsg]`",
+		pageXLATEMsg: "`[SSEMAILSUPPORT_LABELS.pageXLATEMsg]`",
+		ofXLATEMsg: "`[SSEMAILSUPPORT_LABELS.ofXLATEMsg]`",
+		notRecordsXLATEMsg: "`[SSEMAILSUPPORT_LABELS.notRecordsXLATEMsg]`"
+	}
+</script>

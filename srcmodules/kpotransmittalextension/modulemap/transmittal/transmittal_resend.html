@@ -1,0 +1,497 @@
+;;webscript transmittal_resend
+	<!-- File: transmittal/transmittal_resend.html -->
+
+	;Object		webNode
+	;String		image
+	;Record		rec
+	;Assoc		displayParams
+
+	;Record		request		= .fRequest
+	;Assoc		response	= .fResponse
+	;RecArray	recipients	= response.data.recipients
+	;Integer	size		= Length( recipients )
+	;Integer	cnt			= 0;
+	;Object		webNodes	= $WebNode.WebNodes
+	;Integer	rowfactor	= 1
+	;String		img			= .Img()
+	;String		htmlPrefix	= .HTMLPrefix()
+	;Boolean	useAdditionalSettings = FALSE
+	;Integer	coverID = 0
+	
+	;if isFeature(response.data, "updateInfo") && isDefined(response.data.updateInfo)
+		;if response.data.updateInfo.parentName == "1. External Transmittals"
+			;useAdditionalSettings = TRUE
+			;coverID = response.data.updateInfo.coverID
+		;end
+	;end
+
+	<STYLE>
+	select {
+		width:120px; 
+		overflow:hidden; 
+		white-space:pre; 
+		text-overflow:ellipsis;
+		-webkit-appearance: none;
+	   }
+	   option {
+		 border: solid 1px #DDDDDD; 
+	   }
+	.hide {display:none;}
+	 
+	.select-modal-window {
+		display: none; 
+		position: fixed; 
+		z-index: 1; 
+		left: 0;
+		top: 0;
+		width: 100vw; 
+		height: 100vh; 
+		background-color: rgba(0,0,0,0.4); 
+	}
+	
+	.content-modal-window {
+		background-color: #f7f8f8;
+		margin: 100px auto; 
+		padding: 20px;
+		width: 65%; 
+		font-size: 20px;
+		display: flex;
+		justify-content: space-between;
+		border-radius: 15px;
+		border: 6px solid #eaf6fc;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.2), 0 16px 20px rgba(0,0,0,0.2);
+	}
+	#selectedContacts tr td {
+		background: #eaf6fc;
+		border-top: 4px solid f7f8f8;
+		border-bottom: 4px solid f7f8f8;
+	}
+	#selectedContacts tr td:first-child {
+		border-radius: 8px 0px 0px 8px
+	}
+	#selectedContacts tr td:last-child {
+		border-radius: 0px 8px 8px 0px
+	}
+
+
+	</STYLE>
+	
+	<script type="text/javascript" src="`img`checkall.js"></script>
+	<script type="text/javascript">
+	<!--
+		function ContactInfo( contactID )
+		{
+			var url = "`.URL()`?func=recipients.ContactInfo&contactId=" + escape( contactID );
+			var	w	= window.open( url, "ContactInfo", "width=600,height=300,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")
+			if ( w.focus )
+			{
+				w.focus();
+			}
+		}
+
+		function doSubmit( theForm )
+		{
+			var	len		= theForm.elements.length;
+			var	count	= 0;
+
+			for ( var i = 0; i < len; i += 1 )
+			{
+				var e = theForm.elements[ i ];
+				if ( e.name == "contactID" && e.checked )
+				{
+					count += 1;
+				}
+			}
+			if ( count == 0 )
+			{
+				alert( 'Please select at least one recipient.' );
+			}
+			else
+			{
+				disableButtons( theForm )
+				theForm.submit();
+			}
+		}
+		
+		function openModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			$("#SelectContactList").empty();
+			modal.style.display='block';
+		}
+		
+		function closeModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			var list = document.getElementById("SelectContactList");
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			var selectedList = document.getElementById("selectedContacts");
+			selectedList.innerHTML = "";
+			list.style.display='none';
+			modal.style.display='none';
+			
+		}
+		
+		function submitModalSelect()
+		{
+			const modal = document.getElementsByClassName("select-modal-window")[0];
+			var list = document.getElementById("SelectContactList");
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			var selectedList = document.getElementById("selectedContacts");
+			var addingList = document.getElementById("addingContacts");
+			var addHTML = '';
+			var listNodes = selectedList.childNodes
+			var responseRecip = '';
+			for ( let i=0; i < listNodes.length; i++ ) {
+					if ( listNodes[i].hasChildNodes() ) {
+					var childID = listNodes[i].id;
+					var recipID = childID.replace('selcon_','');
+					responseRecip += ( responseRecip !== "" ) ? ("," + recipID) : recipID;
+					
+					addHTML += '<tr id="addcon_' + recipID + '" >';
+					addHTML += '<td style="font-size:medium;">' + listNodes[i].children[0].innerText ;
+					addHTML += '</td><td><button type="button" class="button" onclick="delAddingContact(';
+					addHTML += "'" + "addcon_" + recipID + "'";
+					addHTML += ');" style="padding-left:10px;font-size:15px;">Delete</button></td></tr>';
+				}
+			}
+			addingList.innerHTML += addHTML;
+			
+			selectedList.innerHTML = "";
+			list.style.display = 'none';
+			modal.style.display = 'none';
+			
+		}
+		
+		function delSelectContact( idContactsField )
+		{
+			var deleteContact = document.getElementById(idContactsField);
+			if ( deleteContact !== null ) {
+				deleteContact.remove();
+			}
+			
+			var selectedContacts = document.querySelectorAll("#selectedContacts")
+			console.log(selectedContacts);
+			if (selectedContacts[0].childElementCount == 0){
+				document.getElementById("submitButton").disabled = true
+			}
+		}
+		
+		function delAddingContact( idContactsField )
+		{
+			var deleteContact = document.getElementById(idContactsField);
+			if ( deleteContact !== null ) {
+				deleteContact.remove();
+			}
+		}
+		
+		
+		function addSelectContact()
+		{
+			//alert("Add Contact");
+			//add in table
+			var selectedList = document.getElementById("selectedContacts");
+			var addHTML = '';
+			var selectedValue = document.getElementById("SelectContactID").value
+			if (selectedValue == '')
+				{ alert("Please choose Value from dictionary"); }
+			else{
+				var idField = "selcon_" + selectedValue
+				if ( document.getElementById(idField) === null ) { //check added in list if exist
+					addHTML += '<tr id="selcon_' + selectedValue + '" >';
+					addHTML += '<td style="font-size:medium;">' + document.getElementById("SelectContactName").value ;
+					addHTML += '</td><td><button type="button" class="button" onclick="delSelectContact(';
+					addHTML += "'" + idField + "'";
+					addHTML += ');" style="padding-left:10px;font-size:15px;">Delete</button></td></tr>';
+					selectedList.innerHTML += addHTML;
+				} else { alert("This contact was added before!"); }
+			}
+			//reset fields after selecting
+			document.getElementById("SelectContactID").value = "";
+			document.getElementById("SelectContactName").value = "";
+			document.getElementById("submitButton").disabled = false
+		}
+		
+		function getContactsList()
+		{
+			var query = document.getElementById("SelectContactName").value;
+			document.getElementById("SelectContactID").value = "";
+			if (Boolean(query)) {
+					$.ajax({
+						type: "POST",
+						url: '`.URL()`',
+						data: {
+							"func"	:	"kpotransext.getContactsList",
+							"query" : 	query
+						},
+						success: function(data){
+							console.log(data)
+							if (data.ok)
+							{
+								var list = document.getElementById("SelectContactList");
+								$("#SelectContactList").empty();
+								
+								data.data.forEach(function(elem) { 
+									var option = document.createElement("option"); 
+									option.value = elem.recipID; 
+									option.text = elem.recipName; 
+									option.style.textWrap = "wrap";
+									option.style.fontSize = "medium";
+									option.style.padding = "5px";
+									list.append(option); 
+								});
+								list.style.display='block';
+							}
+						},
+					});
+			}
+		}
+		
+		function selectContactFromList()
+		{
+			var list = document.getElementById("SelectContactList");
+			var selContact = list.options[list.selectedIndex];
+			var selContactID = selContact.value;
+			var selContactName = selContact.text;
+			document.getElementById("SelectContactID").value = selContactID;
+			document.getElementById("SelectContactName").value = selContactName;
+			list.style.display='none';
+			$("#SelectContactList").empty();
+			document.getElementById("addButton").disabled = false
+			
+		}
+		
+	
+		function saveChanges()
+		{
+			//alert("save to RTV");
+			var comment = '';
+			var recipients = '';
+			var addingList = document.getElementById("addingContacts");
+			var listNodes = addingList.childNodes
+			comment = document.getElementById("resendcomment").value;
+			
+			for ( let i=0; i < listNodes.length; i++ ) {
+				if ( listNodes[i].hasChildNodes() ) {
+					var childID = listNodes[i].id;
+					var recipID = childID.replace('addcon_','');
+					recipients += ( recipients !== "" ) ? ("," + recipID) : recipID;
+				}
+			}
+			
+			$.ajax({
+				url: baseURL + '?func=kpotransext.updateRTV',
+				data: { 
+					nodeid: `response.data.nodeRec.DataID`,
+					comment: comment,
+					recipients: recipients
+				}
+			})
+			.done(function( msg ) {
+				if (msg.ok) {
+
+					window.location.reload(true);
+				}
+				else {
+					console.log(msg);
+					alert(msg.errMsg);
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+				alert("Cannot update RTV data");
+			});	
+			
+		}
+	%//-->
+	</script>
+	
+	<form name="sendForm" action="`.URL()`" method="POST">
+	<input type="hidden" name="func" value="ll" />
+	<input type="hidden" name="objAction" value="send" />
+	<input type="hidden" name="objId" value="`request.node.pID`" />
+	<input type="hidden" name="nextUrl" value="`request.nextUrl`" />
+	<input type="hidden" name="nodeId" value="`request.objId`" />
+	
+	;if useAdditionalSettings
+	<a href="/otcs/cs.exe?func=Edit.Edit&amp;nodeid=`coverID`&amp;uiType=1&amp;viewType=1&amp;nexturl=%2Fotcs%2Fcs.exe%3Ffunc%3Dcsui.closewindow" target="_blank" title="Edit Transmittal Sheet">Edit Transmittal Sheet</a>
+	<br>
+	<br>
+	<div>
+		<p><label for="resendcomment">Comment:</label></p>
+		<textarea id="resendcomment" name="resendcomment" rows="10" cols="100">`response.data.updateInfo.comment`</textarea>
+	</div>
+	<br>
+	<br>
+	<input class="addButton" name="addButton" type="button" value="Add Contacts" onclick="openModalSelect();">
+	<table class="table-adding-recipients" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+		<tbody id="addingContacts">
+
+		</tbody>
+	</table>
+	<input class="saveButton" name="saveButton" type="button" value="Save changes" onclick="saveChanges();">
+	<!-- TEM modal window start-->
+				<div class="select-modal-window">
+					<div class="content-modal-window">
+						<table class="table-modal-window" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+							<tbody>
+								<tr>
+									<td style="padding-right:10px;">
+										<b>
+											<font size="1" face="Arial,Helvetica,sans-serif" color="#000000" style="font-family:Arial;font-size:20px;">Select Recipients</font>
+										</b>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-header" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+											<tbody>
+												<tr>
+													<td style="padding-right:10px;">
+														<b>
+															<font size="2" face="Arial,Helvetica,sans-serif" color="#000000">Contact:</font>
+														</b>
+													</td>
+													<td>
+														<input id="SelectContactName" autocomplete="off" style="width:90%;padding-right:3px;font-size:medium;" oninput="getContactsList();">
+														<input id="SelectContactID" type="hidden" value>
+														<br>
+														<select id="SelectContactList" class="optContactsList" size="20" style="width:28%;display:none;position:fixed;" onchange="selectContactFromList();"></select>
+													</td>
+													<td>
+														<button id="addButton" type="button" class="button" onclick="addSelectContact();" style="padding-left:10px;font-size:15px;" disabled>Add</button>
+													</td>
+												</tr>
+												
+											</tbody>
+										</table>
+									</td>	
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-content" border="0" cellspacing="0" cellpadding="0" width="100%" style="padding:20px;">
+											<tbody id="selectedContacts">
+
+											</tbody>
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<table class="table-modal-window-footer" border="0" cellspacing="0" cellpadding="0" style="padding:20px;width:fit-content;">
+											<tbody>
+												<tr>
+													<td>
+														<div>
+															<button id="submitButton" type="button" class="button" onclick="submitModalSelect();" style="font-size:15px;" disabled>Submit</button>
+														</div>
+														
+													</td>
+													<td>
+														<div>
+															<button type="button" class="button" onclick="closeModalSelect();" style="font-size:15px;">Close</button>
+														</div>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+							</tbody>
+						
+						</table>
+
+					</div>
+					
+				</div>
+			<!-- TEM modal window end-->
+			
+	;end
+
+	;;call <htmlPrefix + "messagewait.html">( [WebNode_HTMLLabel.PleaseWaitWhileTheRequestIsBeingProcessedThisMayTakeAFewMoments] )
+
+  	;;call <htmlPrefix + "box.html">( "BEGIN" )
+
+  	;displayParams.class = 'tabForeground'
+ 	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+	<table width="100%" cellspacing="0" cellpadding="2" border="0">
+	<tr class="browseListHeader">
+		<td class="browseListHeaderCheck" style="width: 1%;">
+			<input type="checkbox" name="top_checkbox" value="checkbox" title="`[WEBDOC_HTMLLABEL.SelectDeselectAll]`" onClick="javascript:ToggleAll( this, 'contactID' );" />
+		</td>
+		<td class="cellDivider" style="width: 1%; background: url(`img`table-header-divider.gif) no-repeat;"><img style="height: 19px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+		<td class="browseListHeaderName" style="width: 25%; background: url(`img`fon-table-header-blue.gif) repeat-x; white-space: nowrap;" scope="colgroup">`[TRANSMITTAL_HTMLLABEL.RecipientName]`</td>
+		<td class="cellDivider" style="width: 1%; background: url(`img`table-header-divider.gif) no-repeat;"><img style="height: 19px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+		<td class="browseListHeaderName" style="width: 15%; background: url(`img`fon-table-header-blue.gif) repeat-x; white-space: nowrap;" scope="colgroup">`[TRANSMITTAL_HTMLLABEL.Role]`</td>
+		<td class="cellDivider" style="width: 1%; background: url(`img`table-header-divider.gif) no-repeat;"><img style="height: 19px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+		<td class="browseListHeaderName" style="width: 15%; background: url(`img`fon-table-header-blue.gif) repeat-x; white-space: nowrap;" scope="colgroup">`[TRANSMITTAL_HTMLLABEL.DeliveryMethod]`</td>
+		<td class="cellDivider" style="width: 1%; background: url(`img`table-header-divider.gif) no-repeat;"><img style="height: 19px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+		<td class="browseListHeaderStatus" style="width: 15%; background: url(`img`fon-table-header-blue.gif) repeat-x; white-space: nowrap;" scope="colgroup">`[TRANSMITTAL_HTMLLABEL.DeliveryStatus]`</td>
+		<td class="cellDivider" style="width: 1%; background: url(`img`table-header-divider.gif) no-repeat;"><img style="height: 19px; width: 2px; border: none;" alt="" src="`img`px.gif" /></td>
+		<td class="browseListHeaderName" style="width: 30%; background: url(`img`fon-table-header-blue.gif) repeat-x; white-space: nowrap;" scope="colgroup">`[TRANSMITTAL_HTMLLABEL.ErrorMessage]`</td>
+	</tr>
+
+	;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+	;for rec in recipients
+		;rowfactor ^= 1
+		<tr class="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+			<td class="browseItemCheck" style="white-space: nowrap;">
+				;if ( IsUndefined( rec.delivery_status ) || rec.delivery_status == $TransmittalStatusFailed || rec.ResendAllowed )
+					;if (rec.delivery_status == $TransmittalStatusFailed)
+						<input name="contactID" title="`%LStr.Format( [WEBDOC_HTMLLABEL.SelectDeselect1], rec.FullName )`" value="`rec.contact_id`" type="checkbox" onclick="javascript:Toggle( 'top_checkbox', this, 'contactID' );" checked="true"/>
+					;else
+						<input name="contactID" title="`%LStr.Format( [WEBDOC_HTMLLABEL.SelectDeselect1], rec.FullName )`" value="`rec.contact_id`" type="checkbox" onclick="javascript:Toggle( 'top_checkbox', this, 'contactID' );" />
+					;end
+				;end
+			</td>
+			<td><img style="width: 2px; height: 12px; border: none;" alt="" src="`img`px.gif" /></td>
+			<td  scope="rowgroup" class="browseItemName">
+				<a href="javascript:ContactInfo( `rec.contact_id` );">`rec.FullName`</a>
+			</td>
+			<td><img style="width: 2px; height: 12px; border: none;" alt="" src="`img`px.gif" /></td>
+			<td  scope="rowgroup" class="browseItemName">
+				`rec.role_key`: `rec.role_name`
+			</td>
+			<td><img style="width: 2px; height: 12px; border: none;" alt="" src="`img`px.gif" /></td>
+			<td scope="rowgroup" class="browseItemName">
+				`rec.DeliveryMethodName`
+			</td>
+			<td><img style="width: 2px; height: 12px; border: none;" alt="" src="`img`px.gif" /></td>
+			<td scope="rowgroup" class="browseItemStatus">
+			;if rec.DeliveryMethodName == "Other"
+				`[TRANSMITTAL_HTMLLABEL.Sent] `
+			;else	
+				`rec.DeliveryStatusName`
+			;end	
+			</td>
+			<td><img style="width: 2px; height: 12px; border: none;" alt="" src="`img`px.gif" /></td>
+			<td scope="rowgroup" class="browseItemName">
+				`rec.delivery_msg`
+			</td>
+		</tr>
+
+		;cnt += 1;
+		;if cnt < size
+			;;call <htmlPrefix + "list.html">( "Thin_Line" )
+		;end
+	;end
+	</table>
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION" )
+	;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+
+	<input class="saveButton" name="processButton" type="button" value="`[TRANSMITTAL_HTMLLABEL.Resend]`" onclick="javascript:doSubmit( this.form )">
+	<input class="cancelButton" name="cancelButton" type="button" value="`[WebNode_HTMLLabel.CancelButtonLabel]`"  onclick="javascript:document.location.href='`request.nextURL`'">
+
+	;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+
+	;;call <htmlPrefix + "box.html">( "END" )
+
+	</form>
+
+	<!-- End: transmittal/transmittal_resend.html -->
+;;end

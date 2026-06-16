@@ -1,0 +1,235 @@
+/* Стили строки редактирования (совместимы с таблицей виджета). */
+.eUaG13YYehyrV3PKHSJW {
+  min-height: 38px;
+  border-bottom: 1px solid #f0f0f0;
+  box-sizing: border-box;
+}
+.KEaaAvLIptvisfeESiVe {
+  background-color: #fff;
+}
+.xl6Up3JdRfP5nwtHf9oJ {
+  background-color: #fafafa;
+}
+.DWaEAVTJqiw0kSqUpTgG {
+  min-height: 38px;
+  padding: 6px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+  box-sizing: border-box;
+  vertical-align: middle;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.JM7CA4VuoUSvEQIz_8wk {
+  border-right: 1px solid #f0f0f0;
+}
+.eaZrlC2KYle5MBfBRyIq {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+}
+.l3NTzgJ9CDaSyf9pSdIf {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+}
+.pTxIlkLV5zv3fQb622gg {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+}
+.KYVmWR0cDItzZOO6Hnf4 {
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+}
+.fnTNhT0M7RxaXyw8ff9I {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+}
+.sGVrI0cQAt9Wh6vvj9Ip {
+  width: 100px;
+  min-width: 100px;
+  max-width: 100px;
+}
+.jZhBdEP9aesn5skD7VdO {
+  background-color: #ebf8ff;
+}
+.djIpXhqZepi_OQT9xrOP {
+  border-bottom: 1px solid #e53e3e;
+  background-color: #fff5f5;
+}
+.XwumFKUKmtcHD0KC7UiW {
+  box-shadow: inset 2px 0 0 0 #e53e3e;
+}
+.FZ5zLtpGDVcep1SiBCdz {
+  background-color: transparent;
+  border-top: 1px solid #fecaca;
+  border-bottom: 1px solid #fecaca;
+  border-left: 2px solid #e53e3e;
+  border-right: none !important;
+  min-height: 36px;
+}
+
+.pcCtrv1qblsLqYKJtDKv {
+  background-color: transparent;
+  border-top: 1px solid #fecaca;
+  border-bottom: 1px solid #fecaca;
+  border-right: 2px solid #e53e3e;
+  border-left: none;
+  min-height: 36px;
+}
+
+.RqlUzityOIVefQ_aub5X {
+  background-color: transparent;
+  border: 1px solid #fecaca;
+  border-left: 2px solid #e53e3e;
+  min-height: 36px;
+}
+
+/* Стили таблицы как у справочников (DictionaryTable). */
+.K29UqZa6xBkq3Od6QtwC {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 14px;
+}
+
+.mgruoFOqp71k9OvsUthg {
+  background-color: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+
+.XzRIaVbLdcJphqQGisUe {
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background-color: #fafafa;
+  z-index: 2;
+  box-sizing: border-box;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 600;
+  color: #444;
+}
+
+.Li8NDB2uy5R_P7Fo8kRi {
+  border-right: 1px solid #eee;
+}
+
+.s8cQ9PW5kOgU_f8WuRT_ {
+  min-height: 38px;
+  border-bottom: 1px solid #f0f0f0;
+  box-sizing: border-box;
+}
+
+.H9RTbVkLpgp6h5JTIeTA {
+  background-color: #fff;
+}
+
+.tdr6Om4LrbLP7B2aEYCG {
+  background-color: #fafafa;
+}
+
+.OIN8Y7izCF4g0dcnBNti {
+  min-height: 38px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  word-break: break-word;
+  overflow: hidden;
+  box-sizing: border-box;
+  vertical-align: middle;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.zpFMzsuWLWuFDy9BSpOT {
+  border-right: 1px solid #f0f0f0;
+}
+
+.WItXmcnGwoKTRCCi8Sdx {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+}
+
+.n9w1CuDEvFGU_f9jcNti {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+}
+
+.sf8jQv3pcgpECkNFrfHe {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  white-space: normal;
+  overflow: visible;
+}
+
+.pXHJh7OO2qJS9mgxomeN {
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+}
+
+.C8zMTwD6NMHo3Qs4OfMc {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+}
+
+.TuvIZ1Nz5s7F9ivNacOW {
+  width: 100px;
+  min-width: 100px;
+  max-width: 100px;
+}
+
+.qlmHWU5lSAnJwkQISjrg {
+  background-color: #ebf8ff;
+}
+
+/* --- Ошибки валидации: как в таблице документов DDM (отчёты) — фон только на строке, ячейки только бордер --- */
+.WdQnP9b898B2USVkaiwU {
+  border-bottom: 1px solid #e53e3e;
+  background-color: #fff5f5;
+}
+
+.J6toV_eb5IYgkSW5mqAv {
+  box-shadow: inset 2px 0 0 0 #e53e3e;
+  background-color: #fff5f5;
+}
+
+/* Пара ячеек с одной ошибкой (инженеры + группа) — одна рамка, без двойной линии между колонками */
+.nDibM7qmh0Zjahl_kJEE {
+  background-color: transparent;
+  border-top: 1px solid #fecaca;
+  border-bottom: 1px solid #fecaca;
+  border-left: 2px solid #e53e3e;
+  border-right: none !important;
+  min-height: 36px;
+}
+
+.HaIienk0dt8_MPiiUO6e {
+  background-color: transparent;
+  border-top: 1px solid #fecaca;
+  border-bottom: 1px solid #fecaca;
+  border-right: 2px solid #e53e3e;
+  border-left: none;
+  min-height: 36px;
+}
+
+/* Отдельная ячейка (e-mail) */
+.gRQpKJM2siPupj32PH5l {
+  background-color: transparent;
+  border: 1px solid #fecaca;
+  border-left: 2px solid #e53e3e;
+  min-height: 36px;
+}
+
+
+/*# sourceMappingURL=353.react-app.css.map*/

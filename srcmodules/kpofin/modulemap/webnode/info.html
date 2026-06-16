@@ -1,0 +1,152 @@
+	<!-- File: webnode/info.html -->
+	<!-- RequestHandler: ll -->
+
+	;Assoc		element
+	;Assoc		displayParams
+	;Dynamic	key
+	;Dynamic	component
+
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		superHTMLPrefix = .Module( 'webnode').HTMLPrefix()
+	;String		img = .Img()
+	;Dynamic	request	= .fRequest
+	;Assoc		response = .fResponse
+	;String		url = .URL()
+	;Assoc		data = response.data
+	;Record		nodeRec = data.nodeRec
+	;Object		webNode = request.webNode
+	;String		title = Str.Format( [WebNode_HTMLLabel.SpecificInfoFor1_], nodeRec.name )
+	;String		dirtyFlag = Undefined
+	;Assoc		guiComponents = data.GUIComponents
+	;List		guiKeys = Assoc.Keys( guiComponents )
+	;Object		llmastheadComponent = guiComponents.llmasthead
+	;Object		llfootercomponent = guiComponents.llfooter
+	;Object		prgCtx = .PrgSession()
+
+
+	;if ( data.DirtyFlagProcessing )
+	;	dirtyFlag = "isDirty"
+	;end
+
+		<SCRIPT>
+		<!--
+
+			var	isDirty = false;
+			var	needResetActions = false;
+			var needSubmitActions = false;
+
+
+			function doSubmit( theForm )
+			{
+				if ( needSubmitActions )
+				{
+					// submitAction has to be implemented in the websctipt called by info.html if needSubmitActions is set to true
+					if ( submitActions( theForm ) )
+					{
+						theForm.submit()
+					}
+				}
+				else
+				{
+					theForm.submit()
+				}
+			}
+
+
+			function markDirty()
+			{
+				isDirty = true
+			}
+
+
+			function anyChanged()
+			{
+				if ( isDirty )
+				{
+					if (confirm("`%D[WebDoc_HTMLLabel.ConfirmDiscard]`"))
+					{
+						return true
+					}
+					else
+					{
+						return false
+					}
+				}
+
+				return true
+			}
+
+
+		%// -->
+		</SCRIPT>
+
+		;if ( IsDefined( llmastheadComponent ) )
+			;;call <llmastheadComponent.fHTMLPath>( guiComponents )
+		;end
+
+		<FORM NAME="infoFrm" METHOD="post" ACTION="`url`" ONRESET="if ( needResetActions ) { resetActions( this ) }">
+			<INPUT TYPE="hidden" NAME="func" VALUE="ll">
+			<INPUT TYPE="hidden" NAME="objId" VALUE="`nodeRec.dataId`">
+			<INPUT TYPE="hidden" NAME="objAction" VALUE="info2">
+			<INPUT TYPE="hidden" NAME="nextURL" VALUE="`request.nextURL`">
+			;;call <htmlPrefix + "createsecurerequesttoken.html">( prgCtx )
+			
+			<!-- PATCH by KPOFIN -->
+			<!-- add parentID param for search -->
+			;//scheduler.debugbreak()
+			;if isFeature(request, "parentID")
+				<INPUT TYPE="hidden" NAME="parentID" VALUE="`request.parentID`">
+			;end
+			<!-- PATCH by KPOFIN end -->
+
+			<!-- Location / Functions -->
+
+
+			<!-- Tabs -->
+
+			;;call <superHTMLPrefix + 'infotabs.html'>( 'Info', webNode.InfoCmds( .PrgSession(), nodeRec ), .fRequest, nodeRec, dirtyFlag )
+
+			<!-- Open Object info form -->
+
+			;;call <superHTMLPrefix + 'infoformat.html'>( 'OPENTABLE', 'ENTRY' )
+
+			;;call <htmlPrefix + "box.html">( "BEGIN", displayParams )
+
+			;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+
+			<!-- Object info -->
+			<TABLE CLASS="tightTable" ID="objectInfoTable">
+				;;call <data.webScript>( request, response )
+			</TABLE>
+
+			;;call <htmlPrefix + "box.html">( "END_SECTION", displayParams )
+
+			<!-- Submit / Reset buttons -->
+			;if ( !data.HideButtons )
+
+				;if( IsDefined( data.webScriptButtons ) )
+
+					;;call <data.webScriptButtons>( displayParams )
+
+				;elseif ( data.modifyable )
+
+					;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR", displayParams )
+
+				<INPUT ID="applyBtn" CLASS="applyButton" TYPE="BUTTON" title="`[WEBNODE_HTMLLABEL.ClickToUpdateForm]`" VALUE="`[WebDoc_HTMLLabel.UpdateButtonLabel]`" onClick="doSubmit( this.form )">
+				<INPUT ID="resetBtn" CLASS="resetButton" TYPE="RESET" title="`[WEBNODE_HTMLLABEL.ClickToResetForm]`" value="`[WebDsp_HTMLLabel.ResetButtonLabel]`">
+
+					;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR", displayParams )
+
+				;end
+
+			;end
+
+			;;call <htmlPrefix + "box.html">( "END" )
+
+		<!-- Close Object info form -->
+
+	;if ( IsDefined( llfooterComponent ) )
+		;;call <llfooterComponent.fHTMLPath>( guiComponents )
+	;end
+
+	<!-- End File: webnode/info.html -->

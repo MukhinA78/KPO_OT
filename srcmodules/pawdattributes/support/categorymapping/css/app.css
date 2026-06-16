@@ -1,0 +1,34 @@
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+#fade_load { 
+    display: none;/*--по умолчанию скрыто--*/ 
+    background: rgba(7, 87, 207, 0.8);
+    position: fixed; left: 0; top: 0;
+    width: 100%; height: 100%;
+    opacity: .80; 
+    z-index: 9999;
+}
+.popup_block_load {
+    display: inline-block;
+    background: #fff;
+    padding-left:40px;
+    float: left;
+    font-size: 85%;
+    position: fixed;
+    top: 50%; left:50%; color: #000;
+    margin-left: -50px;
+    max-width: 100px;
+    min-width: 100px;
+    height: auto;
+    z-index: 99999;
+    /*--CSS3 тень блока--*/
+    -webkit-box-shadow: 0px 0px 20px #000;
+    -moz-box-shadow: 0px 0px 20px #000;
+    box-shadow: 0px 0px 20px #000;
+    /*--CSS3 скругление углов--*/
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    border-radius: 12px;
+}

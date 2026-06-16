@@ -1,0 +1,130 @@
+<div class="modal-overlay" *ngIf="isOpen" style="z-index:1000;">
+    <div class="modal-content" [ngStyle]="windowService.baseModalWindowStyle()" cdkDrag>
+        <div class="modal-header" cdkDragHandle style="cursor: grab;">
+            <table style="width: 100%;">
+                <tr>
+                    <td style="width: 100%;">
+                        &nbsp;&nbsp;{{title}}<span style="color:cornflowerblue"></span>
+                    </td>
+                    <td style="padding-right: 10px;">
+                        <mat-icon
+                            aria-hidden="false"
+                            fontIcon="close" (click)="close()" 
+                            style="cursor: default;" matTooltip="Close window">
+                        </mat-icon>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="modal-body" [ngStyle]="windowService.baseModalWindowContentStyle()">
+            <app-multilingual-text-field
+                [locales] = "locales"
+                [locale] = "locale"
+                [model] = "dictStructure.HeaderData" (modelChange) = "dictStructure.HeaderData = $event"
+                key = "DictName"
+                [required]="true"
+                label = "Dictionary Name">
+            </app-multilingual-text-field>
+
+            <app-multilingual-text-field
+                [locales] = "locales"
+                [locale] = "locale"
+                [model] = "dictStructure.HeaderData" (modelChange) = "dictStructure.HeaderData = $event"
+                key = "DictDescr"
+                label = "Description">
+
+            </app-multilingual-text-field>
+
+            <mat-form-field *ngIf="dictStructure && dictStructure.HeaderData" style="width: 100%;margin:0px;">
+                <mat-label>DictionaryType</mat-label>
+                <mat-select [ngModel]="dictStructure.HeaderData[locale].DictType"
+                    matTooltip="Select dictionary type"
+                    (ngModelChange)="dictStructure.HeaderData[locale].DictType = $event; changeDictType(dictStructure.HeaderData[locale].DictType);">
+                    @for (type of dictionatyTypes; track type) {
+                    <mat-option [value]="type.id">{{type.text}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="full-width" *ngIf="dictStructure && dictStructure.HeaderData" style="width:100%;margin:0px;">
+                <mat-label>Dictionary Table Name <b style="color:red;">*</b></mat-label>
+                <table cellspacing="0" cellpaddinf="0">
+                    <tr>
+                        <td style="width:100%;padding:0px;">
+                            <input matInput [ngModel]="dictStructure.HeaderData[locale].TableName" (ngModelChange)="dictStructure.HeaderData[locale].TableName = $event">
+                        </td>
+                        <td style="padding:0px;">
+                            <mat-icon *ngIf="dictStructure.HeaderData[locale].TableName" aria-hidden="false" fontIcon="close" matTooltip="Clear field"></mat-icon>
+                        </td>
+                    </tr>
+                </table>
+            </mat-form-field>
+            <!-- Данные об атрибутах справочника -->
+            <mat-toolbar style="background-color: rgb(161, 194, 255);">
+                <mat-toolbar-row style="justify-content: left;">
+                    <span>Dictionary Attributes:</span>&nbsp;&nbsp;
+                    <button mat-raised-button aria-label="Close window"(click)="addAttribute()" matTooltip="Add attribute">Add</button>&nbsp;
+                    <button mat-raised-button aria-label="Close window"(click)="editAttribute()" matTooltip="Edit attribute">Edit</button>&nbsp;
+                    <button mat-raised-button aria-label="Close window"(click)="deleteAttribute()" matTooltip="Delete attribute">Delete</button>
+                </mat-toolbar-row>
+            </mat-toolbar>
+            <table mat-table [dataSource]="columnsDataSource" class="mat-elevation-z8">
+
+                <ng-container matColumnDef="ID" sticky>
+                    <th mat-header-cell *matHeaderCellDef>AttrID</th>
+                    <td mat-cell *matCellDef="let element">{{element.ID}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="IsAPrimaryKey" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Is PK</th>
+                    <td mat-cell *matCellDef="let element">
+                        <mat-slide-toggle [ngModel]="element.IsAPrimaryKey" [disabled]="true"></mat-slide-toggle>
+                    </td>
+                </ng-container>
+                
+                <ng-container matColumnDef="AttrName_{{locale}}" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Attr Name</th>
+                    <td mat-cell *matCellDef="let element">{{element['AttrName_' + locale]}}</td>
+                </ng-container>
+                
+                <ng-container matColumnDef="IsRequired" sticky>
+                    <th mat-header-cell *matHeaderCellDef>IsRequired</th>
+                    <td mat-cell *matCellDef="let element">
+                        <mat-slide-toggle [ngModel]="element.IsRequired" [disabled]="true"></mat-slide-toggle>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="AttrType" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Attr Type</th>
+                    <td mat-cell *matCellDef="let element">{{element.AttrType}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="DisplayOrder" sticky>
+                    <th mat-header-cell *matHeaderCellDef>Display Order</th>
+                    <td mat-cell *matCellDef="let element">{{element.DisplayOrder}}</td>
+                </ng-container>
+                
+                <tr mat-header-row *matHeaderRowDef="attrsDisplayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: attrsDisplayedColumns;"
+                    (click)="(!attrsSelection.selected[0]
+                    || row != attrsSelection.selected[0])?attrsSelection.toggle(row):''"
+                    [ngClass]="{hovered: row.hovered, highlighted: attrsSelection.isSelected(row)}"
+                    (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+                </tr>
+            </table>
+        </div>
+
+        <mat-toolbar style="border-bottom-right-radius: 5px;border-bottom-left-radius: 5px;">
+            <mat-toolbar-row style="justify-content: center;">
+                <button mat-raised-button aria-label="Close window"(click)="save()" matTooltip="Save changes">Save</button>&nbsp;
+                <button mat-raised-button aria-label="Close window"(click)="close()" matTooltip="Close window">Close</button>
+            </mat-toolbar-row>
+        </mat-toolbar>
+    </div>
+</div>
+<app-modify-dictionary-attribute-dialog
+    #modifyDictionaryAttributeDialog
+    [locales] = "locales"
+    [locale] = "locale"
+>
+</app-modify-dictionary-attribute-dialog>

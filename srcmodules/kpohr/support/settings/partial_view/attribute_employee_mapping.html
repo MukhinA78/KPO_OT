@@ -1,0 +1,249 @@
+<div ng-controller="attrsEmployeeMapCtrl as attrsEmployeeMapCtrl">
+	<form name="configEmployeeAttrsMapForm">
+		<div 	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+				ng-style="style()"
+				datacontent>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				
+				<tr>
+					<td class="label">
+						&nbsp;XML Root tag:
+					</td>
+					<td>
+						<input	type="text"
+								name="Root_Tag_Name"
+								ng-model="RootTagName"
+								size="50">
+					</td>
+					<!-- Description -->
+					<td></td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				<tr>
+					<td class="label">
+						&nbsp;{{::gv.tr.ExportRootFolder}}:
+					</td>
+					<td class="valueStatic">
+						<input	type="hidden"
+								name="rootFolder_PathSaved"
+								ng-model="rootFolder_PathSaved">
+						<input	type="hidden"
+								name="rootFolder_ID"
+								ng-model="rootFolder_ID">
+						<input	class="valueEditable"
+								type="text" 
+								id="rootFolder_Path"
+								name="rootFolder_Path"
+								ng-model="rootFolder_PathSaved"
+								size="60" readonly>
+						<input 	class="button"
+								type="button"
+								name="button"
+								value="{{::gv.tr.BrowseLivelinkDDD}}"
+								ng-click="browseFolder('rootFolder');">
+					</td>
+					<td>
+					</td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				<tr>
+					<td class="label">
+						&nbsp;Exporting CS object type:
+					</td>
+					<td>
+						<select style="width:100%;"
+								ng-model="CSObjectType"
+								ng-options="option.ID as option.Name for option in existsCSObjectTypes">
+						</select>
+					</td>
+					<!-- Description -->
+					<td></td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				<tr>
+					<td class="label">
+						&nbsp;Full name dictionary field:
+					</td>
+					<td>
+						Dictionary:
+						<select style="width:100%;" 
+							name="dictID"
+							ng-model="FullNameDictionatyID"
+							ng-change="changeFullNameDictionary()"
+							ng-options="option.ID as option.Name for option in existDictionaries">
+						</select>
+						Field:
+						<select style="width:100%;" 
+							name="AttrID"
+							ng-model="FullNameDictionatyFieldID"
+							ng-options="option.ID as option.DisplayAttrName for option in FullNameDictFieldsData">
+						</select>
+					</td>
+					<!-- Description -->
+					<td></td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				<tr>
+					<td class="label">
+						&nbsp;CV document type value:
+					</td>
+					<td>
+						<input style="width:100%;" 
+							name="CVRecordID"
+							type="number"
+							ng-model="CVRecordID"/>
+					</td>
+					<!-- Description -->
+					<td></td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+				
+				<tr>
+					<td class="label">
+						&nbsp;Document type attribute:
+					</td>
+					<td>
+						Catrgory:
+						<select style="width:100%;"
+							name="DocumentTypeCategoryID"
+							ng-model="DocumentTypeCategoryID"
+							ng-change="DocumentTypeCategoryChange()"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+						</select>
+						Attribute:
+						<select style="width:100%;"
+							name="DocumentTypeAttributeID"
+							ng-model="DocumentTypeAttributeID"
+							ng-options="option.ID as option.DisplayName for option in attrsOfEmpployeesCategory">
+						</select>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider">
+					<td class="labelHorizontalDivider" colspan="3">
+						<img height="1" alt="" ng-src="{{::gv.img}}spacer.gif" width="1" border="0">
+					</td>
+				</tr>
+			</table>
+			
+			<table	border="1"
+					style="border-collapse:collapse;
+					border-color: #d2d2d2;width:100%;">
+				<thead>
+					<tr class="adminBoxTitleBar">
+						<td class="messageWait">XML tag</td>
+						<td class="messageWait">Is unique key</td>
+						<td class="messageWait">XML value tag</td>
+						<td class="messageWait">Category</td>
+						<td class="messageWait">Attribute</td>
+						<td class="messageWait">Dictionary</td>
+						<td class="messageWait">Main dictionary</td>
+						<td class="messageWait">Dictionary field</td>
+						<td>
+							<input	class="button"
+									type="button"
+									ng-click="addAttrMapRow()"
+									value="Add">
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat="row in attributesMapSettings.mapRows">
+						<td>
+							<input type="text"
+									name="Tag_Name"
+									ng-model="row.TagName"
+									style="width:100%;">
+						</td>
+						<td align="center">
+							<input	type="checkbox"
+									ng-model="row.IsUniqueKey">
+						</td>
+						<td>
+							<input type="text"
+									name="Value_Tag_Name"
+									ng-model="row.ValueTagName"
+									style="width:100%;">
+						</td>
+						<td>
+							<select style="width:100%;"
+								name="categoryID"
+								ng-model="row.CategoryID"
+								ng-change="changeCategory(row.$$hashKey)"
+								ng-options="option.DataID as option.Name for option in existsCategories">
+							</select>
+						</td>
+						<td>
+							<select style="width:100%;"
+								name="AttrID"
+								ng-model="row.AttrID"
+								ng-change="changeAttribute(row.$$hashKey)"
+								ng-options="option.ID as option.DisplayName for option in row.attrsData">
+							</select>
+						</td>
+						<td>
+							<select style="width:100%;" 
+								name="dictID"
+								ng-model="row.DictID"
+								ng-change="changeDictionary(row.$$hashKey)"
+								ng-options="option.ID as option.Name for option in existDictionaries">
+							</select>
+						</td>
+						<td align="center">
+							<input	type="checkbox"
+									ng-change="changeMainDictionary(row.$$hashKey)"
+									ng-disabled="row.disableMDFlag"
+									ng-model="row.IsMainDict">
+						</td>
+						<td>
+							<select style="width:100%;" 
+									name="AttrID"
+									ng-model="row.DictFieldID"
+									ng-options="option.ID as option.DisplayAttrName for option in row.dictFieldsData">
+							</select>
+						</td>
+						
+						<td align="center">
+							<input	class="button"
+									type="button"
+									ng-click="delAttrMapRow(row.$$hashKey)"
+									value="Delete">
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar"><td>
+				<input class="button" type="button" ng-click="saveAttrsMapSettings()" value="Save">
+				<input class="button" type="button" ng-click="parsingTest()" value="Parsing test">
+			</td></tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</form>
+</div>

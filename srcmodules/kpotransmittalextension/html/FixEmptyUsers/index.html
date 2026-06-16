@@ -1,0 +1,28 @@
+;string		img = .Img()
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpotransmittalextension" )
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpofin/Settings/app.css" />
+<center>
+	<form name="SettingsForm">
+		<div ng-app="fixApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;">
+			
+			<input type="button" class="button" value="Fix Users" ng-click="fixUsers()">
+			<modal-message directive-scope="modalScope"><modal-message>
+		</div>
+		<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+	</form>
+</center>
+<script>
+	var	gvars = {
+		"url" : "`.Url()`",
+		"img" : "`img`"
+	};
+	//gvars.SAPSystemList.push( { SAPSYSTEMID: "KP1_RFC"} );
+</script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`kpotransmittalextension/FixEmptyUsers/app.js"></script>

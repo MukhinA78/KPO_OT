@@ -1,0 +1,67 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic data = .fResponse.data
+;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Object		usession = prgCtx.USession().fSession
+
+<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpointegration.ReportsSettingsUpdate">
+	<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=kpointegration.ReportsSettings">
+	//for pretty view
+	<CENTER>
+	<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">
+		<TR><TD class="tblBackground">	
+			<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">
+				<TR><TD class="tblForeground">
+		//Data table
+		<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">
+			<TR class="adminBoxTitleBar"><TD colspan="3">`[KPOINTEGRATIONS_HTML_LABEL.AllFieldsRequired]`</TD></TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// CategoryID
+			<TR>
+				<TD class="label">
+					&nbsp;Server for service create report
+				</TD>
+				<TD>
+					<INPUT type="text" NAME="CreateXLSXServer" value="`data.CreateXLSXServer`" size="60">
+				</TD>
+			</TR>
+			
+			
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			//Update button
+			<TR class="adminBoxTitleBar"><TD colspan="3">
+				<INPUT TYPE="SUBMIT" class="saveButton" value="`[KPOINTEGRATIONS_HTML_LABEL.Update]`">
+			</TD></TR>
+		</TABLE>
+		
+	</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+</FORM>
+
+<script>
+	
+	function browseFolder() {
+		var w;
+		var windowWidth = 800,
+			windowHeight = 600,
+			dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left,
+			dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top,
+			screenwidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width,
+			screenheight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height,
+			leftpos = ( ( screenwidth / 2 ) - ( windowWidth / 2 ) ) + dualScreenLeft,
+			toppos = ( ( screenheight / 2 ) - ( windowHeight / 2 ) ) + dualScreenTop;
+		w = window.open("`.URL()`?func=ll&objAction=targetBrowse" + 
+		"&headerLabel=`[KPOINTEGRATIONS_HTML_LABEL.SelectFolder]`" +
+		"&formname=configForm" + 
+		"&fieldprefix=rootfolder" + 
+		"&selectScreen={0}" , //node subtypes, folders only
+		"SelectWidget",
+		'height=' + windowHeight + ',width=' + windowWidth + ',left=' + leftpos + ', top=' + toppos + ', resizable=yes, scrollbars=yes, menubar=no');
+		if ( w.focus ) {
+			w.focus();
+		}
+	}
+</script>

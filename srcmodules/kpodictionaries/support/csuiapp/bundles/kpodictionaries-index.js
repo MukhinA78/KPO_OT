@@ -1,0 +1,2 @@
+csui.require.config({"bundles":{"kpodictionaries/bundles/kpodictionaries-all":["kpodictionaries/form/fields/kpodictionaryfield/alpcsuikpodictionary","kpodictionaries/form/fields/kpomdictionaryfield/alpcsuikpomdictionary","kpodictionaries/form/fields/kpodictionaryfield_cascade/alpcsuikpodictionarycascade","kpodictionaries/form/fields/kpomdictionaryfield_cascade/alpcsuikpomdictionarycascade"]}});
+//# sourceMappingURL=kpodictionaries-index.js.map

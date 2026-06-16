@@ -1,0 +1,101 @@
+<html>
+;STRing		htmlPrefix = .ModHTMLPrefix('webadmin')
+;String		img =.Img()
+;String		url =.URL()
+<head>
+
+	`%L.Styles()`
+	<title>Check DDM Recipients</title>
+	<meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+	
+	<style>
+		.ok {
+			padding-bottom: 10px;
+			padding-top: 10px;
+			width:90%;
+		}
+		.err {
+			font-size: 16px;
+			font-weigth: bold;
+			padding-bottom: 10px;
+			padding-top: 10px;
+			color: red;
+		}
+		.logerr {
+			color: red;
+		}
+		.logok {
+			color: green;
+		}
+		.adminBoxTitleBar{
+			font-weight: bold;
+			color: #000000;
+			background-repeat: repeat-x;
+			background-color: #efefef;
+			text-align: center;
+			padding: 3px;
+			padding-left: 10px;
+			line-height: 20px;
+		}
+	</style>
+	
+</head>
+
+<body bgColor="#ffffff" >
+	
+	;;call <htmlPrefix + 'masTHead.html'>('EDPM Check Not Received Documents')
+	
+	;String className
+	;Integer i
+	<center>
+		<input class="button" type="button" value="Back" onclick="javascript:window.location.href='`.fRequest.nextURL`'">
+		
+		;if (!.fResponse.ok) 
+			<div class="err">`.fResponse.errMsg`</div>
+		;else
+			<div class="ok" >
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+						<tr><td class="tblBackground" style="margin:0px;padding:0px;">	
+							<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+								<tr><td class="tblForeground">
+				<table cellspacing="0" cellpadding="0" border="0" width="100%">
+					<thead>
+						<tr class="adminBoxTitleBar">
+							<td width="200px" align="center">
+								Document Number 
+							</td>
+							<td width="200px" align="center"> 
+								Document Title
+							</td>
+							<td width="200px" align="center">
+								Discipline
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="6"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</thead>
+					<tbody>
+					;for i = 1 to Length(.fResponse.logData)
+							;className = 'logok'
+						<tr>
+							<td width="200px" align="center">
+								`.fResponse.logData[i].DocumentNumber`
+							</td>
+							<td width="200px" align="center"> 
+								`%L.fResponse.logData[i].DocumentTitle`
+							</td>
+							<td width="200px" align="center">
+								`%L.fResponse.logData[i].Discipline`
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="6"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					;end
+					</tbody>
+				</table>
+				</td></tr></table></td></tr></table>
+			</div>
+		;end
+		
+		<input class="button" type="button" value="Back" onclick="javascript:window.location.href='`.fRequest.nextURL`'">
+	</center>
+</body>
+</html>

@@ -1,0 +1,256 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic data = .fResponse.data
+;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Object		usession = prgCtx.USession().fSession
+
+<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="warhouseadmin.CRTAgentSettingsUpdate">
+	<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=warhouseadmin.CRTAgentSettings">
+	//for pretty view
+	<CENTER>
+	<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">
+		<TR><TD class="tblBackground">	
+			<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">
+				<TR><TD class="tblForeground">
+		//Data table
+		<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">
+			<TR class="adminBoxTitleBar"><TD colspan="3">`[KPOINTEGRATIONS_HTML_LABEL.AllFieldsRequired]`</TD></TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// Document Type attr id
+			<TR>
+				<TD class="label" colspan="2">
+					Document Type attr ID
+				</TD>
+				<TD>
+					<INPUT type="number" NAME="DocTypeAttrID" value='`data.DocTypeAttrID`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// CRT value Record ID from dictionary
+			<TR>
+				<TD class="label" colspan="2">
+					CRT value Record ID from dictionary
+				</TD>
+				<TD>
+					<INPUT type="number" NAME="CRTValueRecID" value='`data.CRTValueRecID`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+
+			// Batch attr id
+			<TR>
+				<TD class="label" colspan="2">
+					Batch attr ID
+				</TD>
+				<TD>
+					<INPUT type="number" NAME="BatchAttrID" value='`data.BatchAttrID`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// Batch field
+			<TR>
+				<TD class="label" colspan="2">
+					Batch field
+				</TD>
+				<TD>
+					<INPUT type="text" NAME="BatchField" value='`data.BatchField`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// Material field
+			<TR>
+				<TD class="label" colspan="2">
+					Material field
+				</TD>
+				<TD>
+					<INPUT type="text" NAME="MaterialField" value='`data.MaterialField`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// Iterations
+			<TR>
+				<TD class="label" colspan="2">
+					Iterations
+				</TD>
+				<TD>
+					<INPUT type="number" min="1" max="100" NAME="Iterations" value='`data.Iterations`'> *Number of attempts to send to sap
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			// Iterations today
+			<TR>
+				<TD class="label" colspan="2">
+					Iterations today
+				</TD>
+				<TD>
+					<INPUT type="number" min="1" max="100" NAME="IterationsToday" value='`data.IterationsToday`'> *Number of attempts to send to sap today
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+			//
+			<TR>
+				<TD class="label" colspan="2">
+					SAP system id
+				</TD>
+				<TD>
+					<INPUT type="text" NAME="sapSys" value='`data.sapSys`'>
+				</TD>
+			</TR>
+			<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	
+		// ******* Agent Setting
+		<TR class="adminBoxTitleBar">
+			<TD COLSPAN="3">
+				Agent settings
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		<TR>
+			<TD class="label" COLSPAN="2" style="color:#990000;">
+				 Enable Agent:
+			</TD>
+			<TD>
+				<INPUT TYPE="CHECKBOX" NAME="enable" `.fScheduleEnabled`>
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		<TR>
+			<TD class="label" COLSPAN="2" >
+				  Days:
+			</TD>
+			<TD>
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_0" `.fDMask.(0)`>`[WebNotify_HTMLLabel.Sun]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_1" `.fDMask.(1)`>`[WebNotify_HTMLLabel.Mon]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_2" `.fDMask.(2)`>`[WebNotify_HTMLLabel.Tues]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_3" `.fDMask.(3)`>`[WebNotify_HTMLLabel.Wed]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_4" `.fDMask.(4)`>`[WebNotify_HTMLLabel.Thurs]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_5" `.fDMask.(5)`>`[WebNotify_HTMLLabel.Fri]`
+				<INPUT TYPE="CHECKBOX" NAME="dmask1_6" `.fDMask.(6)`>`[WebNotify_HTMLLabel.Sat]`
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		<TR>
+			<TD class="label" ROWSPAN="3">
+				Hours:
+			</TD>
+			<TD class="label" STYLE="width: 5">
+				AM
+			</TD>
+			<TD NOWRAP COLSPAN="3">
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_0"  `.fHMask.(0)` >12
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_1"  `.fHMask.(1)` >01
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_2"  `.fHMask.(2)` >02
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_3"  `.fHMask.(3)` >03
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_4"  `.fHMask.(4)` >04
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_5"  `.fHMask.(5)` >05
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_6"  `.fHMask.(6)` >06
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_7"  `.fHMask.(7)` >07
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_8"  `.fHMask.(8)` >08
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_9"  `.fHMask.(9)` >09
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_10" `.fHMask.(10)`>10
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_11" `.fHMask.(11)`>11
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		<TR>
+			<TD class="label" STYLE="width: 5">
+				PM
+			</TD>
+			<TD NOWRAP>
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_12" `.fHMask.(12)`>12
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_13" `.fHMask.(13)`>01
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_14" `.fHMask.(14)`>02
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_15" `.fHMask.(15)`>03
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_16" `.fHMask.(16)`>04
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_17" `.fHMask.(17)`>05
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_18" `.fHMask.(18)`>06
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_19" `.fHMask.(19)`>07
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_20" `.fHMask.(20)`>08
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_21" `.fHMask.(21)`>09
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_22" `.fHMask.(22)`>10
+				<INPUT TYPE="CHECKBOX" NAME="hmask1_23" `.fHMask.(23)`>11
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		<TR>
+			<TD COLSPAN="2" class="label">
+				 Minutes:
+			</TD>
+			<TD>
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_0"  `.fMMask.(0)` >00
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_1"  `.fMMask.(1)` >05
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_2"  `.fMMask.(2)` >10
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_3"  `.fMMask.(3)` >15
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_4"  `.fMMask.(4)` >20
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_5"  `.fMMask.(5)` >25
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_6"  `.fMMask.(6)` >30
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_7"  `.fMMask.(7)` >35
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_8"  `.fMMask.(8)` >40
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_9"  `.fMMask.(9)` >45
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_10" `.fMMask.(10)`>50
+				<INPUT TYPE="CHECKBOX" NAME="mmask1_11" `.fMMask.(11)`>55
+			</TD>
+		</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+				
+		//Update button
+		<TR class="adminBoxTitleBar"><TD colspan="3">
+			<INPUT TYPE="SUBMIT" class="saveButton" value="`[KPOINTEGRATIONS_HTML_LABEL.Update]`">
+			<IMG id="ajaxloader" style="display:none; margin-bottom: -4px;" src="`.ModStylesPrefix()`img/ajax-loader.gif">
+			<input class="button" type="button" value="Run agent now" onclick="StartAgentNow()">
+			</TD>
+		</TR>
+		
+	</TABLE>
+		
+	</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+</FORM>
+
+<script>
+	function StartAgentNow(){
+		$("#ajaxloader").show();
+		$.ajax	({
+			type: "POST",
+			url: "`.Url()`",
+			data: "func=warhouseadmin.StartCRTAgentNow",
+			success: function(response, status, xhr){ 
+				var ct = xhr.getResponseHeader("content-type") || "";
+				if (ct.indexOf('html') > -1) {
+					alert( "Error dispatching request. You maybe need to log in..." );
+				}
+				if (ct.indexOf('json') > -1) {
+					if(response.ok){
+						alert( response.value );
+					} else {
+						alert( response.errMsg);
+					}
+				}
+				$("#ajaxloader").hide();
+			},
+			error: function (jqXHR, exception) {
+				var msg = '';
+				if (jqXHR.status === 0) {
+					msg = 'Not connect.\n Verify Network.';
+				} else if (jqXHR.status == 404) {
+					msg = 'Requested page not found. [404]';
+				} else if (jqXHR.status == 500) {
+					msg = 'Internal Server Error [500].';
+				} else if (exception === 'parsererror') {
+					msg = 'Requested JSON parse failed.';
+				} else if (exception === 'timeout') {
+					msg = 'Time out error.';
+				} else if (exception === 'abort') {
+					msg = 'Ajax request aborted.';
+				} else {
+					msg = 'Uncaught Error.\n' + jqXHR.responseText;
+				}
+				alert(msg);
+				$("#ajaxloader").hide();
+			}
+		});
+	}
+</script>

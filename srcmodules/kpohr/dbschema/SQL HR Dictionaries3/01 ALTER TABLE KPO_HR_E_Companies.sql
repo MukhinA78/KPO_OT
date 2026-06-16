@@ -1,0 +1,1 @@
+ALTER TABLE [KPO_HR_E_Companies] ALTER COLUMN [Attr_SapKey] nvarchar(20) NOT NULL

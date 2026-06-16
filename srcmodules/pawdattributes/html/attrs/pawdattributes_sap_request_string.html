@@ -1,0 +1,125 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_sap_request_string.html -->
+	;//scheduler.debugbreak()
+	;String		displayValue
+	;//scheduler.debugbreak()
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;if IsDefined( value )
+		;displayValue = value
+	;end
+	
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;Dynamic	PassingData = ""
+	;;call <thisModulePrefix + 'gv.html'>()
+	;if( IsFeature( data,'Content' ) )
+		;if( IsFeature( data.Content.RootSet.ValueTemplate.Values[1], attr.PassingData ) )
+		;	PassingData = data.Content.RootSet.ValueTemplate.Values[1].( attr.PassingData ).Values[1];
+		;end
+	;else
+		;if( IsFeature( data, 'AttrData' ) && IsFeature( data,'AttrSet' ) && IsFeature( data.AttrData, data.AttrSet ) && IsFeature( data.AttrData.( data.AttrSet ).Values[1], attr.PassingData ) )
+		;	PassingData = data.AttrData.( data.AttrSet ).Values[1].( attr.PassingData ).Values[1];
+		;end
+	;end
+	<script>
+		includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+		includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+		;//scheduler.debugbreak()
+		function `fieldName`_addSpaces(nStr){
+			var DelimiterDecimal = "`attr.DelimiterDecimal`";
+			if( !DelimiterDecimal ) {
+				DelimiterDecimal = '.';
+			}
+			var DelimiterDigits = "`attr.DelimiterDigits`";
+			if( !DelimiterDigits ) {
+				DelimiterDigits = ' ';
+			}
+			nStr += '';
+			x = nStr.split('.');
+			x1 = x[0];
+			
+			x2 = x.length > 1 ? DelimiterDecimal + x[1] : '';
+			var rgx = /(\d+)(\d{3})/;
+			while (rgx.test(x1)) {
+				x1 = x1.replace(rgx, '$1' + DelimiterDigits + '$2');
+			}
+			return x1 + x2;
+		};
+		var `fieldName`_requestData = {
+				'func'	:	"pawdattributes.getValueForSAPAttr",
+				'value'	:	"`displayValue`",
+				'CacheEnabled':'`attr.CacheEnabled`',
+				'CachePrefix':'`attr.CachePrefix`',
+				"RFCInputAttributeValue"	:	"`(attr.RFCInputAttributeValue )? attr.RFCInputAttributeValue:0`",
+    			"RFCInputCategoryValue"		:	"`(attr.RFCInputCategoryValue )?attr.RFCInputCategoryValue:0`",
+    			"objID"	:	"`( IsDefined( request.objID ) )? Str.String( request.objID):''`",
+				'RFCName':'`attr.RFCName`',
+				'SAPSystemID':'`attr.SAPSystemID`',
+				'RFCInputParam':'`attr.RFCInputParam`',
+				'RFCOutputData':decodeURIComponent('`%Lattr.RFCOutputData`')
+			}
+		function `fieldName`_getValueFromSAP(){
+			$("#`fieldName`_displayValue").html( "`[PAWDATTRIBUTES_HTML_LABEL.LoadingDataXLATEMsg]`" );
+			return Promise.resolve( $.ajax({
+				type: "POST",
+				url: "`.Url()`",
+				data: `fieldName`_requestData
+			}) )
+			.then( function( res ){
+				if( res.ok ) {
+					if( res.SAPreturn ) {
+						if( res.SAPreturnRaw ) {
+							var v = "";
+							_.forEach( _.keys( res.SAPreturnRaw ), function( key ) {
+								v += key + ' : ' + `fieldName`_addSpaces( res.SAPreturnRaw[key].toString() ) + '</br>'
+							} )
+							$("#`fieldName`_displayValue").html( v );
+						} else {
+							$("#`fieldName`_displayValue").html( res.SAPreturn );
+						}
+					} else {
+						$("#`fieldName`_displayValue").html( '' );
+					}
+				} else {
+					$("#`fieldName`_displayValue").html( "<b style='color:red;'>"+res.errMsg+"</b>" );
+				}
+			})
+			.caught( function( err ){
+				$("#`fieldName`_displayValue").html( "<b style='color:red;'>" + err.message + "</b>" );
+			})
+			.finally( function(){
+				
+			})
+		}
+	</script>
+	;if ( !visModeData.visible )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			<table>
+				<tr>
+					<td>
+						<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">
+						<div id="`fieldName`_displayValue">
+							`[PAWDATTRIBUTES_HTML_LABEL.LoadingDataXLATEMsg]`
+						</div>
+					</td>
+					<td>
+						<input class="button" type="button" value="`[PAWDATTRIBUTES_HTML_LABEL.RefreshXLATEMsg]`" onclick="`fieldName`_getValueFromSAP();">
+					</td>
+				</tr>
+			</table>
+		;else
+			<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">
+			<div id="`fieldName`_displayValue">
+				`[PAWDATTRIBUTES_HTML_LABEL.LoadingDataXLATEMsg]`
+			</div>
+		;end
+	;end
+	;if( visModeData.visible )
+		<script>
+			`fieldName`_getValueFromSAP();
+		</script>
+	;end
+	<!-- End File:  pawdattributes/pawdattributes_sap_request_string.html -->
+;;end

@@ -1,0 +1,30 @@
+;;webscript SimpleSearchAttributeKeyPopUp( Record request, Dynamic attr, Assoc processedArgs, Integer subCount, String formName, Boolean isConfigMode )
+;//;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_security_template.html -->
+	
+	;String		displayValue, viewValue
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;String 	valueStr = processedArgs.valueStr
+	;String 	value = attr.( valueStr )
+	;String		fieldName = processedArgs.nameStr
+	;String		strAttrRecords = Str.Trim( attr.attrRecordsData )
+	;Dynamic	attrRecords = Web.FromJSON( strAttrRecords )
+	;//scheduler.debugbreak()
+	;attrRecords = {@attrRecords, assoc{"key":"", "value":"---"}} //for user can search without this attr filled
+	;if IsDefined( value )
+		;displayValue = Str.String( value )
+		;viewValue = displayValue
+	;end
+	;integer i = 1
+	<select name="`fieldName`" id="`fieldName`">
+	;for ( i=1; i<=Length( attrRecords); i+=1 )
+		;dynamic rec = attrRecords[i]
+		;if( rec.key == value )
+			<option value="`rec.key`" selected>`rec.value`</option>
+		;else
+			<option value="`rec.key`">`rec.value`</option>
+		;end
+	;end
+	</select>
+	<!-- End File: pawdattributes/pawdattributes_security_template.html -->
+;;end

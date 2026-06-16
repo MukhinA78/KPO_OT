@@ -1,0 +1,19 @@
+;;webscript logoutblock
+;string		imgPrefix = .IMG()
+<script id="logout-template" type="text/x-handlebars-template">
+	<div id="logoutBlock" style='z-index:1000;position: fixed; left: 0; top: 0; width:100%;height:35px;'>
+		<table style="width:100%;height:100%;">
+			<tr>
+				<td align="right">
+					<a href="#"><img src="`imgPrefix`ssdesktop/icons/logout.png"></a>
+				</td>
+			</tr>
+		</table>
+	</div>
+</script>
+<script type="text/javascript">
+	//var logoutSource   = $("#logout-template").html();
+	//var template = Handlebars.compile( logoutSource );
+	//$("#header-inner").append( template() );
+</script>
+;;end

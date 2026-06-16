@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project name="project_build" default="build_all" basedir=".">
+
+    <property name="othome" value="C:/OPENTEXT" />
+    <property name="projectDir" value="${basedir}" />
+	<property name="audit.file" value="${basedir}/build_ant.log" />
+	
+	<macrodef name="audit-orphans">
+		<attribute name="id" />
+		<attribute name="label" />
+		<attribute name="target.dir" />
+		<attribute name="source.dir" />
+
+		<sequential>
+			<path id="orphan.files.@{id}">
+				<fileset dir="@{target.dir}" erroronmissingdir="false">
+					<exclude name="**/*.oll" />
+					<present targetdir="@{source.dir}" present="srconly" />
+				</fileset>
+			</path>
+
+			<resourcecount property="orphan.count.@{id}" refid="orphan.files.@{id}" />
+
+			<pathconvert property="orphan.list.@{id}"
+						 refid="orphan.files.@{id}"
+						 pathsep="${line.separator}" />
+
+			<property name="orphan.list.@{id}" value="" />
+
+			<echo message="--------------------------------------------------" />
+			<echo message="[AUDIT] Module: ${module.name}" />
+			<echo message="[AUDIT] @{label}" />
+			<echo message="[AUDIT] Target: @{target.dir}" />
+			<echo message="[AUDIT] Source: @{source.dir}" />
+			<echo message="[AUDIT] Target-only files count, excluding .oll: ${orphan.count.@{id}}" />
+			<echo message="${orphan.list.@{id}}" />
+			
+			<echo file="${audit.file}" append="true" message="--------------------------------------------------${line.separator}" />
+			<echo file="${audit.file}" append="true" message="[AUDIT] Module: ${module.name}${line.separator}" />
+			<echo file="${audit.file}" append="true" message="[AUDIT] @{label}${line.separator}" />
+			<echo file="${audit.file}" append="true" message="[AUDIT] Target: @{target.dir}${line.separator}" />
+			<echo file="${audit.file}" append="true" message="[AUDIT] Source: @{source.dir}${line.separator}" />
+			<echo file="${audit.file}" append="true" message="[AUDIT] Target-only files count, excluding .oll: ${orphan.count.@{id}}${line.separator}" />
+			<echo file="${audit.file}" append="true" message="${orphan.list.@{id}}${line.separator}" />
+		</sequential>
+	</macrodef>
+	
+	<target name="audit_module_orphans">
+		<echo message="Audit module '${module.name}' started." />
+
+		<audit-orphans
+			id="support.global"
+			label="Global support folder"
+			target.dir="${othome}/support/${module.name}"
+			source.dir="${projectDir}/${module.name}/support" />
+
+		<audit-orphans
+			id="support.module"
+			label="Module support folder"
+			target.dir="${othome}/module/${module.folder}/support"
+			source.dir="${projectDir}/${module.name}/support" />
+
+		<audit-orphans
+			id="html"
+			label="Module html folder"
+			target.dir="${othome}/module/${module.folder}/html"
+			source.dir="${projectDir}/${module.name}/html" />
+
+		<audit-orphans
+			id="modulemap"
+			label="Module modulemap folder"
+			target.dir="${othome}/module/${module.folder}/modulemap"
+			source.dir="${projectDir}/${module.name}/modulemap" />
+
+		<audit-orphans
+			id="ospace"
+			label="Module ospace folder"
+			target.dir="${othome}/module/${module.folder}/ospace"
+			source.dir="${projectDir}/${module.name}/ospace" />
+
+		<audit-orphans
+			id="dbschema"
+			label="Module dbschema folder"
+			target.dir="${othome}/module/${module.folder}/dbschema"
+			source.dir="${projectDir}/${module.name}/dbschema" />
+
+		<audit-orphans
+			id="ojlib"
+			label="Module ojlib folder"
+			target.dir="${othome}/module/${module.folder}/ojlib"
+			source.dir="${projectDir}/${module.name}/ojlib" />
+
+		<audit-orphans
+			id="ojlibSrc"
+			label="Module ojlibSrc folder"
+			target.dir="${othome}/module/${module.folder}/ojlibSrc"
+			source.dir="${projectDir}/${module.name}/ojlibSrc" />
+
+		<echo message="Audit module '${module.name}' complete." />
+	</target>
+
+    <target name="build_all">
+        <echo message="Ant Build Started" />
+		
+		<delete file="${audit.file}" />
+		<echo file="${audit.file}" message="Ant orphan audit started${line.separator}" />
+		
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpocorrespondence" />
+            <param name="module.folder" value="kpocorrespondence_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpocustrt" />
+            <param name="module.folder" value="kpocustrt_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpodictionaries" />
+            <param name="module.folder" value="kpodictionaries_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpodocextension" />
+            <param name="module.folder" value="kpodocextension_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpoexcelutils" />
+            <param name="module.folder" value="kpoexcelutils_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpofin" />
+            <param name="module.folder" value="kpofin_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpohr" />
+            <param name="module.folder" value="kpohr_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpointegrations" />
+            <param name="module.folder" value="kpointegrations_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpojoc" />
+            <param name="module.folder" value="kpojoc_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpomarketing" />
+            <param name="module.folder" value="kpomarketing_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kponotifications" />
+            <param name="module.folder" value="kponotifications_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpopostpreaward" />
+            <param name="module.folder" value="kpopostpreaward_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kporecipientsextension" />
+            <param name="module.folder" value="kporecipientsextension_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpotransmittalextension" />
+            <param name="module.folder" value="kpotransmittalextension_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="kpowfextention" />
+            <param name="module.folder" value="kpowfextention_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pawdattributes" />
+            <param name="module.folder" value="pawdattributes_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pawdnotifications" />
+            <param name="module.folder" value="pawdnotifications_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pawdpatches" />
+            <param name="module.folder" value="pawdpatches_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pawdpermtemplates" />
+            <param name="module.folder" value="pawdpermtemplates_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pmedocattachments" />
+            <param name="module.folder" value="pmedocattachments_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="pmedocsnotifications" />
+            <param name="module.folder" value="pmedocsnotifications_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="reports" />
+            <param name="module.folder" value="reports_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="sapdmcfmanager" />
+            <param name="module.folder" value="sapdmcfmanager_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="sapdmutils" />
+            <param name="module.folder" value="sapdmutils_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="sapdmwfextension" />
+            <param name="module.folder" value="sapdmwfextension_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="sscommon" />
+            <param name="module.folder" value="sscommon_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="ssemailsupport" />
+            <param name="module.folder" value="ssemailsupport_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="tldocnumbering" />
+            <param name="module.folder" value="tldocnumbering_21_4_0" />
+        </antcall>
+
+        <antcall target="deploy_module">
+            <param name="module.name" value="warehousedocs" />
+            <param name="module.folder" value="warehousedocs_21_4_0" />
+        </antcall>
+
+		<echo file="${audit.file}" append="true" message="Ant orphan audit finished${line.separator}" />
+		
+        <echo message="Ant Build Finished" />
+    </target>
+
+
+	<target name="deploy_module">
+		<echo message="Deploy module '${module.name}' started." />
+		<echo message="Source module dir: ${projectDir}/${module.name}" />
+		<echo message="Target module dir: ${othome}/module/${module.folder}" />
+		<echo message="Target support dir: ${othome}/support/${module.name}" />
+
+		<antcall target="audit_module_orphans">
+			<param name="module.name" value="${module.name}" />
+			<param name="module.folder" value="${module.folder}" />
+		</antcall>
+
+		<mkdir dir="${othome}/module/${module.folder}" />
+
+		<copy todir="${othome}/support/${module.name}" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/support" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/support" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/support" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/html" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/html" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/modulemap" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/modulemap" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/ospace" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/ospace" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/dbschema" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/dbschema" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/ojlib" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/ojlib" erroronmissingdir="false" />
+		</copy>
+
+		<copy todir="${othome}/module/${module.folder}/ojlibSrc" overwrite="true" failonerror="false">
+			<fileset dir="${projectDir}/${module.name}/ojlibSrc" erroronmissingdir="false" />
+		</copy>
+
+		<echo message="Deploy module '${module.name}' complete." />
+	</target>
+
+</project>

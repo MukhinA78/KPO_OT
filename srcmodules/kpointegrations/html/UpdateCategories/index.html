@@ -1,0 +1,180 @@
+;Dynamic	data = .fDataForUpdate
+;Dynamic	count = .fCount
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`.Img()`kpointegrations/UpdateCategories/app.css"/>
+<div ng-app="updateCategoriesApp" ng-controller="mainCtrl">
+	<table style="width:100%;">
+		<tr>
+			<td>
+				</br></br>
+				<table>
+					<tr>
+						<td>
+							<input	name="actionWithCallBacks" id="actionWithCallBacks"
+									type="checkbox" ng-model="actionWithCallBacks"
+									ng-click="clickActionWithCallBacks()">
+							<b><label for="actionUpdate">With callBacks</label><br></b>
+						</td>
+						<td>
+							<input	name="actionType" id="actionUpdate"
+									type="radio" value="Update" ng-model="actionType" checked
+									ng-click="clickTypeAction()">
+							<b><label for="actionUpdate">Update attributes</label><br></b>
+						</td>
+						<td>
+							<input	name="actionType" id="actionUpgrade"
+									type="radio" value="Upgrade" ng-model="actionType"
+									ng-click="clickTypeAction()">
+							<b><label for="actionUpgrade">Upgrade categories</label><br></b>
+						</td>
+						<td>
+							<input	name="actionType" id="actionUpgrade"
+									class="button" type="button"
+									value="Add attribute for update"
+									ng-click="addAttributeValue()">
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				</br></br>
+				<table>
+					<thead>
+						<tr>
+							<td><b>Category ID:</b></td>
+							<td><b>Attribute ID:</b></td>
+							<td><b>Attribute type:</b></td>
+							<td><b>Attribute value:</b></td>
+						</tr>
+					</thead>
+					<tbody ng-repeat="attr in attributes">
+						<tr>
+							<td>
+								<input type="number" ng-model="attr.CatID" style="height:20px;">
+							</td>
+							<td>
+								<input type="number" ng-model="attr.AttrID" style="height:20px;">
+							</td>
+							<td>
+								<select name="singleSelect" ng-model="attr.AttrType" style="height:26px;">
+									<option value="String">String</option>
+									<option value="Integer">Integer</option>
+									<option value="SelfString">SelfString</option>
+									<option value="SelfInteger">SelfInteger</option>
+									<option value="RealToInteger">RealToInteger</option>
+									<option value="FromFunc">From Function</option>
+								</select>
+							</td>
+							<td>
+								<div ng-if="attr.AttrType == 'String' || attr.AttrType == 'Integer'">
+									<input type="text" ng-model="attr.AttrValue" style="height:20px;">
+								</div>
+								<div ng-if="attr.AttrType == 'FromFunc'">
+									<input type="text" ng-model="attr.AttrValue" style="height:20px;">
+								</div>
+							</td>
+							<td>
+								<input class="button" type="button" value="Delete" ng-click="deleteAttrRow(attr.$$hashKey)">
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<b><label for="sqlQuery">SQL query :</label></b></br></br>
+				<textarea ng-model="sqlQuery" id="sqlQuery" rows="10" style="width:100%;" ng-change="changeQuery()"></textarea>
+				<b>+ 'and t.DataID not in ( select DataID from [update_categories_history_tmp] )'</b>
+				</br></br>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<table>
+					<tr>
+						<td>
+							<b><label for="parentID">Parent ID :</label></b></br></br>
+							<input ng-model="parentID" id="parentID" style="height:20px;">
+						</td>
+						<td>
+							<b><label for="SubType">SubType :</label></b></br></br>
+							<input ng-model="SubType" id="SubType" style="height:20px;"> 
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:100%;">
+				<table style="width:100%;">
+					<tr>
+						<td style="width:100%;">
+							<br>
+							<b><label for="queueDescription">Queue Description:</label></b></br></br>
+							<input type="text" style="width:100%;" ng-model="queueDescription" id="queueDescription" style="height:20px;">
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				</br></br>
+				<table>
+					<tr>
+						<td>
+							<input class="button" type="button" value="Refresh" ng-click="refresh()">
+						</td>
+						<td>
+							<input class="button" type="button" value="Update {{count}} documents" ng-click="update()">
+						</td>
+						<td>
+							<input class="button" type="button" value="Update {{count}} documents (async)" ng-click="updateAsync()">
+						</td>
+						<td>
+							<input class="button" type="button" value="Clear buffer" ng-click="clearBuffer()">
+						</td>
+						<td>
+							<input class="button" type="button" value="Log" ng-click="showLog()">
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<modal-message directive-scope="modalScope"></modal-message>
+	<history-dialog directive-scope="historyScope"></history-dialog>
+	<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+</div>
+<script>
+	
+	var gv = {
+		response:{
+			'parentID': `.fParentID?.fParentID:'null'`,
+			'subType': `.fSubType?.fSubType:'null'`,
+			'query': '`.fQuery?.fQuery:''`'
+		},
+		"harvesterSettings" : `%L.fHarvesterSettings`,
+		'count':`count`,
+		'translates':{
+		
+		},
+		urlPrefix: "`.Url()`",
+		count: `count`,
+		data:`%LWeb.ToJSON( data )`
+	}
+</script>
+<script src="`.Img()`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`.Img()`sscommon/js/libs/lodash.min.js"></script>
+<script src="`.Img()`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`.Img()`kpointegrations/UpdateCategories/controller.js"></script>
+<script src="`.Img()`kpointegrations/UpdateCategories/utils.js"></script>
+
+<script src="`.Img()`kpointegrations/UpdateCategories/directives.js"></script>
+<script src="`.Img()`kpointegrations/UpdateCategories/app.js"></script>

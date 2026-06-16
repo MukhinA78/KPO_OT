@@ -1,0 +1,82 @@
+/*== OTCS standart styles =====================================*/
+.browseListHeader td {
+	background-image: url(`.Img()`fon-table-header-blue.gif);
+	BACKGROUND-REPEAT: repeat-x;
+}
+.cellDivider {
+	background-image: url(`.Img()`table-header-divider.gif);
+	BACKGROUND-REPEAT: no-repeat;
+}
+/*=============================================================*/
+.btncursor { 
+	cursor: pointer; 
+}
+.slctrow {
+	background-color: lightblue !important;
+}
+.tablerows {
+	background-color: #e6f2ff;
+}
+.stTable {
+	table-layout: fixed;
+	width: 100%;
+}
+.stTable td:not(.cellDivider){
+	padding: 3px;
+	height: 20px;
+}
+.STATUS_ERROR,.STATUS_SKIPPED {
+	background-color: #ffcccc;
+}
+.STATUS_WAITING.my_row {
+	background-color: #ffff99;
+}
+.STATUS_PROCESSING {
+	background-color: lightgreen;
+}
+.STATUS_STOPPED {
+	background-color: Goldenrod;
+}
+.style_buttons {
+	border:0px solid #aee5ff; -webkit-border-radius: 0px; -moz-border-radius: 0px;border-radius: 0px;font-size:8px;font-family:verdana, sans-serif; padding: 3px 3px 3px 3px; text-decoration:none; display:inline-block; color: #000000;
+	background-color: #e6f7ff; background-image: -webkit-gradient(linear, left top, left bottom, from(#e6f7ff), to(#CCEEFF));
+	background-image: -webkit-linear-gradient(top, #e6f7ff, #CCEEFF);
+	background-image: -moz-linear-gradient(top, #e6f7ff, #CCEEFF);
+	background-image: -ms-linear-gradient(top, #e6f7ff, #CCEEFF);
+	background-image: -o-linear-gradient(top, #e6f7ff, #CCEEFF);
+	background-image: linear-gradient(to bottom, #e6f7ff, #CCEEFF);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#e6f7ff, endColorstr=#CCEEFF);
+}
+.style_buttons:hover {
+	border:px solid #80d6ff;
+	background-color: #b3e7ff; background-image: -webkit-gradient(linear, left top, left bottom, from(#b3e7ff), to(#99ddff));
+	background-image: -webkit-linear-gradient(top, #b3e7ff, #99ddff);
+	background-image: -moz-linear-gradient(top, #b3e7ff, #99ddff);
+	background-image: -ms-linear-gradient(top, #b3e7ff, #99ddff);
+	background-image: -o-linear-gradient(top, #b3e7ff, #99ddff);
+	background-image: linear-gradient(to bottom, #b3e7ff, #99ddff);filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#b3e7ff, endColorstr=#99ddff);
+}
+.style_btn_size {
+	width: 190px;
+	height: 20px;
+}
+.style_btn_text {
+	height: 20px;
+}
+#rcA {
+	float: right;
+	margin-right: 2px;
+}
+#rcB {
+	float: right;
+	margin-right: 2px;
+}
+#TableAH {
+	position: fixed; 
+	top: 0px; 
+	display: none;
+}
+#TableBH {
+	position: fixed; 
+	top: 0px; 
+	display: none;
+}

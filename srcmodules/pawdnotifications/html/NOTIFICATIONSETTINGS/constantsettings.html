@@ -1,0 +1,86 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl				= urlPrefix + "?func=admin.index"
+;String		webAdminPrefix		= .ModHTMLPrefix( "webadmin" );
+;String 	thisModulePrefix	= .ModHTMLPrefix( "pmedocattachments" );
+;Dynamic	settings			= .fSettings;
+;Dynamic	existsClassifications = .fClassifications
+;Dynamic	categoriesList = .fCategoriesList
+<link rel="stylesheet" type="text/css" href="`img`pawdnotifications/constantsSettings/settings.css" />
+<div ng-app="myApp" ng-controller="settingsCtrl" ng-style="style()" maincontent>
+	<!-- <div class="contentDiv1" id="contentDiv1"> -->
+	<div> 
+		<table border="1" cellspacing="0" cellpadding="0" width="100%" style="border-color:lightgray;">
+			<tr valign="center" ng-repeat=" x in constants">
+				<td align="left" nowrap bgcolor="#999999" width="40%">
+					<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+						&nbsp;&nbsp;{{x.name}}:&nbsp;&nbsp;
+					</font>
+				</td>
+				<td ng-show="x.type=='classification'">
+					<select ng-model="x.value" style="width:100%"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+				<td ng-show="x.type=='attribute'">
+					<table border="1" cellspacing="1" cellpadding="1" width="100%">
+						<tr valign="center" style="background-color: #C2DBE7;">
+							<td width="50%" style="padding-left:3px;padding-right:3px;">
+								`[PAWD_PATCHES.CategoryXLATEMsg]`
+								<select 
+									ng-model="x.value.CategoryID" 
+									ng-options="cat.DataID as cat.Name for cat in categoriesList"
+									ng-change="categoryChange( x.value.CategoryID, x )"
+									style="width:100%;" required>
+									<option value="">...</option>
+								</select>
+							</td>
+							<td width="50%" style="padding-left:3px;padding-right:3px;">
+								`[PAWD_PATCHES.AttributeXLATEMsg]`
+								<select 
+									ng-model="x.value.AttributeID"
+									ng-options="attr.ID as attr.DisplayName for attr in x.attributeList" 
+									style="width:100%;" required>
+									<option value="">...</option>
+								</select>
+							</td>
+						</tr>
+				</table>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<table width="100%">
+		<tr>
+			<td colspan="2" align="center">
+				<input type="button" class="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+				<input type="button" class="button" value="`[SSCOMMON.DropOject]`" ng-click="deleteSettings()">
+			</td>
+		</tr>
+	</table>
+</div>
+<!-- Loading -->
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`img`pawdpatches/img/loading.gif">
+	</div>
+</div>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script>
+	var urlPrefix = '`urlPrefix`';
+	var SSDICT_GV = {CloseXLATEMs:"`[PAWD_NOTIFICATIONS.CloseXLATEMsg]`"};	
+	var jQ = $;
+	var	settings = `%LWeb.toJSON( settings )`;
+	var existsClassifications = `%LWeb.toJSON( existsClassifications )`;
+	var categoriesList = `%LWeb.toJSON( categoriesList )`;
+	var messagesObj = {
+		warning: "`[PAWD_NOTIFICATIONS.WarningXLATEMsg]`",
+		error: "`[PAWD_NOTIFICATIONS.ErrorXLATEMsg]`"
+	};
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/dm-modal.js"></script>
+<script src="`img`pawdnotifications/constantsSettings/app.js"></script>

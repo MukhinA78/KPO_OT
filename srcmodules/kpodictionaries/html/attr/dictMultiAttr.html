@@ -1,0 +1,132 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: KPODICTIONARIES/dictMultiAttr.html -->
+	;String		img = .Img();
+	;String		displayValue = undefined;
+	;Boolean	isCategoryEdit = false;
+	;String		urlPrefix = .Url();
+	;Integer	attrCatID
+	;Integer	currentVersion = 1;
+	;String 	thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+	;Dynamic	v, c, ad, currentNode, parentnode, webParentNode, llParentnode, \ 
+	;			parentAttrDefData, attrParentData, defineDocCategories, parentNodeData
+	;Boolean	llnodeParentIsFind = false, 
+	;			attrsParentIsFind = false, 
+	;			isgenerated = false,
+	;			isOldSchema = true
+	;//scheduler.debugbreak()
+	;if ( isFeature( request, 'objID') && request.objID )
+	;	if( isFeature( request, 'vernum') )
+	;		currentVersion = request.vernum
+	;	else
+	;		if( isFeature( request, 'version') && request.version != 0 )
+	;			currentVersion = request.version
+	;		else
+	;			currentVersion = $KPODICTIONARIES.Utils.getDocumentCurrentVersion( request.objID )
+	;		end
+	;	end
+	;end
+	
+	;if( isFeature( data, 'attrSet' ) )
+	;	attrCatID= data.attrSet[1]
+	;elseif( isFeature( data, 'attrKey' ) )
+	;	attrCatID = ( data.attrKey ) ? data.attrKey[1] : ( ( request.objID )?request.objID : undefined )
+	;elseif( request.objID )
+	;	attrCatID = request.objID
+	;end 
+	
+	;//scheduler.debugbreak()
+	
+	;if( ( IsFeature( request, 'objAction' ) && request.objAction == 'EditTemplate' ) ||
+	;	 ( IsFeature( request, 'func' ) && request.func == 'wfp.properties' ) )
+	;	isCategoryEdit = true
+	;else
+	;	isCategoryEdit = false
+	;	value = $KPODICTIONARIES.MultyUtils.vlidateAndSetAttributeValue( prgCtx, request, data, parent, attr, value )
+	;	isOldSchema = $KPODICTIONARIES.ChangeSchemaUtils.isOldSchemaValue( prgCtx, value )
+	;end 
+	
+	;if IsDefined( value )
+	;	displayValue = Str.String( value )
+	;end
+	;if( displayValue == undefined )
+	;	displayValue = "''"
+	;end
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	;Dynamic	DictionaryID = ( attr.DictionaryID && attr.DictionaryID > 0 )?attr.DictionaryID : undefined
+	;;call <thisModulePrefix + 'attrsInitialData.html'>( fieldName, attr, .Img(), .Url() )
+	<script>
+		includeCSS ( '<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/css/restful.css">' );
+		includeCSS ( '<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css">' );
+		includeJS ( "`img`sscommon/js/libs/lodash.min.js" );
+		includeJS ( "`img`sscommon/js/libs/bluebird.js" );
+		includeJS ( "`img`sscommon/js/libs/extjs/js/ext-all.js" );
+		includeJS ( "`img`kpodictionaries/dictMAttr/app.js" );
+		includeJS ( "`img`sscommon/js/libs/jquery.cookie.js" );
+	</script>
+	;if ( readOnly )
+	<table style="margin: 0px;padding: 0px;">
+		<tr style="margin: 0px;padding: 0px;">
+			<td colspan="2" style="margin: 0px;padding: 0px; border:1px black;">
+				<div style="width:280px; height:40px; padding-top:5px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" id="`fieldName`_DictDisplayValue">
+					
+				</div>
+			</td>
+		</tr>
+		<tr style="padding: 0px;">
+			<td width="5px" style="margin: 0px;padding: 0px;"></td>
+			<td>
+				;if( !isCategoryEdit )
+				`[KPODICTIONARIES.TotalXLATEMsg]`: <b><span id='`fieldName`_attrCountRecords' style="color:green;"></span></b>&nbsp; `[KPODICTIONARIES.ValuesXLATEMsg]`&nbsp;
+				<input class="button" type="button" name="`fieldName`_ShowButton" ID="`fieldName`_ShowButton" VALUE="`[KPODICTIONARIES.ShowValuesXLATEMsg]`" onclick="`fieldName`_dictAttr.showValueWindow();"  style="font-size: 8pt; height:20px;">
+				<input type="hidden" name="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`">	
+				;end
+			</td>
+		</tr>
+	</table>
+	;else
+	<table style="margin: 0px;padding: 0px;">
+		<tr style="margin: 0px;padding: 0px;">
+			<td colspan="2" style="margin: 0px;padding: 0px; border:1px black;">
+				<div style="width:280px; height:40px; padding-top:5px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" id="`fieldName`_DictDisplayValue">
+					
+				</div>
+			</td>
+		</tr>
+		<tr style="margin: 0px;padding: 0px;">
+			<td width="5px" style="margin: 0px;padding: 0px;"></td>
+			<td style="margin: 0px;padding: 0px;">
+				;if( !isCategoryEdit )
+					`[KPODICTIONARIES.TotalXLATEMsg]`: <b><span id='`fieldName`_attrCountRecords' style="color:green;"></span></b>&nbsp; <!-- `[KPODICTIONARIES.ValuesXLATEMsg]`-->&nbsp;
+					<input class="button" type="button" name="`fieldName`_ShowButton" ID="`fieldName`_ShowButton" VALUE="`[KPODICTIONARIES.ShowValuesXLATEMsg]`" onclick="`fieldName`_dictAttr.showValueWindow();"  style="font-size: 8pt; height:20px;">
+					<input class="button" type="button" name="`fieldName`_EditButton" ID="`fieldName`_EditButton" VALUE="`[KPODICTIONARIES.EditValuesXLATEMsg]`" onclick="`fieldName`_dictAttr.editValueWindow();" style="font-size: 8pt; height:20px;">
+					<input class="button" type="hidden" name="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`">
+				;end
+			</td>
+		</tr>
+	</table>
+	;end
+	<script>
+	;//scheduler.debugbreak()
+	;if( !isCategoryEdit && attr.DictionaryID > 0 )
+		Ext.onReady(function() {
+			`fieldName`_dictAttr = new MDictMAVAttribute(	'`value`',
+															'`fieldName`',
+															
+															'`attr.DictionaryID`',/*Must be deleted after (successfully finshed work ofscripts conversion data)*/
+															'`attr.CurrentPrimaryKey`',/*Must be deleted after (successfully finshed work ofscripts conversion data)*/
+															'`(isFeature( request, '''objId''' ) ? request.objId : undefined)`',/*Must be deleted after (successfully finshed work ofscripts conversion data)*/	
+															'`attr.DictionaryTableName`',
+															'`attr.DisplayName`'
+															);
+		});
+	;else
+		Ext.onReady(function() {
+			$("#`fieldName`_ShowButton").css( "display", "none");
+			$("#`fieldName`_EditButton").css( "display", "none");
+		});
+	;end
+	var `fieldName`_isCategoryEdit = `isCategoryEdit`;
+	var `fieldName`_addedValues = false, `fieldName`_delValues =  false;
+	</script>
+	<!-- End File: KPODICTIONARIES/dictMultiAttr.html -->
+;;end

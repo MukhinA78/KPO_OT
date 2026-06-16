@@ -1,0 +1,85 @@
+<div>
+	<table ng-if="!readonly" colspan="0" rowspan="0" border="0">
+		<tr>
+			
+			<td ng-repeat="v in validValues track by $index" style="padding-top:4px;">
+				<input
+					ng-if="value != v"
+					type="radio"
+					name="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_r"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}"
+					ng-click="selectValue( v )"
+					value="{{v}}"
+					/>
+			
+				<input
+					ng-if="value == v"
+					type="radio"
+					name="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_r"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}"
+					ng-click="selectValue( v )"
+					value="{{v}}"
+					checked/>
+				
+				<label for="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}">{{v}}</label>
+			</td>
+			<td>
+				<div style="color:blue;display:none;" id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_LabelExtension">
+					&nbsp;&nbsp;{{ngModel.LabelExtension}}
+				</div>
+			</td>
+			<td>
+				&nbsp;&nbsp;
+				<input
+					type="text"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_extension"
+					style="display:none;"
+					ng-change="changeExtValue()"
+					ng-model="ngModel.values[ 0 ]">
+			</td>
+		</tr>
+	</table>
+	<table ng-if="readonly" colspan="0" rowspan="0" border="0">
+		<tr>
+			
+			<td ng-repeat="v in validValues track by $index" style="padding-top:4px;">
+				<input
+					ng-if="value != v"
+					type="radio"
+					name="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_r"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}"
+					onclick="return false;"
+					value="{{v}}"
+					/>
+			
+				<input
+					ng-if="value == v"
+					type="radio"
+					name="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_r"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}"
+					onclick="return false;"
+					value="{{v}}"
+					checked/>
+				
+				<label for="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_{{$index}}">{{v}}</label>
+			</td>
+			<td>
+				<div style="color:blue;display:none;" id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_LabelExtension">
+					&nbsp;&nbsp;{{ngModel.LabelExtension}}
+				</div>
+			</td>
+			<td>
+				&nbsp;&nbsp;
+				<input
+					type="text"
+					id="{{prefix}}_Attr_{{ngModel.categoryKey[0]}}_{{ngModel.ID}}_{{ngModel.categoryKey[1]}}_extension"
+					style="display:none;"
+					onclick="return false;"
+					onfocus="return false;"
+					tabIndex="-1"
+					readonly
+					ng-model="ngModel.values[ 0 ]">
+			</td>
+		</tr>
+	</table>
+</div>

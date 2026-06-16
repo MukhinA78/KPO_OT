@@ -1,0 +1,95 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: KPODICTIONARIES/dictAttrEdit.html -->
+;	String		img = .Img()
+;	Assoc		displayParams	
+;	String		htmlPrefix = .HTMLPrefix(), DictionaryTableName = undefined, CurrentPrimaryKey = undefined, TableFieldName = undefined
+;	Integer		DictionaryID = undefined, AnotherAttrNum = undefined
+;	Assoc		myAssoc = data.myAssoc
+;	if IsDefined( myAssoc )
+;		DictionaryID = myAssoc.DictionaryID
+;		DictionaryTableName = myAssoc.DictionaryTableName
+;		CurrentPrimaryKey = myAssoc.CurrentPrimaryKey
+;		TableFieldName = myAssoc.TableFieldName
+;		AnotherAttrNum = myAssoc.AnotherAttrNum
+;	end
+;	displayParams.colspanLblHorDvdr = 2
+;	Assoc DictionarysData =	$KPODICTIONARIES.Utils.GetDictionarys( prgCtx, 0 )
+;	Dynamic item
+;	Assoc		installed = $Kernel.LangPkgUtils.GetInstalledLanguages()
+;	Dynamic		actualLocale = '_en_US'
+	
+
+;	actualLocale = $KPODICTIONARIES.Utils.GetUserLocale( prgCtx )
+
+	<script type="text/javascript">	
+		var	DictionarysData = undefined;
+;		if( DictionarysData.OK )
+			DictionarysData = `%LWeb.ToJSON( DictionarysData.value )`;
+;		end	
+		function IsJsonString(str){
+		
+			try {
+					JSON.parse(str);
+				} catch (e) 
+				{
+					return false;
+				}
+			return true;
+		}
+		function changeDictyonary( value ){
+			var Len = DictionarysData.length;
+			for ( var i = 0; i < Len; i++ ){
+				if ( DictionarysData[i].ID == value ){
+					try{
+						//console.log( 'DictionarysData[item].TableName=', DictionarysData[i].TableName)
+						document.getElementById("DictionaryTableName").value = DictionarysData[i].TableName;
+					}catch( e ){
+					
+					}
+				}
+			}
+		}
+	</script>
+	//;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+	<TR>
+			<TD CLASS="label" COLSPAN="2" NOWRAP>
+				<LABEL FOR="AttrDisplayLen">&nbsp;`[KPODICTIONARIES.DictionaryXLATEMsg]`</LABEL>
+			</TD>
+			<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+			<TD>
+				<SELECT ID="DictionaryID" NAME="DictionaryID" style="width: 300px;" onChange="changeDictyonary( this.value )">
+;				if( DictionarysData.OK )
+					<option value="`undefined`"></option>
+;					for item in DictionarysData.value
+;						if ( DictionaryID == item.ID )
+					<option selected value="`item.ID`">`item.("DisplayName_" + actualLocale)`</option>
+;						else
+					<option value="`item.ID`">`item.("DisplayName_" + actualLocale)`</option>
+;						end
+;					end
+;				end
+				</SELECT>
+				<INPUT TYPE="HIDDEN" NAME="DictionaryTableName" ID="DictionaryTableName" VALUE="`DictionaryTableName`" style="display:none;width: 0px;height:0px;margin: 0px;padding: 0px;font-size: 0px;line-height: 0px;float:left;">				
+			</TD>			
+	</TR>
+	
+	<tr class="horizontalCellDivider">
+		<td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/spacer.gif" width="1" border="0"></td>
+		<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+	</tr>
+	// set dictionary column value to another attr
+	<TR>
+			<TD CLASS="label" COLSPAN="2" NOWRAP>
+				<LABEL FOR="AttrDisplayLen">&nbsp;`[KPODICTIONARIES.SetAnotherAttr]`</LABEL>
+			</TD>
+			<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+			<TD>
+				<input type="text" name="TableFieldName" size="30" placeholder="Table Field Name" value="`TableFieldName`">
+				<input type="text" name="AnotherAttrNum" size="3" placeholder="Att#" value="`AnotherAttrNum`">		
+			</TD>			
+	</TR>
+	
+	
+	<!-- End File: KPODICTIONARIES/dictAttrEdit.html -->
+;;end

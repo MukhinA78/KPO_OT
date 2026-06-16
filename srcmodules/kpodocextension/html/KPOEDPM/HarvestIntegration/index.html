@@ -1,0 +1,155 @@
+`%L.DocType()`
+`%L.HTMLTag()`
+
+	<!-- File: kpoedpm.HarvestIntegration/index.html -->
+	<!-- RequestHandler: kpoedpm.HarvestIntegrationSettings -->
+
+	;String		webAdminPrefix	= .ModHTMLPrefix( "webadmin" )
+	;String		htmlPrefix		= .HTMLPrefix()
+	;String		img				= .Img()
+	;Object		prgCtx			= .PrgSession()
+	;Assoc		options
+	;Dynamic	settings		= .fSettings
+
+	<HEAD>
+
+		//Style Support
+		`%L.Styles()`
+
+		<TITLE>`[KPOEDPM_HTML_LABEL.HarvestIntegrationSettings]`</TITLE>
+
+	</HEAD>
+
+	<BODY BACKGROUND="`.Img()`pattern.gif">
+		;;call <webAdminPrefix + 'masthead.html'>( '' )
+
+		;options = Assoc{
+		;	"type":"GridStart"
+		;}
+		`%L.HTMLControl( options )`
+
+		;options = Assoc{
+		;	"type":"FormStart",
+		;	"id":"HarvestIntegrationSettingsForm",
+		;	"name":"HarvestIntegrationSettingsForm",
+		;	"submit":true,
+		;	"func":"kpoedpm.HarvestIntegrationSettingsSave"
+		;}
+		`%L.HTMLControl( options )`
+
+
+		;options = Assoc{
+		;	 "type":"Hidden",
+		; 	 "values": { Assoc{ "name":"exnodetypeitems", "value":"exnodetypeitems" } }
+		;}
+		`%L.HTMLControl( options )`
+		;if ( IsDefined( .fArgs.nexturl ) && !IsError( .fArgs.nexturl ) )
+			;options = Assoc{
+			;	 "type":"Hidden",
+			; 	 "values": { Assoc{ "name":"nexturl", "value":"nexturl"} }
+			;}
+			`%L.HTMLControl( options )`
+		;end
+
+		`%L.HTMLControl( Assoc{ "type":"GridSectionStart" } )`
+
+		;options = Assoc{
+		;			'type': 'GridSectionTitleBar',
+		;			'label': [KPOEDPM_HTML_LABEL.HarvestIntegrationSettings] }
+		`%L.HTMLControl( options )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+			;options = Assoc{
+			;			'type': 'GridLabelCell',
+			;			'label': [KPOEDPM_HTML_LABEL.HarvestURL] }
+			`%L.HTMLControl( options )`
+
+			`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"BaseUrl",
+						;	"name":"BaseUrl",
+						;	"size":1000,
+						;	"value":(isFeature(settings,"DocHarvesterURL")&&isDefined(settings.DocHarvesterURL))?settings.DocHarvesterURL:""
+						;}
+						`%L.HTMLControl( options )`
+
+
+			`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.UserName] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"IntUserName",
+						;	"name":"IntUserName",
+						;	"size":100,
+						;	"value":(isFeature(settings,"DocHarvesterUserID")&&isDefined(settings.DocHarvesterUserID))?settings.DocHarvesterUserID:""
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+				`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldStart", "multipleInputs" : TRUE } )`
+
+					;options = Assoc{
+					;			'type': 'GridLabelCell',
+					;			'label': [KPOMARKETING_HTML_LABEL.Password] }
+					`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellStart"  } )`
+
+
+					;//***Overview HTML***
+
+					;options = Assoc{
+						;	"type":"TextField",
+						;	"id":"IntPassword",
+						;	"name":"IntPassword",
+						;	"isPassword":TRUE,
+						;	"size":42,
+						;	"value":(isFeature(settings,"DocHarvesterUserSecret")&&isDefined(settings.DocHarvesterUserSecret))?settings.DocHarvesterUserSecret:""
+						;}
+						`%L.HTMLControl( options )`
+
+
+					`%L.HTMLControl( Assoc{ "type":"GridCellEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridFieldEnd" } )`
+
+		`%L.HTMLControl( Assoc{ "type":"GridSectionEnd" } )`
+
+				;//***Button Bar***
+				;options = Assoc{
+				;	"type":"FormSaveButtonBar",
+				;	"id":"BottomSectionButtons",
+				;	"grid":TRUE
+				;}
+				`%L.HTMLControl( options )`
+
+		`%L.HTMLControl( Assoc{ "type":"FormEnd" } )`
+		`%L.HTMLControl( Assoc{ "type":"GridEnd" } )`
+
+		;;call <webAdminPrefix + "adminfoot.html">
+	</BODY>
+</HTML>
+
+<!-- End File: kpoedpm.Harvest/index.html -->

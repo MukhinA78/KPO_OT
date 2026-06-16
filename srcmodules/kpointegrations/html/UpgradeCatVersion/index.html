@@ -1,0 +1,105 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic data = .fData
+;String SQLDescription = 'The required request field is "DataID"'
+<script type="text/javascript">
+
+function AJAXSubmit(form){
+	
+	$.ajax	( {
+		type: "POST",
+		url: "`urlPrefix`",
+		data: new FormData(form),
+		processData: false,
+		contentType: false,
+		success: function(response, status, xhr){ 
+			var ct = xhr.getResponseHeader("content-type") || "";
+			if (ct.indexOf('html') > -1) {
+				alert("Error dispatching request. You maybe need to log in...");
+			}
+			if (ct.indexOf('json') > -1) {
+				if(response.ok){
+					
+					alert("Success!")
+				} else {
+					alert(response.errMsg)
+				}
+			}
+		},
+		error: function (jqXHR, exception) {
+			var msg = '';
+			if (jqXHR.status === 0) {
+				msg = 'Not connect.\n Verify Network.';
+			} else if (jqXHR.status == 404) {
+				msg = 'Requested page not found. [404]';
+			} else if (jqXHR.status == 500) {
+				msg = 'Internal Server Error [500].';
+			} else if (exception === 'parsererror') {
+				msg = 'Requested JSON parse failed.';
+			} else if (exception === 'timeout') {
+				msg = 'Time out error.';
+			} else if (exception === 'abort') {
+				msg = 'Ajax request aborted.';
+			} else {
+				msg = 'Uncaught Error.\n' + jqXHR.responseText;
+			}
+			
+			alert(msg);
+		}
+	} ); 
+	location.reload();
+}
+
+function onlyErrs(checkbox){
+	var newUrl = location.pathname + "?func=kpointegration.UpgradeCatVersion";
+	if ($(checkbox).is(':checked')){
+		newUrl += "&onlyErrs=true"
+	}
+
+	location.assign(newUrl);
+}
+</script>
+<div>
+	<form name="UpdateWSForm" id="UpdateWSForm" action="/otcs/cs.exe" method="POST" onsubmit="AJAXSubmit(this); return false;">
+		<input type="hidden" name="func" value="kpointegration.UpgradeCatVersionProcess">
+		<table>
+			<tr><td>TimeStamp:</td> <td>`Date.DateToString(data.time, "%d.%m.%Y %H:%M:%S")`</td></tr>
+			<tr><td>Status:</td> <td>`data.status`</td></tr>
+			<tr><td>Category ID:</td> <td><input type="text" name="categoryID" value="`IsDefined(data.categoryID)?data.categoryID:''`"></td></tr>
+			<tr><td>SQL statement:</td> <td><textarea rows="10" cols="90" name="SQLStmt" placeholder="`SQLDescription`">`IsDefined(data.SQLStmt)?data.SQLStmt:''`</textarea></td></tr>
+			<tr><td></td> <td><input type="checkbox" name="logSuccess" `data.logSuccess?"checked":""`/>Write to log table success results (errors are always written)</td></tr>
+		<table>
+		
+		<p><input type="submit" value="Run"/></p>
+		<br/>
+		<p>Last 50 rows from KPO_HR_WSUpdateLog table: <input type="checkbox" `data.onlyErrs?"checked":""` onchange="onlyErrs(this)"/>Show only errors</p>
+		<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="1" style="border-collapse:collapse;">
+			<tr>
+				<td class="label" align="center" nowrap style="width:auto;">ID</td>
+				<td class="label" align="center" nowrap style="width:auto;">timestamp</td>
+				<td class="label" align="center" nowrap style="width:auto;">nodeID</td>
+				<td class="label" align="center" nowrap style="width:auto;">Name</td>
+				<td class="label" align="center" nowrap style="width:auto;">status</td>
+				<td class="label" align="center" nowrap style="width:auto;">message</td>
+			<tr>
+			;if IsFeature(data, "log") && Length(data.log) > 0
+				;Record rec
+				;for rec in data.log
+					<tr>
+						<td>`rec.ID`</td>
+						<td>`Date.DateToString(rec.timestamp, "%d.%m.%Y %H:%M:%S")`</td>
+						<td>`rec.nodeID`</td>
+						<td>`rec.Name`</td>
+						<td>`rec.status==1?"ok":"err"`</td>
+						<td>`rec.message`</td>
+					<tr>
+				;end
+			;else
+				<tr><td class="label" colspan="6" align="center" nowrap>No records</td></tr>
+			;end
+		</table>
+	</form>
+</div>

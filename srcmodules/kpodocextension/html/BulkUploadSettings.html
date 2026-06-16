@@ -1,0 +1,93 @@
+;String		htmlPrefix = .ModHTMLPrefix( 'webadmin' )
+;String		img = .Img()
+;String		url = .Url()
+
+;Object		prgCtx = .PrgSession() 
+;Object		fdbConnection = prgCtx.fDBConnect
+;Object		dbConnection = fdbConnection.fConnection
+;String		sql
+
+//Style Support
+`%L.Styles()`
+
+
+<style type="text/css">
+
+	.fieldset-auto-width {
+		 display: inline-block;
+		 width:0px;
+	}
+	
+	.btnInline
+	{
+		border: solid 1px #ccc;
+		font-size:11pt;
+		cursor:pointer;
+	}
+
+	.btnInline:hover
+	{
+		background-color:#AFEEEE
+	}
+	
+</style>
+
+;;call <htmlPrefix + 'masTHead.html'>('Bulk Upload Settings')
+
+<link href="/img/kpodocextension/js/jquery-ui-timepicker-addon.css" rel="stylesheet" type="text/css">
+<script src="/img/kpodocextension/js/jquery-ui-timepicker-addon.js" type="text/javascript"></script>
+<script type="text/javascript">
+	$(function(){
+		$('#timeFrom').timepicker();
+		$('#timeTo').timepicker();
+	});
+	function doSelectNode_BrowseContent(formname, fieldprefix, selectTypes, objStr){
+		var w;
+		w = window.open("/otcs/livelink.exe?func=ll&" + objStr + "&objAction=targetBrowse&headerLabel=Browse%20Content%20Server&selectLabel=Select&selectScreen={" + selectTypes + "}&formname=" + formname + "&fieldprefix=" + fieldprefix + "" ,"SelectWidget","width=600,height=360,resizable=yes,menubar=no,scrollbars=yes,toolbar=no")
+		if(w.focus){
+			w.focus();
+		}
+		// objStr='objType=141'	- Enterprise
+		// objStr='objType=133'	- Categories
+		// objStr='objId=2054'	- Classifications
+	};
+	function ReserveStatusReportFolder_DoSelection(nodeid, nodepath) {
+		document.forms.FormBulkUploadSettings.ReserveStatusReportFolder_ID.value = nodeid;
+		document.forms.FormBulkUploadSettings.ReserveStatusReportFolder_Path.value = nodepath;
+		document.forms.FormBulkUploadSettings.ReserveStatusReportFolder_PathSaved.value = nodepath;
+	};
+</script>
+
+<form NAME="FormBulkUploadSettings" ACTION="`.URL()`" METHOD="post" ENCTYPE="multipart/form-data" >
+	<INPUT TYPE="hidden" NAME="func" VALUE="kpodocex.BulkUploadSettings"/>
+	<INPUT TYPE="hidden" NAME="action" VALUE="save"/>
+	<fieldset>
+		<table>
+			<tr>
+				<td style="font-weight:bold; white-space:nowrap;">
+					Row Count for Sets:
+				</td>
+				<td style="white-space:nowrap;">
+					<INPUT CLASS="valueEditable" TYPE="TEXT" ID="setCount" NAME="setCount" SIZE="25" VALUE="`.fSetCount`" MAXLENGTH="64">
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; white-space:nowrap;">
+					Time Interval (big packages could not be executed):
+				</td>
+				<td style="white-space:nowrap;">
+					<INPUT CLASS="valueEditable" TYPE="TEXT" ID="timeFrom" NAME="timeFrom" SIZE="25" VALUE="`.fTimeFrom`" MAXLENGTH="64">
+					<INPUT CLASS="valueEditable" TYPE="TEXT" ID="timeTo" NAME="timeTo" SIZE="25" VALUE="`.fTimeTo`" MAXLENGTH="64">
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<input class="saveButton" type="SUBMIT" value="Update" border="5"/>
+				</td>
+			</tr>
+		</table>
+		
+	</fieldset>
+</form>
+
+;;call <htmlPrefix + 'adminfoot.html'>

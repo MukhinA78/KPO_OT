@@ -1,0 +1,182 @@
+<!-- File: kpowfextention/livereports.html  -->
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;Integer workID = .fWorkID
+
+    <link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />	
+	<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+	
+    <script type="text/javascript">
+	var img = "`img`";
+	var urlPrefix = "`urlPrefix`";
+	var workID = `workID`;
+	Ext.require([
+		'Ext.grid.*',
+		'Ext.data.*',
+		'Ext.form.field.Number',			
+		'Ext.form.field.Date'
+	]);
+
+	Ext.define('LiveRepotModel', {
+		extend: 'Ext.data.Model',
+		fields: [
+			{name: 'id', type: 'int'},
+			{name: 'fileName', type: 'string'},        
+			{name: 'sender', type: 'string'},
+			{name: 'receiver', type: 'string'},			
+			{name: 'dateSend', type: 'date',
+				convert: function(value, record) {
+					var dt = new Date();
+					value = value.replace('T',' ');
+					dt = Ext.Date.parse(value, "Y-m-d H:i:s"); //,  dt = Ext.Date.parse("2006-02-29 03:20:01", "Y-m-d H:i:s", true);
+					return dt;
+				}
+			}
+		]
+	});
+	
+	Ext.onReady(function(){
+		
+		var store = Ext.create('Ext.data.Store', {
+			model: 'LiveRepotModel',
+			autoLoad: true,
+			proxy: {
+				type: 'ajax',
+				extraParams: {
+					"workID" : workID
+				},
+				url : urlPrefix + '?func=kpodocwfextention.getLiveReportValues',
+				reader: {
+					type: 'json',
+					root: 'value',
+					successProperty: 'OK'
+				}
+			}
+		});
+		
+		var filtersBar = Ext.create('Ext.Toolbar',	{ 
+		border: 0,			
+		items: [{
+				xtype: 'datefield',
+				id: "startDateId",
+				startDay: 1,
+				format:'d.m.Y',
+				width: 120,
+				margin: '2 2 0 0',
+				emptyText: '\u0414\u0430\u0442\u0430 \u0441'
+			}, { 	
+				xtype: 'datefield', //Date to filter field
+				id: "endDateId",
+				width: 120,
+				startDay: 1, 
+				format:'d.m.Y',
+				margin: '2 2 0 0',
+				emptyText: '\u0414\u0430\u0442\u0430 \u043F\u043E'
+			},{
+				xtype:'button', 
+				icon: img+'kpowfextention/images/filter-icon.png',  //
+				margin: '2 2 0 0',
+				id: 'submitFilterButtonID',
+				listeners:{ 
+					click: function(){
+					
+						var dateFrom = Ext.Date.format( Ext.getCmp('startDateId').getValue(), 'Y-m-d' );
+						var dateTo = Ext.Date.format( Ext.getCmp('endDateId').getValue(), 'Y-m-d' );
+						//var dateTo = Ext.getCmp('endDateId').getValue();						
+						
+						if(dateFrom != null && dateTo != null){
+							if(dateTo < dateFrom){
+								Ext.Msg.alert('Error', 'The date "From" must be earlier than or equal to the date "To"');
+							} else {
+								if (dateFrom == null){
+									store.getProxy().extraParams.dateFrom = '';
+								}
+								else{										
+									store.getProxy().extraParams.dateFrom = Ext.Date.format(dateFrom, 'd.m.Y');
+								}
+								
+								if (dateTo == null){										
+									store.getProxy().extraParams.dateTo = '';
+								}
+								else{										
+									store.getProxy().extraParams.dateTo = Ext.Date.format(dateTo, 'd.m.Y');
+								}
+								
+								var grid = Ext.getCmp('LiveReportsGrid');
+								store.removeAll();
+								store.load({ params: { dateFrom: dateFrom, dateTo: dateTo} });
+								grid.getView().refresh();
+
+							}
+						}						
+					}
+				}
+			}, {
+				xtype:'button', 
+				icon: img+'kpowfextention/images/filter-delete-icon.png', 
+				margin: '2 2 0 0',
+				listeners:{ 
+					click: function(){
+						Ext.getCmp('startDateId').reset();
+						Ext.getCmp('endDateId').reset(); 
+						
+						var grid = Ext.getCmp('LiveReportsGrid');
+								store.removeAll();
+								store.load({ params: { dateFrom: '', dateTo: ''} });
+								grid.getView().refresh();
+					}
+				}
+			}]
+		});
+		
+		var grid = Ext.create('Ext.grid.Panel', {
+			width: 900,
+			id: 'LiveReportsGrid',
+			frame: true,
+			title: 'Application log',
+			iconCls: 'icon-grid',
+			renderTo: document.body,
+			store: store,				
+			tbar: filtersBar,
+			columns: [{
+				text: 'Document',
+				dataIndex: 'fileName',							
+				sortable: true,				
+				hideable: false,				  
+				flex: 1,
+				renderer: function(value) {
+					return Ext.String.format('<div title="{0}"; style="white-space: normal !important";padding: 1px 0 0 1px;>{0}</div>', value);
+				}
+			}, {
+				header: 'Sender',
+				dataIndex: 'sender',
+				hideable: false,
+				sortable: true,
+				width: 180				
+			}, {
+				header: 'Recipient',
+				dataIndex: 'receiver',				
+				hideable: false,
+				sortable: true,
+				width: 180
+			}, {
+				header: 'Date',
+				dataIndex: 'dateSend',				
+				hideable: false,
+				sortable: true,
+				width: 100
+				//,xtype:'datecolumn', format:'c'
+				,renderer: Ext.util.Format.dateRenderer('d.m.Y H:i')				
+			}]			
+		});	
+	});
+	
+	</script>
+
+<body></body>
+
+
+
+<!-- End File: kpowfextention/livereports.html  -->

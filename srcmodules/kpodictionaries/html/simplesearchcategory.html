@@ -1,0 +1,34 @@
+;;webscript SimpleSearchCategory( Record request, Assoc response, String key, Assoc template, Boolean isConfigMode )
+
+	<!-- File: kpodictionaries/simplesearchcategory.html -->
+
+	;;oscript{
+		Assoc		checkVal
+		Boolean		emptyCat = TRUE		// Assume each category is empty until rendering its contents
+		Object		prgCtx = .fPrgCtx
+		RecArray	components = template.( key ).components
+		Record		element
+		String		brokerHTMLPrefix = .ModHTMLPrefix( 'websbroker' )
+		String		catName
+	;;}
+	
+	// Go through template, render each category in sequence
+	;for element in components
+		
+		;if ( isConfigMode || element.showInSimpleSearch )
+			
+			;catName = element.catName
+			
+			<TR CLASS="simpleSearchComponentHeader">
+				;if ( isConfigMode )
+					<TH>`[WEBSBROKER_HTMLLABEL.Show]`</TH>
+				;end
+				<TH COLSPAN="10">`Str.Format( [WebSBroker_HTMLLabel.Category1], catName )`</TH>
+			</TR>
+			
+			;;call <brokerHTMLPrefix + 'simplesearchcomplexattributes.html'>( {}, request, element, key, isConfigMode, emptyCat )
+		;end // if
+	;end // for
+	
+	<!-- End File: kpodictionaries/simplesearchcategory.html -->
+;;end

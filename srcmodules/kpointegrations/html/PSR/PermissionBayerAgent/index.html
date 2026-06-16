@@ -1,0 +1,301 @@
+<html>
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Object	prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Dynamic data = .fResponse.data
+
+<head>
+`%L.Styles()`
+<title>`[PAWD_PATCHES.SetPermissionsByerAgentSetup]`</title>
+
+<script type="text/javascript">
+	function StartAgentNow() {
+		
+		$("#agent_ajaxloader").show();
+		$.ajax	({
+			type: "POST",
+			url: "`.Url()`",
+			data: "func=kpointegration.PermissionsByerAgentStartNow",
+			success: function(response, status, xhr){ 
+				var ct = xhr.getResponseHeader("content-type") || "";
+				if (ct.indexOf('html') > -1) {
+				  alert("Error dispatching request. You maybe need to log in...");
+				}
+				if (ct.indexOf('json') > -1) {
+					if(response.ok){
+						alert( response.value );
+					} else {
+						alert( response.errMsg);
+					}
+				}
+				$("#agent_ajaxloader").hide();
+			  },
+			error: function (jqXHR, exception) {
+				var msg = '';
+				if (jqXHR.status === 0) {
+					msg = 'Not connect.\n Verify Network.';
+				} else if (jqXHR.status == 404) {
+					msg = 'Requested page not found. [404]';
+				} else if (jqXHR.status == 500) {
+					msg = 'Internal Server Error [500].';
+				} else if (exception === 'parsererror') {
+					msg = 'Requested JSON parse failed.';
+				} else if (exception === 'timeout') {
+					msg = 'Time out error.';
+				} else if (exception === 'abort') {
+					msg = 'Ajax request aborted.';
+				} else {
+					msg = 'Uncaught Error.\n' + jqXHR.responseText;
+				}
+				alert(msg);
+				$("#agent_ajaxloader").hide();
+			}
+		});
+	};
+
+	function proverka(input) {
+		ch = input.value.replace(/[^\d,]/g, '');
+		input.value = ch;
+	};
+
+	function browseFolder() {
+		var w;
+		var windowWidth = 800,
+			windowHeight = 600,
+			dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left,
+			dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top,
+			screenwidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width,
+			screenheight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height,
+			leftpos = ( ( screenwidth / 2 ) - ( windowWidth / 2 ) ) + dualScreenLeft,
+			toppos = ( ( screenheight / 2 ) - ( windowHeight / 2 ) ) + dualScreenTop;
+		w = window.open("`.URL()`?func=ll&objAction=targetBrowse" + 
+		"&headerLabel=`[PAWD_PATCHES.SelectFolder]`" +
+		"&formname=configForm" + 
+		"&fieldprefix=rootfolder" + 
+		"&selectScreen={0}" , //node subtypes, folders only
+		"SelectWidget",
+		'height=' + windowHeight + ',width=' + windowWidth + ',left=' + leftpos + ', top=' + toppos + ', resizable=yes, scrollbars=yes, menubar=no');
+		if ( w.focus )
+		{
+			w.focus();
+		}
+	}
+	
+	function runScriptObject(scriptsPath, scriptName){
+		$("#db_install").prop('disabled', true);
+		$("#db_ajaxloader").show();
+		var params = {
+			'func'			:'sscommon.runSQLScript',
+			'scriptName'	: scriptName,
+			'scriptsPath'	: unescape(scriptsPath)
+		}
+		$.ajax	({
+			type: "POST",
+			url: "`.Url()`",
+			data: params,
+			success: function(response, status, xhr){ 
+				var ct = xhr.getResponseHeader("content-type") || "";
+				if (ct.indexOf('html') > -1) {
+					alert("Error dispatching request. You maybe need to log in...");
+				}
+				if (ct.indexOf('json') > -1) {
+					if(response.OK){
+						window.location.reload();
+					} else {
+						alert( response.errMsg);
+					}
+				}
+				$("#db_ajaxloader").hide();
+			  },
+			error: function (jqXHR, exception) {
+				var msg = '';
+				if (jqXHR.status === 0) {
+					msg = 'Not connect.\n Verify Network.';
+				} else if (jqXHR.status == 404) {
+					msg = 'Requested page not found. [404]';
+				} else if (jqXHR.status == 500) {
+					msg = 'Internal Server Error [500].';
+				} else if (exception === 'parsererror') {
+					msg = 'Requested JSON parse failed.';
+				} else if (exception === 'timeout') {
+					msg = 'Time out error.';
+				} else if (exception === 'abort') {
+					msg = 'Ajax request aborted.';
+				} else {
+					msg = 'Uncaught Error.\n' + jqXHR.responseText;
+				}
+				alert(msg);
+				$("#db_ajaxloader").hide();
+			}
+		});
+	}
+</script>
+
+</head>
+<body>
+;;call <webAdminPrefix + 'masthead.html'>( [PAWD_PATCHES.SetPermissionsByerAgentSetup] )
+
+//for pretty view
+<CENTER>
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">
+	<TR><TD class="tblBackground">	
+		<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+			<TR><TD class="tblForeground">
+			
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+	<FORM NAME="configForm" METHOD="POST" ACTION="`UrlPrefix`">
+	<INPUT TYPE="HIDDEN" NAME="func" VALUE="kpointegration.PermissionsByerAgentSetupUpdate">
+	<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix`?func=kpointegration.PermissionsByerAgentSetup">
+	
+	// ******* Header default settings
+	<tr class="adminBoxTitleBar">
+		<td COLSPAN="3">
+			 `[PAWD_PATCHES.General]`
+		</td>
+	</tr>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ** DB table KPO_PA_BuyersPermsQueue
+	<TR>
+		<TD class="label" COLSPAN="2">
+			&nbsp;`[PAWD_PATCHES.KPO_PA_BuyersPermsQueue]`:
+		</TD>
+		<TD>
+			<INPUT id="db_install" CLASS="button" TYPE="button" style="font-size: 10px;" NAME="KPO_PA_BuyersPermsQueue" value="Install" 
+					onclick="runScriptObject('`data.scriptsFolderPath`','`data.Install_KPO_PA_BuyersPermsQueue`');" 
+					`data.isInstalledKPO_PA_BuyersPermsQueue ? 'disabled' : ''`>
+					`data.isInstalledKPO_PA_BuyersPermsQueue ? 'OK' : ''`
+			<IMG id="db_ajaxloader" style="display:none; margin-bottom: -4px;" src="`.ModStylesPrefix()`img/ajax-loader.gif">
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ** Enable logging
+	<TR>
+		<TD class="label" COLSPAN="2">
+			&nbsp;`[PAWD_PATCHES.EnableLogging]`:
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="EnableLogging" `data.EnableLogging ? 'checked' : ''`>
+			<INPUT TYPE="TEXT" NAME="logFile" value="`data.logFile`" size=60>
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ******* Agent Setting
+	<TR class="adminBoxTitleBar">
+		<TD COLSPAN="3">
+			`[SSCOMMON_AGENT.AgentSetup]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ** Enable agent
+	<TR>
+		<TD class="label" COLSPAN="2" style="color:#990000;">
+			&nbsp;`[SSCOMMON_AGENT.EnableAgent]`:
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="enable" `.fScheduleEnabled`>(ID=`data.agentID`)
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	// ** Schedule
+	<TR>
+		<TD class="label" COLSPAN="2" >
+			&nbsp;`[SSCOMMON_AGENT.OnTheseDays]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_0" `.fDMask.(0)`>`[WebNotify_HTMLLabel.Sun]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_1" `.fDMask.(1)`>`[WebNotify_HTMLLabel.Mon]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_2" `.fDMask.(2)`>`[WebNotify_HTMLLabel.Tues]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_3" `.fDMask.(3)`>`[WebNotify_HTMLLabel.Wed]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_4" `.fDMask.(4)`>`[WebNotify_HTMLLabel.Thurs]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_5" `.fDMask.(5)`>`[WebNotify_HTMLLabel.Fri]`
+			<INPUT TYPE="CHECKBOX" NAME="dmask1_6" `.fDMask.(6)`>`[WebNotify_HTMLLabel.Sat]`
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" ROWSPAN="3">
+			&nbsp;`[SSCOMMON_AGENT.AtTheseHours]`
+		</TD>
+		<TD class="label" STYLE="width: 5">
+			&nbsp;`[SSCOMMON_AGENT.AM]`
+		</TD>
+		<TD NOWRAP COLSPAN="3">
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_0"  `.fHMask.(0)` >12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_1"  `.fHMask.(1)` >01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_2"  `.fHMask.(2)` >02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_3"  `.fHMask.(3)` >03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_4"  `.fHMask.(4)` >04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_5"  `.fHMask.(5)` >05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_6"  `.fHMask.(6)` >06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_7"  `.fHMask.(7)` >07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_8"  `.fHMask.(8)` >08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_9"  `.fHMask.(9)` >09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_10" `.fHMask.(10)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_11" `.fHMask.(11)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD class="label" STYLE="width: 5">
+			&nbsp;`[SSCOMMON_AGENT.PM]`
+		</TD>
+		<TD NOWRAP>
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_12" `.fHMask.(12)`>12
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_13" `.fHMask.(13)`>01
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_14" `.fHMask.(14)`>02
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_15" `.fHMask.(15)`>03
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_16" `.fHMask.(16)`>04
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_17" `.fHMask.(17)`>05
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_18" `.fHMask.(18)`>06
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_19" `.fHMask.(19)`>07
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_20" `.fHMask.(20)`>08
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_21" `.fHMask.(21)`>09
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_22" `.fHMask.(22)`>10
+			<INPUT TYPE="CHECKBOX" NAME="hmask1_23" `.fHMask.(23)`>11
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+			&nbsp;`[SSCOMMON_AGENT.AtTheseMinutes]`
+		</TD>
+		<TD>
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_0"  `.fMMask.(0)` >00
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_1"  `.fMMask.(1)` >05
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_2"  `.fMMask.(2)` >10
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_3"  `.fMMask.(3)` >15
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_4"  `.fMMask.(4)` >20
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_5"  `.fMMask.(5)` >25
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_6"  `.fMMask.(6)` >30
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_7"  `.fMMask.(7)` >35
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_8"  `.fMMask.(8)` >40
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_9"  `.fMMask.(9)` >45
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_10" `.fMMask.(10)`>50
+			<INPUT TYPE="CHECKBOX" NAME="mmask1_11" `.fMMask.(11)`>55
+		</TD>
+	</TR>
+	<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="3"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+	<TR>
+		<TD COLSPAN="2" class="label">
+			&nbsp;`[WebNotify_HTMLLabel.Action]`:
+		</TD>
+		<TD>
+			<INPUT class="button" TYPE="SUBMIT" value="`[SSCOMMON_AGENT.SAVE]`">
+			<INPUT class="button" TYPE="RESET" value="`[SSCOMMON_AGENT.RESET]`">
+			<INPUT class="button" TYPE="BUTTON" ONCLICK="StartAgentNow();" value="`[SSCOMMON_AGENT.STARTNOW]`">
+			//display:none;
+			<IMG id="agent_ajaxloader" style="display:none; margin-bottom: -4px;" src="`.ModStylesPrefix()`img/ajax-loader.gif">
+		</TD>
+	</TR>
+	
+	</FORM>
+</TABLE>
+
+</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+<br>
+;;call <webAdminPrefix + "adminfoot.html">
+</body>
+</html>

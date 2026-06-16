@@ -1,0 +1,128 @@
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+;Dynamic categoriesList = .fExistsCategories
+;Dynamic settings = .fSettings
+
+<!-- FILE: kpodictionaries/AccesGroupForEditDictsContent.html -->
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodictionaries/MultiDictRegionsSettings/app.css" />
+<center>
+<div ng-app="myApp" ng-controller="customersCtrl"  style="width:90%;"> 
+	<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<thead>
+				<tr class="adminBoxTitleBar">
+					<td>
+						`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+					</td>
+					<td>
+						`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+					</td>
+					<td>
+						`[KPODICTIONARIES.DictionaryFieldXLATEMsg]`
+					</td>
+					<td>
+						`[KPODICTIONARIES.RegionNamePostfixXLATEMsg]`
+					</td>
+					<td align="center" >
+						<img 	alt=""
+								style="margin:8px 5px 0px 5px;"
+								src="`.Img()`add-row.gif"
+								ng-click="addSettingsRow()" />
+					</td>
+				</tr>
+			</thead>
+			<tbody ng-repeat="setting in settingsData">
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="5"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				<tr>
+					<td>
+						<select
+							ng-model="setting.categoryId" 
+							ng-options="cat.DataID as cat.Name for cat in existsCategories"
+							ng-change="changeCategory( setting.$$hashKey, setting.categoryId )"
+							style="width:100%;" required>
+							<option value="">...</option>
+						</select>
+					</td>
+					<td>
+						<select
+							ng-model="setting.attributeId"
+							ng-options="attr.ID as attr.DisplayName for attr in setting.attributesList" 
+							ng-change="changeAttribute( setting.$$hashKey, setting.categoryId, setting.attributeId )"
+							style="width:100%;" required>
+							<option value="">...</option>
+						</select>
+					</td>
+					<td>
+						<select 
+							ng-model="setting.dictionaryField"
+							ng-options="field.InternalAttrName as field.DisplayAttrName for field in setting.dictionaryFields"
+							ng-change="changeDictField( setting.$$hashKey )"
+							style="width:100%;" required>
+							<option value="">...</option>
+						</select>
+						<input type="text" ng-model="setting.tableName" readonly style="display:none;"/> 
+						<input type="text" ng-model="setting.teblePK" readonly style="display:none;"/>
+					</td>
+					<td style="padding-right:5px;"> 
+						<input type="text" style="width:100%" ng-model="setting.regionPostfix"/>
+					</td>
+					<td align="center" width="20">
+						<img 	alt="" 
+							src="`.Img()`delete-row.gif"
+							ng-click="deleteSettingsRow( setting.$$hashKey )" />
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>	
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+		<tr><td class="tblBackground">	
+			<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+				<tr><td class="tblForeground">
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="adminBoxTitleBar">
+			<td align="center">
+				<input type="button" class="button" value="Help" ng-click="help()">
+				<input type="button" class="button" value="Refresh" ng-click="refreshData()">
+				<input type="button" class="button" value="Save" ng-click="saveSettings()">
+			</td>
+		</tr>
+	</table>
+	</td></tr></table></td></tr></table>
+</div>
+</center>
+<script>
+	var gv = {
+		imgPrefix: "`img`",
+		urlPrefix: "`urlPrefix`",
+		existsCategories: `%LWeb.toJSON( categoriesList )`,
+		settings: `%LWeb.toJSON( settings )`,
+		actualLolcale: "`.fActualLolcale`"
+	};
+	var translates = {
+		"message"			:	"`[SSCOMMON.Message]`",
+		"successfullySaved"	:	"`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+		"help"				:	"`[KPODICTIONARIES.HelpXLATEMsg]`",
+		"helpMes1"			:	"`[KPODICTIONARIES.HelpMessage1XLATEMsg]`",
+		"helpMes2"			:	"`[KPODICTIONARIES.HelpMessage2XLATEMsg]`",
+		"helpMes3"			:	"`[KPODICTIONARIES.HelpMessage3XLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`.Img()`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`kpodictionaries\MultiDictRegionsSettings\app.js"></script>
+<!-- END FILE: kpodictionaries/AccesGroupForEditDictsContent.html -->

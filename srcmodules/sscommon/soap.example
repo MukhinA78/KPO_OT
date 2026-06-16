@@ -1,0 +1,78 @@
+public function Assoc InvokeTagServiceMethod(\
+		Object prgCtx, \
+		Integer workID)
+		
+		Assoc res
+		
+		res = .GetTagServiceSettings(prgCtx)
+		if (!res.ok)
+			return res
+		end
+		
+		Assoc settings = res.value
+		
+		if IsUndefined(settings)
+			return .ERR([WFEVENTSCRIPTS_MSGERROR.ErrorLoadTagServiceSettings])
+		end
+		
+		String hostName = UNDEFINED
+		String endPoint = UNDEFINED
+		
+		if IsFeature(settings, "Host")
+			hostName = settings.Host
+		end
+		if IsFeature(settings, "EndPoint")
+			endPoint = settings.EndPoint
+		end
+		
+		if !(IsDefined(hostName) && Length(hostName) > 0)
+			return .ERR(Str.Format([WFEVENTSCRIPTS_MSGERROR.UndefinedTagServiceSetting], "Host"))
+		end
+		if !(IsDefined(endPoint) && Length(endPoint) > 0)
+			return .ERR(Str.Format([WFEVENTSCRIPTS_MSGERROR.UndefinedTagServiceSetting], "EndPoint"))
+		end
+		
+		Socket sock = Socket.Create()
+		Socket.Connect(sock, hostName, 80)
+		
+		String URL = Str.Format("POST http://%1:80/%2/soap HTTP/1.1", hostName, endPoint)
+		String accept = "Accept-Encoding: gzip,deflate"
+		String host = Str.Format("Host: %1:80", hostName)
+		String contentType = "Content-Type: text/xml; charset=utf-8" 
+		String action = "SOAPAction: http://tempuri.org/ITagService/GenerateFileFromTemplate"
+		
+		String data = ""
+		data += Str.Format('<?xml version="1.0" encoding="utf-8"?>%1', Web.CRLF)
+		data += Str.Format('<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">%1', Web.CRLF)
+		data += Str.Format('<soapenv:Header/>%1', Web.CRLF)
+		data += Str.Format('<soapenv:Body>%1', Web.CRLF)
+		data += Str.Format('<tem:GenerateFileFromTemplate>%1', Web.CRLF)
+		data += Str.Format('<tem:workID>%2</tem:workID>%1', Web.CRLF, workID)
+		data += Str.Format('</tem:GenerateFileFromTemplate>%1', Web.CRLF)
+		data += Str.Format('</soapenv:Body>%1', Web.CRLF)
+		data += Str.Format('</soapenv:Envelope>%1', Web.CRLF)
+		
+		String contentLength = Str.Format("Content-Length: %1", Length(data))
+		
+		Socket.Write(sock, URL + Web.CRLF)
+		Socket.Write(sock, accept + Web.CRLF)
+		Socket.Write(sock, action + Web.CRLF)
+		Socket.Write(sock, contentType + Web.CRLF)
+		Socket.Write(sock, contentLength + Web.CRLF)
+		Socket.Write(sock, host + Web.CRLF)
+		Socket.Write(sock, Web.CRLF)
+		Socket.Write(sock, data)
+		
+		.LOG("--GenerateFileFromTemplate Call Start--")
+		.LOG(Str.Format("Sending Data: %1", data))
+		
+		Socket.Flush(sock)
+		
+		String result = Socket.Read(sock)
+		Socket.Close(sock)
+		
+		.LOG(Str.Format("Receiving Result: %1", result))
+		.LOG("--GenerateFileFromTemplate Call Finish--")
+		
+		return .OK()
+	end

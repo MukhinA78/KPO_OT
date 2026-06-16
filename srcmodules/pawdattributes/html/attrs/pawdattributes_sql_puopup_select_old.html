@@ -1,0 +1,299 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes//pawdattributes_table_select.html -->
+	;Boolean	horizonalOrientation = true
+	;String		displayValue 
+	;Dynamic	inputValue, dNode
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;if IsDefined( value )
+		;displayValue = value
+	;end
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;;call <thisModulePrefix + 'gv.html'>()
+	;//scheduler.debugbreak()
+	;String		sqlQuery = Str.Trim( attr.Query )
+	;sqlQuery = Str.ReplaceAll( sqlQuery, Str.Ascii( 13 ), Str.Ascii( 32 ) );
+	;sqlQuery = Str.ReplaceAll( sqlQuery, Str.Ascii( 10 ), Str.Ascii( 32 ) );
+	;if IsFeature( data, 'nodeRec' )
+	;	sqlQuery = Str.ReplaceAll( sqlQuery, "{DataID}", Str.String( data.nodeRec.DataID ) );
+	;	sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( data.nodeRec.OwnerID ) );
+	;else
+	;	if IsFeature( request, 'parentid' )
+	;		dNode = DAPI.GetNodeByID( prgCtx.fDSession.fSession, request.parentid )
+	;		if IsNotError( dNode )
+	;			if ( dNode.pSubType == 848 )
+	;				sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( dNode.pID ) ); 
+	;			else
+	;				sqlQuery = Str.ReplaceAll( sqlQuery, "{OwnerID}", Str.String( dNode.pVolumeID ) ); 
+	;			end
+	;		end
+	;	end
+	;end
+	<script id="`fieldName`_dataTemplate" type="text/x-handlebars-template">
+    	<table style="width:100%" align="center">
+			;if( !horizonalOrientation )
+			<thead>
+				<tr>
+					<td>
+						<table style="width:100%;">	
+							<tr>
+								<td align="center" style="width:300px;">
+									<b>
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+										`[PAWDATTRIBUTES_HTML_LABEL.FieldNameXLATEMsg]`
+									</font>
+									</b>
+								</td>
+								<td align="center" style="width:280px;">
+									<b>
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+										`[PAWDATTRIBUTES_HTML_LABEL.ParameterValueXLATEMsg]`
+									</font>
+									</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<!--
+					Done offset
+					<td style="width:20px;"></td>
+					-->
+				</tr>
+			</thead>
+			;else
+			<!-- Horizontal orientation -->
+			<thead>
+				<tr>
+					{{#each header}}
+					<td align="center">
+						<b>
+						<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+							{{viewFieldName}}
+						</font>
+						</b>
+					</td>
+					{{/each}}
+					<td></td>
+				</tr>
+			</thead>
+			;end
+			<tbody>
+				;if( !horizonalOrientation )
+				{{#data}}
+				{{#if odd}}
+					<tr class="sapValuesItemOddHover">
+				{{else}}
+					<tr class="sapValuesItemHover">
+				{{/if}}
+					<td 
+						valign="middle" 
+						style="width:100%;" 
+						align="left" class="tableValuesItem" data-value="X{{selectedValue}}" data-prefix="`fieldName`">
+						<table style="width:100%;">
+							{{#each value.data}}
+								<tr>
+									<td valign="middle" align="center" style="min-width:50px;word-wrap:break-word;white-space: normal;">
+										{{viewParamName}}
+									</td>
+									<td valign="middle" align="center" style="min-width:50px;;word-wrap:break-word;white-space: normal;">
+										{{val}}
+									</td>
+								</tr>
+							{{/each}}
+						</table>
+					</td>
+					<!--
+					<td align="center" style="text-align:center;">
+						<img class="tableValuesItem" data-value="X{{selectedValue}}" data-prefix="`fieldName`" src="`.Img()`pawdattributes/img/done.png"/>&nbsp;
+					</td>
+					-->
+				</tr>
+				{{/data}}
+				;else
+				<!-- Horizontal orientation -->
+				{{#data}}
+				{{#if odd}}
+					<tr class="sapValuesItemOddHover">
+				{{else}}
+					<tr class="sapValuesItemHover">
+				{{/if}}
+					{{#each value.data}}
+							<td valign="middle" 
+								style="min-width:50px;"
+								align="left" 
+								class="tableValuesItem" 
+								data-value="X{{selectedValue}}"
+								data-prefix="`fieldName`">
+								<div style="min-width:50px;;word-wrap:break-word;white-space: normal;">
+								&nbsp;&nbsp;{{val}}
+								</div>
+							</td>
+					{{/each}}
+					<!--
+					<td>
+						<img class="tableValuesItem" data-value="X{{selectedValue}}" data-prefix="`fieldName`" src="`.Img()`pawdattributes/img/Done.png"/>&nbsp;&nbsp;
+					</td>
+					-->
+				</tr>
+				{{/data}}
+				;end
+			</tbody>
+		</table>
+   	</script>
+   	<script id="`fieldName`_searchHeaderTemplate" type="text/x-handlebars-template">
+		<table>
+			<tr>
+				<td>
+					<label for="`fieldName`_filterField">
+						&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.FilterFieldXLATEMsg]`</b>
+					</label>
+				</td>
+				<td>
+					<select id="`fieldName`_filterField" style="max-width:200px;">
+						
+						{{#each data}}
+							<option value="{{name}}">{{name}}</option>
+						{{/each}}
+					</select>
+				</td>
+				<td>
+					<label for="`fieldName`_filterContent">
+						&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.FilterContentXLATEMsg]`</b>
+					</label>
+				</td>
+				<td>
+					<input type="text" id="`fieldName`_filterContent"/>
+				</td>
+				<td>
+					<img 
+						alt="" 
+						id="`fieldName`_searchFilters"
+						src="data:image/png;base64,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" 
+						width="16"
+						height="16"
+					/>
+				</td>
+				<td>
+					<img 
+						alt="" 
+						id="`fieldName`_clearFilters"
+						src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAQAAAAngNWGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfgBhAQMxduV1CaAAAAxklEQVQoz7WSyxKCMAxFz/j4AJVS+DcY9c8c5Cms9O9wWlzYKZTH6ELTTXNzk/Q2gX+ZJEZ+RgUpigzfofkUKFJEDx150qEpBvmSEk1HS8wE1FQEAATcDJK7zX1yE6iRBNTGcxr373wH7zzQdCgSvDnlHgmKzhzFhcPSJ+3JLTFjNwytcL2NvW9ZL9UTZGhbUZNNhbhiGppvNBcIBIWlevO00ozRt9TrsGpEa2hzI4xcGYpqtD+SarwUIDkTTgSGnGaW70f2Ak9rZck6o2wAAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE2LTA2LTE2VDE2OjUxOjIzLTA0OjAwyOo8hgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxNi0wNi0xNlQxNjo1MToyMy0wNDowMLm3hDoAAAAASUVORK5CYII=" 
+						width="16"
+						height="16"
+					/>
+				</td>
+			</tr>
+		</table>
+	</script>
+	<!-- Modal -->
+	<div class="popup_block" id="`fieldName`_selectWindow" style="display: none;">
+		<div class="popup_block_content" id="`fieldName`_popup_block_content">
+			<div class="popup_block_header" id="`fieldName`_popup_block_header">
+				<table>
+					<tr>
+						<td style="width:100%" align="left" class="popup_block_header_text">
+							&nbsp;&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.SelectSAPValueXLATEMsg]`</b>
+						</td>
+						<td>
+							<img alt=""  width="16" height="16" src="`.Img()`pawdattributes/img/icon-close.png" style="margin-right:5px;" id="`fieldName`_closeTopWindow"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="popup_block_page" id="`fieldName`_popup_block_page">
+				<div style="height:25px;" id="`fieldName`_searchHeader">
+					<!-- Search content -->
+				</div>			
+				<div class="popup_block_page_content" id="`fieldName`_popup_block_page_content">
+					<!-- Template content -->
+				</div>
+				<div class="popup_block_page_loading" id="`fieldName`_popup_block_page_loading" >
+					<img src="`.Img()`pawdattributes\img\loading-img.gif">
+				</div>
+				<div class="popup_block_footer" id="`fieldName`_popup_block_footer">
+					<table width="100%">
+						<tr>
+							<td style="width:100%" align="left" >
+								<div class="error_content" id="`fieldName`_popup_block_footer_error">
+								</div>
+							</td>
+							<td align="right">
+								<div class="tool_content" id="`fieldName`_popup_block_footer_tool">
+									<img
+										title="`[PAWDATTRIBUTES_HTML_LABEL.ClearXLATEMsg]`"
+										id="`fieldName`_Clear" 
+										src="`.Img()`pawdattributes/img/clear.png"/>&nbsp;
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<!-- Loading -->
+			<div id="`fieldName`_fade_modal_load" class="fade_modal_load">
+				<div class="popup_modal_block_load">
+					<table width="100%">
+						<tr>
+							<td>
+								<img src="/img/pawdattributes/img/loading-img.gif">
+							</td>
+							<td>
+								Waiting...
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<!-- Loading -->
+		</div>
+		
+	</div>
+	;if ( !visModeData.visible )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">
+	;else
+		;if ( visModeData.available )
+			<table>
+				<tr>
+					<td>
+						<INPUT TYPE="HIDDEN" NAME="`fieldName`" ID="`fieldName`_ID" VALUE="`displayValue`">
+						<div id="`fieldName`_displayValue">
+							`displayValue`
+						</div>
+					</td>
+					<td>
+						<input type="button" value="`[PAWDATTRIBUTES_HTML_LABEL.RefreshXLATEMsg]`" id="`fieldName`_selectValueButton">
+					</td>
+				</tr>
+			</table>
+		;else
+			<INPUT TYPE="HIDDEN" NAME="`fieldName`" ID="`fieldName`_ID" VALUE="`displayValue`">
+			<div id="`fieldName`_displayValue">
+				`displayValue`
+			</div>
+		;end
+	;end
+	;if( visModeData.visible )
+		<script>
+			
+			var `fieldName`_settingsData = {
+				"sqlStr":"`%LsqlQuery`",
+				;if( horizonalOrientation )
+				"horizonalOrientation": true
+				;else
+				"horizonalOrientation": false
+				;end
+			};
+			var `fieldName`_messagesData = {
+				"NoViewDataXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.NoViewDataXLATEMsg]`",
+				"QueryNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.QueryNotAssignedXLATEMsg]`"
+			};
+			includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/editcommoncontent.css">' );
+			//includeJS ( "`.Img()`sscommon/js/libs/jquery-resizable/dist/jquery-resizable.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/handlebars-v3.0.3.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+			includeJS ( "`.Img()`pawdattributes/attrs/js/pawdattributes_sql_puopup_select.js" );
+			var `fieldName`_tableselect = new TableSelect("`fieldName`", `fieldName`_settingsData, `fieldName`_messagesData, "`.Url()`" );
+		</script>
+	;end
+	<!-- End File:  pawdattributes/pawdattributes_table.select.html -->
+;;end

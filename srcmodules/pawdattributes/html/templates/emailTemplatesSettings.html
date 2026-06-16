@@ -1,0 +1,304 @@
+;;webscript emailTemplatesSettings( string img )
+	<!-- Email template -->
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center" class="adminBoxTitleBar">
+		<td colspan="2" align="center" nowrap width="100%">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.EmailTemplateSettingsXLATEMsg]`&nbsp;&nbsp;
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.ServerPrefix]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<input type="text" ng-model="settings.serverName" style="width:98%;"></input>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SenderAddress]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="min-width: 150px;">
+						<label for="senderCurrentUser">
+							`[PAWDATTRIBUTES_HTML_LABEL.senderCurrentUserXLATEMsg]`
+						</label>
+					</td>
+					<td>
+						<input type="checkbox" id="senderCurrentUser" ng-model="settings.senderCurrentUser">
+					</td>
+					<td  style="width:100%;">
+						<input type="text" ng-model="settings.senderAddress" style="width:98%;"></input>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.MailTemplateXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<select ng-model="settings.emailTemplateID" 
+					ng-options="tmpl.TemplateID as tmpl.Name for tmpl in emailTemplatesData" required style="width:100%;"
+					ng-change="changeMailTemplate()">
+				<option value="">...</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeContractXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:34%;">
+						<label for="CategoryContractAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+						</label>
+						<select style="width:100%;" 
+							required
+							id="CategoryContractAttr"
+							ng-model="settings.eTemplate.CategoryContractAttr"
+							ng-change="changeETCategory( 'Contract', true )"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:33%;">
+						<label for="AttributeContractAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+						</label>
+						<select style="width:100%;"
+							required
+							id="AttributeContractAttr"
+							ng-model="settings.eTemplate.AttributeContractAttr"
+							ng-change="changeAttribute( 'Contract' )"
+							ng-options="option.ID as option.DisplayName for option in settings.eTemplate.AttrsInCategoryContract">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:33%;">
+						<label for="AttributeContractAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.FieldNameValueXLATEMsg]`
+						</label>
+						<select style="width:100%;" 
+							required
+							id="FieldVendorAttr"
+							ng-model="settings.eTemplate.AttributeContractField"
+							ng-options="option.InternalAttrName as option.DisplayAttrName for option in settings.eTemplate.FieldsInAttributeContract"
+							ng-disabled="ContractFieldDisabled">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeVendorXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:34%;">
+						<label for="CategoryContractAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+						</label>
+						<select style="width:100%;"
+							required
+							id="CategoryContractVendorAttr"
+							ng-model="settings.eTemplate.CategoryVendorAttr"
+							ng-change="changeETCategory( 'Vendor', true )"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:33%;">
+						<label for="AttributeVendorAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+						</label>
+						<select style="width:100%;" 
+							required
+							id="AttributeVendorAttr"
+							ng-model="settings.eTemplate.AttributeVendorAttr"
+							ng-change="changeAttribute( 'Vendor' )"
+							ng-options="option.ID as option.DisplayName for option in settings.eTemplate.AttrsInCategoryVendor">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:33%;">
+						<label for="AttributeVendorAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.FieldNameValueXLATEMsg]`
+						</label>
+						<select style="width:100%;"
+							required
+							id="FieldVendorAttr"
+							ng-model="settings.eTemplate.AttributeVendorField"
+							ng-options="option.InternalAttrName as option.DisplayAttrName for option in settings.eTemplate.FieldsInAttributeVendor"
+							ng-disabled="VendorFieldDisabled">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeRequisitionXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:50%;">
+						<label for="CategoryRequisitionAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+						</label>
+						<select style="width:100%;"
+							required
+							id="CategoryContractRequisitionAttr"
+							ng-model="settings.eTemplate.CategoryRequisitionAttr"
+							ng-change="changeETCategory( 'Requisition', true )"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:50%;">
+						<label for="AttributeRequisitionAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+						</label>
+						<select style="width:100%;"
+							required
+							id="AttributeRequisitionAttr"
+							ng-model="settings.eTemplate.AttributeRequisitionAttr"
+							ng-options="option.ID as option.DisplayName for option in settings.eTemplate.AttrsInCategoryRequisition">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<!-- 
+	/*
+	<tr valign="center">
+		<td align="center" nowrap bgcolor="#999999">
+			<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#FFFFFF">
+				&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AttributeAssignedBuyerXLATEMsg]`&nbsp;&nbsp;
+			</font>
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:50%;">
+						<label for="CategoryAssignedBuyerAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`
+						</label>
+						<select style="width:100%;" 
+							required
+							id="CategoryContractAssignedBuyerAttr"
+							ng-model="settings.eTemplate.CategoryAssignedBuyerAttr"
+							ng-change="changeETCategory( 'AssignedBuyer', true )"
+							ng-options="option.DataID as option.Name for option in existsCategories">
+							<option value="">...</option>
+						</select>
+					</td>
+					<td style="width:50%;">
+						<label for="AttributeAssignedBuyerAttr">
+							`[PAWDATTRIBUTES_HTML_LABEL.AttributeXLATEMsg]`
+						</label>
+						<select style="width:100%;" 
+							required
+							id="AttributeAssignedBuyerAttr"
+							ng-model="settings.eTemplate.AttributeAssignedBuyerAttr"
+							ng-options="option.ID as option.DisplayName for option in settings.eTemplate.AttrsInCategoryAssignedBuyer">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	*/
+	-->
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.LinkTemplateXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:30%;">
+						<label for="linksType">`[PAWDATTRIBUTES_HTML_LABEL.LinkTypeXLATEMsg]`</label><br>
+					    <select name="linksType" ng-model="settings.eTemplate.linksType" style="width:100%;">
+					    	<option value="1">`[PAWDATTRIBUTES_HTML_LABEL.NumberingXLATEMsg]`</option>
+					    	<option value="A">`[PAWDATTRIBUTES_HTML_LABEL.AlphabeticBigXLATEMsg]`</option>
+					    	<option value="a">`[PAWDATTRIBUTES_HTML_LABEL.AlphabeticSmallXLATEMsg]`</option>
+					    	<option value="I">`[PAWDATTRIBUTES_HTML_LABEL.RomeBigXLATEMsg]`</option>
+					    	<option value="i">`[PAWDATTRIBUTES_HTML_LABEL.RomeSmallXLATEMsg]`</option>
+					    	<option value="disc">disc</option>
+					    	<option value="circle">circle</option>
+					    	<option value="square">square</option>
+					    </select>
+					</td>
+					<td style="width:70%;padding-right:5px;">
+						<label for="htmlTemplate">`[PAWDATTRIBUTES_HTML_LABEL.htmlTemplateXLATEMsg]`</label><br>
+					    <input type="text" ng-model="settings.eTemplate.htmlTemplate" style="width:100%;"></input>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.LinkReportXLATEMsg]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:30%;">
+						<label for="htmlTemplate">`[PAWDATTRIBUTES_HTML_LABEL.LinkReportXLATEMsg]`</label><br>
+					    <input type="text" ng-model="settings.eTemplate.reportLink" style="width:100%;"></input>
+					</td>
+					<td style="width:70%;padding-right:5px;">
+						<label for="htmlTemplate">`[PAWDATTRIBUTES_HTML_LABEL.htmlTemplateRepXLATEMsg]`</label><br>
+					    <input type="text" ng-model="settings.eTemplate.reportTag" style="width:100%;"></input>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+	<tr valign="center">
+		<td align="center" nowrap class="label">
+			&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.AdditionalRecipients]`&nbsp;&nbsp;
+		</td>
+		<td style="width:100%;">
+			<table style="width:100%;">
+				<tr>
+					<td style="width:50%;">
+						<label for="htmlTemplate">`[PAWDATTRIBUTES_HTML_LABEL.ContractTypes]`</label><br>
+					    <input type="text" ng-model="settings.eTemplate.ContractTypes" style="width:100%;"></input>
+					</td>
+					<td style="width:50%;padding-right:5px;">
+						<label for="htmlTemplate">`[PAWDATTRIBUTES_HTML_LABEL.AdditionalMailboxes]`</label><br>
+					    <input type="text" ng-model="settings.eTemplate.AdditionalMailboxes" style="width:100%;"></input>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+;;end

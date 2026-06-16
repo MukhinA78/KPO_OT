@@ -1,0 +1,139 @@
+<div ng-controller="A9030Ctrl as a9030Ctrl">
+<form name="SettingsForm">
+		<div 	style="overflow-x:hidden;overflow-y:auto;width:100%;" 
+				ng-style="style()" 
+				datacontent1>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">	
+				<tr><td class="tblBackground"  style="padding:0px;">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%" style="margin:0px;">	
+						<tr><td class="tblForeground" style="padding:0px;">
+						
+	<table width="100%" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border-color: #d2d2d2;">
+		<thead>
+			<tr>
+				<td class="label" align="center" nowrap>
+					SAP system
+				</td>
+				<td class="label" align="center" nowrap>
+					RFC function
+				</td>
+				<td class="label" align="center" nowrap>
+					Input param
+				</td>
+				<td class="label" align="center" nowrap>
+					Result param
+				</td>
+				<td class="label" align="center" nowrap>
+					DB table
+				</td>
+				<td class="label" align="center" nowrap>
+					Merge result to db
+				</td>
+				<td class="label" align="center" nowrap>
+					Action
+				</td>
+				<td class="label" align="center" nowrap>
+					<input type="button" class="button" value="Add" ng-click="addFm()">
+				</td>
+			</tr>
+		<thead>
+		<tbody>
+			<tr ng-repeat="x in settings.fms">
+				<td>
+					<input type="text" ng-model="x.sap" style="width:100%;">
+				</td>
+				<td>
+					<input type="text" ng-model="x.rfc" style="width:250px;">
+				</td>
+				<td>
+					<input type="text" ng-model="x.input" style="width:100%;">
+				</td>
+				<td>
+					<input type="text" ng-model="x.result" style="width:100%;">
+				</td>
+				<td>
+					<input type="text" ng-model="x.dbTable" style="width:200px;">
+				</td>
+				<td>
+					<table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; width:100%;">
+						<thead>
+							<tr>
+								<td class="label" align="center" nowrap style="padding-top: 1px; padding-bottom:1px;">
+									Result-field
+								</td>
+								<td class="label" align="center" nowrap style="padding-top: 1px; padding-bottom:1px;">
+									DB-field
+								</td>
+								<td class="label" align="center" nowrap style="padding-top: 1px; padding-bottom:1px;">
+										<img ng-src="/img/add-row.gif" ng-click="addMergeRow(x.$$hashKey)" class="shadow">
+								</td>
+							</tr>
+						</thead>
+						<tbody ng-repeat="mergeRow in x.merge">
+						<tr>
+							<td style="padding-top: 1px; padding-bottom:1px;">
+								<input type="text" ng-model="mergeRow.res" style="width:100px;">
+							</td>
+							<td style="padding-top: 1px; padding-bottom:1px;">
+								<input type="text" ng-model="mergeRow.db" style="width:100px;">
+							</td>
+							<td style="padding-top: 1px; padding-bottom:1px;">
+								<img ng-src="/img/delete-row.gif" ng-click="delMergeRow(x.$$hashKey, mergeRow.$$hashKey)" class="shadow">
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</td>
+				<td align="center" nowrap>
+					<input type="button" class="button" value="Test" ng-click="testFm( x.$$hashKey )">
+				</td>
+				<td align="center" nowrap>
+					<input type="button" class="button" value="Del" ng-click="delFm( x.$$hashKey )">
+				</td>
+			</tr>
+			<!-- Agent -->
+			<tr class="adminBoxTitleBar">
+				<td colspan="8" align="center" nowrap>
+					&nbsp;&nbsp;{{::gv.tr.UpdatedAgentXLATEMsg}}&nbsp;&nbsp;
+				</td>					
+			</tr>
+			<tr>
+				<td colspan="8" align="center" nowrap style="padding:0px;">
+					<table width="100%" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border-color: #d2d2d2;">
+						<tr>
+							<td align="center" nowrap class="label">
+								&nbsp;&nbsp;{{::gv.tr.ActiveXLATEMsg}}:&nbsp;&nbsp;
+							</td>
+							<td colspan="2">
+								<table>
+									<tr>
+										<td>
+											<input type="checkbox" ng-model="settings.agentEnabled"> 
+										</td>
+										<td>
+											<b style="color:red;">{{::gv.tr.RequireCSrestart}}</b>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<tr ng-include="agentPartialView"></tr>
+					</table>
+				</td>
+			</tr>
+		</tbody>				
+	</table>
+	</td></tr></table></td></tr></table>
+		</div>
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr class="adminBoxTitleBar">
+				<td colspan="2" align="center">
+					<input class="button" type="button" value="{{::gv.tr.Save}}" ng-click="saveSettings()">
+					<input class="button" type="button" value="{{::gv.tr.RunAgentNow}}" ng-click="runAgentNow()">
+				</td>
+			</tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</form>
+
+</div>

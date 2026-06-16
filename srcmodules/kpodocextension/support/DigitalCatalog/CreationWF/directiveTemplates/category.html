@@ -1,0 +1,107 @@
+<div>
+	<div class="table table-striped files custom-fi-preview">
+		<div class="row-header">
+			<div class="row-cell" style="vertical-align: middle; text-align:center;margin: 0px!important;padding: 0px!important;">
+				<table border="0" cellspacing="0" cellpadding="0" style="display: inline-block; margin:0px;">
+					<tr>
+						<td>
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/category.png"
+									width="16" height="16" style="margin:0px;padding-right:10px;padding-top:5px;">
+						</td>
+						<td style="padding-top: 5px;">
+							<b style="color:blue;">
+								{{ngModel[0].categoryDisplayName}}
+							</b>
+							<b style="color:gray;">
+								&nbsp;( {{appScope.wfCurrent.Task_Title}} )
+							</b>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="table table-striped files custom-fi-preview">
+		<div ng-if="!ngModel.length" style="width:100%;height:100%;display: table;align-items: center;text-align: center;">
+			<div style="width:100%;height:100%;display: table-cell; vertical-align: middle;">
+				<!--<h1 style="color:gray;">No data for task. ({{$parent.$parent.wfCurrent.Task_Title}})</h1>-->
+			</div>
+		</div>
+		
+			<div ng-if="ngModel.length > 0" ng-repeat="x in ngModel" class="row div-table-row-striped" style="width:100%;">
+				<div  ng-if="!x.isHidden" class="row-cell categoryLabel" style="vertical-align: middle; min-width:150px; width:200px;">
+					
+					<table ng-if="x.DisplayName" border="0" cellspacing="0" cellpadding="0" style="display: block;">
+						<tr>
+							<td ng-if="!x.isDisabled" style="display: contents;word-wrap: break-word;word-break: break-word;white-space: break-spaces; padding:0px;">
+								<b>{{x.DisplayName}}:</b>
+							</td>
+							<td ng-if="x.isDisabled" style="display: contents;word-wrap: break-word;word-break: break-word;white-space: break-spaces; padding:0px;">
+								<b style="color:lightgray;">{{x.DisplayName}}:</b>
+							</td>
+							<td>
+								&nbsp;&nbsp;<img	ng-if="x.Definition.isRequired" ng-src="{{imgPrefix}}kpodocextension/img/warning.png"
+								width="12" height="12" title="Attribute is required">
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="!x.isHidden && x.isExtension == 0" class="row-cell" style="vertical-align: middle; padding-right:7px;">
+					<attribute-field
+						ng-model="x"
+						prefix="prefix"
+						img-prefix="imgPrefix"
+						modal-scope="modalScope"
+						change-value-call-back="changeValueCallBack()"
+						app-model="appModel"
+						app-scope="appScope"
+						dirty="dirty"
+						app-scope="appScore"
+						readonly="readonly || x.isDisabled">
+					</attribute-field>
+				</div>
+				<div ng-if="!x.isHidden && x.isExtension == 1" class="row-cell" style="vertical-align: middle; padding-right:7px;">
+					<attribute-ext-field
+						ng-model="x"
+						prefix="prefix"
+						img-prefix="imgPrefix"
+						modal-scope="modalScope"
+						app-model="appModel"
+						app-scope="appScope"
+						dirty="dirty"
+						readonly="readonly">
+					</attribute-ext-field>
+				</div>
+			</div>
+		
+		<!--
+		<div ng-if="extModel.length > 0" ng-repeat="x in extModel" class="row div-table-row-striped">
+			<div class="row-cell categoryLabel" style="vertical-align: middle; width:200px;">
+				<table border="0" cellspacing="0" cellpadding="0" style="display: block;">
+					<tr>
+						<td style="display: contents;word-wrap: break-word;word-break: break-word;white-space: break-spaces;">
+							<b>{{x.Definition.AttributeName}}:</b>
+						</td>
+						<td>
+							&nbsp;&nbsp;
+							<img	ng-if="x.Definition.isRequired" ng-src="{{imgPrefix}}kpodocextension/img/warning.png"
+								width="12" height="12" title="Attribute is required">
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="row-cell" style="vertical-align: middle;padding-right:0px;">
+				<attribute-ext-field
+					ng-model="x"
+					img-prefix="imgPrefix"
+					modal-scope="modalScope"
+					app-model="appModel"
+					app-scope="appScope"
+					dirty="dirty"
+					readonly="readonly">
+				</attribute-ext-field>
+			</div>
+		</div>
+		-->
+	</div>
+</div>

@@ -1,0 +1,53 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.silver.min.css" />
+<link rel="stylesheet" href="`img`kpointegrations/jocreports/jocreports.css" />
+<script src="`img`sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="`img`sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="`img`kpointegrations/jocreports/jocMultiReports.js"></script>
+<div class="form">
+	;Assoc attr
+	
+	;for attr in .fFilterAttrs
+		;if attr.Type == 600		//Dictionary
+			<div class="label-wrapper">
+				<h4 ><label for="dict_`attr.filterName`">`attr.DisplayName`: </label></h4>
+				<input id="dict_`attr.filterName`" name="`attr.DisplayName`" class="combobox_attr" placeholder="Select `attr.DisplayName`..." style="width: 260px;" />
+			</div>
+			
+		;elseif attr.Type in {10058, 630, -7}	//Date, PAWD Date
+			;if IsFeature(attr, "datenorange")
+				<div class="label-wrapper" style="width: 260px;">
+					<h4 ><label for="datenorange_`attr.filterName`">`attr.DisplayName`: </label></h4>
+					<input id="datenorange_`attr.filterName`" class="datenorange_attr" name="`attr.DisplayName`" style="width: 260px;" placeholder="day/month/year"/>
+				</div>
+			;else
+				<div class="label-wrapper" style="width: 260px;">
+					<h4 ><label for="date_`attr.filterName`">`attr.DisplayName`: </label></h4>
+					<div id="date_`attr.filterName`" class="date_attr" name="`attr.DisplayName`"></div>
+				</div>
+			;end
+		;elseif attr.Type in  {-1, 650} //Text, PAWD Text
+			<div class="label-wrapper">
+				<h4 ><label for="text_`attr.filterName`">`attr.DisplayName`: </label></h4>
+				<input id="text_`attr.filterName`" class="k-textbox text_attr" name="`attr.DisplayName`" style="width: 260px;">
+			</div>
+		;end
+	;end
+	<button id="run" class="k-primary" style="margin-left: 20px;">RUN</button>
+</div>
+<div id="data" style="margin-top: 20px;"></div>
+<div id="errorMessage"></div>
+<script>
+
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		imgPrefix:"`img`",
+		FilterAttrs: `%LWeb.ToJSON(.fFilterAttrs)`,
+		configID:"`.fArgs.configID`",
+		title:"`.fTitle`"
+	};
+	
+</script>

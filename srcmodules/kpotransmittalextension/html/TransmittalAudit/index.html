@@ -1,0 +1,86 @@
+;;webscript transmittal_history
+<!-- File: kpotransmittalextension/transmittalAudit/index.html -->
+	;Dynamic		request			= .fRequest
+	;Object			prgCtx			= .fPrgCtx
+	;String			htmlPrefix		= .HTMLPrefix()
+	;Assoc			response		= .fResponse
+	;Object			webNode			= request.webNode
+	;Assoc			data			= response.data
+	;Record			nodeRec			= data.nodeRec
+	;String			dirtyFlag		= Undefined
+	;String			superHTMLPrefix	= .Module( 'webnode').HTMLPrefix()
+	;Assoc			displayParams
+	;Integer		rowparity		= 0
+	;String			img				= .Img()
+
+	<table width="100%" cellspacing="0" cellpadding="0" border="0">
+		<tr>
+			<td>
+			;;call <superHTMLPrefix + 'infotabs.html'>( 'TransmittalAudit', webNode.InfoCmds( prgCtx, nodeRec ), request, nodeRec, dirtyFlag )
+			</td>
+		</tr>
+		
+		;;call <htmlPrefix + "box.html">( "BEGIN_TAB" )
+		;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+		
+		<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="1"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+		<tr>
+			<td>
+				<table class="tightTable updatedBrowse">
+					<thead>
+						<tr class="browseListHeader">
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;Discipline&nbsp;</th>
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;To&nbsp;</th>
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;From&nbsp;</th>
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;Performer&nbsp;</th>
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;Status&nbsp;</th>
+							<th scope="colgroup" class="nowrap rm_align_center">&nbsp;Date&nbsp;</th>
+						</tr>
+					</thead>
+					<tbody>
+						;if( response.data.auditData.ok && length( response.data.auditData.data ) > 0 )
+							;dynamic aud
+							;rowparity = 1
+							
+							;for aud in response.data.auditData.data
+								;rowparity ^= 1
+								<TR class="browseRow`( rowparity + 1 )`">
+									<td class="rm_align_center" align="center">
+									<b>	`aud.('Discipline')`
+									</td>
+									<td class="rm_align_center" align="center">
+										`aud.('To')`
+									</td>
+									<td class="nowrap rm_align_center" align="center">
+										<b>`aud.From`</v>
+									</td>
+									<td class="nowrap rm_align_center" align="center">
+										`aud.Performer`
+									</td>
+									<td class="nowrap rm_align_center" align="center">
+										`aud.Status`
+									</td>
+									<td class="nowrap rm_align_center" align="center">
+										<b style="color:blue;">`Date.DateToString( aud.Date, "%d/%m/%Y %H:%M" )`</b>
+									</td>
+								</tr>
+							;end
+							
+						;else
+							<tr>
+								<td colspan="3">
+									<br>
+									&nbsp;&nbsp;No data about sent emails for this transmittal.
+									<br><br>
+								</td>
+							</tr>
+						;end
+					</tbody>
+				</table>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "box.html">( "END_SECTION", displayParams )
+		;;call <htmlPrefix + "box.html">( "END_TAB" )
+	</table>
+	<!-- End File: kpotransmittalextension/transmittalAudit/index.html -->
+;;end

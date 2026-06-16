@@ -1,0 +1,130 @@
+;;webscript FolderInfo( Dynamic request = Undefined, Dynamic response = Undefined )
+	<!-- File: brava/collatorconfig.html -->
+
+;Dynamic r = IsDefined(request)?request:(IsFeature(this,"fRequest")?.fRequest:$WebDSP.RequestHandlerSubsystem.GetCurrentRequest())
+;Dynamic resp = IsDefined(response)?(Type(response)==Assoc.AssocType?response:(IsFeature(this,"fResponse")?.fResponse:Undefined)):(IsFeature(this,"fResponse")?.fResponse:Undefined)
+
+;Object   prgCtx = (IsFeature(this,"fPrgCtx")?this.fPrgCtx:(IsFeature(request,"prgCtx")?request.prgCtx:$WebDSP.RequestHandlerSubsystem.GetCurrentPrgSession()))
+;// <!-- OVERRIDE START -->
+;if(!isDefined( prgCtx ))
+;	prgCtx = $WebDSP.RequestHandlerSubsystem.GetCurrentPrgSession()
+;end
+;if(!isDefined( prgCtx ))
+;	prgCtx = $SSCOMMON.Utils.getAdminPrgCtx()
+;end
+;// <!-- OVERRIDE END -->
+;integer  subtype = IsDefined(r)?(IsFeature(r,"data")&&IsFeature(r.data,"nodeRec")?(r.data.nodeRec.SubType):(IsFeature(r,"objType")?(r.objType):(-1))):(-1)
+;Boolean  isViewable = $Brava.Utils.IsDocumentType(subtype)
+;integer  collatorNodeID = (IsDefined(resp) && IsFeature(resp.data,"nodeRec"))?resp.data.nodeRec.DataID:((IsDefined(resp) && IsFeature(resp.data,"parentNode") && IsDefined(resp.data.parentNode))?resp.data.parentNode.pID:Undefined)
+;Assoc    collatorInfo = IsDefined(collatorNodeID)?$Brava.Utils.GetCollator(prgCtx, collatorNodeID, isViewable):Assoc.CreateAssoc()
+;Object   sessionData = $Brava.Utils.GetSessionData(prgCtx)
+;Boolean  isCreate = (IsDefined(r) && IsFeature(r,"objAction") && Str.cmpI(r.objAction,"create")==0)
+;Boolean  modifyable = !IsDefined(resp) || !IsFeature(resp,"data") || !IsFeature(resp.data, "nodeRec") || resp.data.Modifyable
+;DAPINode node = (IsFeature(r,"data")?DAPI.GetNodeByID(prgCtx.DapiSess(), DAPI.BY_DATAID, r.data.nodeRec.DataID):Undefined)
+;Integer  parentID = IsDefined(node)?node.pParentID:r.parentID
+;if(IsError(parentID))
+	Collator assignment is not available through this interface.
+	;return
+	;parentID = r.objID
+;end
+;Assoc    parentCollatorInfo = $Brava.Utils.GetCollator(prgCtx, parentID, false)
+;Assoc    xData = ((IsDefined(node) && !IsError(node))?node.pExtendedData:Assoc.CreateAssoc())
+;boolean  collatorIsSetHere = IsFeature(xData, "BravaCollatorID") && xData.BravaCollatorID>0
+;boolean  inheritIsSetHere = IsFeature(xData,"BravaCollatorInherit") && xData.BravaCollatorInherit
+
+; boolean enableenable = modifyable && collatorIsSetHere
+
+<script type="text/javascript">
+	var collatorSelectUserDlg = null;
+	
+    function collator_chooseUser(form, fieldPrefix, title)
+    {
+    	// form.name is preferable but the Create form uses some oddball object that replaces name with some other object
+    	var formname = typeof(form.name)=='string'?form.name:form.id
+        collatorSelectUserDlg = window.open("`.URL()`?func=user.SelectUserDlg&formname=" + formname + "&fieldPrefix=" + fieldPrefix +"&title="+encodeURIComponent(title),"PickUser" + formname + fieldPrefix,"height=340,width=600,scrollbars=yes,resizable=yes,menubar=no")
+        collator_pollSelectDlg(typeof(form.name)=='string'?form.name:form.id);
+    }
+    
+    function collator_removeUser(form, fieldPrefix)
+    {
+    	var formname = typeof(form.name)=='string'?form.name:form.id;
+    	var id = eval("document." + formname + "." + fieldPrefix + "_ID");
+    	var name = eval("document." + formname + "." + fieldPrefix + "_Name");
+    	var useinherited = eval("document." + formname + "." + fieldPrefix + "_UseInherited");
+    	var inheritcb = eval("document." + formname + "." + fieldPrefix + "_Inherit");
+    	var ispan = document.getElementById("collator_inheritspan");
+    	;if(collatorIsSetHere)
+    		id.value = `%LparentCollatorInfo.RightID`;
+    		name.value = "`%LparentCollatorInfo.RightName`";
+    		if(inheritcb)
+    		{
+    			inheritcb.checked = false;
+    			inheritcb.disabled = true;
+    		}
+    	;else
+    		id.value = `%LcollatorInfo.RightID`;
+    		name.value = "`%LcollatorInfo.RightName`";
+    	;end
+    	name.style.color='#888888';
+    	useinherited.value = "true";
+    	if(ispan)
+    		ispan.style.visibility = "hidden";
+    }
+    
+    function collator_pollSelectDlg(formname)
+    {
+    	if(!collatorSelectUserDlg.closed)
+    	{
+    		setTimeout("collator_pollSelectDlg('" + formname + "')", 300);
+    	}
+    	else
+    	{
+    		collatorSelectUserDlg = null;
+    		var id = eval("document." + formname + ".collator_ID");
+    		;if(collatorinfo.ok)
+    		if(id.value!=`%LcollatorInfo.RightID`)
+    		{
+    		;end
+	    		var useinherited = eval("document." + formname + ".collator_UseInherited");
+		    	var inheritcb = eval("document." + formname + ".collator_Inherit");
+		    	var name = eval("document." + formname + ".collator_Name");
+		    	var ispan = document.getElementById("collator_inheritspan");
+	    		useinherited.value = "false";
+	    		name.style.color='#0000FF';
+	    		if(inheritcb)
+	    			inheritcb.disabled = false;
+	    		if(ispan)
+	    			ispan.style.visibility="visible";
+	    	;if(collatorinfo.ok)
+	    	}
+	    	;end
+    	}
+    }
+</script>
+
+;String action = ""
+;boolean disableedit = false
+;if(collatorInfo.ok && !collatorIsSetHere)
+	;action = "onclick=""enableEdit();"""
+	;disableedit = true
+;else
+	;action = Str.Format("onclick=""chooseUser(document.getElementById('collator_Name').form, 'collator', '%1');return false""",[BRAVA_LABEL.ChooseCollatorUserOrGroup])
+	;disableedit = modifyable
+;end
+
+;if(modifyable)
+<input type="hidden" name="collator_UseInherited" value="true">
+<input type="hidden" name="collator_ID" value="`collatorInfo.RightID`">
+<input class="valueEditable" style="color:'`%LcollatorIsSetHere?"#000000":"#888888"`'" readonly type="text" name="collator_Name" id="collator_Name" value="`%LcollatorInfo.RightName`" size="30">
+<img style="cursor:hand" src="`.Img()`brava/groupselect.gif" title=" `[BRAVA_LABEL.SelectUserOrGroup]` " onclick="collator_chooseUser(document.getElementById('collator_Name').form, 'collator', '`%L[BRAVA_LABEL.ChooseCollatorUserOrGroup]`');return false">
+<span id="collator_inheritspan" style="visibility:`%LcollatorIsSetHere?"visible":"hidden"`"><a href="javascript:" onclick="collator_removeUser(document.getElementById('collator_Name').form, 'collator');" alt="`[BRAVA_ALTTAG.Remove]`">`%L[BRAVA_LABEL.Remove]`</a><span>
+;else
+`%LcollatorInfo.RightName`
+;end
+;if(!isViewable)
+<br><br><input type="checkbox" id="collator_Inherit" name="collator_Inherit" `enableenable?'':'disabled'` `(IsFeature(xData,"BravaCollatorInherit") && xData.BravaCollatorInherit)?'checked':''`><label for="inheritcollator">&nbsp;`[BRAVA_LABEL.Inherit]`</label>
+;end
+
+
+	<!-- End File: brava/collatorconfig.html -->
+;;end

@@ -1,0 +1,60 @@
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+body{
+	margin: 0;
+	padding: 0;
+}
+
+.oddRow{
+	background-color: #F3F8FD
+}
+.panel-container {
+	display: flex;
+	display: -ms-flexbox; 
+	overflow-x:auto;
+	flex-direction: row;
+	border: 1px solid silver;
+	height:100%;
+	/* avoid browser level touch actions */
+	xtouch-action: none;
+}
+.splitter-left {
+	flex: 0 0 auto;	
+	width: 4px;	
+	background: url( "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAhCAQAAABOpSL+AAAAIklEQVR4AWMwbb/PdR+JZDD9f1/oPhI5sgVGBSruc9xHIgGdSQqqQJGkRgAAAABJRU5ErkJggg==" ) center center no-repeat #ffffff;
+	
+}
+.splitter-center {
+	flex: 0 0 auto;
+	width: 4px;	
+	background: url( "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAhCAQAAABOpSL+AAAAIklEQVR4AWMwbb/PdR+JZDD9f1/oPhI5sgVGBSruc9xHIgGdSQqqQJGkRgAAAABJRU5ErkJggg==" ) center center no-repeat #ffffff;
+		
+}
+
+.panel-left {
+	flex: 0 0 auto;
+	/* only manually resize */
+	overflow-y:auto;
+	overflow-x:hidden;
+	border-right:solid 1px lightgray;
+	min-width: 400px;
+	white-space: nowrap;
+	background: #ffffff;
+}
+.panel-center {
+	flex: 0 0 auto;
+	/* resizable */
+	border-right:solid 1px lightgray;
+	border-left:solid 1px lightgray;
+	min-width: 200px;
+	background: #ffffff;
+}
+.panel-right {
+	flex: 1 1 auto;
+	/* resizable */
+	width:100%;
+	border-left:solid 1px lightgray;
+	background: #ffffff;
+}

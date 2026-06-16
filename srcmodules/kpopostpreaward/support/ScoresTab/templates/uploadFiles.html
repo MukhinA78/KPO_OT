@@ -1,0 +1,97 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' src='{{headerSrc}}'/>&nbsp;&nbsp;<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16' 
+								src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<div id="uploadFiles" style="height: 100%;">
+				<div id="uploadFilesForm" class="dropzone dz-clickable" style="height: 100%; padding:0px; overflow-y: scroll; overflow-y: auto;">
+					
+					<!-- HTML heavily inspired by https://blueimp.github.io/jQuery-File-Upload/ -->
+					<div class="table table-striped files custom-fi-preview" id="files_preview">
+						
+						<div id="files_template" class="file-row dz-image-preview custom-fi-row dz-preview" >
+							
+							<div class="row-cell">
+								<div class="dz-ok" style="display:none;">
+									<img ng-src="{{img}}/kpopostpreaward/img/ok.png" width="20" height="20">
+								</div>
+							</div>
+							<div class="row-cell">
+								<p class="name" data-dz-name></p>
+								<div class="error-message" style="color:red;">
+									<span data-dz-errormessage="">
+									</span>
+								</div>
+							</div>
+							<div class="dz-size row-cell">
+								<span class="dz-size" data-dz-size></span>
+							</div>
+							<div class="row-cell">
+								<div class="dz-progress" style="position:initial;margin-top:8px;margin-left:0px;">
+									<span class="dz-upload" data-dz-uploadprogress></span>
+								</div>
+								<div class="dz-success-mark"><span></span></div>
+							</div>
+							<div class="row-cell">
+								<button class="button"data-dz-remove class="button cancel"
+									style="vertical-align: middle; padding-left: 5px; width:80px;">
+									<img	ng-src="{{imgPrefix}}kpopostpreaward/img/delete.png"
+											width="16" height="16" style="float: left;">
+									<i class="glyphicon glyphicon-ban-circle"></i>
+									<span>&nbsp;&nbsp;Delete</span>
+								</button>
+							</div>
+						</div>
+					</div>
+					<div id="file-mwssage" class="dz-default dz-message">
+						Drop files here and click "Upload all".
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button class="bbtn"
+								ng-click="uploadAll()"
+								id='{{id}}_UploadButton' ng-disabled="uploadDisabled"
+								class="button" id='{{id}}_CancelButton'
+								style="vertical-align: middle; padding-left: 5px; width:100px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/upload.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Upload all</div>
+						</button>
+					</td>
+					<td>
+						<button class="bbtn"
+								class="button" id='{{id}}_CancelButton'
+								style="vertical-align: middle; padding-left: 5px; width:80px;">
+							<img	ng-src="{{imgPrefix}}kpopostpreaward/img/icon-close.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

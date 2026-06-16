@@ -1,0 +1,19 @@
+{
+  "csui/models/server.module/server.module.collection": {
+    "modules": {
+      "kpodictionaries": {
+        "version": "1.0.0.250713443"
+      }
+    }
+  },
+  "csui/controls/form/form.view": {
+      "extensions":{
+          "kpodictionaries": [
+              "kpodictionaries/form/fields/kpodictionaryfield/alpcsuikpodictionary",
+              "kpodictionaries/form/fields/kpomdictionaryfield/alpcsuikpomdictionary",
+			  "kpodictionaries/form/fields/kpodictionaryfield_cascade/alpcsuikpodictionarycascade",
+              "kpodictionaries/form/fields/kpomdictionaryfield_cascade/alpcsuikpomdictionarycascade"
+          ]
+      }
+  }
+}

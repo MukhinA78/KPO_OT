@@ -1,0 +1,136 @@
+<!-- File: reports/reportsbuilder.html -->
+<!-- RequestHandler: admin.ReportsBuilder -->
+
+
+;String	urlPrefix = .Url()
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic response
+;if .fResponse.ok
+	;response = .fResponse
+;else
+;end
+
+
+`%L.Styles()`
+
+<title>`[REPORTS.ReportsBuilder]`</title>
+
+;;call <webAdminPrefix + 'masthead.html'>( [REPORTS.ReportsBuilder] )
+
+;String lang = "en_US"
+;String mlang = "en-US"
+;String rtl = ""
+;Assoc result
+;if IsDefined(.fPrgCtx)
+	;result=.fPrgCtx.GetUserLanguage()
+    ;if result.ok
+	    ;lang = result.userLanguage
+		;if lang == 'iw_IL'
+			;mlang = 'he-IL'
+			;rtl = 'class="k-rtl"'
+		;elseif lang == 'en'
+			;mlang = 'en-GB'
+		;else
+			;mlang = Str.Replace(lang, '_', '-')
+		;end
+    ;end
+;end
+
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common-material.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.material.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.material.mobile.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.rtl.min.css" />
+<link rel="stylesheet" href="/img/reports/css/reportsbuilder.css" />
+
+
+<script src="/img/reports/js/language.`%Llang`.js"></script>
+<script src="/img/reports/js/jquery-cookie.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.core.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.data.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.columnsorter.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.userevents.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.draganddrop.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.sortable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.resizable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.grid.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.pager.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.button.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.popup.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.dialog.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.editable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.validator.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.binder.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.list.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.dropdownlist.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.numerictextbox.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.upload.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/messages/kendo.messages.`%Lmlang`.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/cultures/kendo.culture.`%Lmlang`.min.js"></script>
+<script src="/img/reports/js/reportsbuilder.js"></script>
+
+<!--script src="/img/sscommon/js/libs/kendoui/js/kendo.selectable.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.calendar.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.datepicker.min.js"></script>
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.window.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.columnsorter.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.sortable.min.js"></script-->
+
+<script>
+	var llCookie = "`$WEBLL.webUtils.GetCookie( .fArgs, .fCookieData, 'LLCookie', FALSE )`";
+
+	function removeLogoClick() {
+		$.ajax({
+				url: "`.URL()`",
+				data: {
+					func:"admin.removeLogo"
+				},
+				method: "POST",
+				dataType: "json",
+				success: function(res) {
+					if (res.ok)
+						$("#logoimgpicel").prop("src",res.fLogoFile);
+					else
+						console.log('Error: error ' + res.errMsg);
+
+				},
+				error: function(res) {
+					console.log('Error: error ' + res);
+				}
+			});
+
+		document.getElementById("removeLogoIcon").hidden = true;
+	}
+</script>
+
+<div `%Lrtl`>
+	<div class="replogo-group">
+    	<span class="replogo-header" id="replogo-header">`[REPORTS.ChooseLogo]`</span>
+		<img class="logoimgpicel" id="logoimgpicel" src="`.fLogoFile`">
+		<img class="removeLogoIcon" id="removeLogoIcon" title="`[REPORTS.RemoveLogo]`" onclick="removeLogoClick()" src="`.imgRemoveIcon`" style="position: absolute; margin-top: 0px; margin-right: 0px;cursor:pointer;" width="20" height="20">
+		//<button id="removeButton" hidden>`[REPORTS.RemoveLogo]`</button>
+		<input type="file" id="replogofile" class="replogofile"/>
+	</div>
+</div>
+
+<div `%Lrtl`>
+	<div id="reports"></div>
+</div>
+
+<div `%Lrtl`>
+	<div class="button-group">
+		<button id="addReport" class="k-primary" onclick="addReport()">`[REPORTS.AddReport]`</button>
+		<button id="importReport" class="k-primary" onclick="importReport()">`[REPORTS.ImportReport]`</button>
+		<input name="files" id="files" type="file" />
+
+	</div>
+</div>
+
+<form name="user">
+	<input type="hidden" name="u_ID" id="u_ID" />
+	<input type="hidden" name="u_Name" id="u_Name" />
+</form>
+
+;;call <webAdminPrefix + "adminfoot.html">
+
+<!-- End File: reports/reportsbuilder.html -->

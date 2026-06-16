@@ -1,0 +1,144 @@
+<div class='windowTemplate_block'>
+	<div 	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='16' height='16' ng-src='{{headerSrc}}'/>&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<div class='menuIcon'><img alt='' id='{{id}}_close' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<table style='width:100%;'>
+				<thead>
+					<tr>
+						<td>
+							<b>{{gv.translates.type}}</b>
+						</td>
+						<td colspan='2'>
+							<b>{{gv.translates.category}}/{{gv.translates.attribute}}/<br>{{gv.translates.service}}/{{gv.translates.ruleWFMap}}</b>
+						</td>
+						<td>	
+							<b>{{gv.translates.aliace}}</b>	
+						</td>
+						<td align='right' style=''>
+							<div class='menuIcon'><img 	width='20' 
+									height='20'
+									ng-click='addAliace()' 
+									title='{{gv.translates.addAliace}}'
+									ng-src='{{addConditionIcon}}'/></div>
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat='a in attrsAliaces'>
+						<td>
+							<select
+								ng-model='a.AliaceType' 
+								ng-options='t.AliaceType as t.name for t in availableAliacesTypes'
+								ng-change='changeAliaceType(a.$$hashKey )'
+								style='width:150px;'>
+								<option value=''>...</option>
+							</select>
+						</td>
+						<td ng-if='a.AliaceType=="wfattribute"'>
+							<select 
+								ng-model="a.MapID"
+								ng-change="changeMap( a.$$hashKey )"
+								ng-options="option.DataID as option.Name for option in existsWFMaps"
+								style='width:150px;'>
+								<option value="">...</option>
+							</select>
+						</td>
+						<td ng-if='a.AliaceType=="wfattribute"'>
+							<select
+								ng-model='a.AttrID'
+								ng-options='t.ID as t.DisplayName for t in a.aliasWFAttributes'
+								ng-change='changeWFAttribute( a.$$hashKey )'
+								style='width:150px;'>
+								<option value=''>...</option>
+							</select>
+							<input type='hidden' ng-model='a.AttrType'>
+						</td>
+						<td ng-if='a.AliaceType=="attribute"'>
+							<select
+								ng-model='a.CatID' 
+								ng-options='t.DataID as t.Name for t in availableCategories'
+								ng-change='changeCategory(a.$$hashKey )'
+								style='width:150px;'>
+								<option value=''>...</option>
+							</select>
+						</td>
+						<td ng-if='a.AliaceType=="attribute"'>
+							<select
+								ng-model='a.AttrID'
+								ng-options='t.ID as t.DisplayName for t in a.aliasAttributes'
+								ng-change='changeAttribute(a.$$hashKey )'
+								style='width:150px;'>
+								<option value=''>...</option>
+							</select>
+							<input type='hidden' ng-model='a.AttrType'>
+						</td>
+						<td colspan='2' ng-if='a.AliaceType=="service"'>
+							<select
+								ng-model='a.ServiceID' 
+								ng-options='t.id as t.name for t in availableAliacesServices'
+								style='width:312px;'>
+								<option value=''>...</option>
+							</select>
+						</td>
+						<td colspan='2' ng-if='a.AliaceType!="service" && a.AliaceType!="attribute" && a.AliaceType!="wfattribute"'>
+						</td>
+						<td>
+							<input	type='text'
+									ng-model='a.NickName'
+									onkeypress='return (event.charCode >= 65 && event.charCode <= 90) || (event.charCode >= 97 && event.charCode <= 122) || (event.charCode >= 48 && event.charCode <= 57)' 
+									style='width:80px;'
+									ng-change='changeAliace( a.$$hashKey )'/>
+						</td>
+						<td align='right'>
+							<div class='menuIcon'><img 	width='20' 
+									height='20'
+									ng-click='delAliace(a.$$hashKey)'
+									title='{{tr.delAliace}}'
+									ng-src='{{delConditionIcon}}'/></div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;'>
+				<tr>
+					<td>
+						<table style='width:100%;'>
+						<tr>
+							<td style='width:100%; color:#000000;' align='left'>&nbsp&nbsp total:&nbsp;&nbsp;<b>{{countRecords}}</b></td>
+							<td ><div class='menuIcon'><img width='14' height='12' ng-src='/img/kponotifications/img/2_left_20.png' ng-click='firstPage();'></div></td>
+							<td ><div class='menuIcon'><img width='10' height='12' id='prevPage' ng-src='/img/kponotifications/img/left_20.png' ng-click='prevPage();'></div></td>
+							<td ><input size='3' readonly value='{{currentPage}}' style='text-align:center;'></input></span></td>
+							<td ><input readonly value='{{pageOfStr}}' style='text-align:center;'></input></td>
+							<td ><div class='menuIcon'><img width='10' height='12' ng-src='/img/kponotifications/img/right_20.png' ng-click='nextPage();'></div></td> 
+							<td ><div class='menuIcon'><img width='14' height='12' ng-src='/img/kponotifications/img/2_right_20.png' ng-click='lastPage();'></div></td>
+						</tr>
+						</table>
+					</td>
+					<td align='right' style='padding-right:5px;'>
+						<div class='menuIcon'><img	width='20'
+								height='20'
+								id='{{id}}_save'
+								title='{{gv.translates.save}}'
+								ng-src='{{saveSrc}}'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

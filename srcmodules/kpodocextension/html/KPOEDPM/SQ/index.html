@@ -1,0 +1,249 @@
+;Object		prgCtx = .PrgSession()
+;String		htmlPrefix		= .HTMLPrefix()
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.mobile.min.css" />
+<link rel="stylesheet" href="/img/kpodocextension/KPOEDPM/SQ/register.css" />
+<link rel="stylesheet" href="/img/kpodocextension/css/reports.css" />
+
+<dialog id="addFileDialog" class="addFileDialog">
+	
+	<form id="fileAddForm" name="fileAddForm" action="/otcs/cs.exe" method="post" enctype="multipart/form-data">
+		<input type="hidden" id="docAddVerID" name="docAddVerID" value="">
+		;;call <htmlPrefix + "createsecurerequesttoken.html">( prgCtx )
+		<input type="hidden" name="func" value="kpoedpm.addVersion">
+		<div>
+			<p>Choose file to upload</p>
+			<input type="file" id="file" name="file" required>
+		</div>
+		<div>
+			<input type="submit" class="button" id="fileAddFormSubmitBtn" value="Submit" formmethod="post" form="fileAddForm">
+			<button value="cancel" class="button" formmethod="dialog" form="fileAddForm" formnovalidate style="padding: 2px 15px;">Cancel</button>
+		</div>
+	</form>
+
+</dialog>
+
+<dialog id="addDocumentDialog" class="addDocumentDialog">
+	
+	<form id="documentAddForm" name="documentAddForm" action="/otcs/cs.exe" method="post" enctype="multipart/form-data">
+		<input type="hidden" id="compID" name="compID" value="">
+		<input type="hidden" id="isMaster" name="isMaster" value="">
+		;;call <htmlPrefix + "createsecurerequesttoken.html">( prgCtx )
+		<input type="hidden" name="func" value="kpoedpm.addDocument">
+		<div>
+			<p>Choose file to upload</p>
+			<input type="file" id="fileDoc" name="file" required>
+		</div>
+		<div>
+			<input type="submit" class="button" id="documentAddFormSubmitBtn" value="Submit" formmethod="post" form="documentAddForm">
+			<button value="cancel" class="button" formmethod="dialog" form="documentAddForm" formnovalidate style="padding: 2px 15px;">Cancel</button>
+		</div>
+	</form>
+
+</dialog>
+
+<div id="tabstrip" class="edpm-register">
+	<div class="header">
+		<div class="filters">
+			<h4 class="label-wrapper"><label  for="dateFrom">Date from: </label></h4>
+			<input id="dateFrom" value=" " title="dateFrom" style="width: 100px;"/>
+			<h4 class="label-wrapper"><label  for="dateTo">Date to: </label></h4>
+			<input id="dateTo" value=" " title="dateTo" style="width: 100px;"/>
+			<h4 class="label-wrapper"><label for="areacode">Area Code: </label></h4>
+			<input id="areacode" placeholder="Select Area Code..." style="width: 300px;" />
+			<button id="run" class="k-primary" style="margin-left: 20px;">RUN</button>
+		</div>
+		<div class="main-actions">
+		</div>
+	</div>
+	<div class="register">
+		<div id="data">
+		</div>
+	</div>
+</div>
+
+<div hidden>
+	<div id="rowdetails"></div>
+</div>
+
+<script type="text/x-kendo-template" id="detailTemplate">
+	# var attach = getAttach(DocSQID,DocSQAID,DocSQCOID); #
+	# var spValue = String.fromCharCode(35); #
+
+	<button type="button" onclick="Refresh(this)" title="Refresh" style="margin-left: 20px;vertical-align: bottom;">
+	<img class="objectIconLarge" src="/img/webdoc/facet_large.gif" style="width: 24px; height: 24px;">
+	</button>
+	<button type="button" onclick="editRevision(#=ChildCompID#)" title="Edit" style="margin-left: 20px;vertical-align: bottom;">
+	<img class="objectIconLarge" src="/img/webdoc/edit.gif" style="width: 24px; height: 24px;">
+	</button>
+
+	<div class="sq-detail-template" style="background-color: floralwhite;">
+		<ul style="list-style-type:none">
+			<li class="sq-detail-template-li">
+			#if (DocSQID === null) {#
+				<span>Error: There is no Site Query compound.</span>
+			#} else {#
+				<div>
+				<img class="objectIconLarge" src="/img/webdoc/cd_large.gif" alt="Type: Compound Document" title="Compound Document" style="width: 28px; height: 28px;">
+				<a href="#=baseURL#/app/nodes/#=DocSQID#" target='_blank'>Site Query</a>
+				<button type="button" onclick="addAttachment(#=DocSQID#)" title="Add Attachments" style="margin-left: 20px;vertical-align: bottom;">
+				<img class="objectIconLarge" src="/img/webdoc/ico-doc-add.gif" style="width: 24px; height: 24px;">
+				</button>
+				</div>
+				<ul style="list-style-type:none">
+					<li class="sq-detail-template-li">
+						#if (MasSQID === null) {#
+						<div>
+						<span>Warning: There is no Site Query document.</span>
+						<a href="#=spValue#" onclick="addMaster(#=DocSQID#);" title="Upload SQ document" style="margin-left: 10px; font-size: 12px; font-style: italic;">&lt;Upload document&gt;</a>
+						</div>
+						#} else {#
+						<div>
+						<img class="objectIconLarge" src="/img/webdoc/apppdf_large.gif" title="Master Document">
+						<a href="#=baseURL#/app/nodes/#=MasSQID#" target='_blank'>#=MasSQName#</a>
+						<button type="button" onclick="addVersion(#=MasSQID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+						<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+						</button>
+						</div>
+						#}#
+						
+						<ul style="list-style-type:none">
+							#if (attach.length > 0){#
+								#for (att of attach) {#
+									#if (att.ParentID == DocSQID) {#
+									<li class="sq-detail-template-li">
+										<div>
+										<img class="objectIconLarge" src="/img/webdoc/doc_large.gif">
+										<a href="#=baseURL#/app/nodes/#=att.DataID#" target='_blank'>#=att.Name#</a>
+										<button type="button" onclick="addVersion(#=att.DataID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+										</button>
+										<button type="button" onclick="delAttachment(#=att.DataID#,#=att.ParentID#)" title="Delete Attachment" style="margin-left: 10px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/kpodictionaries/img/delete.png" style="width: 20px; height: 20px;">
+										</button>
+										</div>
+									</li>
+									#}#
+								#}#
+							#}#
+						</ul>
+					</li>
+				</ul>
+			#}#
+			</li>
+			<li class="sq-detail-template-li">
+			#if (DocSQAID === null) {#
+				<span>Error: There is no SQ Answer compound.</span>
+			#} else {#
+				<div>
+				<img class="objectIconLarge" src="/img/webdoc/cd_large.gif" alt="Type: Compound Document" title="Compound Document" style="width: 28px; height: 28px;">
+				<a href="#=baseURL#/app/nodes/#=DocSQAID#" target='_blank'>SQ Answer</a>
+				<button type="button" onclick="addAttachment(#=DocSQAID#)" title="Add Attachments" style="margin-left: 20px;vertical-align: bottom;">
+				<img class="objectIconLarge" src="/img/webdoc/ico-doc-add.gif" style="width: 24px; height: 24px;">
+				</button>
+				</div>
+				<ul style="list-style-type:none">
+					<li class="sq-detail-template-li">
+						#if (MasSQAID === null) {#
+						<div>
+						<span>Warning: There is no SQ Answer document.</span>
+						<a href="#=spValue#" onclick="addMaster(#=DocSQAID#);" title="Upload SQ document" style="margin-left: 10px; font-size: 12px; font-style: italic;">&lt;Upload document&gt;</a>
+						</div>
+						#} else {#
+						<div>
+						<img class="objectIconLarge" src="/img/webdoc/apppdf_large.gif" title="Master Document">
+						<a href="#=baseURL#/app/nodes/#=MasSQAID#" target='_blank'>#=MasSQAName#</a>
+						<button type="button" onclick="addVersion(#=MasSQAID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+						<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+						</button>
+						</div>
+						#}#
+						
+						<ul style="list-style-type:none">
+							#if (attach.length > 0){#
+								#for (att of attach) {#
+									#if (att.ParentID == DocSQAID) {#
+									<li class="sq-detail-template-li">
+										<div>
+										<img class="objectIconLarge" src="/img/webdoc/doc_large.gif">
+										<a href="#=baseURL#/app/nodes/#=att.DataID#" target='_blank'>#=att.Name#</a>
+										<button type="button" onclick="addVersion(#=att.DataID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+										</button>
+										<button type="button" onclick="delAttachment(#=att.DataID#,#=att.ParentID#)" title="Delete Attachment" style="margin-left: 10px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/kpodictionaries/img/delete.png" style="width: 20px; height: 20px;">
+										</button>
+										</div>
+									</li>
+									#}#
+								#}#
+							#}#
+						</ul>
+					</li>
+				</ul>
+			#}#
+			</li>
+			<li class="sq-detail-template-li">
+			#if (DocSQCOID === null) {#
+				<span>Error: There is no Site Query compound.</span>
+			#} else {#
+				<div>
+				<img class="objectIconLarge" src="/img/webdoc/cd_large.gif" alt="Type: Compound Document" title="Compound Document" style="width: 28px; height: 28px;">
+				<a href="#=baseURL#/app/nodes/#=DocSQCOID#" target='_blank'>SQ Close Out</a>
+				<button type="button" onclick="addAttachment(#=DocSQCOID#)" title="Add Attachments" style="margin-left: 20px;vertical-align: bottom;">
+				<img class="objectIconLarge" src="/img/webdoc/ico-doc-add.gif" style="width: 24px; height: 24px;">
+				</button>
+				</div>
+				<ul style="list-style-type:none">
+					<li class="sq-detail-template-li">
+						#if (MasSQCOID === null) {#
+						<div>
+						<span>Warning: There is no SQ Close Out document.</span>
+						<a href="#=spValue#" onclick="addMaster(#=DocSQCOID#);" title="Upload SQ document" style="margin-left: 10px; font-size: 12px; font-style: italic;">&lt;Upload document&gt;</a>
+						</div>
+						#} else {#
+						<div>
+						<img class="objectIconLarge" src="/img/webdoc/apppdf_large.gif" title="Master Document">
+						<a href="#=baseURL#/app/nodes/#=MasSQCOID#" target='_blank'>#=MasSQCOName#</a>
+						<button type="button" onclick="addVersion(#=MasSQCOID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+						<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+						</button>
+						</div>
+						#}#
+						
+						<ul style="list-style-type:none">
+							#if (attach.length > 0){#
+								#for (att of attach) {#
+									#if (att.ParentID == DocSQCOID) {#
+									<li class="sq-detail-template-li">
+										<div>
+										<img class="objectIconLarge" src="/img/webdoc/doc_large.gif">
+										<a href="#=baseURL#/app/nodes/#=att.DataID#" target='_blank'>#=att.Name#</a>
+										<button type="button" onclick="addVersion(#=att.DataID#)" title="Add Version" style="margin-left: 20px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/webdoc/addversion.gif" style="width: 20px; height: 20px;">
+										</button>
+										<button type="button" onclick="delAttachment(#=att.DataID#,#=att.ParentID#)" title="Delete Attachment" style="margin-left: 10px;vertical-align: bottom;">
+										<img class="objectIconLarge" src="/img/kpodictionaries/img/delete.png" style="width: 20px; height: 20px;">
+										</button>
+										</div>
+									</li>
+									#}#
+								#}#
+							#}#
+						</ul>
+					</li>
+				</ul>
+			#}#
+			</li>
+		</ul>
+	</div>
+</script>
+
+
+<script type="text/javascript" SRC="/img/core/jquery.min.js"></script>
+<script type="text/javascript" SRC="/img/core/jquery-ui.min.js"></script>
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="/img/kpodocextension/KPOEDPM/SQ/register.js"></script>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<livelink Acls='false' appversion='16.2.0' AttributeInfo='false' CallbackHandlerName='{&apos;&apos;}' CategoriesApplied='true' CategoryDependents='true' Content='base64' ContentInline='false' DoingImport='false' ExportCategoriesApplied='true' ExportCategoryDependents='false' ExportNodeDependents='false' ExportObjectTypes='true' ExportUserDependents='false' ExtUserInfo='false' FollowAliases='false' ForImport='true' HandlerName='XmlDependentsExport' NodeInfo='true' ObjectTypes='true' Permissions='false' Schema='false' Scope='sub' src='XmlDependentsExport' UserDependents='true' VersionInfo='all'>
+  <dependents>
+    <NodesExported count='1' nodes='{4019278}'/>
+    <CategoriesApplied>
+    </CategoriesApplied>
+    <ObjectTypes>
+      <ObjectType count='1' nodes='{4019278}' subtype='146' typename='CustomView'/>
+    </ObjectTypes>
+  </dependents>
+<llnode created='2019-12-06T10:31:51' createdby='2456784' createdbyname='Voropaev Mikhail' description='' id='4019278' mimetype='text/html' modified='2019-12-06T11:01:14' name='JOC_Reports_only.html' objname='Custom View' objtype='146' ownedby='2456784' ownedbyname='Voropaev Mikhail' parentguid='960691CF-63D5-4E20-963F-F85F7EB8EF49' parentid='4004827' parentname='JOC Operation' parentsubtype='0' parentsubtypename='Folder' size='1624' versionnum='1' volumeguid=''>
+  <Nickname domain=''>N156298</Nickname>
+  <name xml:lang='en'>JOC_Reports_only.html</name>
+  <description xml:lang='en'></description>
+  <node cacheexpiration='0' catalog='0' childcount='0' comment='' createdate='2019-12-06T10:31:51' createdby='2456784' externalSource='file_system' groupid='1001' groupperm='36995' guid='4CF66256-2C71-494F-B196-7AA844E9DFCE' id='4019278' maxversion='-1' modifydate='2019-12-06T11:01:14' name='JOC_Reports_only.html' originalid='0' originalvolid='0' parentid='4004827' priority='1' reserved='0' reservedby='0' subtype='146' systemperm='16777215' userid='2456784' userperm='16777215' versionnum='1' volumeid='-2000' worldperm='36995'>
+  </node>
+  <version createdate='2019-12-06T10:31:52' externalSource='file_system' filecreatedate='2019-12-06T10:31:51' filecreator='' filedatasize='1624' filemodifydate='2019-12-06T10:31:51' filename='JOC_Reports.html' fileplatform='2' fileressize='0' filetype='html' guid='F302E5D1-26FE-4A0B-9335-989BE329D305' id='4019278' indexed='0' locked='0' mimetype='text/html' modifydate='2019-12-06T10:31:52' name='1' nodeid='4019278' number='1' owner='2456784' providerid='4019278' providername='SQL' vermajor='0' verminor='1'>
+    <content type='base64'>
+PHN0eWxlIHR5cGU9InRleHQvY3NzIj5kaXYuc2FwZG0td3JhcHBlciB7dGV4dC1hbGlnbjogY2VudGVyO30NCgl0ZC5zYXBkbS1saW5rIHt0ZXh0LWFsaWduOiBjZW50ZXI7IHdpZHRoOiAxNjBweDsgdmVydGljYWwtYWxpZ246IHRvcDt9DQoJdGQuc2Fw
+ZG0tbGluayBhIHt0ZXh0LWRlY29yYXRpb246IG5vbmU7fQ0KCXRkLnNhcGRtLWxpbmsgYSBpbWcge2JvcmRlcjogMCBub25lO30NCgl0ZC5zYXBkbS1saW5rIGEgdSB7Zm9udC1zaXplOiAxZW07IHRleHQtYWxpZ246IGNlbnRlcjsgY29sb3I6ICMwMDA7
+IGZvbnQtd2VpZ2h0OiBib2xkO30NCjwvc3R5bGU+DQo8ZGl2IGNsYXNzPSJzYXBkbS13cmFwcGVyIj4NCjx0YWJsZSBhbGlnbj0iY2VudGVyIiBib3JkZXI9IjAiIGNlbGxwYWRkaW5nPSIwIiBjZWxsc3BhY2luZz0iMTAiPg0KPHRib2R5Pg0KPHRyPg0K
+CTx0ZCBjbGFzcz0ic2FwZG0tbGluayI+PGEgaHJlZj0iL290Y3MvY3MuZXhlP2Z1bmM9a3BvaW50ZWdyYXRpb25zLmpvY3JlcG9ydHMmYW1wO2NhdGVnb3J5PTQwMDQxMzAmYW1wO2F0dHJzPXsyLDQsMywxMywxOSwxNCw2LDcsOCw5LDEwLDExfSZub2Rl
+TG9jYXRpb249NDAwMzg2NyI+PGltZyBoZWlnaHQ9IjMyIiBzcmM9Ii9pbWcva3BvaW50ZWdyYXRpb25zL2pvY3JlcG9ydHMvcmVwb3J0czMyLnBuZyIgd2lkdGg9IjMyIiAvPjxiciAvPg0KCTx1PlJlcG9ydCAtIENvcnJlc3BvbmRlbmNlPC91PjwvYT48
+L3RkPg0KCTx0ZCBjbGFzcz0ic2FwZG0tbGluayI+PGEgaHJlZj0iL290Y3MvY3MuZXhlP2Z1bmM9a3BvaW50ZWdyYXRpb25zLmpvY3JlcG9ydHMmYW1wO2NhdGVnb3J5PTQwMDQxNjgmYW1wO2F0dHJzPXsyLDQsMywxMyw1LDYsNywxMiw5LDEwLDExfSZu
+b2RlTG9jYXRpb249NDAwMzg2OCI+PGltZyBoZWlnaHQ9IjMyIiBzcmM9Ii9pbWcva3BvaW50ZWdyYXRpb25zL2pvY3JlcG9ydHMvcmVwb3J0czMyLnBuZyIgd2lkdGg9IjMyIiAvPjxiciAvPg0KCTx1PlJlcG9ydCAtIFByb2plY3RzPC91PjwvYT48L3Rk
+Pg0KCTx0ZCBjbGFzcz0ic2FwZG0tbGluayI+PGEgaHJlZj0iL290Y3MvY3MuZXhlP2Z1bmM9a3BvaW50ZWdyYXRpb25zLmpvY3JlcG9ydHMmYW1wO2NhdGVnb3J5PTQwMDQ3NzQmYW1wO2F0dHJzPXsyLDYsMTgsMTcsMTUsOSwxMCwxMiwxMywxNH0mbm9k
+ZUxvY2F0aW9uPTQwMDM4NjkiPjxpbWcgaGVpZ2h0PSIzMiIgc3JjPSIvaW1nL2twb2ludGVncmF0aW9ucy9qb2NyZXBvcnRzL3JlcG9ydHMzMi5wbmciIHdpZHRoPSIzMiIgLz48YnIgLz4NCgk8dT5SZXBvcnQgLSBSZXBvcnRzPC91PjwvYT48L3RkPg0K
+CTx0ZCBjbGFzcz0ic2FwZG0tbGluayI+PGEgaHJlZj0iL290Y3MvY3MuZXhlP2Z1bmM9a3BvaW50ZWdyYXRpb25zLmpvY3JlcG9ydHMmYW1wO2NhdGVnb3J5PTQwMDQ4MDAmYW1wO2F0dHJzPXsyLDQsMTUsNSwzLDEzLDksMTAsMTEsMTJ9Jm5vZGVMb2Nh
+dGlvbj00MDAzODcwIj48aW1nIGhlaWdodD0iMzIiIHNyYz0iL2ltZy9rcG9pbnRlZ3JhdGlvbnMvam9jcmVwb3J0cy9yZXBvcnRzMzIucG5nIiB3aWR0aD0iMzIiIC8+PGJyIC8+DQoJPHU+UmVwb3J0IC0gV29yayBQcm9ncmFtIGFuZCBCdWRnZXQ8L3U+
+PC9hPjwvdGQ+DQo8L3RyPg0KPC90Ym9keT48L3RhYmxlPjwvZGl2Pg==
+    </content>
+  </version>
+</llnode>
+</livelink>

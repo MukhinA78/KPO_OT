@@ -1,0 +1,23 @@
+<HTML>
+;STRing		htmlPrefix = .ModHTMLPrefix('webadmin')
+;String		img =.Img()
+;String		url =.URL()
+<HEAD>
+	`%L.Styles()`
+	<TITLE>Package file names</TITLE>
+	<META http-equiv=Content-Type content="text/html; charset=windows-1251">
+</HEAD>
+
+<BODY bgColor="#ffffff" >
+	
+	;//scheduler.debugbreak()
+	;;call <htmlPrefix + 'masTHead.html'>('File names in bulk upload package')
+	;if IsFeature(this.fResponse, 'packageFileNames') and IsDefined(this.fResponse.packageFileNames) and Length(this.fResponse.packageFileNames) > 0
+		<textarea style="line-height:2; height:3000px; width:100%">`Str.Join(this.fResponse.packageFileNames, Str.CRLF)`</textarea>
+	;else
+		<p>There are no files in the package</p> 
+	;end
+	
+	
+</BODY>
+</HTML>

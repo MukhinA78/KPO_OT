@@ -1,0 +1,220 @@
+;;webscript doclinkinteger_modal( Object prgCtx, String fieldName, String img, Dynamic attrsForSearch, Dynamic nodeRec )
+	;Dynamic	d, at
+	<div class="popup_block" id="`fieldName`_editWindow" style="display: none;">
+		<div class="popup_block_content" id="`fieldName`_popup_block_content">
+			<div class="popup_block_header" id="`fieldName`_popup_block_header">
+				<table>
+					<tr>
+						<td style="width:100%" align="left" class="popup_block_header_text">
+							&nbsp;&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.SelectLinkObjectsXLATEMsg]`</b>
+						</td>
+						<td>
+							<img alt=""  width="16" height="16" src="`.Img()`pawdattributes/img/icon-close.png" style="margin-right:5px;" id="`fieldName`_closeTopWindow"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="popup_block_page" id="`fieldName`_popup_block_page">
+				<div style="height:10px;"></div>
+				<div class="popup_block_page_content" id="`fieldName`_popup_block_page_content" style="overflow:hidden;"">
+					<table width="100%" height="100%" style="margin:0px;padding:0px;">
+						<tr>
+							<td align="left" valign="top">
+								<!-- search filters -->
+								<table width="100%">
+									<tr>
+										<td colspan="2">
+											<label for="`fieldName`_selectSearchAttr">
+												<div style="width:200px;">
+													&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.SelectSearchAttrXLATEMsg]`:
+												</div>
+											</label>
+										</td>
+									</tr>
+									<tr>
+										<td width="90%" valign="top">
+											<div id="`fieldName`_searchFieldContent">
+											<table width="100%">
+												<tr>
+													<td width="100%">
+														<table width="100%">
+															<tr>
+																<td style="padding:0px;">
+																	<div 	id="`fieldName`_selectSearchFieldDiv"
+																			style="float:left; 
+																			overflow:hidden; 
+																			width:100%;">
+																		<select id="`fieldName`_selectSearchAttr" class="selectSearchAttr" style="width:100%;">
+																			<option>...</option>
+																			<option data-searchtype="docname">`[PAWDATTRIBUTES_HTML_LABEL.DocumentNameXLATEMsg]`</option>
+																			<option data-searchtype="nick">`[PAWDATTRIBUTES_HTML_LABEL.NickNameXLATEMsg]`</option>
+																			;for at in attrsForSearch
+																				;if ( at.type == 600 && !( IsFeature( at, 'DictionaryID' ) && at.DictionaryID ) )																					
+																				;   Dynamic _at, catAttrs = $LLIApi.AttrUtil.AttrDefGet( prgCtx, at.category  )
+																				;	if( catAttrs.ok )
+																				;		for _at in catAttrs.Definition.Children
+																				;			if( _at.ID == at.attribute )
+																				;				at.DictionaryID = _at.DictionaryID
+																				;				at.isDictionaty = true
+																				;				break;
+																				;			end
+																				;		end
+																				;	end
+																				;end
+																				;//
+																				;List dValues = {};
+																				;if( isFeature( at, "defaults" ) )
+																					;for d in at.defaults
+																						;if( IsFeature( d, "value" ) && IsDefined( d.value ) ) 
+																							;dValues = List.setAdd( dValues, d.value );
+																						;end
+																					;end
+																				;end
+																				;Dynamic dValuesStr = dValues//"{" + Str.Join( dValues, " ,") + "}";
+																				;if( at.showinsearch )
+																					<option data-dictionaryid="`at.DictionaryID`"
+																							data-category="`at.category`"
+																							data-attribute="`at.attribute`"
+																							data-name="`at.name`"
+																							data-defvalues="`dValuesStr`"
+																							data-searchtype="searchattr"
+																							data-defvalues="`dValuesStr`"
+																							data-showinsearch="`at.showinsearch`"
+																							data-requiredfield="`at.requiredfield`"
+																							data-orand="`at.orAnd`"
+																							data-type="`at.type`">`at.name`</option>
+																				;end
+																			;end
+																		</select>
+																	</div>
+																</td>
+															</tr>
+															<tr valign="bottom">
+																<td style="padding:0px;">
+																	<div 	id="`fieldName`_searchAttrTemplateDiv" 
+																			style="	float:left; 
+																					overflow:hidden; 
+																					width:100%; 
+																					padding:0px; 
+																					margin:0px;
+																					border-right: 1px solid darkgray;">
+																	</div>
+																</td>
+															</tr>
+														</table>
+													</td>
+													;for at in attrsForSearch
+														;if( !at.showinsearch && at.requiredfield )
+															;List dValues = {}
+															;if( isFeature( at, "defaults" ) )
+																;for d in at.defaults
+																	;if( IsFeature( d, "value" ) && IsDefined( d.value ) ) 
+																		;if( at.type in {-7, 630} )
+																		;//scheduler.debugbreak()
+																		;	dValues = List.setAdd( dValues, """"+d.value+"""" );
+																		;else
+																		;	dValues = List.setAdd( dValues, d.value );
+																		;end
+																	;end
+																;end
+															;end
+															;Dynamic dValuesStr = dValues//"{" + Str.Join( dValues, " ,") + "}";
+															
+															;if( at.type != $PME_DocsDictionaryAttr )
+																<input	type="hidden" 
+																		id="`fieldName`_searchAttr_`at.category`_`at.attribute`" 
+																		name="`fieldName`_searchAttr_`at.category`_`at.attribute`"
+																		class="`fieldName`_searchAttr"
+																		data-category="`at.category`"
+																		data-attribute="`at.attribute`"
+																		data-defvalues="`dValuesStr`"
+																		data-showinsearch="`at.showinsearch`"
+																		data-requiredfield="`at.requiredfield`"
+																		data-orand="`at.orAnd`"
+																		data-type="`at.type`">
+															;else
+																;if( at.DictionaryID )
+																	<input	type="hidden" 
+																			id="`fieldName`_searchAttr_`at.category`_`at.attribute`" 
+																			name="`fieldName`_searchAttr_`at.category`_`at.attribute`"
+																			class="`fieldName`_searchAttr"
+																			data-category="`at.category`"
+																			data-attribute="`at.attribute`"
+																			data-defvalues="`dValuesStr`"
+																			data-showinsearch="`at.showinsearch`"
+																			data-requiredfield="`at.requiredfield`"
+																			data-orand="`at.orAnd`"
+																			data-type="`at.type`">
+																;end
+															;end
+														;end
+													;end
+												</tr>
+											</table>
+											</div>
+										</td>
+										<td align="right" width="9%" valign="top">
+											<table>
+												
+												<tr>
+													<td>
+														<input	type="button" id="`fieldName`_inner_searchRelatedObjects" 
+																data-countfields="`Length(attrsForSearch)`" 
+																style="width:100px;height:46px;"
+																value="`[PAWDATTRIBUTES_HTML_LABEL.findXLATEMsg]`">
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<tr height="100%">
+							<td style="padding:0px; padding-right:2px;">
+								<div id="`fieldName`_resultDataContent" style="overflow-y:auto; overflow-x:auto; border: 1px solid darkgray;">
+								</div>
+								<div id="`fieldName`_data_load" style="display: none;">
+									<div class="popup_block_load">
+										<img src="`.Img()`pawdattributes\img\loading-img.gif">
+									</div>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div class="popup_block_page_loading" id="`fieldName`_popup_block_page_loading" >
+					<img src="`.Img()`pawdattributes\img\loading-img.gif">
+				</div>
+				<div class="popup_block_footer" id="`fieldName`_popup_block_footer">
+					<table border="0" cellspacing="1" cellpadding="1" width="100%">
+						<tr>
+							<td style="padding:0;">
+								<table class="ContentTool" width="100%">
+									<tr style="background: #ffffff;"  align="right">
+										<td style="white-space:normal;">
+											<span id="`fieldName`_error_footer_msg" style="color:red"></span>
+										</td>
+										<td>
+											<img 
+												id="`fieldName`_clearSearch"
+												width="20" 
+												heigh="20" 
+												src="data:image/png;base64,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">
+											</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Loading -->
+	<div class="popup_block" id="`fieldName`_fade_load" style="display:none;">
+		<div class="popup_block_load">
+			<img src="`.Img()`pawdattributes\img\loading-img.gif">
+		</div>
+	</div>
+;;end

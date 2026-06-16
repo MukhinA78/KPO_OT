@@ -1,0 +1,68 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_table_select_edit.html -->	
+	;Assoc		displayParams	
+	;Assoc		myAssoc = data.myAssoc
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix();
+	//	Text maximum length.
+	;Integer	maxLen = 32
+	;if IsDefined( myAssoc )
+		;maxLen = myAssoc.Length
+	;end
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrLength">&nbsp;`[WebAttribute_HTMLLabel.Length_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrLength" id="AttrLength" value="`Str.ValueToString( maxLen )`" size="8" maxlength="4"></td>
+	</tr>	
+	;displayParams.colspanLblHorDvdr = 2
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	//	Text display length.	
+	;Integer	displayLen = 32;
+	;String		Query = "";
+	;Boolean    ManualEntryAllowed = false
+	;if IsDefined( myAssoc )
+		;displayLen = myAssoc.DisplayLen
+		;Query = myAssoc.Query;
+		;ManualEntryAllowed = IsFeature(myAssoc, "ManualEntryAllowed") && myAssoc.ManualEntryAllowed
+	;end	
+	;//scheduler.debugbreak()
+	<tr>
+		<td class="label" colspan="2" nowrap>
+			<label for="AttrDisplayLen">&nbsp;`[WebAttribute_HTMLLabel.DisplayLength_]`</label>
+		</td>
+		<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+		<td><input class="valueEditable" type="text" name="AttrDisplayLen" id="AttrDisplayLen" value="`Str.ValueToString( displayLen )`" size="8" maxlength="4"></td>
+	</tr>
+	;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="Query">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.QueryXLATEMsg]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<!-- <input class="valueEditable" type="text" name="Query" id="Query" value="`Query`" size="5" maxlength="5">-->
+				<textarea class="valueEditable" name="Query" id="Query" rows="5" cols="100">
+					`Query`
+				</textarea>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+		<tr>
+			<td class="label" colspan="2" nowrap>
+				<label for="ManualEntryAllowed">&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.ManualEntryAllowed]`:</label>
+			</td>
+			<td class="labelVerticalDividerRight" background="`img`tbl-divider-ver.gif" style="background-repeat: repeat-y;"><img height="1" alt="" src="`img`spacer.gif" width="2" border="0"></td>
+			<td>
+				<input type="checkbox" class="valueEditable" name="ManualEntryAllowed" id="ManualEntryAllowed" `ManualEntryAllowed ? 'checked' : ''`>
+			</td>
+		</tr>
+		;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )		
+		;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<script src="`img`pawdattributes/attrs/js/pawdattributes_sql_puopup_select_edit.js"></script>
+	<!-- End File: pawdattributes/pawdattributes_table_select_edit.html -->
+;;end

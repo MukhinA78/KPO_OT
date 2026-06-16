@@ -1,0 +1,91 @@
+<!-- File: kpofin/BulkUploadToSearchResult/index.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix = .HTMLPrefix()
+;String 	modImg = .ModStylesPrefix()
+
+<link rel="stylesheet" type="text/css" href="`img`\kpofin\ProcessInvoices\app.css"/>
+<link rel="stylesheet" type="text/css" href="`img`\kpofin\BulkUploadToSearchResult\app.css"/>
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+<center>
+	<div ng-app="bulkApp" ng-controller="mainCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<form name="invForm" ng-submit="submitAllInv()">
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				<table border="0" cellpadding="0" cellspacing="0" width="100%" id="actionstatus2">
+					<thead>
+						<tr class="browseListHeader">
+							<td class="browseListHeaderName" scope="colgroup" nowrap>Name</td>
+							<td class="browseItemStatus" scope="colgroup" nowrap>Actions</td>
+						</tr>
+						;;call <htmlPrefix + "list.html">( "Thick_Line" )
+					</thead>
+					<tbody ng-repeat="inv in searchedData">
+						<tr class="browseRow1">
+							<td valign="middle" class="browseItemName" scope="rowgroup">
+								{{inv.name}}<br><span style="color:red;">{{inv.errormessage}}</span>
+							</td>
+							<td valign="middle" class="browseItemName" scope="rowgroup" align="center">
+								<div ng-if="!inv.uploaded" align="center">
+									<input
+										ng-disabled="processDisabled"
+										type="button"
+										class="button"
+										value="upload"
+										ng-click="uploadOne( inv.$$hashKey )"/>
+								</div>
+								<div ng-if="inv.uploaded" align="center">
+									<img src="`img`kpofin/img/ok.png" width="20" height="20">
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				</td></tr></table></td></tr></table>
+			</form>
+		</div>
+		<br><br>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar">
+				<td align="center">
+					<div ng-if="!everythingUploaded">
+						<input	ng-disabled="processDisabled" class="button" type="button" value="Upload all"
+								ng-click="uploadAll( 0 )">
+						<input	ng-disabled="processDisabled" class="button" type="button" value="Upload all and send to Archive"
+								ng-click="uploadAllAndSendToArchive( 0 )">
+						<input class="button" type="button" value="Select File" ng-click="selectFile()">
+					</div>
+				</td>
+			</tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+		<upload-file 
+			id="uploadXMLDialog"
+			header-text		=	""
+			img-prefix		=	"`img`"
+			extension		=	".pdf"
+			name-validator	=	''
+			server-func		=	"kpofin.uploadFileTo"
+			ng-model		=	"fileModel"
+			message-scope	=	"modalScope"
+			directive-scope	=	"uploadFileDialog">
+		</upload-file>
+	</div>
+</center>
+<script>
+	var gvars = {
+		urlPrefix: "`urlPrefix`",
+		searchedData: `%LWeb.toJSON( .fResponse.searchedObjects )`
+	}
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`\kpofin\BulkUploadToSearchResult\directiveUpload.js"></script>
+<script src="`img`\kpofin\BulkUploadToSearchResult\app.js"></script>
+<!-- End: kpofin/BulkUploadToSearchResult/index.html -->

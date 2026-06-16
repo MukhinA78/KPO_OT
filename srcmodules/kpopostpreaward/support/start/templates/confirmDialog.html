@@ -1,0 +1,115 @@
+<div class='windowTemplate_block'>
+	<div 	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='padding-left:10px;' align='Left' class='popup_block_header_text'>
+						<img	alt='' 
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/PAFB16_large.png' style='margin-right:5px;'/>
+					</td>
+					<td style='width:100%; padding-left:10px;' align='Left' class='popup_block_header_text'>
+						<b>{{headerText}}</b>
+					</td>
+					<td>
+						<div class='menuIcon'><img alt='' id='{{id}}_close' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;' ng-click='closeWindow()'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)' style="overflow:hide;">
+			<br ng-if="type != 1">
+			<table border="0" cellspacing="0" cellpadding="0" style="width: 100%; margin: 0px 0px 10px 0px;">
+				<tr>
+					<td style="vertical-align:middle;min-width:100px;">
+						<div><b>Name: &nbsp;</b></div>
+					</td>
+					<td style="width:100%;padding: 5px;vertical-align:middle;padding-right: 14px;">
+						<input type="text" ng-model="feedbackName" readonly style="width:100%;margin-right:5px;height:20px;"/>
+					</td>
+				</tr>
+				<tr ng-if="type == 1">
+					<td style="vertical-align:middle;min-width:100px;">
+						<div><b>User Manager: &nbsp;</b></div>
+					</td>
+					<td style="width:100%;padding: 5px;vertical-align:middle;">
+						<select style="width:100%;"
+							id="{{id}}_uMID"
+							ng-model="u.uMID"
+							ng-change="changeManager( u.uMID )"
+							ng-options="option.id as option.name for option in uManagers">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				<tr ng-if="type == 1">
+					<td style="vertical-align:middle;min-width:100px;">
+						<div><b>Deputy of UM: &nbsp;</b></div>
+					</td>
+					<td style="width:100%;padding: 5px;vertical-align:middle;">
+						<select style="width:100%;"
+							id="{{id}}_DeputyUMID"
+							ng-model="u.DeputyUMID"
+							ng-change="changeDManager( u.DeputyUMID )"
+							ng-options="option.id as option.name for option in dUsers">
+							<option value="">...</option>
+						</select>
+					</td>
+				</tr>
+				<tr ng-if="type == 1">
+					<td style="vertical-align:middle;min-width:100px;">
+						<div><b>Delegate From: &nbsp;</b></div>
+					</td>
+					<td style="width:100%;padding: 5px;vertical-align:middle;">
+						<input
+							style="height:17px;"
+							id="{{id}}_DeligateFrom"
+							ng-model="DeligateFrom"
+							readonly
+							type="text"/>
+					</td>
+				</tr>
+				<tr ng-if="type == 1">
+					<td style="vertical-align:middle;min-width:100px;">
+						<div><b>Delegate To: &nbsp;</b></div>
+					</td>
+					<td style="width:100%;padding: 5px;vertical-align:middle;">
+						<input
+							style="height:17px;"
+							id="{{id}}_DeligateTo"
+							ng-model="DeligateTo"
+							readonly
+							type="text"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='text-align:center;'>
+				<tr>
+					<td style="width:100%;">
+					</td>
+					<td>
+						<button class="bbtn"
+							ng-click='create()'
+							title="Create"
+							style="vertical-align: middle;">
+							Create
+						</button>
+					</td>
+					<td>
+						<button class="bbtn"
+							ng-click='closeWindow()'
+							title="Cancel"
+							style="vertical-align: middle; margin-right:1px;">
+							Cancel
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

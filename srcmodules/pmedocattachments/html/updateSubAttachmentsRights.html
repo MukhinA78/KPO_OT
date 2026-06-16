@@ -1,0 +1,37 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl				= urlPrefix + "?func=admin.index"
+;String		webAdminPrefix		= .ModHTMLPrefix( "webadmin" );
+;String 	thisModulePrefix	= .ModHTMLPrefix( "pmedocattachments" );
+;Assoc		initData			= .initData
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<div ng-app="myApp" ng-controller="updateRightsCtrl" ng-style="style()" maincontent>
+	<div class="contentDiv1" id="contentDiv1">
+		udate&nbsp;&nbsp;{{ready}}&nbsp;&nbsp;of&nbsp;&nbsp;{{countAttachments}}
+		</br></br>
+		<span style="color:red"><b>{{error}}</b></span>
+	</div>
+	<table width="100%">
+		<tr>
+			<td colspan="2" align="center">
+				<input class="button" type="button" value="`[PME_ATTACHMENTS_HTML_LABEL.UpdateRights]`" ng-click="updateRights()">
+				<!-- Distributed agent not work, assumedly should be run in the backend -->
+				<input class="button" type="button" value="`[PME_ATTACHMENTS_HTML_LABEL.UpdateRightsAgent]`" ng-click="updateRightsAgent()">
+				<input class="button" type="button" value="`[PME_ATTACHMENTS_HTML_LABEL.ShowLog]`" ng-click="showLogUpdateRightsAgent()">
+				<!---->
+			</td>
+		</tr>
+	</table>
+	<modal-message directive-scope="modalScope"></modal-message>
+</div>
+<script>
+	var	urlPrefix = "`urlPrefix`";
+	var initData = `%LWeb.toJSON( initData )`;
+</script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`img`pmedocattachments/updateSubAttachmentsRights/app.js"></script>	

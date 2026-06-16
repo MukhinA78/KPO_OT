@@ -1,0 +1,137 @@
+;Dynamic	existsClassifications = .fExistsClassifications
+;Dynamic	existsCategories = .fExistsCategories
+;string img = .Img()
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`pawdattributes/categorymapping/css/app.css" />
+<center>
+	<div ng-app="mapApp" ng-controller="mainCtrl" style="width:90%;">
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<form name="settingsForm" ng-submit="submitSettings()">
+				
+				<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+					<tr><td class="tblBackground">	
+						<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+							<tr><td class="tblForeground">
+				
+				<table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<thead>
+						<tr class="adminBoxTitleBar">
+							<td style="width:100%;" nowrap>
+								&nbsp;&nbsp;
+								`[PAWDATTRIBUTES_HTML_LABEL.AppropiateClassAndCategoriesXLATEMsg]`
+								&nbsp;&nbsp
+							</td>
+							<td align="center" style="padding:0px;">
+								<input type="button" class="button" value="Add" ng-click="addSettingsRow()"/>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</thead>
+					<tbody ng-repeat="setting in settingsData">
+						<tr ng-style="changed==false && {'background-color': '#C2DBE7'} || setting.changed==true && {'background-color': 'white'}" >
+							<td width="100%" nowrap>
+									<table style="width:100%;">
+										<thead>
+											<tr>
+												<td  style="padding:0px;">
+													<table style="width:100%;">
+														<tr>
+															<td  style="padding:0px;"><b>`[PAWDATTRIBUTES_HTML_LABEL.ClassificationXLATEMsg]`:</b></td>
+															<td style="width:100%;">
+																<select style="width:100%;"
+																	required
+																	ng-model="setting.classification"
+																	ng-init="setting.oldClassification=setting.classification"
+																	ng-change="changeClassification( setting.$$hashKey, setting.oldClassification )"
+																	ng-options="option.value as option.name for option in existsClassifications">
+																	<option value="">...</option>
+																</select>
+															</td>
+															<td  style="padding:0px;">
+																<input type="button" class="button" value="Add" ng-click="addCategoryToRow( setting.$$hashKey )"/>
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+										</thead>
+										<tbody ng-repeat="cat in setting.categories">
+											<tr>
+												<td  style="padding:0px;">
+													<table style="width:100%;">
+														<tr>
+															<td width="100">
+																<b>`[PAWDATTRIBUTES_HTML_LABEL.CategoryXLATEMsg]`:</b>
+															</td>
+															<td style="width:100%;">
+																<select	
+																	style="width:100%;" 
+																	required
+																	ng-model="cat.categoryId"
+																	ng-init="cat.oldCategoryId=cat.categoryId"
+																	ng-change="changeCategory( setting.$$hashKey, cat.$$hashKey, cat.oldCategoryId )" 
+																	ng-options="option.DataID as option.Name for option in existsCategories">
+																	<option value="">...</option>
+																</select>
+															</td>
+															<td  style="padding:0px;">
+																<input type="button" class="button" value="Del" ng-click="deleteCategoryOfRow( setting.$$hashKey, cat.$$hashKey )"/>
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+									<input type="submit" style="display:none;" id="buttonSubmitForm_{{setting.$$hashKey}}">								
+							</td>
+							<td  style="padding:0px;">
+								<table>
+									<tr>
+										<td  style="padding:0px;">
+											<input type="button" class="button" value="Del" ng-click="deleteSettingsRow( setting.$$hashKey )"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+					</tbody>
+				</table>
+				</td></tr></table></td></tr></table>
+			</form>
+		</div>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table border="0" cellspacing="0" cellpadding="0" width="100%">
+			<tr class="adminBoxTitleBar">
+				<td align="center">
+					<input	type="submit"
+							ng-click="submitSettings()" 
+							value ="`[PAWDATTRIBUTES_HTML_LABEL.SaveXLATEMsg]`"/>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+
+<script>
+	var	urlPrefix = "`.Url()`";
+	var existsClassifications = `%LWeb.ToJSON( existsClassifications )`;
+	var existsCategories = `%LWeb.ToJSON( existsCategories )`;
+	var translates = {
+		isNoFillingCategoriesQuest: "`[PAWDATTRIBUTES_HTML_LABEL.isNoFillingCategoriesQuest]`",
+		successfullySaved: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`",
+		classificationIsExist: "`[PAWDATTRIBUTES_HTML_LABEL.ClassificationIsExistXLATEMsg]`",
+		categoryIsExist: "`[PAWDATTRIBUTES_HTML_LABEL.CategoryIsExistXLATEMsg]`"
+	}
+</script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`pawdattributes\categorymapping\js\app.js"></script>

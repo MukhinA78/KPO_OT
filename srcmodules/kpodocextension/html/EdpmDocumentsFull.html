@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.min.css" />
+<link rel="stylesheet" href="/img/sscommon/js/libs/kendoui/styles/kendo.default.mobile.min.css" />
+<link rel="stylesheet" href="/img/kpodocextension/reports/EdpmDocuments.css" />
+
+<script src="/img/sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="/img/sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="/img/kpodocextension/reports/EdpmDocumentsFull.js"></script>
+
+<div id="tabstrip">
+	<ul>
+		<li class="k-state-active">
+			SUPPLIER AND VENDOR DOCUMENTS
+		</li>
+	</ul>
+	<div class="content">
+		<div id="parameters1">
+			<h4 class="label-wrapper"><label for="dateFrom">From</label></h4>
+			<input id="dateFrom" style="width:200px;" />
+			<h4 class="label-wrapper"><label for="dateTo">To</label></h4>
+			<input id="dateTo" style="width:200px;" />
+			<h4 class="label-wrapper"><label for="project1">Project</label></h4>
+            <input id="project" placeholder="Select project..." style="width: 300px;" />
+			<button id="run1" class="k-primary" style="margin-left:20px;">RUN</button>
+		</div>
+		<div id="repData1">
+			<div id="data1"></div>
+		</div>
+	</div>
+</div>

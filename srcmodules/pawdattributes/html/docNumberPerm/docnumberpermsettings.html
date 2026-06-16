@@ -1,0 +1,74 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;Dynamic	existsClassifications = .fExistsClassifications
+;Dynamic	permDocNumberingSettings = .fPermDocNumberingSettings
+<link rel="stylesheet" type="text/css" href="`img`pawdattributes/docNumberPerm/app.css" />
+<center>
+	<div ng-app="App" ng-controller="mainCtrl">
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">
+					<tr><td class="tblForeground">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr valign="center">
+				<td align="center" class="label" width="40%">
+					&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.permitedClassificationXLATEMsg]`&nbsp;&nbsp;
+				</td>
+				<td style="width:100%;">
+					<select style="width:100%;"
+						required
+						ng-model="settings.permitedclassification"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+			<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+			<tr valign="center">
+				<td align="center" class="label" width="40%">
+					&nbsp;&nbsp;`[PAWDATTRIBUTES_HTML_LABEL.deniedClassificationXLATEMsg]`&nbsp;&nbsp;
+				</td>
+				<td style="width:100%;">
+					<select style="width:100%;" 
+						required
+						ng-model="settings.deniedclassification"
+						ng-options="option.value as option.name for option in existsClassifications">
+						<option value="">...</option>
+					</select>
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+		<table border="0" cellspacing="0" cellpadding="0" width="80%">
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr class="adminBoxTitleBar">
+				<td colspan="2" align="center">
+					<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+				</td>
+			</tr>
+		</table>
+		</td></tr></table></td></tr></table>
+	</div>
+</center>
+<!-- Loading -->
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`img`pawdattributes/img/loading-img.gif">
+	</div>
+</div>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`pawdattributes/docNumberPerm/app.js"></script>
+<script>
+	var	urlPrefix = "`urlPrefix`";
+	var permDocNumberingSettings = `%LWeb.ToJSON( permDocNumberingSettings )`
+	var existsClassifications = `%LWeb.ToJSON( existsClassifications )`;
+	var translates = {
+		successfullySaved: "`[PAWDATTRIBUTES_HTML_LABEL.DataSuccessfullySavedXLATEMsg]`"
+	};
+</script>

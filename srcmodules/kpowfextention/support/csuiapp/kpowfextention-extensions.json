@@ -1,0 +1,16 @@
+{
+  "csui/models/server.module/server.module.collection": {
+    "modules": {
+      "kpowfextention": {
+        "version": "1.0.0.220811386"
+      }
+    }
+  },
+  "workflow/widgets/workitem/workitem.view": {
+    "extensions": {
+      "kpowfextention": [
+        "kpowfextention/controllers/taskfooter.extension.controller"
+      ]
+    }
+  }
+}

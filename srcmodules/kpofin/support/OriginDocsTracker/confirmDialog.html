@@ -1,0 +1,105 @@
+<div class='windowTemplate_block'>
+	<div 	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%; padding-left:10px;' align='Left' class='popup_block_header_text'>
+						<b>{{headerText}}</b>
+					</td>
+					<td>
+						<div class='menuIcon'><img alt='' id='{{id}}_close' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<table style='width:100%;' ng-if="earlyDocuments.length > 0">
+				<thead>
+					<tr>
+						<td>	
+							<b style='width:100%'>Early added documents:</b>	
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat='a in earlyDocuments'>
+						<td>
+							- {{a}}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<br/>
+			<table style='width:100%;'>
+				<thead>
+					<tr>
+						<td>	
+							<b style='width:100%'>Add documents:</b>	
+						</td>
+						<td align='center' style=''>
+							<div class='menuIcon'><img 	width='20' 
+									height='20'
+									ng-click='addDocument()'
+									title='Add'
+									ng-src='{{addIcon}}'/></div>
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat='a in Documents'>
+						<td>
+							<combo-input-select
+									key="{{a.$$hashKey}}"
+									name-id="Type_{{a.$$hashKey}}"
+									record-model="typesModel"
+									live-search-callback="searchCallback( a.$$hashKey, a.Type )"
+									live-search-item-template="<b style='margin-left:10px;'><strong>{{result.Type}}</strong></b>"
+									ng-model="a.Type" />
+							</combo-input-select>
+						</td>
+						<td align='center'>
+							<div class='menuIcon'><img 	width='20' 
+									height='20'
+									ng-click='delDocument(a.$$hashKey)'
+									title='Delete'
+									ng-src='{{delIcon}}'/></div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%; text-align:center;'>
+				<tr>
+					<td ng-if="!isuser">
+					
+						<button class="button"
+											ng-click="initiateWF('ToRegistrator')"
+											title="To registrator"
+											style="vertical-align: middle;">
+							To registrator
+						</button>
+					</td>
+					<td>
+						<button class="button"
+											ng-click="initiateWF('ToArchive')"
+											title="To archive"
+											style="vertical-align: middle;">
+							To archive
+						</button>
+					</td>
+					<td>
+						<button class="button"
+											ng-click='closeWindow()'
+											title="Cancel"
+											style="vertical-align: middle;">
+							Cancel
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

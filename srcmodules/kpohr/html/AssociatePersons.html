@@ -1,0 +1,457 @@
+<!-- File: kpohr/AssociatePersons.html -->
+<html>
+;;oscript{
+String	img = .Img()
+String	urlPrefix = .Url()
+String 	htmlPrefix = .HTMLPrefix()
+String	nextUrl = urlPrefix + "?func=admin.index"
+String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+Object		prgCtx = .fPrgCtx
+Dynamic request = .fRequest
+Assoc 	attr = Assoc{	'CurrentPrimaryKey':'Attr_RecordID', \
+						'DictionaryID':47000, \
+						'DictionaryTableName':'KPO_HR_Persons_Main', \
+						'DisplayName':'Person', \
+						'FixedRows':true, \
+						'ID':4, \
+						'MaxRows':1, \
+						'NumRows':1, \
+						'Required':true, \
+						'Search':true, \
+						'Type':600}
+Integer person_source = .fArgs.person_source
+Integer person_target = .fArgs.person_target
+
+;;}
+<head>
+`%L.Styles()`
+<link rel="stylesheet" type="text/css" href="`.Img()`cmbase/cm.css">
+<style>
+	.processButton{
+		background-color: white; 
+		border: 1px solid #b3cbdc;
+		border-radius: 4px;
+		color: black; 
+		padding: 8px 8px;
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 24px;
+		margin: 4px 2px;
+		transition-duration: 0.2s;
+		cursor: pointer;
+	}
+	.processButton:hover{
+		background-color: #dfe8f6;
+		border: 1px solid #789bb3;
+		//color: white;
+	}
+</style>
+<script type="text/javascript">
+
+function StartAssociateNow(){ 
+	var person_source = document.getElementById( 'person_source');
+	var person_target = document.getElementById( 'person_target');
+	
+	if (person_source.value.length <= 2){	
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Source person is not set',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO,
+			animateTarget : 'person_source_SelectButton'
+		});
+		return;
+	}
+	if (person_target.value.length <= 2){
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Target person is not set',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO,
+			animateTarget : 'person_target_SelectButton'
+		});
+		return;
+	}
+	if (person_source.value == person_target.value){
+		Ext.MessageBox.show({
+			title: 'Attention!',
+			msg: 'Source and target persons are equal',
+			buttons: Ext.MessageBox.OK,
+			icon: Ext.MessageBox.INFO
+		});
+		return;
+	}	
+	
+	Ext.MessageBox.confirm('Confirm merge', 'Are you sure you want to merge the profiles? The changes will be irreversible.', function(btn){
+		if(btn === 'yes'){
+			
+			var box = Ext.MessageBox.show({
+				msg: 'Binders are being merged, please wait...',
+				title: 'Saving...',
+				width:200,
+				wait:true,
+				waitConfig: {interval:200}
+			});
+			
+			var formData = new FormData();
+			formData.append("func", "kpohr.AssociatePersonsProcess");
+			formData.append("person_source", person_source.value);
+			formData.append("person_target", person_target.value);
+			formData.append("binder_id_source", document.getElementById( 'binder_id_source' ).value);
+			formData.append("binder_id_target", document.getElementById( 'binder_id_target' ).value);
+			$.ajax	( {
+				type: "POST",
+				url: "`urlPrefix`",
+				data: formData,
+				processData: false,
+				contentType: false,
+				success: function(response, status, xhr){ 
+					var ct = xhr.getResponseHeader("content-type") || "";
+					if (ct.indexOf('html') > -1) {
+						alert("Error dispatching request. You maybe need to log in...");
+					}
+					if (ct.indexOf('json') > -1) {
+						if(response.ok){
+							
+							Ext.MessageBox.show( {
+								title: 'Status',
+								msg: response.value,
+								width:350,
+								buttons: Ext.MessageBox.OK,
+								fn: function(btn){},
+								icon: Ext.MessageBox.INFO
+							} );
+							findBinder("source");
+							findBinder("target");
+						} else {
+							Ext.MessageBox.show( {
+								title: 'Error',
+								msg: response.errMsg,
+								buttons: Ext.MessageBox.OK,
+								icon: Ext.MessageBox.ERROR
+							} );
+						}
+					}
+				},
+				error: function (jqXHR, exception) {
+					var msg = '';
+					if (jqXHR.status === 0) {
+						msg = 'Not connect.\n Verify Network.';
+					} else if (jqXHR.status == 404) {
+						msg = 'Requested page not found. [404]';
+					} else if (jqXHR.status == 500) {
+						msg = 'Internal Server Error [500].';
+					} else if (exception === 'parsererror') {
+						msg = 'Requested JSON parse failed.';
+					} else if (exception === 'timeout') {
+						msg = 'Time out error.';
+					} else if (exception === 'abort') {
+						msg = 'Ajax request aborted.';
+					} else {
+						msg = 'Uncaught Error.\n' + jqXHR.responseText;
+					}
+					
+					Ext.MessageBox.show({
+							title: 'Error',
+							msg: msg,
+							buttons: Ext.MessageBox.OK,
+							icon: Ext.MessageBox.ERROR
+					});
+				}
+			} );
+		} else {
+			return;
+		}
+	} );
+};
+
+function findBinder( fieldName ) {
+	var person = document.getElementById( 'person_' + fieldName)
+	if (person.value.length <= 2){
+		//Ext.MessageBox.alert('Attention!', 'Person is not set', function(){});
+		clearBinderAndDocuments(fieldName);
+		return;
+	}
+	
+	clearBinderAndDocuments(fieldName)
+	$('#binder_name_' + fieldName).css("color", "");
+	$("#ajaxloader_" + fieldName).show();
+	var formData = new FormData();
+	formData.append("func", "kpohr.AssociatePersonsFindBinder");
+	formData.append("personID", person.value);
+	$.ajax	( {
+		type: "POST",
+		url: "`urlPrefix`",
+		data: formData,
+		processData: false,
+		contentType: false,
+		success: function(response, status, xhr){ 
+			var ct = xhr.getResponseHeader("content-type") || "";
+			if (ct.indexOf('html') > -1) {
+				alert("Error dispatching request. You maybe need to log in...");
+			}
+			if (ct.indexOf('json') > -1) {
+				if(response.ok){
+					$('#bindericon_' + fieldName).show();
+					$('#binder_name_' + fieldName).html(response.value.name);
+					$('#binder_id_' + fieldName).val(response.value.id);
+					renderDocuments(response.value.documents, 'documents_' + fieldName);
+				} else {
+					$('#binder_name_' + fieldName).css("color", "red");
+					$('#binder_name_' + fieldName).html(response.errMsg);
+				}
+			}
+			$("#ajaxloader_" + fieldName).hide();
+			$('#binder_name_' + fieldName).show();
+		},
+		error: function (jqXHR, exception) {
+			var msg = '';
+			if (jqXHR.status === 0) {
+				msg = 'Not connect.\n Verify Network.';
+			} else if (jqXHR.status == 404) {
+				msg = 'Requested page not found. [404]';
+			} else if (jqXHR.status == 500) {
+				msg = 'Internal Server Error [500].';
+			} else if (exception === 'parsererror') {
+				msg = 'Requested JSON parse failed.';
+			} else if (exception === 'timeout') {
+				msg = 'Time out error.';
+			} else if (exception === 'abort') {
+				msg = 'Ajax request aborted.';
+			} else {
+				msg = 'Uncaught Error.\n' + jqXHR.responseText;
+			}
+			alert(msg);
+			$("#ajaxloader_" + fieldName).hide();
+		}
+	}); 
+}
+
+function clearBinderAndDocuments(fieldName){
+	$('#documents_' + fieldName).empty();
+	$('#bindericon_' + fieldName).hide();
+	$('#binder_name_' + fieldName).html('');
+	$('#binder_id_' + fieldName).val('');
+}
+function renderDocuments(documents, renderTo){
+	$('#' + renderTo).empty();
+	//this is the model we will be using in the store
+	Ext.define('Documents', {
+		extend: 'Ext.data.Model',
+		fields: [
+			{name: 'ID',	type: 'int'},
+			{name: 'Name',  type: 'string'},
+			{name: 'Modified', type: 'date', dateFormat: 'd/m/Y H:i'},
+			{name: 'Type', type: 'string'}
+		]
+	});
+	
+	//note how we set the 'root' in the reader to match the data structure above
+	var store = Ext.create('Ext.data.Store', {
+		autoLoad: true,
+		model: 'Documents',
+		data : documents,
+		proxy: {
+			type: 'memory',
+			reader: {
+				type: 'json',
+				root: 'documents'
+			}
+		}
+	});
+	
+	Ext.create('Ext.grid.Panel', {
+		//title: 'Documents',
+		border: false,
+		sortableColumns: false,
+		enableColumnHide : false,
+		viewConfig: {enableTextSelection: true},
+		store: store,
+		columns: [
+			{	text: 'Type', dataIndex: 'Type', width: 40,
+				renderer: function(value){
+					return value;
+				}
+			},
+			{ text: 'ID', dataIndex: 'ID', width: 60, sortable: true},
+			{ text: 'Name', dataIndex: 'Name', sortable: true, flex: 1},
+			{ text: 'Modified', dataIndex: 'Modified', xtype: 'datecolumn', format: 'd/m/Y H:i', sortable: true }
+		],
+		renderTo: renderTo
+	});
+}
+
+$( document ).ready(function () {
+	$('#person_source').change(function () {
+		 findBinder('source');
+	});
+	$('#person_target').change(function () {
+		 findBinder('target');
+	});
+} );
+
+</script>
+</head>
+<body>
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td width="49%" style="vertical-align: top;">
+				<table class="boxBorder" width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+					//header
+					<tr>
+						<td>
+							<div class="cmbase-boxTitleBar" >
+								<table><tr><td class="browseBoxHeader" style="vertical-align: middle; height: 19px;">
+								Source
+								</td></tr></table>
+							</div>
+						</td>
+					</tr>
+					//data
+					<tr>
+						<td style="height:600px; vertical-align: top;">
+							<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+								//Person
+								<tr class="browseRow1">
+									<td width="20%" class="cmbase-browseListHeader" style="height:130px;">Person:</td>
+									<td width="2%" height="19" class="labelVerticalDividerRight">
+										<img height="19" alt="" src="/img/spacer.gif" width="3" border="0">
+									</td>
+									<td width="78%" align="left" class="valueStatic" style="height:19;">
+										
+										;;call <.ModHTMLPrefix( "kpodictionaries" ) + "attr/dictAttr.html">( prgCtx, request, Undefined, Undefined, attr, person_source, "person_source", false )
+									
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider">
+									<td class="valueHorizontalDivider" colspan="3" height="1">
+										<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+									</td>
+								</tr>
+								//Binder
+								<tr class="browseRow1">
+									<td width="20%" class="cmbase-browseListHeader" style="height:30px;">Binder:</td>
+									<td width="2%" height="19" class="labelVerticalDividerRight">
+										<img height="19" alt="" src="/img/spacer.gif" width="3" border="0">
+									</td>
+									<td width="78%" align="left" class="valueStatic" style="height:19; padding-right:16px;"">
+										
+										<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+											<tr>
+												<td width="30px" nowrap><IMG id="ajaxloader_source" style="display:none;" src="`.ModStylesPrefix()`ajax-loader.gif">
+												<img id="bindericon_source"style="display:none;" src="/img/cmbase/transactionbinder.gif" class="smallIconImg" width="16" height="16" border="0"></td>
+												<td width="100%">
+													<span id="binder_name_source"></span>
+													<input id="binder_id_source" type="hidden" value="">
+												</td>
+												
+												;//<td><input type="button" value="Find" style="margin-right: 5px; font-size: 8pt; height:20px;" onclick="findBinder('source')"></td>
+											</tr>
+										</table>
+									
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider">
+									<td class="valueHorizontalDivider" colspan="3" height="1">
+										<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+									</td>
+								</tr>
+								//Documents
+								<tr class="browseRow1">
+									<td class="cmbase-browseListHeader" style="height:100%;">Documents:</td>
+									<td height="1" class="labelVerticalDividerRight" background="/img/tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+										<img height="1" alt="" src="/img/spacer.gif" width="1" border="0">
+									</td>
+									<td align="left" class="valueStatic" nowrap="" style="vertical-align: top;">
+											<div id="documents_source" style="height:100%; padding-right:20px; padding-top: 16px;"></div>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td width="2%" align="center">
+				<input id="StartAssociateNow" class="processButton" type="button" value=">>" onclick="StartAssociateNow()" title="Start process merging">
+				<IMG id="ajaxloader" style="display:none;" src="`.ModStylesPrefix()`big_loader.gif">
+			</td>
+			<td width="49%" style="vertical-align: top;">
+				<table class="boxBorder" width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
+					//header
+					<tr>
+						<td>
+							<div class="cmbase-boxTitleBar" >
+								<table><tr><td class="browseBoxHeader" style="vertical-align: middle; height: 19px;">
+								Target
+								</td></tr></table>
+							</div>
+						</td>
+					</tr>
+					//data
+					<tr>
+						<td style="height:600px; vertical-align: top;">
+							<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+								//Person
+								<tr class="browseRow1">
+									<td width="20%" class="cmbase-browseListHeader" style="height:130px;">Person:</td>
+									<td width="2%" height="19" class="labelVerticalDividerRight">
+										<img height="19" alt="" src="/img/spacer.gif" width="3" border="0">
+									</td>
+									<td width="78%" align="left" class="valueStatic" style="height:19;">
+										
+										;;call <.ModHTMLPrefix( "kpodictionaries" ) + "attr/dictAttr.html">( prgCtx, request, Undefined, Undefined, attr, person_target, "person_target", false )
+									
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider">
+									<td class="valueHorizontalDivider" colspan="3" height="1">
+										<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+									</td>
+								</tr>
+								//Binder
+								<tr class="browseRow1">
+									<td width="20%" class="cmbase-browseListHeader" style="height:30px;">Binder:</td>
+									<td width="2%" height="19" class="labelVerticalDividerRight">
+										<img height="19" alt="" src="/img/spacer.gif" width="3" border="0">
+									</td>
+									<td width="78%" align="left" class="valueStatic" style="height:19; padding-right:16px;"">
+										
+										<table width="100%" height="100%" cellspacing="0" cellpadding="0" border="0">
+											<tr>
+												<td width="30px" nowrap><IMG id="ajaxloader_target" style="display:none;" src="`.ModStylesPrefix()`ajax-loader.gif">
+												<img id="bindericon_target"style="display:none;" src="/img/cmbase/transactionbinder.gif" class="smallIconImg" width="16" height="16" border="0"></td>
+												<td width="100%">
+													<span id="binder_name_target"></span>
+													<input id="binder_id_target" type="hidden" value="">
+												</td>
+												;//<td><input type="button" value="Find" style="margin-right: 5px; font-size: 8pt; height:20px;" onclick="findBinder('target')"></td>
+											</tr>
+										</table>
+									
+									</td>
+								</tr>
+								<tr class="horizontalCellDivider">
+									<td class="valueHorizontalDivider" colspan="3" height="1">
+										<img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0">
+									</td>
+								</tr>
+								//Documents
+								<tr class="browseRow1">
+									<td class="cmbase-browseListHeader" style="height:100%;">Documents:</td>
+									<td height="1" class="labelVerticalDividerRight" background="/img/tbl-divider-ver.gif" style="background-repeat: repeat-y;">
+										<img height="1" alt="" src="/img/spacer.gif" width="1" border="0">
+									</td>
+									<td align="left" class="valueStatic" nowrap="" style="vertical-align: top; padding-top:20px; padding-right:20px;">
+										<div id="documents_target"></div>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+<html>

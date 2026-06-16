@@ -1,0 +1,42 @@
+;;webscript categorytarget( Object prgCtx, Record request, Assoc data )
+	
+	;Assoc		result
+	;Assoc		tbargs
+	
+	;tbargs.screenStr = "selectScreen=" + Str.ValueToString( { $TypeCategory } )
+	;tbargs.headerLabel = [WebSBroker_HTMLLabel.SelectCategory]
+	;tbargs.javaFuncName = "doSelectSchema"
+	
+	;String	objectAction	= request.objAction
+	;String	formName		= 'infoFrm'
+	
+	;if objectAction != 'info'
+		;objectAction = 'searchPrompt'
+		;formName = 'searchFrm'
+	;end
+	
+	//	Set deafult location to the categories volume.
+	;result = prgCtx.DSession().GetNodeCategories()
+	
+	;if result.OK
+		;tbargs.objStr = Str.Format( "objID=%1", result.CategoriesVol.pID )
+	;end
+	<!-- File: kpodictionaries/categorytarget.html -->
+	<script>
+	<!--
+	function Category_DoSelection( nodeid, nodepath, nodename )
+	{
+		document.`formName`.func.value='ll'
+		document.`formName`.objAction.value='`objectAction`'
+		document.`formName`.updateComponentName.value='Category'
+		document.`formName`.updateComponentAdd.value=1
+		document.`formName`.categoryId.value=nodeid
+		document.`formName`.categoryPath.value=nodepath
+		document.`formName`.submit()
+	}
+	
+	;;call <.HTMLPrefix() + 'targetbrowsedialog.html'>( tbargs, UNDEFINED, FALSE )
+	%// -->
+	</script>
+	<!-- End File: kpodictionaries/categorytarget.html -->
+;;end

@@ -1,0 +1,108 @@
+;string img = .Img()
+<link rel="stylesheet" type="text/css" href="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+<div ng-app="App" ng-controller="mainCtrl">
+	<table>
+		<tr>
+			<td>
+				<label for="CompliteNumber">Complete Number:&nbsp;&nbsp;</label>
+				<input id="CompliteNumber" type="text" size="20" ng-model="cn"/>
+			</td>
+			<td>
+				<input class="button" type="button" ng-click="doSearch()" value="Search"/>
+			</td>
+			<td>
+				<input class="button" type="button" ng-click="doDelete()" value="delete" ng-disabled="acceptDelete"/>
+			</td>
+		</tr>
+	</table>
+	<modal-message directive-scope="modalScope"><modal-message>
+</div>
+<script>
+	$(document).ready( function(){
+		
+		var app = angular.module('App', ['MavAngularDirectives']);
+		app.controller( 'mainCtrl', function( $scope, $timeout ) {
+			$scope = $.extend( $scope, {
+				url: "`.Url()`",
+				modalScope: null,
+				cn:null,
+				data_id:null,
+				acceptDelete: true,
+				isError: false,
+				doSearch: function() {
+					if( $scope.cn ){
+						$scope.modalScope.loading( "Waiting...");
+						return $scope.findDocumentsByCN( $scope.cn )
+						.then( function( data ){
+							console.log(111);
+							if( data.length > 0 ){
+								$scope.acceptDelete = false;
+								$scope.data_id = data[0].DataId
+							} else {
+								$scope.isError = true;
+								$scope.modalScope.alert( "Warning", "Data is't find.", "message");
+							}
+						} )
+						.caught( function( err ) {
+							$scope.isError = true;
+							$scope.modalScope.alert( 'Error', err.message, "error");
+						} )
+						.finally( function() {
+							if( !$scope.isError ) {
+								$scope.modalScope.close();
+							}
+							setTimeout(function(){ $scope.$apply(); });
+						} )	
+					} else {
+						$scope.modalScope.alert( 'Warning', 'Complete number is not specified.', "message");
+					}
+				},
+				doDelete: function() {
+					return Promise.resolve( $.ajax({
+						type: "POST",
+						url: $scope.url,
+						data: {
+							"func"	:	"kpointegration.justClearCNbyID",
+							"data_id": $scope.data_id
+						}
+					} ) )
+					.then( function( res ){
+						if( res.ok ) {
+							$scope.modalScope.alert( 'Success', 'Complete number is cleared.', "message");
+							$scope.acceptDelete = true;
+						} else {
+							if( res.errMsg ) {
+								$scope.modalScope.alert( 'Error', res.errMsg, "error");
+							} else {
+								$scope.modalScope.alert( 'Error', 'Undefined error.', "error");
+							}
+						}
+					} )
+				},
+				findDocumentsByCN: function( cn ){
+					return Promise.resolve( $.ajax({
+						type: "POST",
+						url: $scope.url,
+						data: {
+							"func"	:	"kpointegration.findDocumentsByCN",
+							"cnumber": cn
+						}
+					} ) )
+					.then( function( res ){
+						if( res.ok ) {
+							return res.data;
+						} else {
+							if( res.errMsg ) {
+								throw new Error( res.errMsg );
+							}
+						}
+					} )
+				}
+			} )
+		} );
+	} );
+</script>
+<script src="`.Img()`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`.Img()`sscommon/js/libs/custom/mavAngularDirectives.js"></script>

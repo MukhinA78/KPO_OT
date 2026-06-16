@@ -1,0 +1,4502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+	<groups>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Uralsk Office : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Almaty Office : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Legal Affairs : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production Enhancement : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Governance Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office - Secretariat : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vice General Director BS : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Well Operations : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Engineering : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 3 : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 2 : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Gathering System : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KCC : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KPC : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power System Group : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Quality Assurance : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power Generation Plant : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Planning London : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Geo-Ecological : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>YeremG</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Environment : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Manpower London : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Services : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Plant Enhancement : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : ECO-Centre : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Projects : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Safety : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Security : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Management System : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - SPZ : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Executive Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Project : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 5th ICP : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : PDD Astana : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Aksai : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Moscow : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Transportation : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing London : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resources : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Services : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT and T : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Information Management : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT London : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HR Services : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : SAP Project : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services HSE : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance and Control : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Planning : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Tax : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Governance : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Budget and Reporting : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Director : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Unit 2 : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - KPC : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - PSG : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Engineering : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - London : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Asset Integrity : Users</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Uralsk Office : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Almaty Office : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Legal Affairs : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production Enhancement : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Governance Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office - Secretariat : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vice General Director BS : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Well Operations : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Engineering : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 3 : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 2 : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Gathering System : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KCC : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KPC : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power System Group : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Quality Assurance : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power Generation Plant : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Planning London : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Geo-Ecological : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>GobkoS</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Environment : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Manpower London : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Services : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Plant Enhancement : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : ECO-Centre : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Projects : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Safety : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Security : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Management System : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - SPZ : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Executive Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Project : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 5th ICP : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : PDD Astana : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Aksai : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Moscow : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Transportation : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing London : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resources : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Services : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT and T : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Information Management : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT London : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HR Services : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : SAP Project : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services HSE : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance and Control : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Planning : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Tax : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Governance : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Budget and Reporting : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Director : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Unit 2 : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - KPC : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - PSG : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Engineering : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - London : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Asset Integrity : Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Uralsk Office</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Uralsk Office : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Uralsk Office : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Almaty Office</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Almaty Office : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Almaty Office : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Legal Affairs</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Legal Affairs : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Legal Affairs : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Astana Office : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Astana Office : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production Enhancement</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production Enhancement : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production Enhancement : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Governance Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Governance Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Governance Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Astana Office - Secretariat</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vice General Director BS</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vice General Director BS : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vice General Director BS : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Well Operations</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Well Operations : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Well Operations : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Engineering</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Engineering : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Engineering : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 3</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 3 : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 3 : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Unit 2</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 2 : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 2 : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Gathering System</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Gathering System : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Gathering System : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KCC</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KCC : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KCC : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - KPC</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KPC : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KPC : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power System Group</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power System Group : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power System Group : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Quality Assurance</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Quality Assurance : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Quality Assurance : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Power Generation Plant</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power Generation Plant : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power Generation Plant : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Planning London</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Planning London : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Planning London : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Geo-Ecological</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Geo-Ecological : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Geo-Ecological : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Operations Environment</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Environment : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Environment : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Manpower London</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Manpower London : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Manpower London : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Services</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Services : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Services : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Plant Enhancement</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Plant Enhancement : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Plant Enhancement : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : ECO-Centre</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : ECO-Centre : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : ECO-Centre : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Projects</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Projects : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Projects : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Safety</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Safety : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Safety : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Security</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Security : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Security : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - Management System</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Management System : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Management System : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HSE - SPZ</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - SPZ : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - SPZ : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Executive Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Executive Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Executive Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Unit 2 Project</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Project : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Project : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 5th ICP</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 5th ICP : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 5th ICP : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : PDD Astana</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : PDD Astana : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : PDD Astana : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Aksai</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Aksai : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Aksai : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Moscow</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Moscow : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Moscow : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing Transportation</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Transportation : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Transportation : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Marketing London</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing London : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing London : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Human Resources</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resources : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resources : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : General Services</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Services : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Services : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT and T</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT and T : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT and T : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Information Management</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Information Management : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Information Management : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : IT London</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT London : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT London : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : HR Services</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HR Services : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HR Services : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : SAP Project</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : SAP Project : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : SAP Project : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Services HSE</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services HSE : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services HSE : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance and Control</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance and Control : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance and Control : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Business Planning</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Planning : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Planning : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Tax</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Tax : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Tax : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Corporate Governance</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Governance : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Governance : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Finance Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Budget and Reporting</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Budget and Reporting : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Budget and Reporting : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development Director</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Director : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Director : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Unit 2</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Unit 2 : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Unit 2 : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - KPC</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - KPC : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - KPC : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - PSG</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - PSG : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - PSG : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - Engineering</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Engineering : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Engineering : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Development - London</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - London : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - London : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Public Relations</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users : Asset Integrity</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Asset Integrity : Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Asset Integrity : Users</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Procurement : MIVQ Feedbacks : Expeditors</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>KonarM</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Procurement : MIVQ Feedbacks : WMM Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>GopkoS</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Procurement : MIVQ Feedbacks : MIVQ</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BashaA</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>1</type>
+					<name>BakesS</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Procurement : MIVQ Feedbacks : Users</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Uralsk Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Almaty Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Legal Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Astana Office</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production Enhancement</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Governance Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resourses Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Contract and Procurement Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Affairs and HSE Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Government Relations and Corporate Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSEQ Controllership</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Corporate Environment</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Astana Office - Secretariat</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vice General Director BS</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Local Content Development Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Well Operations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 3</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Unit 2</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Gathering System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KCC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - KPC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power System Group</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Maintenance Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Waste Disposal</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Quality Assurance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Petroleum Engineering London Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Power Generation Plant</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Infrastructure and Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Integrated Operations Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Production - Export System Atyrau</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Planning London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Loss Prevention P and M Department</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KATS - Bolshoi Chagan</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4th Train Group Aksai</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Geo-Ecological</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Warehouse and Materials</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Operations Environment</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Manpower London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Shutdown and Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Plant Enhancement</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Material Replacement Project - Uralsk</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : ECO-Centre</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Projects</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Safety</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Security</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Environmental and Health</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Regulatory Affairs</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - Management System</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HSE - SPZ</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Reservs Re-Determination</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Executive Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : KPC Gas Debottlenecking Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Unit 2 Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Sour Gas Liquids Treatment Project Department</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 5th ICP</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : PDD Astana</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : 4TH TRAIN</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Aksai</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Moscow</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing Transportation</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Marketing London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : For Problem Invoices Only</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Human Resources</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : General Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Procurement and Logistics</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Vendor Development and Qualification</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT and T</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Information Management</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : IT London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : HR Services</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : SAP Project</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Services HSE</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Aksai Consolidation</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance and Control</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Business Planning</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Tax</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Corporate Governance</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Finance Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Budget and Reporting</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development Director</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Finance Controller</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Quality Assurance and Control</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Unit 2</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - KPC</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Export Pipeline</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - PSG</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - Engineering</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Development - London</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Public Relations</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users : Asset Integrity</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Procurement : MIVQ Feedbacks</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Users</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : Expeditors</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : WMM Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks : MIVQ</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Procurement</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Procurement : MIVQ Feedbacks</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+	</groups>
+</content>

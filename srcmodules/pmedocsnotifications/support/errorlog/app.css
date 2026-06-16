@@ -1,0 +1,21 @@
+.contentDiv{	
+	height:610px;
+	overflow-x:auto;
+}
+.Content{
+	
+}
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+.shadow {
+	box-shadow:4px 4px 10px #857373;
+	-webkit-box-shadow:4px 4px 10px #857373;
+	-moz-box-shadow:4px 4px 10px #857373;
+	padding:0;
+}
+.margin5{
+	margin-right:5px; 
+	margin-left:5px;
+}

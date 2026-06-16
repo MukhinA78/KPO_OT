@@ -1,0 +1,142 @@
+<!-- File: kpofin/UsersBulkUploadInvoices/index.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		departmentName = .fResponse.departmentName
+;Integer	departmentNodeID = .fResponse.departmentNodeID
+;RecArray	availableDocTypes = .fResponse.AvailableDocTypes
+;RecArray	availableCatTypes = .fResponse.AvailableCatTypes
+
+<link rel="stylesheet" href="`img`kpofin\Libs\dropzone.css">
+<link rel="stylesheet" href="`img`kpofin\BulkUpload\app.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\custom\mavAngularDirectives.css" />
+;//scheduler.debugBreak();
+<br>
+<center>
+	<div ng-app="bulkApp" ng-controller="mainCtrl" style="width:95%;">
+		<span>Uploaded invoices: {{uploadedInvoices}} of {{allInvoices}}</span>
+		<div style="overflow-x:hidden;overflow-y:auto;" ng-style="style()" maincontent>
+			<input type="hidden" id="invoiceName">
+			<table width="100%" height="100%">
+				<tr>
+					<td width="100%">
+						// upload invoices dropfiles
+						<div id="uploadInvoices" style="height: 100%;">
+							
+							<div id="uploadInvoicesForm" class="dropzone dz-clickable" style="height: 100%; padding:0px;overflow-y: scroll; overflow-y: auto;">
+								
+								<!-- HTML heavily inspired by https://blueimp.github.io/jQuery-File-Upload/ -->
+								<div class="table table-striped files custom-fi-preview" id="invoices_preview">
+									
+									<div id="invoice_template" class="file-row dz-image-preview custom-fi-row dz-preview">
+										
+										<div class="row-cell">
+											<div class="dz-ok" style="display:none;">
+												<img src="`img`kpofin/img/ok.png" width="20" height="20">
+											</div>
+										</div>
+										<div class="row-cell">
+											<p class="name" data-dz-name></p>
+											<div class="error-message" style="color:red;"><span data-dz-errormessage=""></span></div>
+										</div>
+										<div class="dz-size row-cell">
+											<span class="dz-size" data-dz-size></span>
+										</div>
+										<div class="row-cell">
+											<div class="dz-progress" style="position:initial;margin-top:8px;margin-left:0px;">
+												<span class="dz-upload" data-dz-uploadprogress></span>
+											</div>
+											<div class="dz-success-mark"><span></span></div>
+										</div>
+										<div class="row-cell">
+											<label> Is invoice: 
+												<input	type="radio"
+														name="IsInvoice"
+														class="IsInvoice" checked>
+											</label>
+										</div>
+										<div class="row-cell">
+											<label class="hiddenCell" style="display:none;"> Doc Type: 
+												<select style="width:300px;" 
+														name="DocType"
+														class="DocType">
+													<option value="">...</option>
+													;dynamic option
+													;for option in availableDocTypes
+														<option value="`option.ID`">`option.Type`</option>
+													;end
+												</select>
+											</label>
+										</div>
+										<div class="row-cell"">
+											<label class="hiddenCell" style="display:none;"> Cat of Memo: 
+												<select style="width:300px;" 
+														name="CatType"
+														class="CatType">
+												</select>
+											</label>
+										</div>
+										<div class="row-cell">
+											<button data-dz-remove class="button cancel">
+												<i class="glyphicon glyphicon-ban-circle"></i>
+												<span>Delete</span>
+											</button>
+										</div>
+									</div>
+								</div>
+								<div id="invoice-mwssage" class="dz-default dz-message">
+									`[KPOFIN.UploadInvoicesHere]`
+								</div>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<table width="100%">
+			<tr>
+				<td style="width:90%;">
+				</td>
+				<td>
+					<input
+						class="button" type="button" value="Upload all" id="Upload_all_btn"
+						style="height:50px; " ng-click="uploadAll()"
+						ng-disabled="disabledUploadAll" 
+						title="Please add at least one XML file" disabled>
+				</td>
+				<td>
+					<input 
+						class="button" type="button" value="Back"
+						style="height:50px;" ng-click="back()">
+				</td>
+				<td>
+					<input 
+						class="button" type="button" value="Refresh"
+						style="height:50px;" ng-click="reload()">
+				</td>
+			</tr>
+		</table>
+		<modal-message directive-scope="modalScope"></modal-message>
+	</div>
+</center>
+<script src="`img`kpofin\Libs\dropzone.js"></script>
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+<script src="`img`kpofin\BulkUpload\UsersBulkUploadInvoices\app.js"></script>
+<script>
+	Dropzone.autoDiscover = false;
+	var gv_vars = {
+		urlPrefix : "`urlPrefix`",
+		img : "`img`",
+		nextUrl : "`%LnextUrl`",
+		departmentName: "`departmentName`",
+		departmentNodeID:`departmentNodeID`,
+		tr : {
+			UploadInvoicesHere : '`[KPOFIN.UploadInvoicesHere]`',
+			TheFileNameDoesNotMatchTheTemplate : '`[KPOFIN_ERRORS.TheFileNameDoesNotMatchTheTemplate]`'
+		}
+	}
+</script>
+<!-- End: kpofin/UsersBulkUploadInvoices/index.html -->

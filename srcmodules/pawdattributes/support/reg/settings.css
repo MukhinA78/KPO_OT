@@ -1,0 +1,16 @@
+.contentDiv{	
+	height:610px;
+	overflow-x:auto;
+}
+.contentDiv1{	
+	height:70px;
+	overflow-x:auto;
+}
+html{
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+body{
+	margin: 0;
+	padding: 0;
+}

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+	<groups>
+		
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : AP Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>UtepbR</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : FA Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : JVA Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice : Tr Managers</groupName>
+			<content>
+				<element>
+					<type>1</type>
+					<name>MukhiAl</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		
+		<group>
+			<type>0</type>
+			<groupName>Finance : Invoice</groupName>
+			<content>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : Tr Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : JVA Managers</name>
+					<delete>false</delete>
+				</element>
+				<element>
+					<type>0</type>
+					<name>Finance : Invoice : FA Managers</name>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+	</groups>
+</content>

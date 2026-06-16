@@ -1,0 +1,44 @@
+<!-- File: kpodictionaries/DictionarySetup.html  -->
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;String CurrentLocale = .fCurrentLocale
+;List	LocalesList	 = .fLocalesList
+;Boolean isAdmin	= .fIsAdmin
+
+;String thisModulePrefix = .ModHTMLPrefix( "kpodictionaries" )
+;;call <thisModulePrefix + 'dictsApp/translates.html'>()
+<link rel="stylesheet" type="text/css" href="`img`sscommon\js\libs\extjs\css\resources\css\ext-all-gray.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodictionaries\css\restful.css" />
+
+<form name="appForm" id="appForm">
+	<input 	type="hidden" id="SelectRoleInput_ID">
+	<input 	type="hidden" id="SelectRoleInput_Name">
+	<div id="dic_viewport-id"></div> 
+</form>
+
+<script src="`img`sscommon/js/libs/lodash.min.js"/></script>
+<script src="`img`sscommon/js/libs/bluebird.js"/></script>
+<script src="`img`sscommon/js/libs/extjs/js/ext-all.js"/></script>
+<script src="`img`kpodictionaries/dictsApp/app.js"></script>
+
+<script>
+	var gVars= {
+		imgModPrefix: "`img`kpodictionaries",
+		isAdmin:`isAdmin`
+	};
+	var	currentDictionaryStructureData;
+	var urlPrefix = '`urlPrefix`';
+	var imgModPrefix = "`img`kpodictionaries";
+	var CurrentLocale = "`CurrentLocale`";
+	try{
+		LocalesList	 = `%LWeb.ToJSON( LocalesList )`;
+	}catch( e ){
+		console.log( "ERROR!. Can't get locales list." );
+	}
+	
+</script>
+<!-- end File: kpodictionaries/DictionarySetup.html -->

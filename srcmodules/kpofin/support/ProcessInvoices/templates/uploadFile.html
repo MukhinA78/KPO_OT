@@ -1,0 +1,46 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='16' height='16' src='{{headerSrc}}'/>&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16' 
+								src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<input id="uploadFile_{{id}}" class="f-input" readonly/>
+			<div class="fileUpload btn btn--browse">
+				<span>Browse</span>
+				<input id="uploadBtn_{{id}}" type="file" class="upload" accept="{{extension}}"
+				ng-model="uploadedFile"
+				ng-change="validate()"/>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<input type='button' class="button" value="Upload" id='{{id}}_UploadButton' ng-disabled="uploadDisabled">
+					</td>
+					<td>
+						<input type='button' class="button" value="Cancel" id='{{id}}_CancelButton'>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

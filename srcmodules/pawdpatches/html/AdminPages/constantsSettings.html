@@ -1,0 +1,73 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;String		nextUrl				= urlPrefix + "?func=admin.index"
+;String		webAdminPrefix		= .ModHTMLPrefix( "webadmin" );
+;String 	thisModulePrefix	= .ModHTMLPrefix( "pmedocattachments" );
+;Dynamic	settings			= .fSettings;
+;Dynamic	existsClassifications = .fClassifications
+<link rel="stylesheet" type="text/css" href="`img`pawdpatches/css/settings.css" />
+<center>
+	<div ng-app="myApp" ng-controller="settingsCtrl" style="width:80%">
+		<div  ng-style="style()" maincontent> 
+			<table border="0" cellspacing="0" cellpadding="0" style="width:100%">	
+				<tr><td class="tblBackground">	
+					<table border="0" cellspacing="1" cellpadding="0" style="width:100%">
+						<tr><td class="tblForeground">
+						
+			<table border="0" cellspacing="0" cellpadding="0" style="width:100%">
+				<tbody  valign="center" ng-repeat=" x in constants">
+					<tr>
+						<td align="left" class="label">
+							&nbsp;&nbsp;{{x.name}}:&nbsp;&nbsp;
+						</td>
+						<td ng-show="x.type=='classification'">
+							<select ng-model="x.value" style="width:100%"
+								ng-options="option.value as option.name for option in existsClassifications">
+								<option value="">...</option>
+							</select>
+						</td>
+					</tr>
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" src="`img`spacer.gif" width="1" border="0"></td></tr>
+				</tbody>
+			</table>
+			</td></tr></table></td></tr></table>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">	
+			<tr><td class="tblBackground">	
+				<table border="0" cellspacing="1" cellpadding="0" width="100%">	
+					<tr><td class="tblForeground">
+					
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center">
+						<input class="button" type="button" value="`[SSCOMMON.Save]`" ng-click="saveSettings()">
+						<input class="button" type="button" value="`[SSCOMMON.DropOject]`" ng-click="deleteSettings()">
+					</td>
+				</tr>
+			</table>
+			</td></tr></table></td></tr></table>
+		</div>
+	</div>
+</center>
+<!-- Loading -->
+<div id="fade_load">
+	<div class="popup_block_load">
+		<img src="`img`pawdpatches/img/loading.gif">
+	</div>
+</div>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script>
+	var urlPrefix = '`urlPrefix`';
+	var SSDICT_GV = {CloseXLATEMs:"`[PAWD_PATCHES.CloseXLATEMsg]`"};
+	var jQ = $;
+	var	settings = `%LWeb.toJSON( settings )`;
+	var existsClassifications = `%LWeb.toJSON( existsClassifications )`;
+	var messagesObj = {
+		warning: "`[PAWD_PATCHES.WarningXLATEMsg]`",
+		error: "`[PAWD_PATCHES.ErrorXLATEMsg]`"
+	};
+</script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/dm-modal.js"></script>
+<script src="`img`pawdpatches/constantsSettings/app.js"></script>

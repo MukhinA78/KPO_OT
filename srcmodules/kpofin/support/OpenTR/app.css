@@ -1,0 +1,17 @@
+html, body {
+	height: 100%;
+}
+.openTRContainer {
+/*	background-color:red;*/
+	height:100%;
+	font:1em;
+/*	min-height:100%;
+	display:block;*/
+}
+.openTRContainer header {
+	font-weight:700;
+}
+
+.openTRContainer ul li {
+	margin: 7px 0px 0px 0px;
+}

@@ -1,0 +1,19 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: tldocnumbering/attraggr.html -->
+	
+	;String		displayValue
+	
+	;if IsDefined( value )
+		;displayValue = value
+	;end
+	
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	
+	;if ( readOnly )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`displayValue`">`displayValue`
+	;else
+		<INPUT CLASS="valueEditable" TYPE="text" NAME="`fieldName`" TITLE="`attr.DisplayName`" ID="`fieldName`" VALUE="`displayValue`" SIZE="`attr.Length`" MAXLENGTH="`attr.Length`" ONCHANGE="markDirty();">
+	;end
+	
+	<!-- End File: tldocnumbering/attraggr.html -->
+;;end

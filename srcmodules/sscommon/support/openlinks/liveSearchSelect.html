@@ -1,0 +1,23 @@
+<div>
+	<table border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<td style="padding:0px;width:20px;" >
+				<img ng-src='{{selectedImg}}'/>&nbsp;<input type='hidden' ng-model='id'/>
+			</td>
+			<td style="padding:0px;">
+				<input type='text' 
+					readonly ng-model='name' 
+					id='{{nameId}}' 
+					autocomplete='off' 
+					ng-disabled='blocked' 
+					placeholder='{{placeholder}}'
+					ng-blur='blur' 
+					ng-style='{ width: width }'
+				/>
+			</td>
+			<td style="padding:0px;;width:20px" align="right">
+				<img ng-src='/img/sscommon/img/down.png' width='16' height='16' ng-click='collapse()'/>
+			</td>
+		</tr>
+	</table>
+</div>

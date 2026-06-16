@@ -1,0 +1,270 @@
+;;webscript paging( Object prgCtx, Dynamic request, Dynamic data, string methodName, Integer ColSpan = 4 )
+	<!-- File: webnode/paging.html -->
+
+	<script src="`.ModImg( 'webnode' )`targetbrowseview.js`.fResourceVersion`"></script>
+	<script>
+		setImgSrc ( '`.Img()`' );
+	</script>
+
+	;if ( methodName == "MiniPager" )
+		;;call MiniPager( prgCtx, request, data )
+	;elseif ( methodName == "MiniPagerWithCount" )
+		;;call MiniPager( prgCtx, request, data, TRUE )
+	;else
+		;;call addPagingFooter( prgCtx, request, data, ColSpan )
+	;end
+	<!-- End File: webnode/paging.html -->
+;;end
+
+;;webscript MiniPager( Object prgCtx, Dynamic request, Dynamic data, Boolean showPageCount = FALSE )
+	<!-- File: webscript/MiniPager.html -->
+	;Integer 	i
+	;Integer 	startAt
+	;Integer 	endAt
+	;Object		webNode
+	;String 	func
+
+	;Integer 	currentPage = 1
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;String		webNodeImgPrefix = $Kernel.ModuleSubsystem.GetItem( "webnode" ).SupportPrefix()
+
+
+	// Vistual web containers do not have a noderec, grab the webnode off the request instead.
+
+	;if ( IsDefined( data.nodeRec ) )
+
+		;webNode = $Webnode.WebNodes.GetItem( data.nodeRec.SubType )
+	;else
+		;webNode = request.webnode
+	;end
+
+	;if ( isFeature( data, 'page' ) && isDefined( data.page ) )
+
+		;currentPage = data.page
+
+	;end
+
+	;startAt = Math.max( currentPage - 2, 1 )
+	;endAt = Math.min( data.pages, currentPage + 2 )
+
+	;if ( IsDefined( request.ObjAction ) && ( Str.LocateI( request.ObjAction, "editconfig" ) > 0 ) )
+
+		;func = "gotoEditConfigPage"
+
+	;else
+
+		;func = "gotoPage"
+
+	;end
+
+	<tr align="left">
+		<td align="center" colspan="4">
+			<table class="tightTable tblCellPadded">
+				<tr>
+					<td class="nowrap" align='right' colspan='100'>
+						<table class="targetbrowsePager tightTable">
+							<tr>
+								<td>
+									<div class="targetbrowsePager-container">
+
+										<span class="targetbrowsePagerEndControls-2">
+											;if ( currentPage > 1 )
+												;if ( currentPage > data.pages )
+													;currentPage = data.pages
+												;end
+												<a onclick='`func`( "`currentPage - 1`" );return false;'>
+													<img src='`img`page_previous16.gif' alt='`[WEBNODE_HTMLLABEL.PreviousPage]`' title='`[WEBNODE_HTMLLABEL.PreviousPage]`' id='miniPagePrevImg' width='16' height='16' border='0'>
+												</a>
+											;else
+												<img src='`img`page_previous16_ds.gif' alt='`[WEBNODE_HTMLLABEL.PreviousPage]`' title='`[WEBNODE_HTMLLABEL.PreviousPage]`' width='16' height='16' border='0'>
+											;end
+										</span>
+
+										<span class="targetbrowsePagerCell-2">
+											`currentPage`
+										</span>
+
+										<span class="targetbrowsePagerEndControls-2">
+
+											;if ( currentPage < data.pages )
+
+												<a onclick='`func`( "`currentPage + 1`" );return false;'>
+
+													<img src='`img`page_next16.gif' alt='`[WEBNODE_HTMLLABEL.NextPage]`' title='`[WEBNODE_HTMLLABEL.NextPage]`' id='miniPageNextImg' width='16' height='16' border='0'>
+
+												</a>
+											;else
+												<img src='`img`page_next16_ds.gif' alt='`[WEBNODE_HTMLLABEL.NextPage]`' title='`[WEBNODE_HTMLLABEL.NextPage]`' width='16' height='16' border='0'>
+											;end
+
+										</span>
+									</div>
+								</td>
+							</tr>
+
+							;if ( showPageCount )
+								<tr>
+									<td>
+										<div class="targetbrowsePagerCount">
+											;if( !webNode.ShouldHideSize() );
+												;if ( currentPage == data.pages )
+													`%LStr.Format( [WEBNODE_HTMLLABEL.Page1Of2], currentPage, data.pages )`
+												;else
+													`%LStr.Format( [WEBNODE_HTMLLABEL.Page1OfAbout2], currentPage, data.pages )`
+												;end
+											;end
+										</div>
+									</td>
+								</tr>
+							;end
+
+						</table>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<!-- End File: webscript/MiniPager.html -->
+;;end
+;;webscript addPagingFooter( Object prgCtx, Dynamic request, Dynamic data, Integer ColSpan )
+	<!-- File: webscript/addPagingFooter.html -->
+	;Integer 	i
+	;Integer 	startAt
+	;Integer 	endAt
+
+	;Integer 	currentPage = 1
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+
+
+	;if ( isFeature( data, 'page' ) && isDefined( data.page ) )
+		;currentPage = data.page
+	;end
+
+	;startAt = Math.max( currentPage - 2, 1 )
+	;endAt = Math.min( data.pages , startAt + 4 )
+
+	;Object	webNode = $Webnode.WebNodes.GetItem( data.nodeRec.SubType )
+
+	;if ( ( endAt - startAt ) < 4 )
+		// Need to recalculate the startAt point if the calculated
+		// start is less than 5 from the end
+		;startAt = Math.max( endAt - 4, 1 )
+	;end
+
+	<tr align="left">
+
+		<td align="center" colspan="`ColSpan`">
+
+			<table class="tightTable">
+				<tr>
+					<td class="nowrap" align='right' colspan='100'>
+						<table class="targetbrowsePager tightTable">
+							<tr>
+								<td colspan="100">
+									<img src='`img`spacer.gif' alt='' width='3' height='5' border='0'>
+								</td>
+							</tr>
+							<tr>
+								<td STYLE="width: 90%;">
+									&nbsp;<img src='`img`spacer.gif' alt='' width='3' height='8' border='0'>
+								</td>
+
+									;if ( currentPage > 1 )
+										;if ( IsDefined( request.ObjAction ) && ( Str.LocateI( request.ObjAction, "editconfig" ) > 0 ) )
+											;if ( currentPage > data.pages )
+												<td class="targetbrowsePagerEndControls" onmouseover="imageCell(this, 'page_previous16_mo.gif', 'PagePrevImg', true);" onmouseout="imageCell(this, 'page_previous16.gif', 'PagePrevImg', false);" onclick='gotoEditConfigPage( "`currentPage - 2`" );return false;'>
+											;else
+												<td class="targetbrowsePagerEndControls" onmouseover="imageCell(this, 'page_previous16_mo.gif', 'PagePrevImg', true);" onmouseout="imageCell(this, 'page_previous16.gif', 'PagePrevImg', false);" onclick='gotoEditConfigPage( "`currentPage - 1`" );return false;'>
+											;end
+										;else
+											<td class="targetbrowsePagerEndControls" onmouseover="imageCell(this, 'page_previous16_mo.gif', 'PagePrevImg', true);" onmouseout="imageCell(this, 'page_previous16.gif', 'PagePrevImg', false);" onclick='gotoPage( "`currentPage - 1`" );return false;'>
+										;end
+										<img src='`img`page_previous16.gif' alt='`[WEBNODE_HTMLLABEL.PreviousPage]`' title='`[WEBNODE_HTMLLABEL.PreviousPage]`' id='PagePrevImg' width='16' height='16' border='0'>
+
+									;else
+
+										<td class="targetbrowsePagerEndControls">
+											<img src='`img`page_previous16_ds.gif' alt='`[WEBNODE_HTMLLABEL.PreviousPage]`' title='`[WEBNODE_HTMLLABEL.PreviousPage]`' width='16' height='16' border='0'>
+
+									;end
+
+									</td>
+
+									// add the spacer cell
+									<td class="targetbrowsePagerBlank"></td>
+
+								;for i = startAt to endAt
+									;if ( IsDefined( request.ObjAction ) && ( Str.LocateI( request.ObjAction, "editconfig" ) > 0 ) )
+										;if ( i != currentPage )
+											<td class="targetbrowsePagerCell" onmouseover="colourCell(this);" onmouseout="clearCell(this, true);" onclick='gotoEditConfigPage( "`i`" );return false;' >`i`</td>
+										;else
+											<td class="targetbrowsePagerCell targetbrowsePagerCurrentCell">`i`</td>
+										;end
+									;else
+										;if ( i != currentPage )
+											<td class="targetbrowsePagerCell" onmouseover="colourCell(this);" onmouseout="clearCell(this, true);" onclick='gotoPage( "`i`" );return false;' >`i`</td>
+										;else
+											<td class="targetbrowsePagerCell targetbrowsePagerCurrentCell">`i`</td>
+										;end
+									;end
+									// add the spacer cell
+									<td class="targetbrowsePagerBlank"></td>
+								;end
+
+								;if ( currentPage < data.pages )
+									;if ( IsDefined( request.ObjAction ) && ( Str.LocateI( request.ObjAction, "editconfig" ) > 0 ) )
+
+										<td class="targetbrowsePagerEndControls" onmouseover="imageCell(this, 'page_next16_mo.gif', 'PageNextImg', true);" onmouseout="imageCell(this, 'page_next16.gif', 'PageNextImg', false);" onclick='gotoEditConfigPage( "`currentPage + 1`" );return false;'>
+
+									;else
+
+										<td class="targetbrowsePagerEndControls" onmouseover="imageCell(this, 'page_next16_mo.gif', 'PageNextImg', true);" onmouseout="imageCell(this, 'page_next16.gif', 'PageNextImg', false);" onclick='gotoPage( "`currentPage + 1`" );return false;'>
+
+									;end
+									<img src='`img`page_next16.gif' alt='`[WEBNODE_HTMLLABEL.NextPage]`' title='`[WEBNODE_HTMLLABEL.NextPage]`' id='PageNextImg' width='16' height='16' border='0'>
+									</td>
+								;else
+									<td class="targetbrowsePagerEndControls">
+										<img src='`img`page_next16_ds.gif' alt='`[WEBNODE_HTMLLABEL.NextPage]`' title='`[WEBNODE_HTMLLABEL.NextPage]`' id='' width='16' height='16' border='0'>
+									</td>
+								;end
+
+								;if ( endAt - startAt > 5 )
+									<td class="nowrap">
+										<div id='acitvatePickDiv'><a href="#" onclick='flipPagePick();return false' title="`[WEBNODE_HTMLLABEL.ClickHereToJumpToPage]`">...</a></div>
+										<div id='browsePickDiv'><input class='browsePaginationBarEdit' autocomplete='off' type='text' id='pagePickEdit' title='' size='5' maxlength='20' limit='20' value='' onkeypress='return browsePageNumEnter( this.form, event )'></div>
+									</td>
+									// add the spacer cell
+									<td class="targetbrowsePagerBlank"></td>
+								;end
+							</tr>
+							<tr>
+								<td class="nowrap" colspan='100' align='right'>
+
+								;if( !webNode.ShouldHideSize() );
+									;if ( currentPage == data.pages )
+										`%LStr.Format( [WEBNODE_HTMLLABEL.Page1Of2], currentPage, data.pages )`
+									;elseif ( currentPage > data.pages )
+										;currentPage = data.pages
+										`%LStr.Format( [WEBNODE_HTMLLABEL.Page1OfAbout2], currentPage, data.pages )`
+									;else
+										`%LStr.Format( [WEBNODE_HTMLLABEL.Page1OfAbout2], currentPage, data.pages )`
+									;end
+								;end
+								</td>
+							</tr>
+							<tr>
+								<td colspan="100">
+									<img src='`img`spacer.gif' alt='' width='3' height='5' border='0'>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+<!-- End File: webscript/addPagingFooter.html -->
+;;end

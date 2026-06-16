@@ -1,0 +1,103 @@
+;;webscript void WorkflowConfirmation( Frame session, Assoc data )
+
+	;;oscript{
+	
+		// Param
+		// 	session	The eLink session
+		//		data	data for the html. Including:
+		//					data.Disposition	Disposition string.
+		//					data.PerformerDisplayName		Display name of the task performer.
+	
+		Assoc		fileAssoc
+		
+		String		AdminMailAddress = .fAdminEmail						
+		String		helpUrl = Str.Format( '%1?func=help.index&keyword=work.EditTaskHeader&GHS=TRUE&GHSManualID=lleswfw-h-ugd', .fLivelinkUrl )
+		List		filesAdded = data.FilesAdded
+		
+	;;}
+	
+<!DOCTYPE html>
+<html>
+
+<!-- File: workflowuserstepconfirmation-email.html -->
+
+<head>
+	// Add the css section.
+	;;call <.fModule.HTMLPrefix() + "css_workflowemail.html">( Undefined )
+</head>
+
+<body>
+	<p>
+	<div class="messagebox">
+	`[ELINK_HTMLLABEL.AutomaticallyGeneratedEmailDoNotReply]`
+	</div>
+	<div class="message">
+	`%LStr.Format( [ELINK_HTMLLABEL.YourActionSendOnForStep1Workflow2HasBeenProcessed], data.Disposition, .fTaskInfo.SubWorkTask_Title, .fTaskInfo.SubWork_Title )`
+
+	<p>
+	</div>
+	<!--
+	<div class=links>`%LStr.Format( [ELINK_HTMLLABEL.IfYouDidNotPerformThisActionPleaseContactAdmin], AdminMailAddress )`</div>
+	-->
+	// List the attachment documents that were created.
+	<p>		
+	;if ( Length( filesAdded ) > 0 )
+	
+		<div class="label">`Str.Format( [ELINK_HTMLLABEL.AttachmentSCreated], Length( filesAdded ) )`</div>
+		
+		;for fileAssoc in filesAdded
+		
+			<div class="links">
+				`fileAssoc.FileName`<br>
+			</div>
+		;end
+	;end
+	
+	// Files that are not created successfully
+	<p>
+	<!--
+	;if ( Length( data.FilesRestricted ) > 0 || Length( data.FilesFailed ) > 0 ) 
+	
+		<div class="labelred">`Str.Format( [ELINK_HTMLLABEL.AttachmentsNOTCreated1], ( Length( data.FilesRestricted ) + Length( data.FilesFailed ) ) )`</div>
+		
+		// List the restricted attachments.
+		;for fileAssoc in data.FilesRestricted
+		
+			<div class="links">
+				`fileAssoc.FileName` - `[ELINK_HTMLLABEL.RestrictedFileType]`<br>
+			</div>
+		;end
+		
+		// Loop through all file that are failed due to permission or other errors.
+		;for fileAssoc in data.FilesFailed
+			
+			<div class="links">
+				`fileAssoc.FileName` - `[ELINK_HTMLLABEL.PermissionOrOtherErrors]`<br>
+			</div>
+		;end
+		
+		;if Length( data.FilesRestricted ) > 0
+		
+			<br>
+			<div class="links">
+				`Str.Format( [ELINK_HTMLLABEL.AttachmentsOfTheseTypesAreRestrictedByTheSystem], .fConfig.( $eLink.ConfigUtil.PREF_RESTRICTED_TYPES ) )`
+			</div>
+		;end
+		
+	;end
+	-->
+	<p>
+	<hr size="1" color="silver">
+	<p>
+	<!--
+	<div class="label">`[ELINK_HTMLLABEL.UsefulLinks]`</div>
+	
+	<div class="links">`%LStr.Format( [ELINK_HTMLLABEL.GetHelpOnInteractingWithWorkflowsThroughEmail], helpUrl )`</div>
+	<div class="links">`%LStr.Format( [ELINK_HTMLLABEL.EmailLivelinkAdmin], AdminMailAddress )`</div>
+	-->
+	;;call <.fModule.HTMLPrefix() + "corpsignature-email.html">()
+	
+</body>
+</html>
+
+;;end

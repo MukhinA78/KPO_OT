@@ -1,0 +1,63 @@
+<div ng-app="dcApp" ng-controller="MDRCreationAgentSettingsCtrl">
+	<div	style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			ng-style="styleDataContent()" 
+			maincontent>
+		<table border="0" cellspacing="0" cellpadding="0" width="100%" style="margin:0px;">	
+				<tr><td class="tblBackground"  style="padding:0px;">	
+					<table border="0" cellspacing="1" cellpadding="0" width="100%" style="margin:0px;">	
+						<tr><td class="tblForeground" style="padding:0px;">
+			
+			<table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0px;">
+				
+				<tr>
+					<td align="center" class="label" nowrap style="border-right: solid 1px lightgray;vertical-align:middle;">
+						&nbsp;&nbsp;Is Active:&nbsp;&nbsp;
+					</td>
+					<td>
+						<table>
+							<tr>
+								<td>
+									<input type="checkbox" ng-model="settings.agentEnabled"> 
+								</td>
+								<td style="vertical-align:middle;">
+									<b style="color:red;">Require CS restart</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr class="adminBoxTitleBar">
+					<td colspan="2" align="center" nowrap>
+						&nbsp;&nbsp;{{gv.tr.AgentSchedule}}&nbsp;&nbsp;
+					</td>
+				</tr>
+				
+				<tr class="horizontalCellDivider"><td class="labelHorizontalDivider" colspan="2"><img height="1" alt="" ng-src="{{gv.imgPrefix}}spacer.gif" width="1" border="0"></td></tr>
+				
+				<tr ng-include="agentView"></tr>
+				
+			</table>
+		</td></tr></table></td></tr></table>
+	</div>
+	<table border="0" cellspacing="0" cellpadding="0" width="100%">
+		<tr class="BoxTitleBar"><td>
+			<button class="button" style="width:110px;" type="button"
+					ng-click="startNow()"
+					style="vertical-align: middle; padding-left: 5px;">
+				<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/play.png"
+						width="16" height="16" style="float: left;margin-left: -7px;">
+				<div style="padding-top:1px;padding-left:0px;float: right;">Start Now</div>
+			</button>
+			<button class="button" style="width:80px;" type="button"
+					ng-click="saveSettings()"
+					style="vertical-align: middle; padding-left: 5px;">
+				<img	ng-src="{{gv.imgPrefix}}kpodocextension/img/save.png"
+						width="16" height="16" style="float: left;margin-left: -7px;">
+				<div style="padding-top:1px;padding-left:0px;float: right;">Save</div>
+			</button>
+		</td></tr>
+	</table>
+</div>

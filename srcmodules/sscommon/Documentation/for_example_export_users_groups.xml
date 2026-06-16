@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+	<groups>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Astana Office</groupName>
+			<content>
+				<element>
+					<loginName>MukhiAl</loginName>
+					<delete>false</delete>
+				</element>
+				<element>
+					<loginName>VoropM</loginName>
+					<delete>false</delete>
+					
+				</element>
+				<element>
+					<loginName>NikulA</loginName>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+		<group>
+			<groupName>Finance : Invoice : Department approval : Corporate Governance</groupName>
+			<content>
+				<element>
+					<loginName>MukhiAl</loginName>
+					<delete>false</delete>
+				</element>
+				<element>
+					<loginName>VoropM</loginName>
+					<delete>false</delete>
+				</element>
+				<element>
+					<loginName>NikulA</loginName>
+					<delete>false</delete>
+				</element>
+			</content>
+			<delete>false</delete>
+		</group>
+	</groups>
+</content>

@@ -1,0 +1,122 @@
+;;webscript attrsInitialData( String fieldName, Assoc attr, String img, String url )
+<!-- FILE: kpodictionaries/attrsInitialData.html -->
+<script>
+	if (!javascripts) {
+		var javascripts = [];
+	};
+	if (!includeJS) {
+		var includeJS = function(path) {
+			var i;
+			for (i = 0; i < javascripts.length; i++) {
+				if (path == javascripts[i]) {
+					return false;
+				}
+			}
+			javascripts.push(path);
+			$.ajax({
+				url: path,
+				dataType: "script",
+				async: false
+			});
+		}
+	};
+	if (!includeCSS) {
+		var includeCSS = function (css) {
+			if( !( $("body").is("#css_dynamicalContent") ) ){
+				$("body").append("<div id='css_dynamicalContent'></div>");
+			}
+			for (var i = 0; i < javascripts.length; i++) {
+				if (css == javascripts[i]) {
+					return false;
+				}
+			}
+			javascripts.push(css);
+			$("#css_dynamicalContent").append(css);
+		}
+	};
+	if( !RenderTextAreaFunc ){
+		var RenderTextAreaFunc = function( value, metaData, record, rowIndex, colIndex, store ) {
+			value = value.replace(/\</g,'&lt');
+			value = value.replace(/\>/g,'&gt');
+			value = value.replace(/\\n/g,'');
+			value = value.replace(/ /g,'&nbsp');
+			return Ext.String.format('<div style="white-space: normal !important">{0}</div>', value);
+		}
+	};
+	
+	if (!Object.keys) {	
+		Object.keys = function(obj) {
+			var keys = [];
+			for (var i in obj) {
+				if (obj.hasOwnProperty(i)) {
+					keys.push(i);
+				}
+			}
+			return keys;
+		}
+	};
+	
+	if( !RenderTextAreaFunc ) {
+		var RenderTextAreaFunc = function RenderTextAreaFunc(value, metaData, record, rowIndex, colIndex, store){
+			
+			value = value.replace(/\</g,'&lt');
+			value = value.replace(/\>/g,'&gt');
+			value = value.replace(/\\n/g,'');
+			value = value.replace(/ /g,'&nbsp');
+			return Ext.String.format('<div style="white-space: normal !important">{0}</div>', value);
+		}
+	}
+	
+	if( !imgModPrefix ){
+		var imgModPrefix = "`img`kpodictionaries";
+	}
+	if( !urlPrefix ) {
+		var urlPrefix = '`url`';
+	}
+	if( !attrXLATEMsg ) {
+		var attrXLATEMsg = {
+			"pageXLATEMsg" : "`[KPODICTIONARIES.pageXLATEMsg]`",
+			"recordsFromToAllXLATEMsg" : "`[KPODICTIONARIES.recordsFromToAllXLATEMsg]`",
+			"ofXLATEMsg" : "`[KPODICTIONARIES.ofXLATEMsg]`",
+			"notRecordsXLATEMsg" : "`[KPODICTIONARIES.notRecordsXLATEMsg]`",
+			"SelectRecordXLATEMsg" : "`[KPODICTIONARIES.SelectRecordXLATEMsg]`",
+			"DictRowIsNotSelectXLATEMsg" : "`[KPODICTIONARIES.DictRowIsNotSelectXLATEMsg]`",
+			"WarninXLATEMsg" : "`[KPODICTIONARIES.WarninXLATEMsg]`",
+			"editlRecordDataXLATEMsg" : "`[KPODICTIONARIES.editlRecordDataXLATEMsg]`",
+			"delRecordDataXLATEMsg" : "`[KPODICTIONARIES.delRecordDataXLATEMsg]`",
+			"DeleteCurrentDictionaryOfDictionaryXLATEMsg" : "`[KPODICTIONARIES.DeleteCurrentDictionaryOfDictionaryXLATEMsg]`",
+			"DictionaryOfRecordDeleteSuccessXLATEMsg" : "`[KPODICTIONARIES.DictionaryOfRecordDeleteSuccessXLATEMsg]`",
+			"AddRecordDataXLATEMsg" : "`[KPODICTIONARIES.AddRecordDataXLATEMsg]`",
+			"ErrorXLATEMsg" : "`[KPODICTIONARIES.ErrorXLATEMsg]`",
+			"SelectObjectXLATEMsg" : "`[KPODICTIONARIES.SelectObjectXLATEMsg]`",
+			"ShowRecordInAttrXLATEMsg" : "`[KPODICTIONARIES.ShowRecordInAttrXLATEMsg]`",
+			"ShowRecordInSearchXLATEMsg" : "`[KPODICTIONARIES.ShowRecordInSearchXLATEMsg]`",
+			"SaveDataXLATEMsg" : "`[KPODICTIONARIES.SaveDataXLATEMsg]`",
+			"UpdateDataXLATEMsg" : "`[KPODICTIONARIES.UpdateDataXLATEMsg]`",
+			"CloseXLATEMsg" : "`[KPODICTIONARIES.CloseXLATEMsg]`",
+			"AddDataToDictionaryXLATEMsg" : "`[KPODICTIONARIES.AddDataToDictionaryXLATEMsg]`",
+			"CloseWindowXLATEMsg" : "`[KPODICTIONARIES.CloseWindowXLATEMsg]`",
+			"UpdateDataToDictionaryXLATEMsg" : "`[KPODICTIONARIES.UpdateDataToDictionaryXLATEMsg]`",
+			"ViewDataToDictionaryXLATEMsg" : "`[KPODICTIONARIES.ViewDataToDictionaryXLATEMsg]`",
+			"DataOfDictionaryXLATEMsg" : "`[KPODICTIONARIES.DataOfDictionaryXLATEMsg]`",
+			"SelectXLATEMsg" : "`[KPODICTIONARIES.SelectXLATEMsg]`",
+			"saveDataToDictionary" : "`[KPODICTIONARIES.saveDataToDictionary]`",
+			"ValueSavedErrorXLATEMsg" : "`[KPODICTIONARIES.ValueSavedErrorXLATEMsg]`",
+			"AllFilesIsEmptyXLATEMsg" : "`[KPODICTIONARIES.AllFilesIsEmptyXLATEMsg]`",
+			"RequiredFilesIsEmptyXLATEMsg" : "`[KPODICTIONARIES.RequiredFilesIsEmptyXLATEMsg]`",
+			"ValueSavedSuccessXLATEMsg" : "`[KPODICTIONARIES.ValueSavedSuccessXLATEMsg]`",
+			"AddValuesXLATEMsg":"`[KPODICTIONARIES.AddValuesXLATEMsg]`",
+			"DelValuesXLATEMsg":"`[KPODICTIONARIES.DelValuesXLATEMsg]`",
+			"RecordsRowIsNotSelectXLATEMsg":"`[KPODICTIONARIES.RecordsRowIsNotSelectXLATEMsg]`",
+			"ValuesDataXLATEMsg":"`[KPODICTIONARIES.ValuesDataXLATEMsg]`",
+			"DictionaryDataXLATEMsg":"`[KPODICTIONARIES.DictionaryDataXLATEMsg]`",
+			"EditValuesTitleXLATEMsg":"`[KPODICTIONARIES.EditValuesTitleXLATEMsg]`",
+			"SaveAllFilteredValuesXLATEMsg":"`[KPODICTIONARIES.SaveAllFilteredValuesXLATEMsg]`",
+			"deleteAllFilteredValuesXLATEMsg":"`[KPODICTIONARIES.deleteAllFilteredValuesXLATEMsg]`",
+			"returnHistoryDataXLATEMsg":"`[KPODICTIONARIES.returnHistoryDataXLATEMsg]`",
+			"ValueDeleteSuccessXLATEMsg":"`[KPODICTIONARIES.ValueDeleteSuccessXLATEMsg]`"
+		};
+	}
+</script>
+<!-- END FILE: kpodictionaries/attrsInitialData.html -->
+;;end

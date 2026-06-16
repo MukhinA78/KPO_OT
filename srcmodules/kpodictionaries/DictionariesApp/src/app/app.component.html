@@ -1,0 +1,267 @@
+<div id="panel-container" [ngStyle]="windowService.maincContentStyle()" cdkDrag>
+  <div id="panel-left" [ngStyle]="windowService.leftPanelStyle()">
+    <div id="panel-left-content" [ngStyle]="windowService.leftPanelContentStyle()">
+      <mat-form-field style="width:100%;margin:0px;" matTooltip="Input filter value">
+        
+          <mat-label><img src="/img/kpodictionaries/dictsAppV2/assets/images/search.png" width="20" height="20"/>&nbsp;Search</mat-label>
+          <!--<input matInput (keyup)="applyFilter($event)">-->
+          <table cellspacing="0" cellpaddinf="0">
+            <tr>
+              <td style="width:100%;padding:0px;">
+                <input matInput (keyup)="applyFilter($event)" [ngModel]="dictionariesFilterValue" (ngModelChange)="dictionariesFilterValue = $event"/>
+              </td>
+              <td style="padding:0px;">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/close2.png"
+                  matTooltip="Clear filter" *ngIf="dictionariesFilterValue" width="16" height="16" (click)="clearDictionariesFilter()"/>
+              </td>
+            </tr>
+          </table>
+      </mat-form-field>
+      <div id="dictionaries-table-container" [ngStyle]="windowService.leftPanelContentTableStyle()">
+        <table mat-table [dataSource]="dataSource">
+          <!-- Name Column -->
+          <ng-container matColumnDef="icon" sticky>
+            <th mat-header-cell *matHeaderCellDef></th>
+
+            <td mat-cell *matCellDef="let element">
+              <img  *ngIf="element.type==0" src="/img/kpodictionaries/dictsAppV2/assets/images/dictionary.png" width="25" height="25"/>
+              <img  *ngIf="element.type==1" src="/img/kpodictionaries/dictsAppV2/assets/images/dictionary2.png" width="25" height="25"/>
+            </td>
+          </ng-container>
+          
+          <!-- Name Column -->
+          <ng-container matColumnDef="dysplay_name" sticky>
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let element">{{element.dysplay_name}}</td>
+          </ng-container>
+
+          <!--<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>-->
+          <tr mat-row *matRowDef="let row; columns: displayedDicrionariesColumns;" 
+            (click)="(!selection.selected[0] || row.id != selection.selected[0].id)?selection.toggle(row):''; clearAllFiltersAndSelectDictionary();" 
+            [ngClass]="{hovered: row.hovered, highlighted: selection.isSelected(row)}"
+            (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+          </tr>
+        </table>
+      </div>
+    </div>
+    <mat-toolbar style="min-width: 200px;">
+      <table cellpadding="0" cellspacing = 0 style="width: 100%;">
+        <tr>
+          <td>
+           
+            <button  matTooltip="Available actions for dictionary" *ngIf="isAdmin" mat-raised-button [matMenuTriggerFor]="leftmenu" aria-label="Example icon button with a menu icon">
+              <mat-icon>menu</mat-icon>
+              Actions
+            </button>
+             &nbsp;
+          </td>
+          <td>
+            <!-- #enddocregion mat-menu-trigger-for -->
+            <mat-menu #leftmenu="matMenu">
+              <button mat-menu-item *ngIf="isAdmin" (click) = "createNewDictionary()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/add.png" width="20" height="20"/>&nbsp;&nbsp;Create New
+              </button>
+              <button mat-menu-item *ngIf="isAdmin && selectedDictionary" (click) = "modifyDictionary()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/edit.png" width="20" height="20"/>&nbsp;&nbsp;Edit
+              </button>
+               <button mat-menu-item *ngIf="isAdmin && selectedDictionary" (click) = "modifyCascadeDictionaryStructure()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/ierarchical.png" width="20" height="20"/>&nbsp;&nbsp;Cascade structure
+              </button>
+              <button mat-menu-item *ngIf="isAdmin && selectedDictionary" (click) = "exportToFile()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/export.png" width="20" height="20"/>&nbsp;&nbsp;Export
+              </button>
+              <button mat-menu-item *ngIf="isAdmin" (click) = "importDictionary()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/import.png" width="20" height="20"/>&nbsp;&nbsp;Import
+              </button>
+              <button mat-menu-item *ngIf="isAdmin && selectedDictionary" (click) = "deleteDictionary()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/delete.png" width="20" height="20"/>&nbsp;&nbsp;Delete
+              </button>
+            </mat-menu>
+            <mat-paginator #leftPaginator [pageSizeOptions]="[5, 10, 20, 50]" style="min-width: 300px;"
+                          showFirstLastButtons
+                          hidePageSize="true"
+                          [pageSize]="limitOnPageLeft"
+                          aria-label="Select page of periodic elements">
+            </mat-paginator>
+          </td>
+        </tr>
+      </table>
+    </mat-toolbar>
+  </div>
+
+  <div class="splitter-v" id="splitter-center">
+    <div style="float: right;margin-left:2px;padding-right:2px;">
+      <img class="hoveredimg"	src="/img/kpodictionaries/dictsAppV2/assets/images/right-arrow-37.png"
+        (click)="windowService.resizeRight()"
+        matTooltip="Move to right"
+        width="20" height="20">
+    </div>
+    <div style="float: right;margin-left:2px;padding-right:2px;">
+      <img class="hoveredimg"	src="/img/kpodictionaries/dictsAppV2/assets/images/left-arrow-37.png"
+        (click)="windowService.resizeLeft()"
+        matTooltip="Move to left"
+        width="20" height="20">
+    </div>
+    <div style="width: 100%;height: 100%;" matTooltip="Catch and move"></div>
+  </div>
+
+  <div id="panel-right" [ngStyle]="windowService.rightPanelStyle()">
+    <div id="dictionaries-table-container2" [ngStyle]="windowService.rightPanelContentTableStyle()">
+      <table mat-table [dataSource]="selectedDataSource" class="mat-elevation-z8">
+        
+        <ng-container *ngFor="let column of selectedDictionaryColumns;" [matColumnDef]="column.dataIndex">
+          <th mat-header-cell *matHeaderCellDef>
+
+            <span *ngIf="!column.filtrable">&nbsp;&nbsp;{{column.text}}</span>
+            
+            <mat-form-field *ngIf="column.filtrable" matTooltip="Input filter value" style="width:100%;margin:0px;margin-bottom: -1.35em">
+              <mat-label><img src="/img/kpodictionaries/dictsAppV2/assets/images/search.png" width="20" height="20"/>&nbsp;{{column.text}}</mat-label>
+              <table cellspacing="0" cellpaddinf="0">
+                <tr>
+                  <td style="width:100%;padding:0px;">
+                    <input matInput (keyup)="filterchanged($event, column)" [ngModel]="column.fVal" (ngModelChange)="column.fVal = $event" (keyup.enter)="filtersApply()" id="ReferenceTableFieldPrefix_{{selectedDictionary.id}}_{{column.dataIndex}}"/>
+                  </td>
+                  <td style="padding:0px;">
+                    <img src="/img/kpodictionaries/dictsAppV2/assets/images/close2.png"  matTooltip="Clear filter value" *ngIf="column.fVal" width="16" height="16" (click)="clearFilter(`ReferenceTableFieldPrefix_${this.selectedDictionary.id}_${column.dataIndex}`, column)"/>
+                  </td>
+                </tr>
+              </table>
+            </mat-form-field>
+          </th>
+          
+          <td mat-cell *matCellDef="let element" style="padding-left: 10px;"> 
+            <span *ngIf="column.type == 'date'">{{ convertDate(element[column.dataIndex] )}}</span> 
+            <span *ngIf="column.type != 'date'">{{ element[column.dataIndex] }}</span> 
+          </td>
+          
+          
+        </ng-container>
+        <ng-container matColumnDef="permissions" *ngIf="isAdmin">
+          <th mat-header-cell *matHeaderCellDef style="text-align:center;">
+            <img src="/img/kpodictionaries/dictsAppV2/assets/images/permission.png" width="20" height="20"/>
+          </th>
+          <td mat-cell *matCellDef="let rowData"  style="text-align:center;">
+            <img class="hoveredimg2" src="/img/kpodictionaries/dictsAppV2/assets/images/permission2.png" matTooltip="Edit record permissions" width="20" height="20" (click)="editRecordPermission(rowData)"/>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="selectedDictionaryDisplayedColumns;sticky: true;"></tr>
+        <tr mat-row *matRowDef="let row; columns: selectedDictionaryDisplayedColumns;"
+            (click)="(!dictionarySelection.selected[0] 
+              || toString(row) != toString(dictionarySelection.selected[0]))?dictionarySelection.toggle(row):''; selectRecordOfDictionary();"
+            (dblclick)="(selectedDictionary && (isAdmin || selectedDictionary.isEditable))?editRecord():null" 
+            [ngClass]="{hovered: row.hovered, highlighted: dictionarySelection.isSelected(row)}"
+            (mouseover)="row.hovered = true" (mouseout)="row.hovered = false">
+        </tr>
+      </table>
+    </div>
+
+    <mat-toolbar style="min-width: 300px;">
+      <table cellpadding="0" cellspacing = 0 style="width: 100%;">
+        <tr>
+          <td>
+            <button matTooltip="Available actions for record" *ngIf="selectedDictionary && (isAdmin || (selectedDictionary && selectedDictionary.isEditable) || (selectedDictionary && selectedDictionary.isModifayable))" mat-raised-button [matMenuTriggerFor]="rightmenu" aria-label="Example icon button with a menu icon">
+              <mat-icon>menu</mat-icon>
+              Actions
+            </button>
+            &nbsp;
+          </td>
+          <td style="text-align: right;">
+            <!-- #enddocregion mat-menu-trigger-for -->
+            <mat-menu #rightmenu="matMenu">
+              <!--{{selectedDictionary.isEditable}}_{{selectedDictionary.isModifayable}}-->
+              <button mat-menu-item *ngIf="isAdmin && selectedDictionary" (click) = "editRowPermission()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/permission.png" width="20" height="20"/>
+                &nbsp;&nbsp;Row Permission
+              </button>
+              <button mat-menu-item *ngIf="selectedDictionary && ( isAdmin || selectedDictionary.isModifayable)" 
+                (click) = "addNewRecord()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/add.png" width="20" height="20"/>
+                &nbsp;&nbsp;Add New
+              </button>
+              <button mat-menu-item  *ngIf="selectedDictionaryRecord && ( isAdmin || selectedDictionary.isEditable)"
+                (click) = "editRecord()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/edit.png" width="20" height="20"/>
+                &nbsp;&nbsp;Edit Record</button>
+              <button mat-menu-item *ngIf="selectedDictionaryRecord && ( isAdmin || selectedDictionary.isModifayable)"
+                (click) = "deleteRecord()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/delete.png" width="20" height="20"/>
+                &nbsp;&nbsp;Delete Record
+              </button>
+              <button mat-menu-item *ngIf="isAdmin && selectedDictionary"
+                (click) = "exportToXlsx()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/export.png" width="20" height="20"/>
+                &nbsp;&nbsp;Export to xlsx
+              </button>
+              <button mat-menu-item *ngIf="isAdmin"
+                (click) = "addRecordsFromXlsx()">
+                <img src="/img/kpodictionaries/dictsAppV2/assets/images/add.png" width="20" height="20"/>
+                &nbsp;&nbsp;Add records from xlsx
+              </button>
+            </mat-menu>
+            <div style="display:none"><!--Есл оставить один сломается пагинация. Надо потом разобраться.-->
+              <mat-paginator 
+                      #rightPaginator
+                      showFirstLastButtons
+                      hidePageSize="true"
+                      [pageSizeOptions]="[5, 10, 25, 100]"
+                      [length]="totalCount"
+                      [pageSize]="limitOnPageRight"
+                      [pageIndex]="page"
+                      aria-label="Select page of periodic elements"
+                      (page)="dictionaryHandlePageEvent($event)">
+              </mat-paginator>
+            </div>
+            <mat-paginator 
+                    #rightPaginator
+                    showFirstLastButtons
+                    hidePageSize="true"
+                    [pageSizeOptions]="[5, 10, 20, 50]"
+                    [length]="totalCount"
+                    [pageSize]="limitOnPageRight"
+                    [pageIndex]="page"
+                    aria-label="Select page of periodic elements"
+                    (page)="dictionaryHandlePageEvent($event)"
+                    style="min-width: 300px;">
+            </mat-paginator>
+          </td>
+        </tr>
+      </table>
+    </mat-toolbar>
+  </div>
+</div>
+
+<app-modify-dictionary-record
+  #modifyDictionaryRecordDialog
+  [dictionary] = "selectedDictionary"
+  [record] = "selectedDictionaryRecord"
+  [columns] = "selectedDictionaryColumns"
+  [columnsDef] = "selectedColumnsDefinition"
+  [pk] = "selectedPk"
+  title="">
+</app-modify-dictionary-record>
+<app-modify-record-permission
+  #modifyRecordPermissionDialog
+  [dictionary] = "selectedDictionary"
+  [record] = "selectedDictionaryRecord"
+  [columns] = "selectedDictionaryColumns"
+  [columnsDef] = "selectedColumnsDefinition"
+  [pk] = "selectedPk"
+  title="">
+</app-modify-record-permission>
+<app-modify-dictionary
+  #modifyDictionaryComponent
+  [locales] = "locales"
+  [locale] = "locale"
+  [dictionary] = "selectedDictionary"
+  [record] = "selectedDictionaryRecord"
+  [columns] = "selectedDictionaryColumns"
+  [columnsDef] = "selectedColumnsDefinition"
+  [pk] = "selectedPk"
+  title="">
+</app-modify-dictionary>
+<app-modify-dictionary-cascade-structure
+  #modifyDictionaryCascadeStructureComponent
+  [dictionary] = "selectedDictionary"
+  [pk] = "selectedPk"
+  title="">
+</app-modify-dictionary-cascade-structure>

@@ -1,0 +1,114 @@
+<!-- File: kpowfextention/summaryRemarks.html  -->
+
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;Dynamic data = .data
+;String resLine = .resLine
+
+	
+	<script type="text/javascript">
+		var urlPrefix = "`urlPrefix`";
+
+		var title 			= "`[KPOWFEXTENTION.title]`";
+		var fioColumn 		= "`[KPOWFEXTENTION.fioColumn]`";
+		var dateColumn 		= "`[KPOWFEXTENTION.dateColumn]`";
+		var remarkColumn 	= "`[KPOWFEXTENTION.remarkColumn]`";
+		
+	</script>
+	<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/extjs/css/resources/css/ext-all.css" />	
+	<script type="text/javascript" src="`img`sscommon/js/libs/extjs/js/ext-all.js"></script>
+	<script type="text/javascript">
+	Ext.require([
+		'Ext.grid.*',
+		'Ext.data.*',
+		'Ext.form.field.Number',
+		'Ext.form.field.Date'
+	]);
+
+	Ext.define('RemarksModel', {
+		extend: 'Ext.data.Model',
+		idProperty: 'id',
+		fields: [
+			{name: 'id', type: 'int'},
+			{name: 'fileName', type: 'string'},        
+			{name: 'userName', type: 'string'},
+			{name: 'remark', type: 'string'},       
+			{name: 'remarkDate', type: 'date'}//, dateFormat:'m/d/Y'
+		]
+	});
+	var dataString = "`data`";
+	var data;
+	if (dataString != ""){
+		var escapedDataString = Ext.String.htmlDecode(dataString);//("&quot;", "\'");
+		data = Ext.JSON.decode(escapedDataString);
+	}
+	
+	var resLine = "`resLine`";
+
+
+	Ext.onReady(function(){
+		
+		
+		var store = Ext.create('Ext.data.Store', {
+			model: 'RemarksModel',
+			data: data,			
+			groupField: 'fileName'
+		});
+						
+		var grid = Ext.create('Ext.grid.Panel', {
+			width: 800,
+			//height: 220,
+			frame: true,
+			title: title,
+			iconCls: 'icon-grid',
+			renderTo: document.body,
+			store: store,
+			emptyText : resLine,
+			requires: ['Ext.grid.feature.Grouping'],			
+			features: [{
+				id: 'group',
+				ftype: 'grouping',
+				groupHeaderTpl: '{name}',
+				hideGroupedHeader: true,
+				collapsible: false,
+				enableGroupingMenu: false
+			}],
+			columns: [{
+				text: 'Документ',
+				width: 80,            
+				sortable: false,
+				dataIndex: 'fileName',
+				hideable: false,
+				summaryType: 'count'
+			}, {
+				header: fioColumn,
+				width: 180,
+				sortable: false,
+				dataIndex: 'userName'
+			}, {
+				header: dateColumn,
+				width: 95,
+				sortable: false,
+				dataIndex: 'remarkDate',            
+				renderer: Ext.util.Format.dateRenderer('m/d/Y')				
+			}, {
+				header: remarkColumn,
+				flex: 1,
+				sortable: false,
+				dataIndex: 'remark',
+				renderer: function(value) {
+					return Ext.String.format('<div title="{0}"; style="white-space: normal !important";padding: 1px 0 0 1px;>{0}</div>', value);
+				}				
+			}]
+		});
+	});
+	
+	</script>
+	
+	
+
+<body>
+</body>
+
+<!-- End File: kpowfextention/summaryRemarks.html  -->

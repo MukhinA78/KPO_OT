@@ -1,0 +1,1 @@
+var app = angular.module('settingsApp', ['MavAngularDirectives', 'ngSanitize', 'Directives'] );

@@ -1,0 +1,16 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes/pawdattributes_date.html -->
+	
+	;Date		displayValue = UNDEFINED 
+	
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;String		calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	
+	;if Type( value ) == DATETYPE
+		;displayValue = value
+	;end
+	
+	;;call <calHTML + 'attrs/datefield.html'>( fieldName, displayValue, attr.timeField, visModeData )
+	<!-- End File: pawdattributes/pawdattributes_date.html -->
+;;end

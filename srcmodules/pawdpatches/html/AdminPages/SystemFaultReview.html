@@ -1,0 +1,12 @@
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;String		nextUrl = urlPrefix + "?func=admin.index"
+;String		webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+<p><b>RowIDNum:</b> &nbsp; `.fData.RowIDNum`</p>
+<p><b>DateStamp:</b> &nbsp; `Date.DateToString(.fData.DateStamp, "%d.%m.%Y %H:%M:%S")`</p>
+<p><b>InstanceID:</b> &nbsp; `.fData.InstanceID`</p>
+<p><b>Thread:</b> &nbsp; `.fData.ThreadIndex`</p>
+<p><b>Data:</b> 
+<hr> <div style="overflow-wrap: anywhere; margin:10px; font-family: courier, courier new, serif;">`.fData.Data`</div>
+<hr></p>

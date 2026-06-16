@@ -1,0 +1,173 @@
+<!-- FILE: kpodictionaries/browse.html -->
+
+;;oscript{
+	Dynamic		status
+	Dynamic		thirdPartyComponent
+	
+	Assoc		data = .fResponse.data
+	Record		request = .fRequest
+	Object		prgCtx = .fPrgCtx
+	Boolean		canCreateObject = ( Length( data.createObjects ) > 0 )
+	Boolean		isVirtualFolder = FALSE
+	Boolean		noApplet = $WebLL.WebUtils.NoJavaInHTML( prgCtx )
+	Boolean		outputListView = TRUE
+	Boolean		showAddFromTemplate = FALSE
+	String		img = .IMG()
+	Integer		nCatalogs = 0
+	Integer		nHidden = data.nHidden
+	Assoc		guiComponents = .fGUIComponents
+	Object		llmastheadComponent = guiComponents.llmasthead
+	Object		llfootercomponent = guiComponents.llfooter
+	Object		webNode = $WebNode.WebNodes.GetItem( data.nodeRec.SubType )
+	
+	Object		currentViewObj
+	Integer		currentViewType
+	RecArray	recs
+	
+	if ( ( IsDefined( data.nodeRec ) ) && ( IsDefined( data.nodeRec.SubType ) ) )
+	
+		isVirtualFolder = ( data.nodeRec.SubType == $TypeVirtualFolder )
+	end
+	
+	if ( !IsFeature( data, 'viewTypeInfo' ) )
+		
+		data.viewTypeInfo = $WebNode.WebNodeUtils.GetViewTypeInfo( prgCtx, request )
+	end
+	
+	currentViewObj = data.viewTypeInfo.currentViewObj
+	currentViewType = currentViewObj.fViewType
+	
+	if ( !IsFeature( request, "viewType" ) )
+	
+		recs = RecArray.Create( RecArray.FieldNames( request ) )
+		RecArray.InsertRecordAt( recs, request, 1 )
+		RecArray.AddField( recs, 'viewType' )
+		request = recs[ 1 ]
+	end
+	
+	request.viewType = Str.String( currentViewType )
+	
+	//
+	// Suppress the listview if there are no contents and there is a custom view.
+	// In this case if the additemtoolbar is enabled, enable the additem menu instead.
+	//
+	if ( !data.outputListView && \
+		IsDefined( data.customViewHTMLVersion ) && \
+		( IsUndefined( data.contents ) || Length( data.contents ) == 0 ) )
+		
+		outputListView = FALSE
+		
+		if ( IsDefined( guiComponents.additemtoolbar ) && \
+				IsDefined( guiComponents.additem ) && \
+				guiComponents.additemtoolbar.IsEnabled() )
+			
+			guiComponents.additem.SetIsEnabled( TRUE )
+		end
+	end
+;;}
+
+;if ( IsDefined( llmastheadComponent ) )
+
+	;;call <llmastheadComponent.fHTMLPath>( guiComponents )
+;end
+
+// output any images
+;;call <data.viewimages>( prgCtx, request, data )
+
+// output any custom view
+;if ( IsDefined( data.customviewhtmlversion ) )
+	
+	<div id="customView">
+		;status = DAPI.FetchVersionToStream( data.customviewhtmlversion, _f )
+		
+		;if ( IsError( status ) )
+			<p>
+				<b>`[WebNode_ErrMsg.CouldNotFetchCustomViewHtmlVersion_]`</b>
+			</p>
+		;end
+	</div>
+;end
+
+// output DIV tag for third-party use
+;if ( Length( guiComponents.thirdparty ) > 0 )
+	
+	<div id="thirdPartyContent">
+		;for thirdPartyComponent in guiComponents.thirdparty
+			
+			<div id="tp_`thirdPartyComponent.fName`">
+				;;call <thirdPartyComponent.fHTMLPath>( )
+			</div>
+		;end
+	</div>
+;end
+
+// output Personal Staging Informative
+
+;if ( IsFeature( data, "hasStagedContent" ) && ( data.hasStagedContent ) )
+	
+	<p>
+	<div class="WorkToDoWarning">
+		
+		<link rel="stylesheet" type="text/css" href="`img`webdav.css">
+		<center>
+			<table class="dragAndDropAlert" border="0" cellpadding="0" cellspacing="0">
+				<tr>
+					<td><img src="`img`required_big.gif" border="0" hspace="6" alt="`[PSTAGE_HTMLLABEL.CompleteRequiredInformation]`" title="`[PSTAGE_HTMLLABEL.CompleteRequiredInformation]`"></td>
+					<td class="valueStatic" align="left" valign="top" width="100%">
+						`Str.Format( "%1 %2", [PSTAGE_HTMLLABEL.YouAddedItemsThatRequireAdditionalInformation], [PSTAGE_HTMLLABEL.ClickTheLinkToCompleteTheProcess] )`
+						<br/>
+						<a href="`Str.Format( "%1?func=ll&objid=%2&objAction=browse&sort=name&viewtype=21", .Url() , data.pstageID )`">`[PSTAGE_HTMLLABEL.ShowTheIncompleteItems]`</A>
+					</td>
+				</tr>
+			</table>
+		</center>
+	</div>
+	<p>
+;end
+
+// output any catalog view
+
+;if ( IsDefined( data.catalogs ) && ( Length( data.catalogs ) > 0 ) )
+	
+	;;call <data.viewcatalogs>( prgCtx, request, data )
+	
+	;nCatalogs = Length( data.catalogs )
+;end
+
+// if a virtual folder, check to see if we display actual contents
+
+;if ( ( isVirtualFolder ) && ( IsDefined( data.actualContents ) ) && ( IsDefined( data.actualCount ) ) && ( data.actualCount > 0 ) )
+	
+	;;call <data.viewActual>( prgCtx, request, data )
+	
+;end
+
+;if ( outputListView )
+	
+	;;call <data.view>( prgCtx, request, data )
+	
+	<div id="BrowsePageRowPagingSectionCell" >
+	</div>
+	
+	<script type="text/javascript">
+		// On the page load we need to call the paging footer directly
+		// But we need to check the existance of the function first
+		if ( null != self.addPagingFooter )
+		{
+			addPagingFooter();
+		}
+	</script>
+;end
+
+;if ( IsDefined( data.footer ) )
+	
+	;;call <data.footer>( data.footerArg )
+
+;else
+	
+	;if ( IsDefined( llfooterComponent ) )
+		
+		;;call <llfooterComponent.fHTMLPath>( guiComponents )
+	;end
+;end
+<!-- END FILE: kpodictionaries/browse.html -->

@@ -1,0 +1,38 @@
+<table>
+	<tr>
+		<td>
+			<span style="display:inline-block">
+				<label for="AttrSource_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.stepID}}</b></label>
+				<select ng-model='c.stepID'
+						id="StepID_{{c.$$hashKey}}"
+						ng-options='t.StepID as t.Name for t in availableWFSteps'
+						style='width:110px;'>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+		<td>
+			<span style="display:inline-block">
+				<label for="Attribute_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.attribute}}</b></label>
+				<select ng-model='c.attrID'
+						id="Attribute_{{c.$$hashKey}}"
+						ng-options='t.ID as t.DisplayName + " (" + t.Type + ")"  for t in availableWFAttributes'
+						ng-change="changeWFAttributeOfType( c.$$hashKey )"
+						style='width:210px;' required>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+		<td ng-if="c.attrType==600">
+			<span style="display:inline-block">
+				<label for="DictField_{{c.$$hashKey}}" style="margin: 0px 0px 0px 0px;display:block;"><b>{{gv.translates.dictionaryField}}</b></label>
+				<select ng-model='c.dictField'
+						id="DictField_{{c.$$hashKey}}"
+						ng-options='t.ID as t.DisplayAttrName for t in c.dictFields'
+						style='width:210px;' required>
+					<option value=''>...</option>
+				</select>
+			</span>
+		</td>
+	</tr>
+</table>

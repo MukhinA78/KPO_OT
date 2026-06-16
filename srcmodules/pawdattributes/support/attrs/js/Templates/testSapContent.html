@@ -1,0 +1,56 @@
+<div style='width:100%;' align='center'  ng-controller='CallSAPRequestCtrl'>
+	<table style='width:100%;'>
+		<tr> 
+			<td class='label' colspan='2' nowrap>
+				<label>&nbsp;{{tr.SAPSystemIDXLATEMsg}}:</label>
+			</td>
+			<td><input class='valueEditable' type='text' ng-model='testSAPSystemID' size='5' maxlength='5'></td>
+		</tr>
+		<tr>
+			<td class='label' colspan='2' nowrap>
+				<label>&nbsp;{{tr.SAPRFCNameXLATEMsg}}:</label>
+			</td>
+			<td><input class='valueEditable' type='text' ng-model='testRFCName' maxlength='255'></td>
+		</tr>
+		<tr>
+			<td class='label' colspan='2' nowrap>
+				<label>&nbsp;{{tr.RFCOutputParamXLATEMsg}}:</label>
+			</td>
+			<td><input class='valueEditable' type='text' ng-model='testRFCOutputParam' maxlength='255'></td>
+		</tr>
+		<tr>
+			<td class='label' colspan='2' nowrap>
+				<label>&nbsp;{{tr.RFCInputParamXLATEMsg}}:</label>
+			</td>
+			<td><input class='valueEditable' type='text' ng-model='testRFCInputParam' maxlength='255'></td>
+		</tr>
+		<tr>
+			<td class='label' colspan='2' nowrap>
+				<label>&nbsp;{{tr.RFCInputParamValueXLATEMsg}}:</label>
+			</td>
+			<td><input class='valueEditable' type='text' ng-model='testRFCInputParamValue' maxlength='255'></td>
+		</tr>
+	</table>
+	<br>
+	<font size='2' face='`[WebDsp_Font.SansSerif]`' color='#000000'> ***
+		<div id='sapResultContent' style='width:95%;height:250px; border: 1px solid darkgray; padding: 3px; overflow-x:hidden;overflow-y:auto; word-wrap:break-word;white-space: normal;'>
+		</div>
+	</font>
+	<br>
+	<table style='width:100%;padding:0;z-index:900;'>
+		<tr>
+			<td align='right'> 
+				<input	type='button' class='button'
+						value='{{tr.CallSAPXLATEMsg}}'
+						ng-click='sapRequest()'>
+			</td>
+		</tr>
+	</table>
+	<!-- Loading -->
+	<div id="fade_modal_load">
+		<div class="popup_modal_block_load">
+			<img src="/img/pawdattributes/img/loading-img.gif">
+		</div>
+	</div>
+	<!-- Loading -->
+</div>

@@ -1,0 +1,17 @@
+<mat-dialog-content>
+    <div *ngIf="icon === 'spinner'"style="text-align: -webkit-center;">
+        <mat-progress-spinner  mode="indeterminate"></mat-progress-spinner>
+        {{message}}
+    </div>
+    <div *ngIf="icon !== 'spinner'">
+        <mat-icon *ngIf="icon" style="margin-right:0.25em;">{{icon}}</mat-icon>
+        {{message}}
+    </div>
+    
+</mat-dialog-content>
+<div *ngIf="icon !== 'spinner'">
+    <mat-dialog-actions align="end">
+        <button *ngIf="icon == 'help_outline'" mat-stroked-button (click)="cancel()">{{cancelText}}</button>
+        <button mat-stroked-button (click)="ok()">{{okText}}</button>
+    </mat-dialog-actions>
+</div>

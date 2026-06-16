@@ -1,0 +1,207 @@
+<!-- File recman/xref_info.html -->
+<!-- Request handler: recman.XReference -->
+
+;Object		webNodes = $WebNode.WebNodes
+;Assoc      response = .fResponse
+;Assoc		data = response.data
+;Object		prgCtx = .fPrgCtx
+;Record		request = .fRequest
+;String		htmlPrefix =.HtmlPrefix()
+;String		img = .IMG()
+;String		url = .URL()
+;String     superHTMLPrefix = .Module( 'webnode' ).HTMLPrefix()
+;String		recManSupportPrefix = $Kernel.ModuleSubsystem.GetItem("recman").SupportPrefix()
+
+;Record     nodeRec = data.nodeRec
+;String		nodeName = nodeRec.Name
+;if ( Length( nodeName ) > 30 )
+;	nodeName = nodeName[:30] + "..."
+;end
+;Object     webNode = request.webNode
+
+;Object     open
+;Object     webUtils = $WebLL.WebUtils
+;Assoc      styles = webUtils.DisplayStylesGet( prgCtx )
+;Integer	rowfactor = 1
+
+;Record		item
+;Dynamic	xreference = data.xreference
+
+;Assoc      times
+;Object     webNodeUtils = $WebNode.WebNodeUtils
+;Date       now = prgCtx.fDBConnect.Now()
+;Frame      modifiedImageCallbackRegistry = $WebNode.ModifiedImageCallbackRegistry
+;Object     cb
+;String 	nextUrl = .URL() + "?" + .fArgs.QUERY_STRING
+;Object     factory = $Kernel.Factory
+;Boolean	noApplet = $Webll.WebUtils.NoJavaInHTML( prgCtx )
+;String		Source = '';
+;if IsFeature(data,'Source') && data.Source=='SP'
+;	Source = 'SP'
+;end
+;Assoc		displayParams
+;displayParams.colspan = 1
+
+	<SCRIPT>
+	
+ 		function addXRef( dataid,thisObject)
+ 		{
+
+ 			var recordVersion = false;
+ 			if (thisObject.value=="Version")
+ 			{
+ 				recordVersion = true;
+ 			}
+ 			thisObject.selectedIndex=0
+ 			var         w;
+            var         url;
+
+            url = "`.URL()`?func=recman.AddXRef&objID="+ dataid +"&RecordVersion="+ recordVersion + "&Source=" + "`Source`" + "&parentID=`IsDefined(data.ParentRec) ? data.ParentRec.DataID : 0`" + "&nextURL=`.URL()`" + ("`Web.Escape( "?" + .fArgs.QUERY_STRING )`");
+
+            w = window.open( url ,"XrefCreate" , "height=460,width=1000,scrollbars=yes,resizable=yes,menubar=no,toolbar=no,status=yes" );
+
+            if ( w.focus )
+            {
+            	w.focus();
+            }
+ 		}
+
+ 		function submitPopup()
+ 		{
+ 			 var frm = window.document.assignxref
+ 			 frm.submit()
+ 		}
+
+	</SCRIPT>
+
+<FORM NAME="assignxref" METHOD="POST" >
+<INPUT TYPE="hidden" NAME="func" VALUE="">
+<INPUT TYPE="hidden" NAME="objID" VALUE ="">
+<INPUT TYPE="hidden" NAME="NewXDataID" VALUE="">
+<INPUT TYPE="hidden" NAME="DocXRefTyp" VALUE="">
+<INPUT TYPE="hidden" NAME="XComments" VALUE="">
+<INPUT TYPE="hidden" NAME="SPnextURL" VALUE="`data.SPnextUrl`">
+<INPUT TYPE="hidden" NAME="Source" VALUE="`Source`">
+<INPUT TYPE="hidden" NAME="nextURL" VALUE="`data.nextURL`">
+
+<P>
+<!-- Tabs -->
+
+<TABLE CLASS="infoTable" STYLE="padding: 0; border-spacing:0;"  >
+	<TR>
+		<TD>
+			;;call <superHTMLPrefix + 'infotabs.html'>( "XReference", webNode.InfoCmds( .PrgSession(), nodeRec ), request, nodeRec )
+		</TD>
+	</TR>
+	<TR CLASS="cs-valign-top">
+		<TD CLASS="tblBackground" STYLE="padding: 0;">
+			<TABLE CLASS="tightTable">
+			;if data.ModifyOK
+				<TR>
+					<TD>
+						<TABLE CLASS="tightTable" >
+							<TR CLASS="rm_browseListHeader">
+			                	<TD CLASS="rm_align_right nowrap">
+								;if (noApplet)
+									<SELECT CLASS="select" TITLE="`[RECMAN_LABEL.AssignCrossReference]`" ONBLUR="if ( this.selectedIndex != 0 ) { addXRef(`data.nodeRec.DataID`,this) }; this.selectedIndex = 0" ONKEYPRESS="if ( window.event.keyCode == 13) { addXRef(`data.nodeRec.DataID`,this) }">
+								;else
+									<SELECT CLASS="select" TITLE="`[RECMAN_LABEL.AssignCrossReference]`" ONCHANGE="if ( this.selectedIndex != 0 ) { addXRef(`data.nodeRec.DataID`,this) }; this.selectedIndex = 0">
+								;end
+										<OPTION SELECTED>`[RECMAN_LABEL.AssignCrossReference]`</OPTION>
+										<OPTION VALUE="Search">`[RecMan_Label.NewCrossReference]`</OPTION>
+										;if data.useRecordVersion
+											<OPTION VALUE="Version">`[RECMAN_LABEL.NewRecordVersion]`</OPTION>
+										;end
+									</SELECT>
+			      				</TD>
+						      </TR>
+						  </TABLE>
+					 </TD>
+				 </TR>
+				;;call <htmlPrefix + "list.html">( "Thin_Line" ,displayParams )
+			;end
+				<TR>
+					<TD>
+						<TABLE CLASS="tightTable updatedBrowse" >
+					        <TR CLASS="browseListHeader">
+								<TH SCOPE="colgroup" CLASS="nowrap rm_align_center" STYLE="border-left: none;" >&nbsp;`[WebDoc_HTMLLabel.Type]`&nbsp;</TH>
+					        	<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 20%;" >&nbsp;`[WebDoc_HTMLLabel.Name]`&nbsp;</TH>
+					        	<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 20%;">&nbsp;`[WebDoc_HTMLLabel.Location]`&nbsp;</TH>
+					        	<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 15%;">&nbsp;`[RecMan_Label.CrossReference]`&nbsp;</TH>
+					        	<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 15%;">&nbsp;`[RECMAN_LABEL.RelatedCrossReferenceFor]`&nbsp;`nodeName`&nbsp;</TH>
+					        	<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 45%;" >&nbsp;`[RecMan_Label.Comments]`&nbsp;</TH>
+								<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 45%;" >&nbsp;Performer&nbsp;</TH>
+								<TH SCOPE="colgroup" CLASS="nowrap rm_align_left" STYLE="width: 45%;" >&nbsp;Audit Date&nbsp;</TH>
+								<TH SCOPE="colgroup" CLASS="nowrap rm_align_center" STYLE="width: 3%;">&nbsp;`[WebNode_HTMLLabel.Actions]`&nbsp;</TH>
+					    	</TR>
+				        ;for item in xreference
+				        	;rowfactor ^=1
+				        	<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`">
+				        		 ;webNode = webNodes.GetItem( item.SubType )
+				        		 ;open = webNode.Cmd( "open" )
+				        		 <TD CLASS="nowrap" STYLE="width: 1%;">`%Lopen.DisabledUnescapedLink( prgCtx, request, item, webNode.IMG( item ), Undefined, data.NextURL )`</TD>
+				        		 <TD CLASS="nowrap">
+				                	&nbsp;`%Lopen.DisabledLink( prgCtx, request, item, item.name )`
+				                	;;call <.HTMLPrefix() + "functionmenusnip.html">( item.DataID, "nextUrl=" + Web.Escape( data.nextUrl ) )
+
+				                	;times.PrgCtx = prgCtx
+				                	`%LwebNodeUtils.ModifiedIMG( now, item, times )`
+
+			                		;for cb in modifiedImageCallbackRegistry.Get( item.subtype )
+			                    		`%Lfactory.Instance( cb ).Execute( prgCtx, request, item )`
+			                		;end
+				            	</TD>
+				            	<TD CLASS="nowrap">`item.Location`&nbsp;</TD>
+				        	;if IsDefined( item.VerNum )
+				        		<TD CLASS="nowrap">`item.DocXRefTyp+' - '+ Str.ValueToString(item.verNum)` &nbsp;
+				        	;else
+				            	<TD CLASS="nowrap">`item.DocXRefTyp`&nbsp;
+				            ;end
+							;if ( IsDefined( item.HoldID ) && item.HoldID ==0  )
+								<IMG SRC="`recManSupportPrefix`rims_hold_maintenance.gif" ALT="`[RECMAN_LABEL.AssociatedHold]`" TITLE="`[RECMAN_LABEL.AssociatedHold]`" WIDTH="16" HEIGHT="16" BORDER="0">
+							;end
+				            	</TD>
+				            	<TD>`item.refCode`&nbsp;
+							;if ( IsDefined( item.HoldID ) && item.HoldID !=0  )
+									<IMG SRC="`recManSupportPrefix`rims_hold_maintenance.gif" ALT="`[RECMAN_LABEL.AssociatedHold]`" TITLE="`[RECMAN_LABEL.AssociatedHold]`" WIDTH="16" HEIGHT="16" BORDER="0">
+							;end
+				            	</TD>
+				            	<TD>`item.DocXRefComment`&nbsp;</TD>
+								<TD>
+								;//scheduler.debugbreak()
+								;dynamic p_user
+								;string performerName = Str.String( item.PerformerID )
+								;if( item.PerformerID ) 
+								;	p_user = UAPI.GetUserByID( prgCtx.USession().fSession, Str.StringToInteger( performerName ) )
+								;else
+								;	performerName = ''
+								;end
+								;if( isDefined( p_user ) && isNotError( p_user ) && length( p_user ) > 0 )
+								;   performerName = p_user[ 1 ].Name
+								;end
+								`performerName`&nbsp;
+								</TD>
+								<TD>`item.AuditDate`&nbsp;</TD>
+				            	<TD>
+				            	 	<INPUT TYPE="hidden" NAME="XDataID" VALUE="`item.DataID`">
+				            	 	;if data.RemoveOK
+				            	 		<A HREF="javascript: if ( confirm('`%S[RecMan_Errors.RemoveThisCrossReference]`' ) ){ location.href = '`.Url()`?func=recman.RemoveXRef&XDataID=`item.DataID`&DataID=`request.objid`&XRefTyp='+encodeURIComponent('`item.DocXRefTyp`')+'&nextURL=`Web.Escape( Web.Escape( nextURl ) )`'}">`[WebNode_HTMLLabel.Remove]`</A>
+				            	 	;end
+				            	</TD>
+				        	</TR>
+				        ;end
+					 </TABLE>
+
+			;;call <htmlPrefix +"box.html">("END_SECTION")
+<!-- Continue  button -->
+			;if Source=='SP' 
+				;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+				<INPUT CLASS="applyButton" TYPE="BUTTON" VALUE="`[RECMAN_LABEL.Continuee]`" onClick="window.location=`%LStr.JString(.fArgs.nexturl)`">
+				;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+			;end
+	;;call <htmlPrefix + "box.html">( "END_TAB" )
+			
+</TABLE>
+
+</FORM>
+<!-- End File recman/xref_info.html -->

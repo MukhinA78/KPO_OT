@@ -1,0 +1,481 @@
+;;webscript SimpleSearchAttributeDict( Record request, Dynamic attr, Assoc processedArgs, Integer subCount, String formName, Boolean isConfigMode )
+	<!-- File: kpodictionaries/attr/dictAttrSimple.html -->
+	
+	;String 	nameStr = processedArgs.nameStr
+	;String 	valueStr = processedArgs.valueStr
+	;Boolean 	clearRow = false
+	
+	;Record dupAttr
+	;String	onKeyPressStr
+	;Boolean 	MSIE = $WebLL.WebUtils.MSIEclient( .fArgs )
+	
+	;if MSIE
+		;onKeyPressStr = 'ONKEYPRESS="return fullTextEnter( this.form, event )"'
+	;else
+		;onKeyPressStr = 'ONKEYUP="return fullTextEnter( this.form, event )"'
+	;end
+	
+	;if attr.objAction == 'info'
+		// Disable the JS on the query info page because we're not searching
+		;onKeyPressStr = ''
+	;end
+	
+	;String		img = .Img();
+	;String		urlPrefix = .Url();
+	
+	<script type="text/javascript">
+		
+		if (!Object.keys) {
+			Object.keys = function(obj) {
+				var keys = [];
+
+				for (var i in obj) {
+					if (obj.hasOwnProperty(i)) {
+						keys.push(i);
+					}
+				}
+
+				return keys;
+			};
+		}
+		function RenderTextAreaFunc(value, metaData, record, rowIndex, colIndex, store){
+			//alert( value );
+			value = value.replace(/\</g,'&lt');
+			value = value.replace(/\>/g,'&gt');
+			value = value.replace(/\\n/g,'');
+			value = value.replace(/ /g,'&nbsp');
+			return Ext.String.format('<div style="white-space: normal !important">{0}</div>', value);//padding: 1px 0 0 1px;
+			//return Ext.String.format('<textarea style="whidth:100%;white-space: normal !important">{0}</textarea>', value);//padding: 1px 0 0 1px;
+		}
+		var urlPrefix = '`urlPrefix`';
+		var imgModPrefix = "`img`kpodictionaries";
+		var `nameStr`_PrimaryKey = undefined;
+		var recordsFromToAllXLATEMsg = "`[KPODICTIONARIES.recordsFromToAllXLATEMsg]`";
+		var pageXLATEMsg = "`[KPODICTIONARIES.pageXLATEMsg]`";
+		var ofXLATEMsg = "`[KPODICTIONARIES.ofXLATEMsg]`";
+		var notRecordsXLATEMsg = "`[KPODICTIONARIES.notRecordsXLATEMsg]`";
+		var SelectRecordXLATEMsg = "`[KPODICTIONARIES.SelectRecordXLATEMsg]`";
+		var DictRowIsNotSelectXLATEMsg = "`[KPODICTIONARIES.DictRowIsNotSelectXLATEMsg]`";
+		
+		Ext.define('`nameStr`_SelectAttrDataModel', {
+			extend: 'Ext.data.Model',
+			fields: []
+		});
+		Ext.Loader.setConfig({
+			enabled: true
+		});
+		
+		
+		
+		var `nameStr`_SelectAttrDataStore	= Ext.create('Ext.data.Store', {
+			pageSize: 25,
+			autoLoad : false,
+			remoteSort: true,
+			model: '`nameStr`_SelectAttrDataModel', //Reference to data model for grid
+			proxy: {
+				type: 'ajax', //Get data from server using Ajax
+				extraParams: {
+					"currentDictionaryID"	: "`attr.DictionaryID`",
+					"IsSearch"				: 1
+				},
+				url : urlPrefix + '?func=kpodictionaries.GetCurrentDictionaryData', //Define server side request handler that return data
+				reader: {
+					type: 'json',
+					totalProperty: 'totalCount',
+					root: 'DicrionaryGridData' //Root struct in JSON responce
+				}
+			},
+			listeners:{
+				load: function( store ){					
+					
+					var `nameStr`_AttrPanel =  Ext.getCmp( '`nameStr`_DictionaryDetailsGridID' );
+					var `nameStr`_json = store.getProxy().getReader().jsonData;
+					
+					//console.log( "`nameStr`_json = ",`nameStr`_json );
+					`nameStr`_SelectAttrDataStore.model.prototype.fields.removeAll();
+				
+					if( `nameStr`_json != undefined && `nameStr`_json.currentPrimaryKey != undefined ){
+				
+						`nameStr`_PrimaryKey = `nameStr`_json.currentPrimaryKey;
+					}
+					if( `nameStr`_json != undefined && `nameStr`_json.filtersData != undefined ){
+					
+						var `nameStr`_dockedItems = `nameStr`_AttrPanel.getDockedItems();
+						
+						for ( ditem in `nameStr`_dockedItems ){
+						
+							if( `nameStr`_dockedItems[ditem].id == '`nameStr`_filtesPanelID')
+								`nameStr`_AttrPanel.removeDocked( `nameStr`_dockedItems[ditem], true );
+						}
+						
+						`nameStr`_AttrPanel.addDocked([{ 	xtype:'panel',
+							id:'`nameStr`_filtesPanelID',
+							border:1,
+							bodyPadding:'3px',
+							layout:'hbox',
+							bodyStyle: 'background:lightblue;',
+							items: `nameStr`_json.filtersData 
+						}]);
+						//
+						//
+						//
+						var fi = 0, `nameStr`_fitems = Ext.getCmp( '`nameStr`_filtesPanelID').items.items
+						for ( fitem in `nameStr`_fitems ){
+							if( fi < `nameStr`_fitems.length ){
+							
+								`nameStr`_fitems[fitem].enableKeyEvents = true;
+								`nameStr`_fitems[fitem].initEvents();
+								`nameStr`_fitems[fitem].on('keyup',	
+									function(e, dom, key){
+										if(dom.getKey( ) == Ext.EventObject.ENTER){
+											var `nameStr`_panelItems = Ext.getCmp( "`nameStr`_filtesPanelID").items.items;
+											var pitem;
+											var filtersJSONData = [];
+											for ( pitem in `nameStr`_panelItems ){
+										
+												if( `nameStr`_panelItems[pitem].xtype == 'numberfield' 
+													|| `nameStr`_panelItems[pitem].xtype == 'textfield' 
+													&& `nameStr`_panelItems[pitem].value != undefined 
+													&& `nameStr`_panelItems[pitem].name != '' ){
+													var ivalue  = `nameStr`_panelItems[pitem].value;
+													var fObj = {}
+													fObj.name = `nameStr`_panelItems[pitem].name;
+													fObj.xtype = `nameStr`_panelItems[pitem].xtype;
+													fObj.value = ( ivalue )?ivalue.toString():null;
+													filtersJSONData.push( fObj );													
+													
+												}
+											}
+											`nameStr`_SelectAttrDataStore.getProxy().extraParams.filtersData = JSON.stringify(filtersJSONData);
+											`nameStr`_SelectAttrDataStore.load();
+										}
+									});
+							}
+							fi+=1;
+						};
+						//
+						//
+						//
+						Ext.getCmp( "`nameStr`_filtesPanelID" ).add([{
+							xtype:'image', //Submit filters button
+							border:0,
+							src: imgModPrefix +'/img/filter-icon.png',
+							margin: '5 0 0 5', 
+							height:15,
+							width:15,
+							listeners: {
+								el: {
+									click: function() {
+										var `nameStr`_panelItems = Ext.getCmp( "`nameStr`_filtesPanelID").items.items;
+											var pitem;
+											var filtersJSONData = [];
+											for ( pitem in `nameStr`_panelItems ){
+										
+												if( `nameStr`_panelItems[pitem].xtype == 'numberfield' 
+													|| `nameStr`_panelItems[pitem].xtype == 'textfield' 
+													&& `nameStr`_panelItems[pitem].value != undefined 
+													&& `nameStr`_panelItems[pitem].name != '' ){
+													var ivalue  = `nameStr`_panelItems[pitem].value;
+													var fObj = {}
+													fObj.name = `nameStr`_panelItems[pitem].name;
+													fObj.xtype = `nameStr`_panelItems[pitem].xtype;
+													fObj.value = ( ivalue )?ivalue.toString():null;
+													filtersJSONData.push( fObj );													
+					
+												}
+											}
+											`nameStr`_SelectAttrDataStore.getProxy().extraParams.filtersData = JSON.stringify(filtersJSONData);
+											`nameStr`_SelectAttrDataStore.load();
+									}
+								}
+							}
+						},{
+							xtype:'image', //Clear all filters
+							border:0,
+							margin: '5 0 0 5', 
+							src: imgModPrefix +'/img/filter-delete-icon.png',
+							height:15,
+							width:15,
+							listeners: {
+								el: {
+									click: function() {
+										var panelItems = Ext.getCmp( "`nameStr`_filtesPanelID").items.items;
+										var pitem, i = 0;;
+										var filtersJSONData = "[";
+										for ( pitem in panelItems ){
+											
+											if( panelItems[pitem].xtype == 'numberfield' || panelItems[pitem].xtype == 'textfield' && panelItems[pitem].value != undefined && panelItems[pitem].name != '' ){
+												panelItems[pitem].setValue( undefined );
+											}
+										}
+										filtersJSONData += "]";
+										`nameStr`_SelectAttrDataStore.getProxy().extraParams.filtersData = filtersJSONData;
+										`nameStr`_SelectAttrDataStore.load();
+									}
+								}
+							}
+						}]);
+					}
+					
+					if( `nameStr`_json != undefined && `nameStr`_json.columnData != undefined ){
+					
+						var ColumnsData = `nameStr`_json.columnData;
+						`nameStr`_AttrPanel.reconfigure( null, ColumnsData );
+					}
+					if( `nameStr`_json != undefined && `nameStr`_json.DicrionaryGridData != undefined ){
+					
+						if( `nameStr`_json.DicrionaryGridData.length > 0 ){
+					
+							var k = 0;
+							var keys = Object.keys( `nameStr`_json.DicrionaryGridData[0] );
+							for( k = 0; k <  keys.length; k++ ){
+						
+								`nameStr`_SelectAttrDataStore.model.prototype.fields.add( new Ext.data.Field( keys[k] ) );
+							}
+						}
+						`nameStr`_AttrPanel.store.loadData( `nameStr`_json.DicrionaryGridData );
+					}
+				}
+			}
+		});
+		
+		var `nameStr`_SelectValueDictionaryWindow = Ext.create('widget.window',{
+			title: "`[KPODICTIONARIES.SelectRecordXLATEMsg]`",
+			icon: imgModPrefix +'/img/dict.gif',  // Use a URL in the icon config
+			autoHeight: true,
+			autoScroll: true,
+			maximizable: false,
+			bodyCls:'red',
+			bodyPadding:'0px',
+			bodyStyle: 'background-color:white',
+			closeAction: 'hide',
+			shadow: true,
+			resizable: false,
+			draggable: true,
+			closable:  true,
+			modal: true,
+			headerPosition: 'top',
+			width: 1100,		
+
+			layout: {
+				type: 'vbox',
+				align: 'stretch'
+			},
+			items: [{
+				xtype: 'grid',
+				margin:0,
+				border:0,
+				id:'`nameStr`_DictionaryDetailsGridID',
+                // arzamastsev title: '`[KPODICTIONARIES.DictionaryDataXLATEMsg]`', 
+                height: 500,
+				bodyStyle: 'background-color:white',
+				store: eval( '`nameStr`_SelectAttrDataStore' ),
+				columns: [],
+				listeners: {
+					itemdblclick: function( dv, record, item, index, e ) {
+						
+						Ext.Ajax.request({
+							method: 'POST',
+							params: {
+								func		: "kpodictionaries.GetAttrDisplayValue",
+								"currentDictionaryID"	: `attr.DictionaryID`,
+								"DictionaryTableName"	: "`attr.DictionaryTableName`",
+								"CurrentPrimaryKey"		: "`attr.CurrentPrimaryKey`",
+								"RecordID"	: record.get( `nameStr`_PrimaryKey )
+							},
+							url: urlPrefix,
+							success: function(response){			
+					
+								var res = eval( '(' + response.responseText + ')' );									
+								if( res.OK ){
+									try{
+										
+										document.getElementById( '`nameStr`_attrDisplayValue' ).innerHTML = res.value.replace(/\\n/g,'</br>');
+										document.getElementById( '`nameStr`' ).value = res.RecordID;
+										//if( res.countAttrs > 2 )
+											//document.getElementById( '`nameStr`_attrDisplayValueCell' ).height = 100
+											//document.getElementById( '`nameStr`_attrDisplayValue' ).height = 100;
+										`nameStr`_SelectValueDictionaryWindow.close();
+									} catch ( e ){
+										console.log( ' error  error  error error !!!');
+									}
+								} else{
+									
+									Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", res.errMsg );
+								}
+							},
+							failure: function(response, opts) {
+					
+								Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", 'server-side failure with status code ' + response.status );
+							}
+						});
+					}
+				}
+			}],
+			bbar: [
+			{	xtype:'button',
+				icon: imgModPrefix +'/img/systemprovided.gif',
+				text: SelectRecordXLATEMsg,
+				handler:function(){											
+					var `nameStr`_selectedRow = Ext.getCmp('`nameStr`_DictionaryDetailsGridID').getSelectionModel().getSelection();
+					if ( `nameStr`_selectedRow.length > 0 ){
+					var pk = `nameStr`_PrimaryKey ;
+					//console.log( eval('`nameStr`_selectedRow[0].data.'+ pk) );
+					Ext.Ajax.request({
+							method: 'POST',
+							params: {
+								func		: "kpodictionaries.GetAttrDisplayValue",
+								"currentDictionaryID"	: `attr.DictionaryID`,
+								"DictionaryTableName"	: "`attr.DictionaryTableName`",
+								"CurrentPrimaryKey"		: "`attr.CurrentPrimaryKey`",
+								"RecordID"	: eval('`nameStr`_selectedRow[0].data.'+ pk)
+							},
+							url: urlPrefix,
+							success: function(response){			
+					
+								var res = eval( '(' + response.responseText + ')' );									
+								if( res.OK ){
+									try{
+										
+										document.getElementById( '`nameStr`_attrDisplayValue' ).innerHTML = res.value.replace(/\\n/g,'</br>');
+										document.getElementById( '`nameStr`' ).value = res.RecordID;
+										//if( res.countAttrs > 2 )
+											//document.getElementById( '`nameStr`_attrDisplayValueCell' ).height = 100
+											//document.getElementById( '`nameStr`_attrDisplayValue' ).height = 100;
+										`nameStr`_SelectValueDictionaryWindow.close();
+									} catch ( e ){
+									
+									}
+								} else{
+									
+									Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", res.errMsg );
+								}
+							},
+							failure: function(response, opts) {
+					
+								Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", 'server-side failure with status code ' + response.status );
+							}
+						});
+					
+					} else {
+					
+						Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", DictRowIsNotSelectXLATEMsg );
+					}	
+							
+				}
+			},'->', {
+				xtype: 'pagingtoolbar',
+				//width:'100%',
+				id: 'DetailsPagingTBID',
+				store: `nameStr`_SelectAttrDataStore,
+				displayMsg:  "<b style='color:blue;'>" + recordsFromToAllXLATEMsg +'</b>',
+				beforePageText: pageXLATEMsg,
+				afterPageText : ofXLATEMsg,
+				emptyMsg: "<b style='color:#FF7755;'>" + notRecordsXLATEMsg +'</b>',
+				displayInfo: true
+			}]
+		});
+		
+		function `nameStr`_showSelectValueWindow(){
+		
+			`nameStr`_SelectAttrDataStore.load();
+			
+			if( !`nameStr`_SelectValueDictionaryWindow.isVisible() ){
+						
+				`nameStr`_SelectValueDictionaryWindow.show();
+				if ( `nameStr`_SelectValueDictionaryWindow['center'] ) {
+	
+					`nameStr`_SelectValueDictionaryWindow['center']();
+				}
+			}
+		};
+		function `nameStr`_clearValue(){
+		
+			document.getElementById( '`nameStr`_attrDisplayValue' ).innerHTML = '';
+			document.getElementById( '`nameStr`' ).value = '';
+		}
+		
+		Ext.onReady(function() {
+			var `nameStr`_attrValue = document.getElementById( '`nameStr`' ).value;
+			if( `nameStr`_attrValue != undefined && `nameStr`_attrValue != '' )	{		
+				Ext.Ajax.request({
+					method: 'POST',
+					params: {
+						func		: "kpodictionaries.GetAttrDisplayValue",
+						"currentDictionaryID"	: `attr.DictionaryID`,
+						"DictionaryTableName"	: "`attr.DictionaryTableName`",
+						"CurrentPrimaryKey"		: "`attr.CurrentPrimaryKey`",
+						"RecordID"	: `nameStr`_attrValue
+					},
+					url: urlPrefix,
+					success: function(response){			
+						
+						var res = eval( '(' + response.responseText + ')' );									
+						if( res.OK ){
+							try{
+											
+								document.getElementById( '`nameStr`_attrDisplayValue' ).innerHTML = res.value.replace(/\\n/g,'</br>');
+								document.getElementById( '`nameStr`' ).value = res.RecordID;
+								//if( res.countAttrs > 2 )
+								//document.getElementById( '`nameStr`_attrDisplayValueCell' ).height = 100
+								//document.getElementById( '`nameStr`_attrDisplayValue' ).height = 100;
+								`nameStr`_SelectValueDictionaryWindow.close();
+							} catch ( e ){
+								console.log( ' error  error  error error !!!');
+							}
+						} else{
+										
+							Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", res.errMsg );
+						}
+					},
+					failure: function(response, opts) {
+						
+						Ext.Msg.alert( "`[KPODICTIONARIES.WarninXLATEMsg]`", 'server-side failure with status code ' + response.status );
+					}
+					
+				});
+				}
+		});
+	</script>
+	
+	;//<TD CLASS="valueStatic" NOWRAP>
+		<!--
+			
+		//;if ( IsDefined( obj.duplicates ) && Type( obj.duplicates ) == RecArray.RecArrayType )
+		//	;dupAttr = obj.duplicates[ subCount ]
+		//	<INPUT CLASS="valueEditable" TYPE="text" NAME="`nameStr`" VALUE="`dupAttr.(valueStr)`" SIZE="20" TITLE="`[WebSBroker_HTMLLabel.EnterText]`" `%LonKeyPressStr`>
+		//;else
+		
+		-->
+			;if IsFeature( attr, valueStr )
+				;if ( clearRow )
+			  		<INPUT style="display:none;" id="`nameStr`" CLASS="valueEditable" TYPE="text" NAME="`nameStr`" SIZE="20" TITLE="`[WebSBroker_HTMLLabel.EnterText]`" `%LonKeyPressStr`>
+				;else
+					<INPUT style="display:none;" id="`nameStr`" CLASS="valueEditable" TYPE="text" NAME="`nameStr`" VALUE="`attr.( valueStr )`" SIZE="20" TITLE="`[WebSBroker_HTMLLabel.EnterText]`" `%LonKeyPressStr`>
+				;end
+			;else
+				<INPUT style="display:none;" id="`nameStr`" CLASS="valueEditable" TYPE="text" NAME="`nameStr`" id="`nameStr`" SIZE="20" `%LonKeyPressStr`>
+			;end
+
+			<table style="margin: 0px; padding: 0px; border-collapse:collapse;" cellpadding="0">
+				<tr  style="margin: 0px;padding: 0px;">
+					<td id="`nameStr`_attrDisplayValueCell" width="330px"  style="margin: 0px;padding: 0px;height:auto;">
+						<div NAME="`nameStr`_attrDisplayValue" TITLE="`attr.DisplayName`" ID="`nameStr`_attrDisplayValue" 
+							style="margin: 0px;padding: 0px;border: 1px solid gray;width: 100%;height: 100%;min-height: 20px;color:black;" onclick="`nameStr`_showSelectValueWindow();"> <!-- overflow-y: scroll; -->
+						</div>
+					</td>
+					<td width="5px" style="margin: 0px;padding: 0px;">
+					</td>
+					<td style="margin: 0px;padding: 0px;">
+						<INPUT TYPE="button" class="button" NAME="`nameStr`_SelectButton" ID="`nameStr`_SelectButton" VALUE="`[KPODICTIONARIES.SelectXLATEMsg]`" onclick="`nameStr`_showSelectValueWindow();"  style="font-size: 8pt; height:20px;">
+						<INPUT TYPE="button" class="button" NAME="`nameStr`_ClearButton" ID="`nameStr`_ClearButton" VALUE="`[KPODICTIONARIES.ClearXLATEMsg]`" onclick="`nameStr`_clearValue();" style="font-size: 8pt; height:20px;">							
+					</td>
+				</tr>
+			</table>
+		<!--
+		//;end
+		-->
+		
+	;//</TD>
+	<!-- End File: kpodictionaries/attr/dictAttrSimple.html -->
+;;end

@@ -1,0 +1,89 @@
+<div class='windowTemplate_block'>
+	<div 	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='16' height='16' ng-src='{{headerSrc}}'/>&nbsp;&nbsp;<b>{{headerText}}</b>
+					</td>
+					<td>
+						<div class='menuIcon'><img alt='' id='{{id}}_close' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/icon-close.png' style='margin-right:5px;'/></div>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalPageContent(eHeight-60, eWidth)'>
+			<table>
+				<tr>
+					<td>
+						<select ng-model='status'>
+							<option></option>
+							<option>message</option>
+							<option>error</option>
+							<option>warning</option>
+						</select>
+					</td>
+					<td>
+						<select ng-model='agent'
+								ng-options='t.ID as t.Name for t in agents'>
+						</select>
+					</td>
+					<td>
+						<input type='text' placeholder='Date' id='DateSelector' name='DateSelector'	ng-model='date' >
+					</td>
+					<td>
+						<div class='menuIcon'><img ng-click='doFiltering()' width='20' height='20' ng-src='{{imgPrefix}}kponotifications/img/filter.png'/></div>
+					</td>
+					<td>
+						<div class='menuIcon'><img ng-click='clearFiltering()' width='16' height='16' ng-src='{{imgPrefix}}kponotifications/img/delFilter.png'/></div>
+					</td>
+				</tr>
+			</table>
+			<br/>
+			<table style='width:100%;'>
+				<thead>
+					<tr>
+						<td style='width:140px;'>	
+							<b>{{$parent.gv.translates.time}}</b>
+						</td>
+						<td style='width:1040px;'>	
+							<b>{{$parent.gv.translates.message}}</b>
+						</td>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat='a in pageData'>
+						<td>
+							<input type='text' ng-model='a.DTime' readonly style='width:140px;'/>
+						</td>
+						<td>
+							<input type='text' ng-model='a.Message' readonly  style='width:1040px;'/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;'>
+				<tr>
+					<td>
+						<table style='width:100%;'>
+							<tr>
+								<td style='width:100%; color:#000000;' align='left'>&nbsp&nbsp total:&nbsp;&nbsp;<b>{{countRecords}}</b></td>
+								<td><div class='menuIcon'><img width='14' height='12' ng-src='/img/kponotifications/img/2_left_20.png' ng-click='firstPage();'></div></td>
+								<td><div class='menuIcon'><img width='10' height='12' id='prevPage' ng-src='/img/kponotifications/img/left_20.png' ng-click='prevPage();'></div></td>
+								<td><input size='3' readonly value='{{currentPage}}' style='text-align:center;'></input></span></td>
+								<td><input readonly value='{{pageOfStr}}' style='text-align:center;'></input></td>
+								<td><div class='menuIcon'><img width='10' height='12' ng-src='/img/kponotifications/img/right_20.png' ng-click='nextPage();'></div></td> 
+								<td><div class='menuIcon'><img width='14' height='12' ng-src='/img/kponotifications/img/2_right_20.png' ng-click='lastPage();'></div></td>
+								<td><div class='menuIcon'><img width='20' height='20' ng-src='/img/kponotifications/img/trash.png' ng-click='clearLog();'></div></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</div>

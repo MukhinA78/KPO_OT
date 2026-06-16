@@ -1,0 +1,142 @@
+<!-- KATEGORYEDITOR: CategoryEditor/EditCategoriesAction/index.html -->
+;String		urlPrefix = .Url()
+;String		nextUrl = .fArgs.nextUrl
+;String		img = .Img()
+;String		htmlPrefix	= .HTMLPrefix()
+;Assoc		response	= .fResponse
+;String		thisModulePrefix 		= .ModHTMLPrefix( "kpodocextension" )
+;//scheduler.debugbreak();
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/datetimepicker-master/jquery.datetimepicker.css">
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid-theme.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/DigitalCatalog/Settings/app.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpodocextension/DigitalCatalog/CreationWF/app.css">
+
+<center>
+	<div ng-app="catsApp" ng-controller="mainCtrl as mainCtrl" style="width:90%;" class="mainBodyContent">
+		<div	style="overflow-x:hidden;overflow-y:auto;width:100%;border: 1px solid lightgray; border-radius:5px;"
+				ng-style="styleDataContent()"
+				maincontent>
+			<div class="tabbedPanels" style="margin-top:0px!important;padding-top:200px;" ng-if="!gv.enoughPermission">
+				
+				<h1 style="color:red;">You do not have sufficient permissions to perform this action. Please contact to administrator.</h1>
+			</div>
+			<div class="tabbedPanels" style="margin-top:0px!important;" ng-if="gv.enoughPermission">
+				<ul class="tabs" ng-repeat="x in gv.categories">
+					<li><a	ng-if="x.orderNum == 0" class="active"
+							id="{{x.GUID}}"
+							ng-click="tabClick(x.GUID)"
+							href="javascript:void(0)">
+						{{x.DisplayName}}
+						</a>
+						<a	ng-if="x.orderNum != 0"
+							id="{{x.GUID}}"
+							ng-click="tabClick(x.GUID)"
+							href="javascript:void(0)">
+						{{x.DisplayName}}
+						</a>
+					</li>
+				</ul>
+				<div	class="panelContainer"
+						style="overflow-x:hidden;overflow-y:auto;width:100%;"
+						ng-style="style()"
+						maincontent>
+					<div ng-repeat="x in gv.categories">
+						<div	id="c_{{x.GUID}}"
+								class="panel" ng-if="x.orderNum == 0">
+							<category
+								ng-model="x.Children"
+								prefix="mainPrefix"
+								ext-model=""
+								img-prefix="imgPrefix"
+								readonly="false"
+								dirty="dirty"
+								modal-scope="modalScope"
+								app-model="model"
+								edit-text-dialog="editTextDialog"
+								app-scope="$parent">
+							</category>
+						</div>
+						<div	id="c_{{x.GUID}}"
+								class="panel hidden" ng-if="x.orderNum != 0">
+							<category
+								ng-model="x.Children"
+								prefix="mainPrefix"
+								ext-model=""
+								img-prefix="imgPrefix"
+								readonly="false"
+								dirty="dirty"
+								modal-scope="modalScope"
+								app-model="model"
+								edit-text-dialog="editTextDialog"
+								app-scope="$parent">
+							</category>
+						</div>
+					</div>
+				</div>
+				<div style="width:100%;height: 38px;padding-top: 3px; background: linear-gradient(180deg,rgba(179, 191, 255, 0.95) 0%, rgba(186, 200, 255, 1) 50%, rgba(207, 218, 255, 0.97) 100%);">
+					<button class="dropbtn" ng-click="saveData()">
+						<img	ng-src="`img`kpodocextension/DigitalCatalog/img/save.png"
+							width="20" height="20" style="float: left;">
+						&nbsp;&nbsp;Save
+					</button>
+				</div>
+			</div>
+			
+			<edit-big-text
+				id="editTextDialog"
+				header-text		=	""
+				img-prefix		=	"`img`"
+				extension		=	""
+				header-src		=	"`img`kpodocextension/img/edit.png"
+				name-validator	=	''
+				ng-model		=	"textData"
+				message-scope	=	"modalScope"
+				directive-scope	=	"editTextDialog">
+			</edit-big-text>
+			<modal-message directive-scope="modalScope"></modal-message>
+			<modal-message-html directive-scope="modalScopeHtml"></modal-message-html>
+		</div>
+	</div>
+	<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"></iframe>
+</center>
+<script>
+	var	gv = {
+		"urlPrefix" : "`.Url()`",
+		"imgPrefix" : "`img`",
+		"categories": `%Lweb.toJSON(response.fCategories)`,
+		"nodeID" : `response.fNodeID`,
+		"enoughPermission": `response.fEnoughPermissions`
+	};
+</script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/jsgrid.min.js"></script>
+<script src="`img`sscommon/js/libs/jsgrid-1.5.3/dist/colResizable.js"></script>
+<script src="`img`sscommon/js/libs/jquery.cookie.js"></script>
+<script src="`img`sscommon/js/libs/angular.min.js"></script>
+<script src="`img`sscommon/js/libs/angular-sanitize.js"></script>
+<script src="`img`sscommon/js/libs/lodash.min.js"></script>
+<script src="`img`sscommon/js/libs/bluebird.js"></script>
+<script src="`img`sscommon/js/libs/moment.js"></script>
+<script src="`img`sscommon/js/libs/datetimepicker-master/build/jquery.datetimepicker.full.js"></script>
+<script>
+	var $x = jQuery.noConflict();
+</script>
+<script src="`img`sscommon/js/libs/jquery-3.1.1.min.js"></script>
+<script src="`img`sscommon/js/libs/jquery.resizable.min.js"></script>
+<script>
+	var jQ = jQuery.noConflict();
+	$ = $x;
+</script>
+<script src="`img`sscommon\js\libs\jquery.cookie.js"></script>
+<script src="`img`sscommon\js\libs\custom/mavAngularDirectives.js"></script>
+<script src="`img`kpodocextension\CategoryEditor\directives.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directives.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes2.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributes3.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\directivesAttributesExt.js"></script>
+<script src="`img`kpodocextension\CategoryEditor\initApp.js"></script>
+<script src="`img`kpodocextension\DigitalCatalog\CreationWF\model.js"></script>
+<script src="`img`kpodocextension\CategoryEditor\app.js"></script>
+
+<!-- End: KATEGORYEDITOR: CategoryEditor/EditCategoriesAction/index.html -->

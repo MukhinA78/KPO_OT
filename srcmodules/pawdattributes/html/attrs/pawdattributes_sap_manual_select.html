@@ -1,0 +1,344 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic request, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: pawdattributes//pawdattributes_sap_manual.select.html -->
+	;//scheduler.debugbreak()
+	;Boolean	LinkAttrInCurCat = false, horizonalOrientation = true
+	;String		displayValue
+	;Dynamic	inputValue
+	;Assoc		visModeData	=	$PAWDATTRIBUTES.Utils.getVisModeData( prgCtx, request, data, parent, attr, value, fieldName, readOnly )
+	;// 		return => Assoc{ "visible":isVisible, "available":isAvailable }
+	;Integer	ii, RFCInputAttributeValue, RFCInputCategoryValue, currentCategoryID = -1, cacheID
+	;if( IsFeature( attr, 'RFCInputAttributeValue' ) && IsDefined( attr.RFCInputAttributeValue ) )
+	;	if( Type( attr.RFCInputAttributeValue ) == StringType )
+	;		attr.RFCInputAttributeValue = Str.StringToValue( attr.RFCInputAttributeValue )
+	;	end
+	;	RFCInputAttributeValue = attr.RFCInputAttributeValue
+	;else
+	;	RFCInputAttributeValue = -1
+	;end
+	;if( IsFeature( attr, 'RFCInputCategoryValue' ) && IsDefined( attr.RFCInputCategoryValue ) )
+	;	if( Type( attr.RFCInputCategoryValue ) == StringType )
+	;		attr.RFCInputCategoryValue = Str.StringToValue( attr.RFCInputCategoryValue )
+	;	end
+	;	RFCInputCategoryValue = attr.RFCInputCategoryValue
+	;else
+	;	RFCInputCategoryValue = -1
+	;end
+	;if( IsFeature( request, 'cacheID' ) && IsDefined( request.cacheID ) )
+	;	cacheID = request.cacheID
+	;else
+	;	cacheID = 0
+	;end
+	;//scheduler.debugbreak()
+	;if( IsFeature( request, 'AttrSet' ) && IsDefined( request.AttrSet ) )
+	;	currentCategoryID = request.AttrSet[ 1 ];
+	;else
+	;	if ( cacheID > 0 )
+	;		if( IsFeature( data, 'AttrData') ) 
+	;			currentCategoryID = Assoc.Keys( data.AttrData )[1][1];
+	;		else
+	;			currentCategoryID = request.objId
+	;		end
+	;	end
+	;end
+	;List	fieldNameElements = Str.Elements( fieldName, '_' );
+	
+	;String	LinkAttrFieldName = "", fieldPref="", fieldPostf = "_" + fieldNameElements[ Length( fieldNameElements ) ]
+	;for( ii = 2; ii < Length(fieldNameElements) - 1; ii += 1 )
+	;	fieldPref += "_" + fieldNameElements[ii]
+	;end
+	;fieldPref += "_"
+	
+	;if( IsFeature( attr, 'RFCInputCategoryValue' ) && IsDefined( attr.RFCInputCategoryValue ) )
+	;	if( currentCategoryID == attr.RFCInputCategoryValue )
+	;		LinkAttrFieldName = fieldPref + Str.String( attr.RFCInputAttributeValue ) + fieldPostf
+	;		LinkAttrInCurCat = true
+	;	end
+	;end
+	;if IsDefined( value )
+		;displayValue = "";
+		;if( value )
+		;	Dynamic el, parsedValue = web.fromJSON( value );
+		;	String	realValue = "";
+		;	if( IsNotError( parsedValue ) )
+		;		for el in parsedValue
+		;			if( realValue )
+		;				realValue += "</br>";
+		;			end
+		;			realValue += el.viewFieldName + " : " + Str.String( el.value ); 
+		;		end
+		;	end
+		;	displayValue = realValue;
+		;end
+	;end
+	;String 	thisModulePrefix = .ModHTMLPrefix( "pawdattributes" )
+	;;call <thisModulePrefix + 'gv.html'>()
+	
+	<script id="`fieldName`_dataTemplate" type="text/x-handlebars-template">
+    	<table style="width:100%" align="center">
+			;if( !horizonalOrientation )
+			<thead>	
+				<tr>
+					<td>	
+						<table style="width:100%;">	
+							<tr>
+								<td align="center" style="width:300px;">
+									<b>
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+										`[PAWDATTRIBUTES_HTML_LABEL.ParameterNameXLATEMsg]`
+									</font>
+									</b>
+								</td>
+								<td align="center" style="width:280px;">
+									<b>
+									<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+										`[PAWDATTRIBUTES_HTML_LABEL.ParameterValueXLATEMsg]`
+									</font>
+									</b>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<!--
+					Done offset
+					<td style="width:20px;"></td>
+					-->
+				</tr>
+			</thead>
+			;else
+			<!-- Horizontal orientation -->
+			<thead>
+				<tr>
+					{{#each header}}
+					<th align="center" 
+						id="`fieldName`_headerId"
+						data-fieldid="{{fieldName}}"
+						class="`fieldName`__resizableHeader" 
+						style="min-width:10px;word-wrap:break-word;white-space: normal; background-color: #fcfcfc;">
+						<b>
+							<table align="center">
+								<tr>
+									<td align="center">
+										{{#if selected}}
+										<font size="2" face="`[WebDsp_Font.SansSerif]`" color="blue">
+											{{viewFieldName}}
+										</font>
+										{{else}}
+										<font size="2" face="`[WebDsp_Font.SansSerif]`" color="#000000">
+											{{viewFieldName}}
+										</font>
+										{{/if}}
+									</td>
+									<td>
+										<img id="`fieldName`_headerField_{{fieldName}}_up" src="`.Img()`sort-up.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0" style="display:none;">
+										<img id="`fieldName`_headerField_{{fieldName}}_down" src="`.Img()`sort-down.gif" alt="Ascending Sort" title="Ascending Sort" width="9" height="5" border="0" style="display:none;">
+									</td>
+								</tr>
+							</table>
+						</b>
+					</th>
+					{{/each}}
+					<th></th>
+				</tr>
+			</thead>
+			;end
+			<tbody>
+				;if( !horizonalOrientation )
+				{{#data}}
+				{{#if odd}}
+					<tr class="sapValuesItemOddHover">
+				{{else}}
+					<tr class="sapValuesItemHover">
+				{{/if}}
+					<td 
+						valign="middle" 
+						style="width:100%;" 
+						align="left" class="sapValuesItem" data-value="{{selectedValue}}" data-prefix="`fieldName`">
+						<table style="width:100%;">
+							{{#each value.data}}
+								<tr>
+									<td valign="middle" align="center" style="min-width:50px;word-wrap:break-word;white-space: normal;">
+									
+									
+									{{#if selected}}
+										&nbsp;&nbsp;<span style="color:blue">{{viewParamName}}</span>
+										{{else}}
+										&nbsp;&nbsp;{{viewParamName}}
+										{{/if}}
+									</td>
+									<td valign="middle" align="center" style="min-width:50px;word-wrap:break-word;white-space: normal;">
+										{{#if selected}}
+										&nbsp;&nbsp;<span style="color:blue">{{val}}</span>
+										{{else}}
+										&nbsp;&nbsp;{{val}}
+										{{/if}}
+									</td>
+								</tr>
+							{{/each}}
+						</table>
+					</td>
+					<!--
+					<td align="center" style="text-align:center;">
+						<img class="sapValuesItem" data-value="{{selectedValue}}" data-prefix="`fieldName`" src="`.Img()`pawdattributes/img/done.png"/>&nbsp;
+					</td>
+					-->
+				</tr>
+				{{/data}}
+				;else
+				
+				<!-- Horizontal orientation -->
+				{{#data}}
+				{{#if odd}}
+					<tr class="sapValuesItemOddHover">
+				{{else}}
+					<tr class="sapValuesItemHover">
+				{{/if}}
+					{{#each value.data}}
+							<td valign="middle" 
+								align="center" 
+								style="min-width:50px;" 
+								align="left" 
+								class="sapValuesItem" 
+								data-value="{{selectedValue}}" data-prefix="`fieldName`">
+								<div style="min-width:50px;word-wrap:break-word;white-space: normal;">
+								{{#if selected}}
+								&nbsp;&nbsp;<span style="color:blue">{{val}}</span>
+								{{else}}
+								&nbsp;&nbsp;{{val}}
+								{{/if}}
+								
+								</div>
+							</td>
+					{{/each}}
+					<!--
+					<td>
+						<img class="sapValuesItem" data-value="{{selectedValue}}" data-prefix="`fieldName`" src="`.Img()`pawdattributes/img/Done.png"/>&nbsp;&nbsp;
+					</td>
+					-->
+				</tr>
+				{{/data}}
+				;end
+			</tbody>
+		</table>
+	</script>
+	
+	<!-- Modal -->
+	<div class="popup_block" id="`fieldName`_selectWindow" style="display: none;">
+		<div class="popup_block_content" id="`fieldName`_popup_block_content">
+			<div class="popup_block_header" id="`fieldName`_popup_block_header">
+				<table>
+					<tr>
+						<td style="width:100%" align="left" class="popup_block_header_text">
+							&nbsp;&nbsp;<b>`[PAWDATTRIBUTES_HTML_LABEL.SelectSAPValueXLATEMsg]`</b>
+						</td>
+						<td>
+							<img alt=""  width="16" height="16" src="`.Img()`pawdattributes/img/icon-close.png" style="margin-right:5px;" id="`fieldName`_closeTopWindow"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="popup_block_page" id="`fieldName`_popup_block_page">
+				<div style="height:10px;"></div>
+				<div class="popup_block_page_content" id="`fieldName`_popup_block_page_content">
+					<!-- Template content -->
+				</div>
+				<div class="popup_block_page_loading" id="`fieldName`_popup_block_page_loading" >
+					<img src="`.Img()`pawdattributes\img\loading-img.gif">
+				</div>
+				<div class="popup_block_footer" id="`fieldName`_popup_block_footer">
+					<table width="100%">
+						<tr>
+							<td style="width:100%" align="left" >
+								<div class="error_content" id="`fieldName`_popup_block_footer_error">
+								</div>
+							</td>
+							<td align="right">
+								<div class="tool_content" id="`fieldName`_popup_block_footer_tool">
+									<img 
+										title="`[PAWDATTRIBUTES_HTML_LABEL.ClearXLATEMsg]`"
+										id="`fieldName`_Clear" 
+										src="`.Img()`pawdattributes/img/clear.png"/>&nbsp;
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	;if ( !visModeData.visible )
+		<INPUT TYPE="HIDDEN" NAME="`fieldName`" VALUE="`value`">
+	;else
+		;if ( visModeData.available )
+			<table>
+				<tr>
+					<td>
+						<INPUT TYPE="HIDDEN" NAME="`fieldName`" ID="`fieldName`_ID" VALUE="`value`">
+						<div id="`fieldName`_displayValue">
+							`%LdisplayValue`
+						</div>
+					</td>
+					<td>
+						<input class="button" type="button" value="`[PAWDATTRIBUTES_HTML_LABEL.RefreshXLATEMsg]`" id="`fieldName`_selectValueButton">
+					</td>
+				</tr>
+			</table>
+		;else
+			<INPUT TYPE="HIDDEN" NAME="`fieldName`" ID="`fieldName`_ID" VALUE="`value`">
+			<div id="`fieldName`_displayValue">
+				`%LdisplayValue`
+			</div>
+		;end
+	;end
+	;if( visModeData.visible )
+		<script>
+			var `fieldName`_dataMapping = `%LWeb.toJSON( attr.DataMapping )`;
+			var `fieldName`_settingsData = {
+				"SAPSystemID":"`(attr.SAPSystemID)?attr.SAPSystemID:''`",
+				"locationCurrentObj":"`(attr.locationCurrentObj)?attr.locationCurrentObj:false`",
+				"locationCurrentBWS":"`(attr.locationCurrentBWS)?attr.locationCurrentBWS:false`",
+				"RFCName":"`(attr.RFCName)?attr.RFCName:''`",
+				"RFCOutputParam":"`(attr.RFCOutputParam)?attr.RFCOutputParam:''`",
+				"RFCInputParam":"`(attr.RFCInputParam)?attr.RFCInputParam:''`",
+				"RFCInputAttributeValue":"`RFCInputAttributeValue`",
+				"RFCInputCategoryValue":"`RFCInputCategoryValue`",
+				"DataMapping": ( `fieldName`_dataMapping )? JSON.parse(`fieldName`_dataMapping) : [],
+				"objID": "`( IsDefined( request.objID ) )? Str.String( request.objID):''`",
+				"parentID":"`( IsDefined( request.parentID ) )? Str.String( request.parentID):''`",
+				"cacheID":"`Str.String( cacheID )`",
+				"currentCategoryID":"`Str.String( currentCategoryID )`",
+				"LinkAttrFieldName":"`LinkAttrFieldName`",
+				;if( LinkAttrInCurCat )
+				"LinkAttrInCurCat":true,
+				;else
+				"LinkAttrInCurCat":false,
+				;end
+				;if( horizonalOrientation )
+				"horizonalOrientation": true
+				;else
+				"horizonalOrientation": false
+				;end
+			};
+			var `fieldName`_messagesData = {
+				"SAPSystemIDIsNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.SAPSystemIDIsNotAssignedXLATEMsg]`",
+				"RFCNameNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.RFCNameNotAssignedXLATEMsg]`",
+				"RFCOutputParamNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.RFCOutputParamNotAssignedXLATEMsg]`",
+				"RFCInputParamNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.RFCInputParamNotAssignedXLATEMsg]`",
+				"RFCInputAttributeValueNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.RFCInputAttributeValueNotAssignedXLATEMsg]`",
+				"RFCInputCategoryValueNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.RFCInputCategoryValueNotAssignedXLATEMsg]`",
+				"DataMappingNotAssignedXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.DataMappingNotAssignedXLATEMsg]`",
+				"MapValuesIsNotCorrectXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.MapValuesIsNotCorrectXLATEMsg]`",
+				"AttrInputValueNoFillingXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.AttrInputValueNoFillingXLATEMsg]`",
+				"NoViewDataXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.NoViewDataXLATEMsg]`",
+				"NotObjIDXLATEMsg":"`[PAWDATTRIBUTES_HTML_LABEL.NotObjIDXLATEMsg]`"
+			};
+			includeCSS ( '<link rel="stylesheet" type="text/css" href="`.Img()`pawdattributes/attrs/css/editcommoncontent.css">' );
+			includeJS ( "`.Img()`sscommon/js/libs/handlebars-v3.0.3.js" );
+			//includeJS ( "`.Img()`sscommon/js/libs/jquery-resizable/dist/jquery-resizable.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/lodash.min.js" );
+			includeJS ( "`.Img()`sscommon/js/libs/bluebird.js" );
+			includeJS ( "`.Img()`pawdattributes/attrs/js/pawdattributes_sap_manual_select.js" );
+			var `fieldName`_sapmselect = new SAPMSelect("`fieldName`", `fieldName`_settingsData, `fieldName`_messagesData, "`.Url()`" );
+		</script>
+	;end
+	<!-- End File:  pawdattributes/pawdattributes_sap_manual.select.html -->
+;;end

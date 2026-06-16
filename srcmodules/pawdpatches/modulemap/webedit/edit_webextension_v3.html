@@ -1,0 +1,339 @@
+`%L.DocType()`
+`%L.HTMLTag()`
+;Object prgCtx = .PrgSession()
+;String supportFolder = .IMG()
+;String SanitizedDocVernum
+; SanitizedDocVernum = Str.String(.fArgs.VerNum)
+; if( .fArgs.VerNum <= 0 ) // NGD-20673 contract is for version numers > 0; otherwise: Edit - latest; Open - latest Major
+; 	SanitizedDocVernum = ""
+;end
+
+;Integer browserType = WEBEDIT::EditUtils.GetBrowserType( .fArgs.HTTP_USER_AGENT )
+
+<head>
+	`%L.Styles()`
+    <title>`[WEBEDITSTRINGS.EditCmd]`</title>
+    <script type="text/javascript" src="`%LsupportFolder`webedit/WebExt.js"></script>
+
+    <script>
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+ 
+    var installTypes = {
+        EXTENSION: 1, //Enable/install extension
+        CLIENT: 2, //Install client
+        OE: 3, //Upgrade OE
+        EC: 4  //Upgrade EC
+    };
+ 
+    function goBack()
+    {
+        console.log("goBack");  
+        
+        ;if Type(.fOptBackUrl) == StringType && Length(.fOptBackUrl) > 0 
+            window.location = "`%L.fOptBackUrl`";
+        ;else
+            window.history.go(-1);
+        ;end
+    }
+
+    function showMessage(msg) {
+        document.getElementById('EditThunkTitle').innerHTML = msg;
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+
+    function runOnLoad() {
+        console.log("runOnLoad");
+        var requestTxt = document.getElementById("oedata").innerText;
+        var requestObj;
+        try {
+            requestObj = JSON.parse(requestTxt);
+        } catch(e) {
+            console.log("requestObj exception");
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+        }
+        if (requestObj)
+        {
+            //Uncomment the following to force failure
+            //SetExtensionBusyFlag(true);
+            try {
+                InvokeMethod("OfficeEditor", "LaunchEditOpenLegacy", "`.fLocale`", requestObj, processResponse);
+            }
+            catch (e) {
+                console.log("InvokeMethod exception");
+                processResponse(e);
+            }
+        }
+        else {
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+        }
+    }
+
+    function processResponse(responseObj) {
+        console.log("processResponse");
+        if (responseObj == undefined) {
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+            return;
+        }   
+        switch (responseObj.ExtensionStatus) {
+            case 0:
+                //Success
+                processResult(responseObj.Result);
+                break;
+
+            case 2:
+                //BrowserExtensionNotFound (The extension is not installed and enabled)
+                processInstall(installTypes.EXTENSION);
+                break;
+
+            case 7:
+                //BrowserExtensionAppNotFound (The extension application was not found. It is not installed or not 16.2.3 or higher)
+                processInstall(installTypes.CLIENT);
+                break;
+
+            case 8:
+                //BrowserExtensionAppNotTrusted (The Extension request domain is not trusted)
+                showMessage("`[WEBEDITSTRINGS.TheExtensionRequestDomainIsNotTrusted]`");
+                break;
+
+            default:
+                showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+                break;
+        }
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+
+    function processResult(resultTxt) {
+        console.log("processResult");
+        if (resultTxt == undefined) {
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+            return;
+        } 
+        var resultObj;
+        try {
+            resultObj = JSON.parse(resultTxt);
+        } catch(e) {
+            console.log("resultObj exception");
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+        }
+        switch (resultObj.EditOpenStatus) {
+            case 0: //Success
+                goBack();
+                break;
+            case 1: //General Failure
+                processGeneralFailure(resultObj);
+                break;
+            case 2: //Upgrade EC
+                processInstall(installTypes.EC);
+                break;
+            case 3: //Upgrade OE
+                processInstall(installTypes.OE);
+                break;
+            default:
+                showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+                break;
+        }
+    }
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+
+    function processGeneralFailure(resultObj) {
+        console.log("processGeneralFailure");    
+        var statusMessage = resultObj.StatusMessage;
+        var oeInstalled = resultObj.oeInstalled;
+        if (typeof(statusMessage) == "string" && statusMessage != "") {
+            showMessage(statusMessage);
+        }
+	  else if (oeInstalled) {
+            var resourceId = resultObj.FailureMessageResourceID;
+            if (typeof(resourceId) == "string" && resourceId != "") {
+                switch (resourceId) {
+                    case "[FASTEDIT_ERROR.InvalidMethodArgs]": 
+                        showMessage("`[FASTEDIT_ERROR.InvalidMethodArgs]`"); 
+                        break;
+                    case "[FASTEDIT_ERROR.InvalidSetCookieURL]": 
+                        showMessage("`[FASTEDIT_ERROR.InvalidSetCookieURL]`"); 
+                        break;
+                    case "[FASTEDIT_ERROR.IPCNotReady]": 
+                        showMessage("`[FASTEDIT_ERROR.IPCNotReady]`"); 
+                        break;
+                    case "[FASTEDIT_ERROR.CantFindECSDK]": 
+                        showMessage("`[FASTEDIT_ERROR.CantFindECSDK]`"); 
+                        break;
+                    case "[FASTEDIT_ERROR.CantEditECOffline]": 
+                        showMessage("`[FASTEDIT_ERROR.CantEditECOffline]`"); 
+                        break;
+                    case "[FASTEDIT_ERROR.CantFindECPlugin]": 
+                        showMessage("`[FASTEDIT_ERROR.CantFindECPlugin]`"); 
+                        break;
+                    default:
+                        showMessage("`[WEBEDITSTRINGS.UnknownError]`");  
+                        break;
+                }
+            }
+            else {
+                showMessage("`[WEBEDITSTRINGS.UnknownError]`"); 
+            }
+	  }
+        else {
+            showMessage("`[WEBEDITSTRINGS.UnknownError]`");
+        }
+    }
+  
+    //////////////////////////////////////////////////////////////////////////////////////////////    
+    
+    function processInstall(installType) {
+        console.log("processInstall");
+        
+        //Show install/upgrade instructions
+		;String browserExtensionNotFoundMsg = WEBEDIT::EditUtils.GetErrorString_BrowserExtensionNotFound( browserType )
+
+        var msg;
+        switch (installType) {
+            case installTypes.EXTENSION:
+                msg = "`browserExtensionNotFoundMsg`<br>";
+                break;
+            case installTypes.CLIENT:
+                msg = "`[WEBEDITSTRINGS.EditThunkInstallerRequiredAdminClient]`<br>";
+                break;
+            case installTypes.OE:
+                msg = "`%S[FASTEDIT_HTML.EditThunkInstallerRequiredAdmin]`";            
+                break;
+            case installTypes.EC:
+                msg = "`%S[FASTEDIT_HTML.EditThunkUpgradeRequiredAdminEC]`";
+                break;
+        }             
+        
+        //Show contact admin instructions
+
+        ;if Type(.fCustomContactAdminMsg) == StringType && Length(.fCustomContactAdminMsg) > 0   
+            msg += " `.fCustomContactAdminMsg`";
+        ;else
+            if (installType == installTypes.EXTENSION) {
+                msg += getHelpViewLink();
+            } else {
+                msg += " `[FASTEDIT_HTML.ContactAdmin]`";
+            }
+        ;end
+        
+        //Show open option (if applicable)
+     
+		;Boolean isCSOpenEnabled = $WEBDOC.WebDocUtils.DocumentFetchEnabled( prgCtx )	
+		;if(isCSOpenEnabled && .fReadOnly)
+            msg += getDocFetchLink(installType);
+        ;end
+        
+        //Show other editor options
+     
+        ;if Type(.fMoreEditorOptions) == StringType && Length(.fMoreEditorOptions) > 0  
+            msg += "`%L.fMoreEditorOptions`";
+        ;end
+        
+        showMessage(msg);
+    }
+
+    function getDocFetchLink(installType)
+    {
+        console.log("getDocFetchLink");
+        var url = window.location.toString().toLowerCase();
+        url = url.replace("?func=edit.edit", "?func=doc.Fetch");
+        var msg;
+        switch (installType) {
+            case installTypes.EXTENSION:
+            case installTypes.CLIENT:
+            case installTypes.OE:
+                msg = "`%S[FASTEDIT_HTML.EditThunkInstallerRequiredOrOpenFetch]`";            
+                break;
+            case installTypes.EC:
+                msg = "`%S[FASTEDIT_HTML.EditThunkInstallerRequiredOrOpenFetchEC]`";
+                break;
+        }   
+        msg += "<a id='docfetchlink' href=" + url + ">";
+        msg += "`[FASTEDIT_HTML.OpenWithFetch]`";
+        msg += "</a>";
+        return msg;
+    }
+    
+    function getHelpViewLink()
+    {
+        console.log("getHelpViewLink");
+        ;String helpTopic = WEBEDIT::EditUtils.GetHelpTopic_BrowserExtensionNotFound( browserType )
+         
+		;String supportPrefix = $WebDsp.RequestHandlerUtils.ServiceString( .fArgs )
+		;if ( RecArray.IsColumn( .fArgs, "HTTP_HOST" ) && IsDefined( .fArgs.HTTP_HOST ) )
+        	;supportPrefix += '://' + .fArgs.HTTP_HOST + .Img()
+		;end
+
+	    //Show instructions and link: "[Follow these instructions] to install or enable the extension."
+	    ;String downloadurl = "<a id='downloadviewlink' href='ms-appinstaller:?source=" + supportPrefix + "webedit/contentserverwebextension_2_0_6_0.appxbundle'>" + Web.EscapeHTML([WEBEDITSTRINGS.Download]) + "</a>"
+		;String downloadMsg = Str.Format(Web.EscapeHTML([WEBEDITSTRINGS.DownloadTheExtension]),downloadurl)
+	    ;String url = "<a id='helpviewlink' href='" + .Url() + "?func=webedit.helpview&topic=" + helpTopic + "' target='_blank'>" + Web.EscapeHTML([WEBEDITSTRINGS.TheseInstructions]) + "</a>"
+	    ;String txt = Web.EscapeHTML([WEBEDITSTRINGS.ToInstallOrEnableTheWebExtensionEdge])
+		;String msg
+		;if ( browserType == WEBEDIT::EditUtils.BROWSER_TYPE_EDGE )
+ 			;msg = downloadMsg + "&nbsp;" + Str.Format(txt, url)
+		;else 
+			;msg = Str.Format( txt, url )
+		;end
+        //Show instructions and link: "After installing or enabling the extension, you can [retry] editing the document."       
+        ;String url2 = "<a id='retrylink' href='javascript:window.location.href=window.location.href'>" + Web.EscapeHTML([WEBEDITSTRINGS.Retry]) + "</a>"
+        ;String txt2    
+        ;if (.fReadOnly)
+        ;   txt2 = Web.EscapeHTML([WEBEDITSTRINGS.OpeningTheDocument])
+        ;else
+        ;   txt2 = Web.EscapeHTML([WEBEDITSTRINGS.EditingTheDocument])
+        ;end
+        ;String msg2 = Str.Format(txt2, url2)
+
+        return "`%Lmsg`<br><br>`%Lmsg2`";        
+    }
+    </script>
+</head>
+
+<body onload="runOnLoad()">
+
+<textarea id="oedata" hidden readonly>
+{
+    "checkForVersionUpgrade":"`.fCheckForUpgrade`",
+    "serversignature":"`.fServerID`",
+    "docid":"`.fArgs.NodeID`",
+    "readonly":"`.fArgs.ReadOnly`",
+    "versionid":"`SanitizedDocVernum`",
+    "vernum":"`SanitizedDocVernum`",
+    "parentid":"`.fParentID`",
+    "requiredVersion":"`.fMinClientVer`",
+    "testRequiredVersion":"10.5.2.62",
+    "classPath":"OpenText.SyncAgent.Repository.ContentServerRepository",
+    "repository":"`.fRepositoryName`",
+    "registry_values": {
+        "AllowZeroByteUpload":"true",
+        "AuthCheckURL":"`.fAuthCheckURL`" ,
+        "Class":"OpenText.SyncAgent.Repository.ContentServerRepository",
+        "DisplayName":"`.fDisplayName`" ,
+        "EnableDocumentCaching":"`.fDocumentCaching`",
+        "UniqueDisplayName":"`.fDisplayName`",
+        "Url":"`.fcsURLPrefix`",
+        "WebDavVirtDir":"`%D.fWebDAVFolder`"
+    }
+	;Assoc params = .fClientDocumentOptions
+	;String jsonString = Web.ToJSON(params)
+	;if length(jsonString) > 0
+		, "options" :  `%L jsonString`
+	;end
+}
+</textarea>
+
+<div id="startupMessage">
+<TABLE CLASS="pageBody"  STYLE="WIDTH:100%; TEXT-ALIGN:CENTER; BORDER-SPACING:0px; PADDING:15px; BORDER:0px;">
+<TR>
+<TD CLASS="cs-valign-top">
+<P CLASS="browseNoItemsFound" id="EditThunkTitle">`[FASTEDIT_HTML.EditThunkTitle]`<br/><br/></P>
+</TD>
+</TR>
+</TABLE>
+</div>
+
+</body>
+</html>

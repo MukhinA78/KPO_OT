@@ -1,0 +1,42 @@
+;;webscript AttrPainter( Object prgCtx, Dynamic r, Dynamic data, Assoc parent, Assoc attr, Dynamic value, String fieldName, Boolean readOnly )
+	<!-- File: webattribute/attrinteger.html -->
+
+	;String		displayValue
+
+	;record 	rec
+	;assoc 		stepsHeadersData
+	;//scheduler.debugbreak() 
+	;if( isFeature( r, "mapID" ) && isDefined( r.mapID ) ) 
+	;	stepsHeadersData = $KPOWFEXTENTION.WFUtils.getWFStepsHeadersByMapID( prgCtx, r.mapID )
+	;elseif( isFeature( r, "workid" ) && isFeature( r, "subworkid" ) &&  isFeature( r, "taskid" ) )
+	;	stepsHeadersData = $KPOWFEXTENTION.WFUtils.getWFStepsHeadersByTaskID( prgCtx, r.workid, r.subworkid, r.taskid )
+	;elseif( isFeature( r, "workid" ) && isFeature( r, "subworkid" ) &&  !isFeature( r, "taskid" ) )
+	;	stepsHeadersData = $KPOWFEXTENTION.WFUtils.getWFStepsHeadersByTaskID( prgCtx, r.workid, r.subworkid, 1 )
+	;end
+	
+	;if IsDefined( value )
+		;displayValue = Str.String( value )
+	;end
+
+	;readOnly = ( readOnly ) || ( IsFeature( attr, 'ReadOnly' ) && attr.ReadOnly )
+	
+	;if ( !readOnly )
+		;if stepsHeadersData.ok
+			;for rec in stepsHeadersData.data
+				;if( value == rec.StepID )
+					<input type="hidden" name="`fieldName`" value="`displayValue`">`rec.Name`
+				;end
+			;end 
+		;end
+	;else
+		;if stepsHeadersData.ok
+			<select  class="selectMenu" id="`fieldname`" NAME="`fieldname`" onchange="markDirty();">
+				<option value="" `IsUndefined( value )?'selected':''`>`[WebAttribute_HTMLLabel._None_]`</option>
+				;for rec in stepsHeadersData.data
+					<option value="`Str.String( rec.StepID )`" `value==rec.StepID?'SELECTED':''`>`rec.Name`</OPTION>
+				;end 
+			</select>
+		;end
+	;end
+	<!-- End File: webattribute/attrinteger.html -->
+;;end

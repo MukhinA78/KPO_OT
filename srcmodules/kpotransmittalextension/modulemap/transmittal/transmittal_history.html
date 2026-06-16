@@ -1,0 +1,193 @@
+;;webscript transmittal_history
+	<!-- File: kpotransmittalextension::transmittal/transmittal_history.html -->
+	<!-- Request Handler: ll&objAction=TransmittalHistory -->
+
+	;Assoc			displayParams
+	;DAPINODE		docnode
+	;Record			nodeVersionRec
+	;DAPIVERSION	version
+	;List 			versions
+	;Object			open
+	;Object			transWebNode
+	;Record			event
+
+	;String			img				= .Img()
+	;String			htmlPrefix		= .HTMLPrefix()
+	;String			superHTMLPrefix	= .Module( 'webnode').HTMLPrefix()
+	;Object			prgCtx			= .fPrgCtx
+	;Integer		rowparity		= 0
+	;Object			webNodes		= $WEBNODE.WebNodes
+	;Object			nodeUtils		= $WEBNODE.WebNodeUtils
+	;Dynamic		request			= .fRequest
+	;Assoc			response		= .fResponse
+	;Assoc			data			= response.data
+	;Record			nodeRec			= data.nodeRec
+	;Object			webNode			= request.webNode
+	;String			dirtyFlag		= Undefined
+	;RecArray		history			= data.history
+	;Object			docopen			= webNode.Cmd( "open", "version" )
+	;Object			docview			= webNode.Cmd( "fetchversion", "version" )
+	;Object			htmlPkg = $WebDsp.HTMLPkg
+
+
+	;versions = DAPI.ListVersions( request.node )
+
+	;if ( nodeRec.SubType == $TypeCompoundDoc )
+
+		;docopen = webNode.Cmd( "open" )
+		;docview = webNode.Cmd( "fetchversion" )
+
+	;end
+
+	<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+	<TR>
+		<TD>
+		;;call <superHTMLPrefix + 'infotabs.html'>( 'TransmittalHistory', webNode.InfoCmds( prgCtx, nodeRec ), request, nodeRec, dirtyFlag )
+		</TD>
+	</TR>
+
+	;;call <htmlPrefix + "box.html">( "BEGIN_TAB" )
+	;;call <htmlPrefix + "box.html">( "BEGIN_SECTION" )
+
+	;if ( Length( history ) > 0 )
+
+		<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+			<TR CLASS="browseListHeader">
+
+				<TD CLASS="browseListHeaderName" SCOPE="colgroup" STYLE="white-space: nowrap; width: 60%;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.Transmittal]`&nbsp;
+				</TD>
+
+				// If the document is a compound document release (or the child thereof) then we treat it as a version
+				;if ( !data.release )
+
+					<TD CLASS="cellDivider"></TD>
+					<TD CLASS="browseListHeaderNumber" SCOPE="colgroup" STYLE="white-space: nowrap; width: 10%;">
+						&nbsp;`[TRANSMITTAL_HTMLLABEL.DocumentVersion]`&nbsp;
+					</TD>
+
+				;end
+
+				<TD CLASS="cellDivider" ></TD>
+				<TD CLASS="browseListHeaderDate" SCOPE="colgroup" STYLE="white-space: nowrap; width: `data.release ? '40' : '30'`%;">
+					&nbsp;`[TRANSMITTAL_HTMLLABEL.TransmittalDate]`&nbsp;
+				</TD>
+			</TR>
+
+			;;call <htmlPrefix + "list.html">( "Thick_Line" )
+
+			<DIV ID="itemView">
+			;rowparity = 1
+			;for event in history
+				;transWebNode = webNodes.GetItem( event.transNodeRec.subtype )
+				;open = transWebNode.Cmd( "open" )
+				;rowparity ^= 1
+				<TR CLASS="browseRow`( rowparity + 1 )`">
+					<TD CLASS="browseItemName" SCOPE="rowgroup">
+						&nbsp;`%Lopen.DisabledLink( prgCtx, request, event.transNodeRec, event.transNodeRec.name )`
+						;;call <HTMLPrefix + 'functionmenusnip.html'>( event.trans_id )
+					</TD>
+					<TD class="cellDivider"><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+
+					// If the document is a compound document release (or the child thereof) then we treat it as a version
+					;if ( !data.release )
+
+						<TD CLASS="browseItemNumber" STYLE="white-space: nowrap;">
+
+							;if ( IsUndefined( event.release_id ) )
+
+								;version = DAPI.GetVersion( request.node, event.verNum)
+
+								;if ( IsNotError( version ) )
+
+									// If we're using a rendition, get it instead
+									;if ( IsDefined( event.verType ) )
+
+										;version = DAPI.GetRendition( version, event.verType )
+
+									;end
+
+									;if ( IsNotError( version ) )
+
+										;nodeVersionRec = nodeUtils.NodeToWebNode( request.node, version )
+
+										;if ( data.isMajorMinor )
+
+											;if ( version.pVerMinor == 0 )
+
+												<STRONG>`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", version.pVerMajor, version.pVerMinor ) )`</STRONG>
+												<IMG SRC="`img`8space.gif" WIDTH="20" HEIGHT="8" BORDER="0" ALT="`[WebDoc_HTMLLabel.Space]`">
+
+											;else
+
+												`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", version.pVerMajor, version.pVerMinor ) )`
+
+											;end
+
+										;else
+
+											`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.String( event.verNum ) )`
+
+										;end
+
+									;else
+
+										`[TRANSMITTAL_ERRMSG.UnableToRetrieveRendition]` &nbsp;
+
+									;end
+
+								;else
+
+									`[TRANSMITTAL_ERRMSG.UnableToRetrieveVersion]` &nbsp;
+
+								;end
+
+							;else
+
+								;docNode = DAPI.GetNodeByID( PrgCtx.fDSession.fSession, event.release_id )
+								;nodeVersionRec = nodeUtils.NodeToWebNode( docNode )
+
+								;if ( docNode.pMinor == 0 )
+
+									;//TL Replace
+									<STRONG>`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1", docNode.pName ) )`</STRONG>
+									<!--STRONG>`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", docNode.pMajor, docNode.pMinor ) )`</STRONG-->
+									<IMG SRC="`img`8space.gif" WIDTH="20" HEIGHT="8" BORDER="0" ALT="`[WebDoc_HTMLLabel.Space]`">
+
+								;else
+
+									;//TL Replace
+									<!--`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1.%2", docNode.pMajor, docNode.pMinor ) )`-->
+									`%Ldocopen.DisabledLink( prgCtx, request, nodeVersionRec, Str.Format( "%1", docNode.pName ) )`
+
+								;end
+
+							;end
+
+							&nbsp;
+						</TD>
+						<TD class="cellDivider"><IMG HEIGHT="1" ALT="" SRC="`img`px.gif" WIDTH="2" BORDER="0"></TD>
+
+					;end
+
+					<TD CLASS="browseItemDate" STYLE="white-space: nowrap;">`.FmtDate( event.sendtime, TRUE )`</TD>
+				</TR>
+
+				;;call <htmlPrefix + "list.html">( "Thin_Line" )
+
+			; end
+			</DIV>
+		</TABLE>
+
+	;else
+
+		<div style="padding: 10px;">`[TRANSMITTAL_HTMLLABEL.NoTransmittalHistoryToDisplay]`</div>
+
+	;end
+
+	;;call <htmlPrefix + "box.html">( "END_SECTION", displayParams )
+	;;call <htmlPrefix + "box.html">( "END_TAB" )
+	</TABLE>
+
+	<!-- End File: kpotransmittalextension::transmittal/transmittal_history.html -->
+;;end

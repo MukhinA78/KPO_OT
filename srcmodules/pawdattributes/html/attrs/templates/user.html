@@ -1,0 +1,46 @@
+;;webscript user( String fieldName, String img )
+	<table style="width:100%; margin-top:3px; padding:0px;" cellspacing="0">
+		<tr>
+			<td style="width:100%; margin:0px; padding:0px;">
+				<input	type="text" 
+						readonly
+						class="`fieldName`_selectUserDialog"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}"
+						id="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_Name"
+						name="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_Name"
+						style="width:100%;">
+				<input	type="hidden" 
+						id="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_SavedName"
+						name="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_SavedName"
+						style="width:100%;">
+				<input	type="hidden"
+						style="width:100%;margin:0px; padding:0px;"
+						id="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_ID"
+						name="`fieldName`_{{attr.category}}_{{attr.attribute}}_searchByUser_ID"
+						class="`fieldName`_searchAttr `fieldName`_searchField"
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}">
+			</td>
+			<td>&nbsp;&nbsp;
+				<img 	alt="" 
+						src="`img`guy_select.gif"
+						class="`fieldName`_selectUserDialog" 
+						data-category="{{attr.category}}"
+						data-attribute="{{attr.attribute}}"
+						data-type="{{attr.type}}"
+						data-defvalues="{{attr.defvalues}}"
+						data-showinsearch="{{attr.showinsearch}}"
+						data-requiredfield="{{attr.requiredfield}}"/>
+			</td>
+		</tr>
+	</table>
+;;end

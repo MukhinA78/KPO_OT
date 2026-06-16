@@ -1,0 +1,63 @@
+<html>
+	;String	img = .Img()
+	;String	urlPrefix = .Url()
+	;String htmlPrefix = .HTMLPrefix()
+	;String	nextUrl = urlPrefix + "?func=admin.index"
+	;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+	;Dynamic data = .fResponse.data
+	;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+	;Object		usession = prgCtx.USession().fSession
+	<head>
+		`%L.Styles()`
+		<title>`[KPOCORRESPONDENCE.DBSettings]`</title>
+	</head>
+	
+	<body>
+		;;call <webAdminPrefix + 'masthead.html'>( [KPOCORRESPONDENCE.DBSettings] )
+		//for pretty view
+			<CENTER>
+			<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="80%">	
+				<TR><TD class="tblBackground">	
+					<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="0" width="100%">	
+						<TR><TD class="tblForeground">	
+						
+		<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" width="100%">	
+			<TR class="adminBoxTitleBar">
+				<TD style="padding:5px;">
+					&nbsp;`[KPOCORRESPONDENCE.Action]`
+				</TD>
+				<TD style="padding:5px;">
+					&nbsp;`[KPOCORRESPONDENCE.Status]`
+				</TD>
+			</TR>
+		<TR CLASS="horizontalCellDivider"><TD CLASS="labelHorizontalDivider" COLSPAN="2"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD></TR>
+		
+		<FORM NAME="configCorrespondence" METHOD="POST" ACTION="`UrlPrefix`">
+			<INPUT TYPE="HIDDEN" NAME="func" VALUE="RecMan.AddTableItem2">
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`urlPrefix``data.nextUrl`">
+			<INPUT TYPE="HIDDEN" NAME="dbTable" VALUE="`data.dbTable`">
+			<INPUT TYPE="HIDDEN" NAME="DocXRefTyp" VALUE="`data.DocXRefTyp`">
+			<INPUT TYPE="HIDDEN" NAME="DocXRefTyp_Desc_E" VALUE="`data.DocXRefTyp_Desc_E`">
+			<INPUT TYPE="HIDDEN" NAME="RelatedCode" VALUE="`data.RelatedCode`">
+			<INPUT TYPE="HIDDEN" NAME="RelatedCode_Desc_E" VALUE="`data.RelatedCode_Desc_E`">
+			<INPUT TYPE="HIDDEN" NAME="DocXRefTyp_Desc_F" VALUE="`data.DocXRefTyp_Desc_F`">	
+				// Add xreferense
+				<TR>
+					<TD style="padding:5px;">
+					    &nbsp;`[KPOCORRESPONDENCE.AddXRef]`
+					</TD>
+					<TD style="padding:5px; text-align:center;">
+						;if (data.alreadyExists)
+							OK
+						;else
+							<INPUT TYPE="SUBMIT" value="`[KPOCORRESPONDENCE.Install]`">
+						;end
+					</TD>
+				</TR>
+			</form>
+		</TABLE>
+		
+		</TD></TR></TABLE></TD></TR></TABLE></CENTER>
+		;;call <webAdminPrefix + "adminfoot.html">
+	</body>
+</html>	

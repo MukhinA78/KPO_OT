@@ -1,0 +1,30 @@
+;String		imgPrefix = .IMG();
+;String		urlPrefix = .Url();
+;Integer	ContainerID = .fContainerID
+<link rel="stylesheet" type="text/css" href="`imgPrefix`pmedocattachments/css/settings.css" />
+<link rel="stylesheet" type="text/css" href="`imgPrefix`sscommon/js/libs/custom/mavAngularDirectives.css" />
+
+<h1 style="font-size:12pt;">`[PME_ATTACHMENTS_HTML_LABEL.RestoreAttachmentsForXLATEMsg]` ( <b style="color:blue;">`.fRestoredNodeName`</b> )</h1>
+</br></br>
+<div ng-app="myApp" ng-controller="restoreCtrl">
+	<input type="button" class="button" value="`[PME_ATTACHMENTS_HTML_LABEL.Restore]`" ng-click="doRestoreAttachments( `ContainerID` )">
+	<modal-message directive-scope="modalScope"><modal-message>
+</div>
+</br>
+<a href="`.fNextUrl`">`[PME_ATTACHMENTS_HTML_LABEL.BackXLATEMsg]`</a>
+<script>
+	var ContainerID = '`ContainerID`';
+	var urlPrefix = "`urlPrefix`";
+	var	nextUrl = "`%L.fNextUrl`";
+	var	jQ	= $;
+	var messagesObj = {
+		warning: "`[PME_ATTACHMENTS_HTML_LABEL.WarningXLATEMsg]`",
+		error: "`[PME_ATTACHMENTS_HTML_LABEL.ErrorXLATEMsg]`",
+		AllAttachmentsAreSuccessfullyRestored: "`[PME_ATTACHMENTS_HTML_LABEL.AllAttachmentsAreSuccessfullyRestored]`",
+		AllAttachmentsCouldNotBeRestored: "`[PME_ATTACHMENTS_HTML_LABEL.AllAttachmentsCouldNotBeRestored]`"
+	};
+</script>
+<script src="`imgPrefix`sscommon/js/libs/angular.min.js"></script>
+<script src="`imgPrefix`sscommon/js/libs/custom/mavAngularDirectives.js"></script>
+<script src="`imgPrefix`sscommon/js/libs/bluebird.js"></script>
+<script src="`imgPrefix`pmedocattachments/restoreattachments/app.js"></script>	

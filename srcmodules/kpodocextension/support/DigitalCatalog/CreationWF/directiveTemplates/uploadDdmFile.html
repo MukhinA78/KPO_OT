@@ -1,0 +1,201 @@
+<div class='windowTemplate_block'>
+	<div	class='windowTemplate_block_content'
+			id='{{id}}_content'
+			ng-style='modalDDMBlockContent(eHeight, eWidth)'>
+		<div class='windowTemplate_block_header' id='{{id}}_header'>
+			<table style='height:100%;'>
+				<tr>
+					<td style='width:100%' align='Left' class='popup_block_header_text'>
+						&nbsp;&nbsp;<img width='20' height='20' ng-src='{{headerSrc}}'/>
+						&nbsp;&nbsp;
+						<b style="margin-top: 4px;position: absolute;">{{headerText}}</b>
+					</td>
+					<td>
+						<img	alt='' 
+								id='{{id}}_close'
+								width='16' height='16'
+								ng-click="closeWindow()"
+								ng-src='{{imgPrefix}}kpopostpreaward/img/icon-close.png' style='margin-right:5px;'/>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<br>
+		<div class="matchinhDdmBlock div-table">
+			<div class="row matchinhDdmRow">
+				<div class="row-cell cell-label-text ddmUploadHeaderField">
+					<img	alt='' 
+							id='{{id}}_close'
+							width='10' height='10'
+							title="This field is required."
+							ng-src='{{imgPrefix}}kpodocextension/img/warning.png' style='margin-right:5px;'/> Contractor:
+				</div>
+				<div ng-if="isShow" class="row-cell ddmUploadHeaderValue">
+					
+					<cascade-dictionary
+						ng-model="contractors"
+						prefix="prefix"
+						img-prefix="imgPrefix"
+						modal-scope="modalScope"
+						app-model="$parent.$parent.model"
+						app-scope="$parent"
+						dirty="dirty"
+						readonly="false">
+					</cascade-dictionary>
+				</div>
+			</div>
+			<div class="row matchinhDdmRow">
+				<div class="row-cell cell-label-text ddmUploadHeaderField">
+					<img	alt='' 
+							id='{{id}}_close'
+							width='10' height='10'
+							title="This field is required."
+							ng-src='{{imgPrefix}}kpodocextension/img/warning.png' style='margin-right:5px;'/> Contract:
+				</div>
+				<div ng-if="isShow" class="row-cell ddmUploadHeaderValue">
+					<cascade-dictionary
+						ng-model="contracts"
+						prefix="prefix"
+						img-prefix="imgPrefix"
+						modal-scope="modalScope"
+						app-model="$parent.$parent.model"
+						app-scope="$parent"
+						dirty="dirty"
+						readonly="false">
+					</cascade-dictionary>
+				</div>
+			</div>
+			<div class="row matchinhDdmRow">
+				<div class="row-cell cell-label-text ddmUploadHeaderField">
+					<img	alt='' 
+							id='{{id}}_close'
+							width='10' height='10'
+							title="This field is required."
+							ng-src='{{imgPrefix}}kpodocextension/img/warning.png' style='margin-right:5px;'/> Project:
+				</div>
+				<div ng-if="isShow" class="row-cell ddmUploadHeaderValue">
+					<dictionary
+						ng-model="projects"
+						prefix="prefix"
+						img-prefix="imgPrefix"
+						modal-scope="modalScope"
+						app-model="$parent.$parent.model"
+						app-scope="$parent"
+						dirty="dirty"
+						readonly="false">
+					</dictionary>
+				</div>
+			</div>
+			<div ng-if="false" class="row matchinhDdmRow">
+				<div class="row-cell cell-label-text ddmUploadHeaderField">
+					Project dependecy:
+				</div>
+				<div class="row-cell ddmUploadHeaderValue">
+					<input type="text" ng-model="projectDependecy" style="width:100%;height:18px;">
+				</div>
+			</div>
+		</div>
+		
+		<div class='windowTemplate_block_page' id='{{id}}__block_page' ng-style='modalDDMUploadPageContent(eHeight-60, eWidth)'>
+			<br/>
+			<input id="uploadFile_{{id}}"  ng-class="checkDisabled()" class="f-input" readonly/>
+			<div class="fileUpload btn btn--browse" ng-class="checkDisabled()">
+				<span style="margin:85px;">Browse</span>
+				<input id="uploadBtn_{{id}}" type="file" class="upload" accept="{{extension}}" excludeAcceptAllOption="true"
+					ng-model="uploadedFile"
+					ng-change="validate()"/>
+			</div>
+			<br>
+			<div class="matchinhDdmBlock div-table" style="margin-bottom:10px!important;">
+				<div ng-if="matchinhDdmError != ''" class="row matchinhDdmError">
+					<table border="0" cellspacing="0" cellpadding="0">
+						<tr>
+							<td style="width:50%;"></td>
+							<td>
+								<img	alt=''
+									width='16' height='16'
+									ng-src='{{imgPrefix}}kpodocextension/digitalcatalog/img/error.gif' style='margin-right:5px;'/>
+							</td>
+							<td style="min-width:250px;">
+								<b style="color:red;">{{matchinhDdmError}}</b>
+							</td>
+							<td style="width:50%;"></td>
+						</tr>
+					</table>
+				</div>
+				<div ng-if="uploadPhase==2" class="row matchinhDdmHeader">
+					<img	alt='' 
+							id='{{id}}_close'
+							width='14' height='14'
+							ng-click="closeWindow()"
+							title="This field is required."
+							ng-src='{{imgPrefix}}kpodocextension/digitalcatalog/img/ok.png' style='margin-right:5px;'/>
+						&nbsp;Please Select Data Compliance
+				</div>
+				<div ng-if="uploadPhase==2" class="row matchinhDdmRow" ng-repeat="x in compliances">
+					<div class="row-cell cell-label-value">
+						<img	alt='' 
+							id='{{id}}_close'
+							ng-if="x.isRequired"
+							width='10' height='10'
+							title="This field is required."
+							ng-src='{{imgPrefix}}kpodocextension/img/warning.png' style='margin-right:5px;'/> 
+						{{x.name}}&nbsp;:
+					</div>
+					<div class="row-cell cell-label-text">
+						XLSX column :
+					</div>
+					<div class="row-cell">
+						<select style="width:98%;" 
+							name="MDRCreationWFMapID"
+							ng-model="x.xlsxColumn"
+							ng-options="option.index as option.name for option in xlsxColumns">
+							<option value="">...</option>
+						</select>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class='windowTemplate_block_footer'>
+			<table style='width:100%;height:100%'>
+				<tr>
+					<td style='width:100%;'>
+					</td>
+					<td>
+						<button  ng-if="uploadPhase < 2" class="button" type="button"
+								ng-click="upload()"
+								id='{{id}}_UploadButton'
+								class="button"
+								ng-disabled="uploadDisabled"
+								style="vertical-align: middle; padding-left: 5px; width:130px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/upload.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Get Columns</div>
+						</button>
+						<button  ng-if="uploadPhase == 2" class="button" type="button"
+								ng-click="upload()"
+								id='{{id}}_UploadButton'
+								class="button"
+								ng-disabled="uploadDisabled"
+								style="vertical-align: middle; padding-left: 5px; width:90px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/upload.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Upload</div>
+						</button>
+					</td>
+					<td>
+						<button class="button" type="button"
+								class="button" id='{{id}}_CancelButton'
+								ng-click="closeWindow()"
+								style="vertical-align: middle; padding-left: 5px; width:90px;">
+							<img	ng-src="{{imgPrefix}}kpodocextension/img/icon-close.png"
+									width="16" height="16" style="float: left;">
+							<div style="padding-top:1px;padding-left:5px;float: right;">Close</div>
+						</button>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<modal-message directive-scope='modalScope'></modal-message>
+</div>

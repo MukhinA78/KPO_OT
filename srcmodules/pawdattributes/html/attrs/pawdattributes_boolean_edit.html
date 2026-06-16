@@ -1,0 +1,13 @@
+;;webscript AttrCreate( Object prgCtx, Dynamic request, Dynamic data, Boolean readOnly )
+	<!-- File:pawdattributes/pawdattributes_boolean_edit.html -->
+	
+	;Assoc		theAssoc = data.myAssoc
+	;Dynamic	timeField
+	;String		img = .Img()
+	
+	;String	calHTML	= $Kernel.ModuleSubsystem.GetItem("pawdattributes").HTMLPrefix()
+	<tbody ng-app="attrEditApp" ng-controller="attrEditCtrl">
+		;;call <calHTML + 'attrs/pawdattributes_editcommoncontent.html'>( prgCtx, request, data, readOnly )
+	</tbody>
+	<!-- End File: File:pawdattributes/pawdattributes_boolean_edit.html -->
+;;end

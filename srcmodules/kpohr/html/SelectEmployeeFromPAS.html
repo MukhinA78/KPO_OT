@@ -1,0 +1,31 @@
+;;webscript SelectEmployeeFromPAS( Object prgCtx, Record request, Assoc data )
+	<!-- File: kpohr/SelectEmployeeFromPAS.html -->
+
+;;oscript{
+String		img = .Img()
+String		htmlPrefix = .HTMLPrefix()
+String		modHTMLPrefix = .ModHTMLPrefix( "kpohr" )
+String		supportPrefix = .Module( 'kpohr' ).SupportPrefix()
+String		nexturl = .Url( this.fArgs.QUERY_STRING )
+Assoc		attr = Assoc{	'CurrentPrimaryKey':'Attr_RecordID', \
+							'DictionaryID':47000, \
+							'DictionaryTableName':'KPO_HR_Persons_Main', \
+							'DisplayName':'Person', \
+							'FixedRows':true, \
+							'ID':4, \
+							'MaxRows':1, \
+							'NumRows':1, \
+							'Required':true, \
+							'Search':true, \
+							'Type':600}
+Dynamic PersonID = Undefined
+Dynamic cache = $LLIApi.CacheUtil.Load( .fPrgCtx, .fArgs.cacheID )
+if cache.OK
+	PersonID = cache.objectValue.PersonID
+end
+;;}
+<div><p>This field is <b>optional</b>. It helps you fill in the basic attributes in the next step.<p></div>
+;;call <.ModHTMLPrefix( "kpodictionaries" ) + "attr/dictAttr.html">( prgCtx, request, Undefined, Undefined, attr, PersonID, "PersonID", false )
+
+<!-- End File: kpohr/SelectEmployeeFromPAS.html -->
+;;end

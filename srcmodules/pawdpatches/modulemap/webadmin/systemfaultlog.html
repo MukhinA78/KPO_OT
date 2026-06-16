@@ -1,0 +1,374 @@
+`%L.DocType()`
+`%L.HTMLTag()`
+	<!-- File: webadmin/systemfaultlog.html -->
+	<!-- RequestHandler: admin.systemfaultlog -->
+	<!-- PATCHED in PAWDPATCHES -->
+
+	;Assoc		aVal
+	;Assoc		buttonOptions
+	;Assoc		options
+	;Assoc		rowAssoc
+	;Assoc 		radioChildOptions1
+	;Assoc 		radioChildOptions2
+	;Assoc		eventSort
+	;List 		sortKey
+	;List 		sortKeys
+	;List		columnNames
+	;List		rowValues
+	;List		values
+	;List 		radioOptions
+	;Record		rec
+	;String 	dateSort
+	;String 	severitySort
+
+	;String		url = .URL()
+	;Assoc		data = .fData
+	;Integer	pageNum = data.page_num
+	;Integer	totalNoPages = data.page_total
+	;Boolean	hasRecords = Length( data.fault_recs ) > 0
+	;String		img = .Img()
+	;String		htmlPrefix = .HTMLPrefix()
+	;Boolean 	noneFilterSelected = IsUndefined( data.severity_level_filter ) && IsUndefined( data.eventtype_level_filter )
+	;Boolean 	severitySelected = IsDefined( data.severity_level_filter )
+	;Boolean 	eventTypeSelected = IsDefined( data.eventtype_level_filter )
+
+	<head>
+
+		//Style Support
+		`%L.Styles()`
+
+		<title>`[WEBADMIN_HTMLLABEL2.SystemEventReport]`</title>
+		<script>
+			function doPrev( theObject )
+			{
+				;if ( pageNum != 1 )
+
+					theObject.form.pageNum.value = `pageNum - 1` ;
+
+				;end
+			}
+
+			function doNext( theObject )
+			{
+				;if ( pageNum != totalNoPages )
+
+					theObject.form.pageNum.value = `pageNum + 1`;
+
+				;end
+			}
+
+			function doExport( theObject )
+			{
+
+				var downloadDiv = $( '<iFrame class="modalIframe" src="?func=admin.SystemFaultExport" name="SystemFaultExport" id="SystemFaultExportModal" scrolling="no"></iFrame>' );
+				downloadDiv.dialog({
+						modal: true,
+						title: "`[WEBADMIN_HTMLLABEL2.SystemEventLogGenerationProgress]`",
+						resizable: false,
+						width: 700,
+						open: function ()
+						{
+							$( this ).css( 'background-color', "#F7F8F8" );
+							$(".ui-dialog").css( 'font-size', '11px');
+							$(".ui-dialog").css( 'font-family', 'Tahoma,Verdana,Geneva,Arial,Helvetica,sans-serif');
+							$(".modalIframe").css( 'width', '675px');
+							$(".modalIframe").css( 'height', '200px');
+						},
+						close: function(event, ui){
+							$( this ).dialog( "destroy" ).remove();
+						}
+					});
+				downloadDiv.dialog('open');
+				return false;
+			}
+
+			function doFilter( theObject )
+			{
+				if ( ( theObject.form.severityLevelFilter.value != "`( IsDefined( data.severity_level_filter ) ) ? data.severity_level_filter : 0`" ) || ( theObject.form.sortDir.value != "`data.sort_field`" ) )
+				{
+					// Filter changed, reset page number
+					theObject.form.pageNum.value = 1;
+				}
+				theObject.form.submit();
+			}
+
+		</script>
+	</head>
+
+	<body onload="onLoadFunction()">
+		;;call <.ModHTMLPrefix() + 'masthead.html'>( [WEBADMIN_HTMLLABEL2.SystemEventReport] )
+
+		;options = Assoc{ 'type' : 'FormStart',
+		;				  'id' : 'systemFault',
+		;				  'submit' : TRUE,
+		;				  'name' : 'systemFault',
+		;				  'func' : 'admin.systemfaultlog',
+		;				  'nextURL' : url + '?func=admin.SystemMonitoring' }
+		`%L.HTMLControl( options )`
+
+		;options = Assoc{
+		;			 'type' : 'Hidden',
+		; 			 'values' : { Assoc{ 'name' : 'TotalNoRows', 'id' : 'TotalNoRows', 'value' : data.total },
+		;						  Assoc{ 'name' : 'pageNum', 'id' : 'pageNum', 'value' : pageNum }
+		; }}
+		`%L.HTMLControl( options )`
+
+		`%L.HTMLControl( Assoc{ 'type':'GridStart' } )`
+
+			`%L.HTMLControl( Assoc{ 'type' : 'GridSectionStart' } )`
+
+				`%L.HTMLControl( Assoc{ 'type' : 'GridSectionTitleBar', 'label' : [WEBSBROKER_HTMLLABEL.DisplayOptions_] } )`
+
+				;if ( hasRecords )
+
+				`%L.HTMLControl( Assoc{ 'type' : 'GridFieldStart' } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridLabelCell", "label": [WEBADMIN_HTMLLABEL.Filters] } )`
+
+					`%L.HTMLControl( Assoc{ 'type':'GridCellStart' } )`
+
+						//Severity Filter list
+						;values = {}
+						;eventSort = Assoc.CreateAssoc()
+
+						;for rec in data.severity_filter
+
+						;	aVal = Assoc{
+						;					'value' : rec.Label,
+						;					'id' : Str.Format( 'severity_filter_%1', rec.Severity ),
+						; 					'key' : rec.Severity,
+						;					'selected' : severitySelected ? data.severity_level_filter == rec.Severity : FALSE
+						;					}
+						;	eventSort.( rec.Severity ) = aVal
+						;end
+
+						;values = Assoc.Items( eventSort )
+
+						;if ( !severitySelected )
+
+						;	values[ 1 ].selected = TRUE
+						;end
+
+						;	radioChildOptions1 = Assoc{
+						;			'type' : 'Select',
+						;			'id' : 'severityLevel',
+						;			'name' : 'severityLevelFilter',
+						;			'values' : values }
+
+
+
+						//Event Type Filter list
+						;values = {}
+						;eventSort = Assoc.CreateAssoc()
+
+						;for rec in data.eventtype_filter
+
+						;	aVal = Assoc{
+						;					'value' : rec.Label,
+						;					'id' : Str.Format( 'eventtype_filter_%1', rec.FaultID ),
+						; 					'key' : rec.FaultID,
+						;					'selected' : eventTypeSelected ? data.eventtype_level_filter == rec.FaultID : FALSE
+						;					}
+						;	eventSort.( rec.Label ) = aVal
+						;end
+
+						;values = Assoc.Items( eventSort )
+
+						;if ( !eventTypeSelected )
+
+						;	values[ 1 ].selected = TRUE
+						;end
+
+						;	radioChildOptions2 = Assoc{
+						;			'type' : 'Select',
+						;			'id' : 'eventTypeFilter',
+						;			'name' : 'eventTypeFilter',
+						;			'values' : values }
+
+						;radioOptions = {
+						;	Assoc{
+						;			'name': 'filterNone',
+						;			'id': 'filterNone',
+						;			'value': 'TRUE',
+						;			'title':[WEBADMIN_HTMLLABEL.None_],
+						;			'selected': noneFilterSelected },
+						;
+						;	Assoc{
+						;			'name': 'filterSeverity',
+						;			'id': 'filterSeverity',
+						;			'value': 'FALSE',
+						;			'title':[WEBADMIN_HTMLLABEL2.Severity] ,
+						;			'selected': severitySelected,
+						;			'children': { radioChildOptions1 } },
+						;
+						;	Assoc{
+						;			'name': 'filterEventType',
+						;			'id': 'filterEventType',
+						;			'value': 'FALSE',
+						;			'title':[WEBADMIN_HTMLLABEL2.EventType] ,
+						;			'selected': eventTypeSelected,
+						;			'children': { radioChildOptions2 } }
+						;}
+
+						;options = Assoc{ 'type' : 'RadioButtonGroup',
+						;			'disabled' : FALSE,
+						;			'groupName' : [WEBADMIN_HTMLLABEL.FilterOptions],
+						;			'id' : 'filterOptions',
+						;			'inline' : FALSE,
+						;			'name' : 'filterOptions',
+						;			'readonly' : FALSE,
+						;			'required' : FALSE,
+						;			'values' : radioOptions
+						;}
+						`%L.HTMLControl( options )`
+
+					`%L.HTMLControl( Assoc{ 'type':'GridCellEnd' } )`
+
+					`%L.HTMLControl( Assoc{ "type":"GridLabelCell", "label": [WEBADMIN_HTMLLABEL2.Sorting] } )`
+
+					`%L.HTMLControl( Assoc{ 'type':'GridCellStart' } )`
+
+							;sortKeys = { 	{ [WEBADMIN_HTMLLABEL2.EventDateDescending], 'desc_DateStamp' },
+							;				{ [WEBADMIN_HTMLLABEL2.EventDateAscending], 'asc_DateStamp' },
+							;				{ [WEBADMIN_HTMLLABEL2.SeverityDescending], 'desc_Severity' },
+							;				{ [WEBADMIN_HTMLLABEL2.SeverityAscending], 'asc_Severity' } }
+
+							;values = {}
+
+							;for sortKey in sortKeys
+							;	aVal = Assoc{
+							;					'value' : sortKey[1],
+							;					'id' : 'sort_' + sortKey[2],
+							; 					'key' : sortKey[2],
+							;					'selected' : data.sort_field == sortKey[2]
+							;					}
+							;	values += {aVal}
+							;end
+
+							;options = Assoc{
+							;				'type' : 'Select',
+							;				'label' : [WEBADMIN_HTMLLABEL2.SortBy] ,
+							;				'id' : 'sortDir',
+							;				'name' : 'sortDir',
+							;				'values' : values
+							;				}
+							`%L.HTMLControl( options )`
+
+						`%L.HTMLControl( Assoc{ 'type':'GridCellEnd' } )`
+
+						;dateSort = ""
+						;severitySort = ""
+						;if ( data.sort_key == 'DateStamp' )
+						;
+						; 	dateSort = data.sort_dir
+						;
+						;elseif( data.sort_key == 'Severity' )
+						;
+						; 	severitySort = data.sort_dir
+						;
+						;end
+
+						`%L.HTMLControl( Assoc{ 'type':'GridFieldEnd' } )`
+						`%L.HTMLControl( Assoc{ 'type':'GridSectionEnd' } )`
+
+						;buttonOptions = Assoc{ 'type' : 'FormButton',
+						;                       'id' : 'applyButton',
+						;                       'onClick' : 'doFilter',
+						;						'buttonClass'	: "button",
+						;						'buttonLabel' : [WEBSYSTEMOBJ_HTMLLABEL.Apply] }
+
+						;options = Assoc{ 'type' : 'FormCustomButtonBar',
+						;                 'grid' : TRUE,
+						;                 'children' : { buttonOptions } }
+
+						`%L.HTMLControl( options )`
+
+			;end
+
+			`%L.HTMLControl( Assoc{ 'type':'GridSectionEnd' } )`
+
+			`%L.HTMLControl( Assoc{ 'type':'GridSectionStart' } )`
+
+				`%L.HTMLControl( Assoc{ 'type' : 'GridSectionTitleBar', 'label' : [WEBADMIN_HTMLLABEL2.Results] + ' ' + Str.Format( [WEBADMIN_HTMLLABEL2.Page1Of2], pageNum, totalNoPages ) } )`
+
+				`%L.HTMLControl( Assoc{ 'type' : 'GridFieldStart' } )`
+
+					`%L.HTMLControl( Assoc{ 'type':'GridCellStart' } )`
+
+						;columnNames = {
+						; // Patched: adding RowIDNum
+						;	Assoc{ 'type' : StringType, 'value' : 'RowIDNum', 'displayname' : 'RowIDNum', 'width' : 12, 'align' : 'center' },
+						;	Assoc{ 'type' : StringType, 'value' : 'Date', 'displayname' : [WEBADMIN_HTMLLABEL2.EventDate], 'width' : 12, 'align' : 'left' },
+						;	Assoc{ 'type' : StringType, 'value' : 'SeverityLabel', 'displayname' : [WEBADMIN_HTMLLABEL2.Severity], 'width' : 8, 'align' : 'center' },
+						;	Assoc{ 'type' : StringType, 'value' : 'FaultName', 'displayname' : [WEBADMIN_HTMLLABEL2.EventType], 'width' : 20, 'align' : 'center' },
+						;	Assoc{ 'type' : StringType, 'value' : 'InstanceID', 'displayname' : [WEBADMIN_HTMLLABEL2.Instance], 'width' : 14, 'align' : 'left' },
+						;	Assoc{ 'type' : IntegerType, 'value' : 'ThreadIndex', 'displayname' : [WEBADMIN_HTMLLABEL2.Thread], 'width' : 8, 'align' : 'center' },
+						;	Assoc{ 'type' : StringType, 'value' : 'Details', 'displayname' : [WEBADMIN_HTMLLABEL.Details], 'align' : 'left' }
+						;}
+
+						;for rec in data.fault_recs
+							; // Patched: adding RowIDNum
+							;rowAssoc = Assoc{
+							;	'RowIDNum' : Str.Format('<a href="/otcs/cs.exe?func=pawdadminpatches.SystemFaultReview&RowIDNum=%1">%1</a>',rec.RowIDNum),
+							;	'SeverityLabel' :rec.SeverityLabel,
+							;	'FaultName' :	rec.FaultName,
+							;	'Date' :$WebDsp.HTMLPkg.FormatDateTimeWithSeconds( rec.DateStamp, .fTZOffset ),
+							;	'InstanceID' : rec.InstanceID,
+							;	'ThreadIndex' : rec.ThreadIndex,
+							;	'Details' : Str.Join( rec.Details, "<br>" )
+							;}
+							;rowValues = { @rowValues, rowAssoc }
+
+						;end
+
+						;options = Assoc{
+						;	'type' : 'DataTable',
+						;	'id' : 'SystemEventListing',
+						;	'width' : '100',
+						;	'columns' : columnNames,
+						;	'values' : rowValues }
+						`%L.HTMLControl( options )`
+
+			`%L.HTMLControl( Assoc{ 'type':'GridCellEnd' } )`
+
+			`%L.HTMLControl( Assoc{ 'type':'GridFieldEnd' } )`
+
+			`%L.HTMLControl( Assoc{ 'type':'GridSectionEnd' } )`
+
+						;options = Assoc{ 'type' : 'FormCustomButtonBar',
+						;                 'grid' : TRUE,
+						;                 'children' : {} }
+
+						;buttonOptions = Assoc{ 'type' : 'FormPreviousButton',
+						;                       'id' : 'previousButton',
+						;                       'disabled' : ( pageNum == 1 ),
+						;                       'onClick' : 'doPrev' }
+						;options.children = { buttonOptions }
+
+						;buttonOptions = Assoc{ 'type' : 'FormNextButton',
+						;                       'id' : 'nextButton',
+						;					    'disabled' : ( pageNum == totalNoPages ),
+						;                       'onClick' : 'doNext' }
+						;options.children = { @options.children, buttonOptions }
+
+						;buttonOptions = 	Assoc{
+						;			'type'			: 'FormButton',
+						;			'id'			: 'downloadButton',
+						;			'buttonClass'	: 'button',
+						;			'buttonLabel'	: [WEBADMIN_HTMLLABEL2.DownloadAll],
+						;			'disabled'		: !hasRecords,
+						;			'onClick'		: 'doExport' }
+						;options.children = { @options.children, buttonOptions }
+
+						;buttonOptions = Assoc{ 'type' : 'FormCancelButton',
+						;                       'id' : 'cancelButton' }
+						;options.children = { @options.children, buttonOptions }
+						`%L.HTMLControl( options )`
+
+		`%L.HTMLControl( Assoc{ 'type' : 'FormEnd' } )`
+		`%L.HTMLControl( Assoc{ 'type':'GridEnd' } )`
+
+		;;call <.ModHTMLPrefix() + "adminfoot.html">()
+	</body>
+	<!-- End File: webadmin/systemfaultlog.html -->
+</html>

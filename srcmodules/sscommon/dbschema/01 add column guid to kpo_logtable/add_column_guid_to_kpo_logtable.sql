@@ -1,0 +1,1 @@
+ALTER TABLE kpo_logtable ADD guid nvarchar(64) NULL;

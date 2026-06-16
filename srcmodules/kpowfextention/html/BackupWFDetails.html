@@ -1,0 +1,136 @@
+;String		img					= .Img()
+;String		urlPrefix			= .Url()
+;String 	htmlPrefix			= .HTMLPrefix()
+;Record rec
+<style type="text/css">
+   .container {
+	  display: grid;
+	  grid-template-columns: 1fr 1fr 1fr;
+	}
+	.container > div {
+	  margin-right: 20px;
+	}
+	fieldset {
+        border: 1px solid lightgray;
+
+    }
+	legend {
+		padding: 5px 10px;
+		font-size: 1.5em;
+	}
+ </style>
+<div class="container">
+	<div>
+		<fieldset><legend>Main</legend>
+		<table class="tightTable tblForeground tblBackground">
+			<tr>
+				<td class="label">WF ID</td>
+				<td>`.fData.WorkID`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Title</td>
+				<td>`.fData.Title`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Initiated date</td>
+				<td>`Date.DateToString(.fData.DateInitiated, "%d.%m.%Y %H:%M:%S")`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Initiated user</td>
+				<td>`.fData.InitiatedUserName`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Deleted date</td>
+				<td>`Date.DateToString(.fData.DeletedDate, "%d.%m.%Y %H:%M:%S")`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Deleted user</td>
+				<td>`.fData.DeletedUserName`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			<tr>
+				<td class="label">Last status</td>
+				<td>`.fData.LastStatus`</td>
+			</tr>
+			<tr class="horizontalCellDivider">
+				<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+			</tr>
+			;if IsFeature(.fData, "additionalInfo") && IsDefined(.fData.additionalInfo)
+				;Assoc additionalInfo = Str.StringToValue(.fData.additionalInfo)
+				;String key
+				;for key in Assoc.Keys(additionalInfo)
+					<tr>
+						<td class="label">`Str.ReplaceAll(key, "_", " ")`</td>
+						<td>`additionalInfo.(key)`</td>
+					</tr>
+					<tr class="horizontalCellDivider">
+						<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+					</tr>
+				;end
+			;end
+		</table>
+		</fieldset>
+		
+	</div>
+	<div>
+	<fieldset><legend>Attributes</legend>
+		<table class="tightTable tblForeground tblBackground">
+			;for rec in .fData.attributes
+				<tr>
+					<td class="label">`rec.AttrName`</td>
+					<td>`rec.DisplayValue`</td>
+				</tr>
+				<tr class="horizontalCellDivider">
+					<td class="valueHorizontalDivider" colspan="2"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+				</tr>
+			;end
+		</table>
+	</fieldset>
+	</div>
+</div>
+
+<fieldset><legend>Steps</legend>
+	<table class="tightTable tblForeground tblBackground">
+		<tr>
+			<td class="label">Step</td>
+			<td class="label">Date ready</td>
+			<td class="label">Date done</td>
+			<td class="label">Performer</td>
+			<td class="label">Disposition</td>
+			<td class="label">Comments</td>
+		</tr>
+		<tr class="horizontalCellDivider">
+			<td class="valueHorizontalDivider" colspan="6"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+		</tr>
+	;for rec in .fData.SubWorkTask
+		<tr class="row">
+			<td>`rec.Title`</td>
+			<td>`IsDefined(rec.DateReady)? Date.DateToString(rec.DateReady, "%d.%m.%Y %H:%M:%S") : ''`</td>
+			<td>`IsDefined(rec.DateDone)? Date.DateToString(rec.DateReady, "%d.%m.%Y %H:%M:%S") : ''`</td>
+			<td>`rec.Performer`</td>
+			<td>`rec.Disposition`</td>
+			<td>`%Lrec.Comments`</td>
+		</tr>
+		<tr class="horizontalCellDivider">
+			<td class="valueHorizontalDivider" colspan="6"><img height="1" alt="" src="/img/tbl-divider-hor.gif" width="3" border="0"></td>
+		</tr>
+	;end
+	</table>
+</fieldset>

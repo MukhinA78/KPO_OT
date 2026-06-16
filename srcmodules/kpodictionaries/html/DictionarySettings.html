@@ -1,0 +1,92 @@
+<html>
+;String	img = .Img()
+;String	urlPrefix = .Url()
+;String htmlPrefix = .HTMLPrefix()
+;String	nextUrl = urlPrefix + "?func=admin.index"
+;String	webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+<head>
+	`%L.Styles()`
+	<title>`[KPODICTIONARIES.HeaderSettings]`</title>
+</head>
+<script type="text/javascript">
+
+	function IsJsonString(str){
+		
+		try {
+				JSON.parse(str);
+			} catch (e) 
+			{
+				return false;
+			}
+		return true;
+	}
+	function pmedocs_dict_installDBS(){
+		
+		var answer = confirm("\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0441\u0445\u0435\u043C\u0443 \u0431\u0430\u0437\u044B \u0434\u0430\u043D\u043D\u044B\u0445?");
+		if (answer){
+			
+			$.ajax	({
+				type: "POST",
+				url: "`.Url()`",
+				data: "func=kpodictionaries.installdbs",
+				success: function(result){
+					
+					if ( IsJsonString( result ) ){
+						
+						var res = JSON.parse(result);
+						if ( res.OK )
+							alert( "`[KPODICTIONARIES.installSuccess]`" );
+						else
+							alert( "Error. " + res.errMsg );
+					} else {
+				
+						alert( "ERROR. Parse result." );
+					}
+				},
+				error: function(result){
+					
+					alert( "ERROR. Parse result." );
+				}
+			});
+		} else {
+			//some code
+		}
+	}
+	function pmedocs_dict_dropDBS(){
+		var answer = confirm("\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0441\u0445\u0435\u043C\u0443 \u0431\u0430\u0437\u044B \u0434\u0430\u043D\u043D\u044B\u0445?");
+		if (answer){
+			$.ajax	({
+				type: "POST",
+				url: "`.Url()`",
+				data: "func=kpodictionaries.dropdbs",
+				success: function(result){
+					
+					if ( IsJsonString( result ) ){
+					
+						var res = JSON.parse(result);
+						if ( res.OK )
+							alert( "`[KPODICTIONARIES.dropSuccess]`" );
+						else
+							alert( "Error. " + res.errMsg );
+					} else {
+					
+						alert( "ERROR. Parse result." );
+					}
+				}
+			});
+		} else {
+			//some code
+		}
+	}
+</script>
+
+<body>
+<!-- File: kpodictionaries/DictionarySettings.html -->
+;;call <webAdminPrefix + 'masthead.html'>( [KPODICTIONARIES.HeaderSettings] )
+
+<input type="button" name="installDBS" id="instalDBSID" value="`[KPODICTIONARIES.installDBS]`" onclick="pmedocs_dict_installDBS()"/>
+<input type="button" name="dropDBS" id="dropDBSID" value="`[KPODICTIONARIES.dropDBS]`"  onclick="pmedocs_dict_dropDBS()"/>
+;;call <webAdminPrefix + "adminfoot.html">
+<!-- End File: kpodictionaries/DictionarySettings.html -->
+</body>
+</html>

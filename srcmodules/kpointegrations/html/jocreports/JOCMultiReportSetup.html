@@ -1,0 +1,34 @@
+;;oscript{
+String		img					= .Img()
+String		urlPrefix			= .Url()
+String 		htmlPrefix			= .HTMLPrefix()
+String		calHTML				= $Kernel.ModuleSubsystem.GetItem("kpointegrations").HTMLPrefix()
+Assoc 		sampleAssoc		= Assoc{'1001':	Assoc{	'categories':{123,456,789},  \
+														'columns':{'Year','Project Name','Document Type'}, \
+														'filters':{'Year','Month','Document Type'}}}
+;;}
+;/*
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.common.min.css" />
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/kendoui/styles/kendo.silver.min.css" />
+<link rel="stylesheet" href="`img`kpointegrations/jocreports/jocreports.css" />
+<script src="`img`sscommon/js/libs/kendoui/js/kendo.all.min.js"></script>
+<script src="`img`sscommon/js/libs/kendoui/js/jszip.min.js"></script>
+<script src="`img`kpointegrations/jocreports/jocMultiReportsSetup.js"></script>
+;*/
+<form name="SettingsForm" method="post">
+<input type="HIDDEN" name="func" value="kpointegration.JOCMultiReportSetupUpdate">
+<input type="HIDDEN" name="nextURL" value="/otcs/livelink.exe?func=kpointegration.JOCMultiReportSetup">
+	<h4>Description:</h4>
+	`%L[KPOINTEGRATIONS.JocMultiReportDescr]`
+	<textarea name="configData" rows="8" style="width:100%;" placeholder="Sample: `Str.String(sampleAssoc)`">`.fData`</textarea><br>
+	<input type="submit" value="Save">
+</form>
+
+<script>
+
+	var	gv = {
+		urlPrefix:"`urlPrefix`",
+		imgPrefix:"`img`"
+	};
+	
+</script>

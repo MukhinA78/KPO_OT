@@ -1,0 +1,136 @@
+
+;String		img = .Img()
+;String		urlPrefix = .Url()
+;String		htmlPrefix = .HTMLPrefix()
+;String		nextUrl = urlPrefix + "?func=admin.index"
+;String		webAdminPrefix = .ModHTMLPrefix( "webadmin" )
+;Dynamic	existsClassifications = .fExistsClassifications
+;Dynamic	existsCategories = .fExistsCategories
+;Object		prgCtx	 = $sscommon.Utils.GetAdminPrgCtx()
+;Object		usession = prgCtx.USession().fSession
+;Integer	writePerms = $PSee | $PSeeContents | $PModify | $PEditAtts | $PCreateNode | $PRemoveNode | $PDeleteVersions | $PDelete | $PCheckout
+;Integer	readPerms = $PSee | $PSeeContents
+
+
+<link rel="stylesheet" type="text/css" href="`img`sscommon/js/libs/custom/mavAngularDirectives.css" />
+<link rel="stylesheet" type="text/css" href="`img`kpojoc/settings/settings/app.css" />
+;//for pretty view
+<center>
+	<div ng-app="myApp" ng-controller="MainCtrl as mainCtrl" style="width:90%;">
+		<div class="tabbedPanels" style="width:100%;">
+			<ul class="tabs">
+				<li><a	class="active"
+						id="JOCResolutionsPanel"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'JOCResolutionsPanel' )">
+					JOC Resolutions
+				</a></li>
+				<li><a	id="ConComPanel"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'ConComPanel' )">
+					ConCom
+				</a></li>
+				<li><a 	id="OpComPanel"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'OpComPanel' )">
+					OpCom
+				</a></li>
+				<li><a 	id="CommonSettingsPanel"
+						href="javascript:void(0)"
+						ng-click="tabClick( 'CommonSettingsPanel' )">
+					Common settings
+				</a></li>
+			</ul>
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+						<tr><td class="tblBackground" style="margin:0px;padding:0px;">
+							<table border="0" cellspacing="1" cellpadding="0" width="100%">
+								<tr><td class="tblForeground">
+			<div	class="panelContainer"
+			 		style="overflow-x:hidden;overflow-y:auto;width:100%;"
+			 		ng-style="style()"
+			 		maincontent>
+					
+				<div 	id="c_JOCResolutionsPanel"
+						ng-include
+						src="'`img`kpojoc/settings/settings/partial_view/JOCResolutions.html'"
+						class="panel">
+				</div>
+				
+				<div 	id="c_ConComPanel"
+						ng-include
+						src="'`img`kpojoc/settings/settings/partial_view/ConCom.html'"
+						class="panel hidden">
+				</div>
+				
+				<div 	id="c_OpComPanel"
+						ng-include 
+						src="'`img`kpojoc/settings/settings/partial_view/OpComPanel.html'"
+						class="panel hidden">
+				</div> 
+				
+				<div 	id="c_CommonSettingsPanel"
+						ng-include 
+						src="'`img`kpojoc/settings/settings/partial_view/CommonSettingsPanel.html'"
+						class="panel hidden">
+				</div>
+			</div>
+			</td></tr></table></td></tr></table>
+		</div>
+	</div>
+	<iframe src="`.Url()`?func=kpointegration.empty" style="display:none;"> </iframe>
+</center>
+<script>
+
+	var gv_vars = {
+		modStylesPrefix : "`.ModStylesPrefix()`",
+		urlPrefix : "`urlPrefix`",
+		img: "`img`",
+		controllerInstances : {},
+		existsEmailTemplates : `%LWeb.ToJSON( .fExistsEmailTemplates )`,
+		existsClassifications : `%LWeb.ToJSON( existsClassifications )`,
+		existsWFMaps : `%LWeb.ToJSON( .fExistsWFMaps )`,
+		tr:{
+			Save:"`[SSCOMMON.Save]`",
+			MainResolutionsFolder:"`[KPOJOC.MainResolutionsFolder]`",
+			tempForDraftFolder:"`[KPOJOC.tempForDraftFolder]`",
+			tempForExecutedFolder:"`[KPOJOC.tempForExecutedFolder]`",
+			YearFolderTemplate:"`[KPOJOC.YearFolderTemplate]`",
+			ResolutionFolderTemplate:"`[KPOJOC.ResolutionFolderTemplate]`",
+			YearAttr:"`[KPOJOC.YearAttr]`",
+			Category:"`[KPOJOC.Category]`",
+			Attribute:"`[KPOJOC.Attribute]`",
+			StatusValueForDraft:"`[KPOJOC.StatusValueForDraft]`",
+			StatusValueForApproved:"`[KPOJOC.StatusValueForApproved]`",
+			StatusValueForExecuted:"`[KPOJOC.StatusValueForExecuted]`",
+			StatusValueForWithdrawn:"`[KPOJOC.StatusValueForWithdrawn]`",
+			StatusValueForRejected:"`[KPOJOC.StatusValueForRejected]`",
+			StatusValueForOpen:"`[KPOJOC.StatusValueForOpen]`",
+			StatusValueForClosed:"`[KPOJOC.StatusValueForClosed]`",
+			TitleAttr:"`[KPOJOC.TitleAttr]`",
+			ClassificationAllowingAddingAttachments:"`[KPOJOC.ClassificationAllowingAddingAttachments]`",
+			ClassificationExecutedResolutions:"`[KPOJOC.ClassificationExecutedResolutions]`",
+			ClassificationExecutedAttachments:"`[KPOJOC.ClassificationExecutedAttachments]`",
+			ClassificationExecutedMaterials:"`[KPOJOC.ClassificationExecutedMaterials]`",
+			ClassificationDraftAttachments:"`[KPOJOC.ClassificationDraftAttachments]`",
+			ClassificationDraftSupportingMaterials:"`[KPOJOC.ClassificationDraftSupportingMaterials]`",
+			ClassificationApprovedResolutions:"`[KPOJOC.ClassificationApprovedResolutions]`",
+			StatusAttr:"`[KPOJOC.StatusAttr]`",
+			DocTypeAttr:"`[KPOJOC.DocTypeAttr]`",
+			StatusValueForRejected:"`[KPOJOC.StatusValueForRejected]`"
+		}
+	}
+
+</script>
+<script src="`img`sscommon\js\libs\jquery.cookie.js"></script> 
+<script src="`img`sscommon\js\libs\angular.min.js"></script>
+<script src="`img`sscommon\js\libs\angular-sanitize.js"></script>
+<script src="`img`sscommon\js\libs\lodash.min.js"></script>
+<script src="`img`sscommon\js\libs\bluebird.js"></script>
+<script src="`img`sscommon\js\libs\custom\mavAngularDirectives.js"></script>
+
+<script src="`img`kpojoc\settings\settings\app.js"></script>
+
+<script src="`img`kpojoc\settings\settings\partialCtrls\JOCResolutionsCtrl.js"></script>
+<script src="`img`kpojoc\settings\settings\partialCtrls\ConComPanelCtrl.js"></script>
+<script src="`img`kpojoc\settings\settings\partialCtrls\OpComPanelCtrl.js"></script>
+<script src="`img`kpojoc\settings\settings\partialCtrls\CommonSettingsCtrl.js"></script>

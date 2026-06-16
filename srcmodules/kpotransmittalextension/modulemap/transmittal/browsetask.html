@@ -1,0 +1,627 @@
+	<!-- File: kpotransmittalextension::transmittal/browsetask.html -->
+	<!-- Request Handler: ll -->
+
+	;Boolean	canCreateObject
+	;Record		rec
+	;Assoc		user
+	;Object		accept
+	;Boolean	acceptorOnly
+	;Object		webNode
+	;Dynamic	component
+	;String		milestoneStr
+	;Dynamic	x, countUser
+	;Assoc		displayParams
+	;Object		open
+
+	;String     img = .IMG()
+	;Assoc		data = .fResponse.data
+	;Object		prgCtx = .fPrgCtx
+	;Record		request = .fRequest
+	;String		htmlPrefix = .HtmlPrefix()
+	;String		modSupport = data.supportPrefix
+	;String		urlPrefix = .URL()
+	;DAPINODE	node = request.Node
+	;Dynamic	extendedData = node.pExtendedData
+	;//Scheduler.DebugBreak()
+	;Object		inboxUtil = $Inbox.InboxUtil
+	;Object		lliapi = $LLIAPI
+	;Object		formatPkg = lliapi.FormatPkg
+	;Object		usersPkg = lliapi.UsersPkg
+
+	;String		webdocSupport = $Kernel.ModuleSubsystem.GetItem( "webdoc" ).SupportPrefix()
+
+	;String		disabled = "DISABLED"
+
+	;Boolean	fulledit = data.FullEdit
+	;Boolean	partialEdit = data.PartialEdit
+	;Boolean	isAssignee = data.isAssignee
+	;Boolean	noApplet = $Webll.WebUtils.NoJavaInHTML( prgCtx )
+	;Boolean 	trueUser = false
+	;Boolean 	isEDPMAdmin = false
+	;Assoc		guiComponents = data.GUIComponents
+	;Assoc		args = data.headerArg
+	;Record		coversheet	= data.coversheet
+
+	;Integer	assignedTo = ( 1 == data._AssignedNum ) ? data._AssignedTo[ 1 ].ID : undefined
+
+	;String		currentURL = Web.Escape( $WebDsp.HTMLPkg.ArgsToURL( request ) )
+
+
+	;canCreateObject = ( Length( data.createObjects ) > 0 )
+
+	;if IsUndefined( extendedData )
+		;extendedData = Assoc.CreateAssoc()
+	;end
+
+	;if ( node.pExAtt1 == '1' )
+		;acceptorOnly = TRUE
+	;else
+		;acceptorOnly = FALSE
+	;end
+
+	;if isDefined(data.acktype)	// if ack type isn't none
+	;	if isUndefined(data.ack.acknowledgement) || ( (data.ack.acknowledgement) == 0 )// if not ack'ed
+	;		disabled = ""
+	;	end
+	;end
+	
+	;//Scheduler.DebugBreak()
+	;Object	lltasklist	= $LLIAPI.LLNodeSubsystem.GetItem( $TypeTaskList )
+	;Object	lltranstask = $LLIAPI.LLNodeSubsystem.GetItem( $TypeTransmittalTask )
+	//filling types of task in data for document panel
+	;Assoc res = $KPOTRANSMITTALEXTENSION.Utils.CheckAdditionalButtons (prgCtx, lltasklist, lltranstask, node)
+	;if isFeature(res, "showStatusCodesButtons") 
+		;data.isApprovalTask = res.showStatusCodesButtons 
+	;end
+	;if isFeature(res, "showConsolidateButton") 
+		;data.isConsolidateTask = res.showConsolidateButton 
+	;end
+
+	;//Scheduler.DebugBreak()
+	//cheking current user and Assigned user's
+	;for countUser in data._AssignedTo
+		;if countUser.ID == prgCtx.fUserID
+			;assignedTo = countUser.ID
+			;trueUser = true
+		;end
+	;end
+	;//scheduler.debugbreak() 
+	//is Admin PM by  current user?
+	;res = $KPOTRANSMITTALEXTENSION.Utils.CheckUserOnEDPMAdmin (prgCtx)
+	;if res.ok
+		;isEDPMAdmin = true
+	;end
+	;if IsUnDefined(node.pDateStarted)
+		;if (node.pDateDue > Date.Now())
+			;node.pDateStarted = Date.Now()
+		;else
+			;node.pDateStarted = node.pDateDue-1
+		;end
+	;end
+
+	;List listEDPMUsers = {request.prgCtx.fUserID}
+	;res = $KPOTRANSMITTALEXTENSION.Utils.GetEDPMUsersList (prgCtx)
+	;if res.ok
+		;listEDPMUsers = res.userslist
+	;end
+
+	;//TL End
+
+	<SCRIPT LANGUAGE="JavaScript1.2">
+		
+		var	isDirty = false, isShow = false;
+		var	needSubmitActions = false
+		var d, docs = `%LWeb.ToJSON( data.transmittaldocuments )`;
+		var consolidatedRes = '\n';
+		
+		for ( d of docs ){
+			consolidatedRes += d.Name + '\n' ;
+		//if ($(this).val() == '' );
+			}
+		
+		function getConsolidateValue(){
+			var res = '\n';
+			var rows = $('tr[class^="browseRow"]');
+			rows.each( function() {
+				var row = $(this).children('.browseItemDate, .browseItemName');
+				
+				row.each( function() {
+					var col = this;
+					var elements = $(this).children('.statusCode')
+					elements.each( function() {
+						var v = $(this).val();
+						if( !v ) {
+							var i = 0;
+							row.each( function() {
+								if( this.className ) {
+									
+									var hrefs = $( this ).children('a');
+									if( hrefs.length > 0 && i == 0 ){
+										console.log("-------------", $( hrefs[0] ).html() );
+										res += $( hrefs[0] ).html() + '\n';
+										i++;
+									}
+								}
+							});
+						}
+					} );
+				} );
+			});
+			return res;
+		}
+		
+		//TL
+		function doFinish( theForm ) {
+			$('.statusCode').each(function() {
+				if ($(this).val() == '' && !isShow) {
+					isShow = true;
+					alert('Please fill Status Codes for documents: ' + getConsolidateValue() );
+				}
+			});
+			if( !isShow ) {
+				var estatuses  = $('select[name="Status"]');
+				$('select[name="Status"]').val('-1');
+				doSubmit( theForm );		
+			}
+			isShow = false;
+		}
+
+		function doApprove(taskId, docName) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setApproveMark',
+				data: { 
+					taskId: taskId,
+					docName: docName
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+					alert(msg.errMsg);	 			
+				}
+				else {
+					window.location.reload()
+					//$(document.getElementById(docName + 'A')).parent().parent().html('<img src="`img`checkgrey.gif">')
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+
+		function doUpdateTaskStatus(id, status) {
+			$.ajax({
+				url: baseURL + '?func=kpotransext.setTaskStatus',
+				data: {
+					id: id,
+					status: status
+				}
+			})
+			.done(function( msg ) {
+				if (!msg.ok) {
+					console.log(msg);
+				}
+			})
+			.fail(function(err) {
+				console.log(err);
+			});	
+		}
+		$(document).ready(function(){
+
+			getConsolidateValue();
+			if ($('select[name="Status"]').val() == 0) {
+				$('select[name="Status"]').val(1);
+				doUpdateTaskStatus(`node.pID`, 1);
+			}
+		});
+		//TL End
+		
+		function doSubmit( theForm )
+		{
+			if ( needSubmitActions )
+			{
+				if ( submitActions( theForm ) )
+				{
+					theForm.submit()
+				}
+			}
+			else
+			{
+				theForm.submit()
+			}
+		}
+
+		function markDirty()
+		{
+			isDirty = true
+		}
+
+		function anyChanged()
+		{
+			if ( isDirty )
+			{
+				if (confirm("`%D[WebDoc_HTMLLabel.ConfirmDiscard]`"))
+				{
+					return true
+				}
+				else
+				{
+					return false
+				}
+			}
+
+			return true
+		}
+
+		function unselectList()
+		{
+			document.BrowseTaskForm.AssignedTo.selectedIndex = -1;
+			document.BrowseTaskForm.AssignedTo.blur();
+		}
+
+	</SCRIPT>
+	//;scheduler.debugbreak()
+
+	<FORM NAME="BrowseTaskForm" ACTION="`urlPrefix`" METHOD="post" ENCTYPE="multipart/form-data">
+
+		;//TL
+		<INPUT TYPE="HIDDEN" NAME="isApprovalTask" VALUE="`data.isApprovalTask`">
+		<INPUT TYPE="HIDDEN" NAME="isConsolidateTask" VALUE="`data.isConsolidateTask`">
+		<INPUT TYPE="HIDDEN" NAME="_AssignedTo" VALUE="`data._AssignedTo`">
+		<INPUT TYPE="HIDDEN" NAME="TLbrowsetask" VALUE=1> 
+		;//TL End
+		
+		<INPUT TYPE="HIDDEN" NAME="func" VALUE="ll">
+		<INPUT TYPE="HIDDEN" NAME="objId" VALUE="`node.pID`">
+		<INPUT TYPE="HIDDEN" NAME="objAction" VALUE="BrowseTask2_`fullEdit?'FullEdit':'PartialEdit'`">
+		;if IsFeature( request, "nextURL" )
+			<INPUT TYPE="HIDDEN" NAME="nextURL" VALUE="`request.nextURL`">
+		;end
+
+		;//********************[ START MULTILINGUAL EDITOR ]************************************
+		;//
+		;//	The call to multilingualeditor.html MUST occur within the <form> tag
+		;//	so that the multilingual data is included on submit.
+		;//
+		;//	All input or textareas that you need to use the multilingual editor
+		;// 	must be assigned the class "multilingual"
+		;//	NOTE: an HTML element can contain more than one class. Simply
+		;//	use a space to delimit them ie. <input name="myname "class="myclass multilingual" />
+		;//
+		; if ( IsFeature( data, "multilingual" ) && IsDefined( data.multilingual ) )
+			;;call <htmlPrefix + "multilingualeditor.html">( data.multilingual )
+		; end
+		;//
+		;//********************[ END MULTILINGUAL EDITOR ]************************************
+
+			;;call <htmlPrefix + "box.html">( "BEGIN" )
+				;displayParams.class = 'tblForeground'
+				;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+					<TABLE WIDTH="100%" CELLSPACING="0" CELLPADDING="0" BORDER="0">
+						<TR>
+							<TD CLASS="label" NOWRAP>
+								<LABEL FOR="Name">&nbsp;`[Task_HTMLLabel.Name_]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD>
+
+								;if fulledit
+
+									<INPUT CLASS="valueEditable multilingual" TYPE="TEXT" NAME="name" ID="name" SIZE="30" MAXLENGTH="255" VALUE="`node.pName`" ONCHANGE="markDirty()" />
+
+								;else
+
+									`node.pName`
+									<INPUT TYPE="hidden" ID="Name" NAME="Name" VALUE="`node.pName`" />
+
+								;end
+
+							</TD>
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+							<TD CLASS="label">
+								&nbsp;`[Task_HTMLLabel.AssignedTo_]`
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" NOWRAP>
+								;//TEM 21.07.2023 start
+								;Boolean isPerformer = false
+								;if !( ( node.pStatus == inboxUtil.fStatusCancelled ) || ( node.pStatus == inboxUtil.fStatusCompleted ) )
+									;Dynamic performer
+									;for performer in data._AssignedTo
+										;if (performer.ID == request.prgCtx.fUserID)
+											;isPerformer = true
+											;break
+										;end
+									;end
+								;end
+								;//;if fulledit 
+								;if fulledit||isPerformer //TEM 21.07.2023 end
+									//;;call <htmlPrefix + "dochooseuserdialog.html">( assignedTo, data.nodeRec.OwnerID, 'TaskAssignee', 'BrowseTaskForm', 'AssignedTo', [Task_HTMLLabel._NotAssigned_], [Task_HTMLLabel.SelectAssignee] )
+									;List	listAssignees
+									
+									;//TL Add additional assignee info 
+									;if data._AssignedNum > 1 
+										;Integer i
+										<ul style="list-style:none;padding:0">
+										;for i = 1 to data._AssignedNum
+											<li>`data._AssignedTo[i].DisplayName`</li>
+										;end
+										</ul> 
+									;else
+										<ul style="list-style:none;padding:0">
+										`$LLIAPI.UsersPkg.UserDisplayNameGet( .fPrgCtx, assignedTo )`
+										</ul> 
+									;end
+									;;call <htmlPrefix + "dochooseuserdialog.html">( UNDEFINED, listEDPMUsers, 'LIST', 'BrowseTaskForm', 'AssignedTo', '<Reassign to...>', [Task_HTMLLabel.SelectAssignee], TRUE ) //TEM error if more than 1 performer and just open and click "Update"
+								;elseif IsUndefined( assignedTo )
+									;//TL Add additional assignee info
+									;if data._AssignedNum > 1 
+										;Integer i
+										<ul style="list-style:none;padding:0">
+										;for i = 1 to data._AssignedNum
+											<li>`data._AssignedTo[i].DisplayName`</li>
+										;end
+										</ul> 
+									;else
+									`[Task_HTMLLabel._NotAssigned_]`
+									;end
+								;else
+									;if data._AssignedNum > 1 
+										;Integer i
+										<ul style="list-style:none;padding:0">
+										;for i = 1 to data._AssignedNum
+											<li>`data._AssignedTo[i].DisplayName`</li>
+										;end
+										</ul> 
+									;else
+										<ul style="list-style:none;padding:0">
+										`$LLIAPI.UsersPkg.UserDisplayNameGet( .fPrgCtx, assignedTo )`
+										</ul> 
+									;end
+								;end
+							</TD>
+						</TR>
+
+						;displayParams.colspanValHorDvdr = 6
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						<TR>
+							<TD CLASS="label" NOWRAP>
+								&nbsp;`[Task_HTMLLabel.StartDate_]`
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD NOWRAP>
+								;;call <htmlPrefix + 'datefield.html'>( 'DateStarted', node.pDateStarted, TRUE, fulledit )
+							</TD>
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+
+							<TD CLASS="label" NOWRAP>
+								&nbsp;`[Task_HTMLLabel.CreationDate_]`
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" NOWRAP>
+								`.FmtDate( node.pCreateDate, TRUE )`
+							</TD>
+						</TR>
+
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						<TR>
+							<TD CLASS="label" NOWRAP>
+								&nbsp;`[Task_HTMLLabel.DueDate_]`
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD NOWRAP>
+								;;call <htmlPrefix + 'datefield.html'>( 'DateDue', node.pDateDue, TRUE, fulledit )
+							</TD>
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+							<TD CLASS="label" NOWRAP>
+								&nbsp;`[Task_HTMLLabel.CompletionDate_]`
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" NOWRAP>
+								`.FmtDate( node.pDateCompleted, TRUE )`
+							</TD>
+						</TR>
+
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						<TR>
+							<TD CLASS="label" NOWRAP>
+								<LABEL FOR="Priority">&nbsp;`[Task_HTMLLabel.Priority_]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" NOWRAP>
+								;if fulledit
+									<SELECT NAME="Priority" ID="Priority" onChanged="markDirty()">
+										;for x in inboxUtil.CodesPriority()
+											<OPTION VALUE="`x[ 1 ]`" `(node.pPriority==x[ 1 ])?'SELECTED':''`>`x[ 2 ]`
+										;end
+									</SELECT>
+								;else
+									;for x in inboxUtil.CodesPriority()
+										;if node.pPriority == x[ 1 ]
+											`x[ 2 ]`
+											;break
+										;end
+									;end
+								;end
+							</TD>
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+							<TD CLASS="label" NOWRAP>
+								<LABEL FOR="Status">&nbsp;`[Task_HTMLLabel.Status_]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" NOWRAP>
+								;if ( fulledit || partialEdit )
+									<SELECT NAME="Status" ID="Status" ONCHANGED="markDirty()">
+										;for x in inboxUtil.CodesStatus()
+											<OPTION VALUE="`x[ 1 ]`" `(node.pStatus==x[ 1 ])?'SELECTED':''`>`x[ 2 ]`
+										;end
+									</SELECT>
+								;else
+									;for x in inboxUtil.CodesStatus()
+										;if node.pStatus == x[ 1 ]
+											`x[ 2 ]`
+											;break
+										;end
+									;end
+								;end
+
+								;if IsFeature(extendedData, 'UserLastUpdatedStatus')
+									 - `$LLIAPI.UsersPkg.UserDisplayNameGet( prgCtx, extendedData.UserLastUpdatedStatus )`
+								;end
+							</TD>
+						</TR>
+
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						//	Milestone.
+
+						<TR>
+							<TD CLASS="label" NOWRAP>
+								<LABEL FOR="Milestone">&nbsp;`[Task_HTMLLabel.Milestone_]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+							;if fulledit
+								<TD CLASS="valueStatic">
+									<SELECT NAME="Milestone" ID="Milestone" onChange="markDirty()">
+										<OPTION VALUE="0">`[WebDsp_HTMLLabel._None_]`
+
+										;if IsDefined( data.Milestones )
+											;for rec in data.Milestones
+												<OPTION VALUE="`rec.DataID`"`(rec.DataID==node.pMajor)?'SELECTED':''`>`rec.Name`
+											;end
+										;end
+									</SELECT>
+								</TD>
+							;else
+								;milestoneStr = [WebDsp_HTMLLabel._None_]
+
+								;if IsDefined( data.Milestones )
+									;for rec in data.Milestones
+										;if rec.DataID == node.pMajor
+											;milestoneStr = rec.Name
+										;end
+									;end
+								;end
+
+								<TD CLASS="valueStatic">`milestoneStr`</TD>
+							;end
+
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+							<TD CLASS="label" NOWRAP>
+								<label>&nbsp;Acknowledged?</label>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+							<TD CLASS="valueStatic">
+								;if isUndefined(data.acktype)
+									`[Transmittal_HTMLLabel.AckNotRequired]`
+								;elseif (data.ack.acknowledgement != 1)
+									No
+								;else
+									Yes (`.FmtDate( data.ack.receipt_time, TRUE )`)
+								;end
+							</TD>
+
+						</TR>
+
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						<TR>
+							<TD CLASS="label" VALIGN="TOP" NOWRAP>
+								<LABEL FOR="Instructions">&nbsp;`[Task_HTMLLabel.Instructions_]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" >
+								;if fulledit
+									<TEXTAREA CLASS="valueEditable" NAME="Instructions" ID="Instructions" ROWS="3" COLS="60" ONCHANGE="markDirty()" WRAP="SOFT" readonly>`extendedData.Instructions`</TEXTAREA>
+								;else
+									`%LformatPkg.HTMLifyText( extendedData.Instructions, true, true )`
+								;end
+							</TD>
+							<TD CLASS="labelVerticalDivider" NOWRAP><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="1" BORDER="0"></TD>
+							<TD CLASS="label" NOWRAP>
+								<label>&nbsp;`[TRANSMITTAL_HTMLLABEL.CoverSheet]`:</label>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+
+							<TD CLASS="valueStatic">
+								;if IsDefined(coversheet)
+									;webNode = $WebNode.WebNodes.GetItem( coversheet.SubType )
+									;open = webNode.Cmd( "open" )
+
+									`%Lopen.DisabledUnescapedLink( prgCtx, request, coversheet, webNode.IMG( coversheet ) )`
+
+									&nbsp;`%Lopen.DisabledLink( prgCtx, request, coversheet, coversheet.Name )`
+
+									;;call <htmlPrefix + "functionmenusnip.html">( coversheet.dataID )
+								;end
+
+							</TD>
+						</TR>
+
+						;;call <htmlPrefix + "list.html">( "Horizontal_Divider", displayParams )
+
+						<TR>
+							<TD	CLASS="label" NOWRAP VALIGN="TOP">
+									<LABEL FOR="Comments">&nbsp;`[TRANSMITTALEXTENSION_HTMLLABEL.NotesFromDCC]`</LABEL>
+							</TD>
+							<TD CLASS="labelVerticalDividerRight" BACKGROUND="`img`tbl-divider-ver.gif" STYLE="background-repeat: repeat-y;"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+							<TD CLASS="valueStatic" COLSPAN="3">
+								;if ( fulledit || partialEdit )
+									<TEXTAREA CLASS="valueEditable" NAME="Comments" ID="Comments" ROWS="3" COLS="60" ONCHANGE="markDirty()" WRAP="SOFT" readonly>`extendedData.Comments`</TEXTAREA>
+								;else
+									`%LformatPkg.HTMLifyText( extendedData.Comments, true, true )`
+								;end
+							</TD>
+						</TR>
+					</TABLE>
+					;;call <htmlPrefix + "box.html">( "END_SECTION" )
+
+					;if ( fulledit || partialEdit )
+						;if (trueUser || isEDPMAdmin)
+							;;call <htmlPrefix + "box.html">( "BEGIN_BUTTON_BAR" )
+								<INPUT CLASS="saveButton" TYPE="BUTTON" NAME="BUTTON" VALUE="  `[Task_HTMLLabel.UpdateTaskButtonLabel]`  " ONCLICK="doSubmit( this.form )">
+	
+								;if ( IsDefined( data.ackType ) )
+									;if ( IsDefined( data.ack.acknowledgement ) && ( data.ack.acknowledgement == 0 ) )
+										<INPUT CLASS="button" TYPE="BUTTON" NAME="ACKNOWLEDGE" VALUE="`[TRANSMITTAL_HTMLLABEL.Acknowledge]`" ONCLICK='window.location="`urlprefix`?func=ll&objAction=acknowledge&objId=`extendedData.transmittalID`&recipientId=`node.pExtendedData.recipientid`&nextUrl=`currentURL`"'>
+									;end
+								;end
+								;//TL Add additional param to URL (taskId) + additional condition to hide
+								
+									<INPUT CLASS="button" TYPE="BUTTON" NAME="RESPOND" VALUE="`[TRANSMITTALEXTENSION_HTMLLABEL.Comments]`" ONCLICK='window.open("`urlprefix`?func=ll&objAction=respond&objId=`extendedData.transmittalID`&recipId=`node.pExtendedData.recipientid`&taskId=`request.objId`&nextUrl=`currentURL`", "Response", "width=1200,height=900,resizable=yes,menubar=no,scrollbars=yes,toolbar=yes")'>
+								
+										
+								<INPUT CLASS="resetButton" TYPE="RESET" NAME="RESET2" VALUE="`[Task_HTMLLabel.ResetButtonLabel]`"/>
+								
+								;//TL Finish Task Button
+								<INPUT CLASS="saveButton" TYPE="BUTTON" NAME="BUTTON" VALUE="  `[TRANSMITTALEXTENSION_HTMLLABEL.FinishTask]`  " ONCLICK="doFinish( this.form )">
+							;;call <htmlPrefix + "box.html">( "END_BUTTON_BAR" )
+						;end
+					;end
+
+			;;call <htmlPrefix + "box.html">( "END" )
+
+	;if ( Length( data.TransmittalDocuments ) > 0 )
+		<BR>
+		;;call <data.TransmittalPane>(  prgCtx, request, data, trueUser, true )
+	;end
+
+	;if ( Length( data.Contents ) > 0 )
+		<BR>
+		;data.NameColumnLabel = [Task_HTMLLabel.SubTaskName]
+		;;call <data.TasksPane>( prgCtx, request, data, true )
+	;end
+
+	;if ( Length( data.contentattachments ) > 0 )
+		<BR>
+		;;call <data.attachmentview>( prgCtx, request, data, true )
+	;end
+ ;;call <htmlPrefix + "createsecurerequesttoken.html">( prgCtx )
+</FORM>
+
+	<!-- End File: kpotransmittalextension::transmittal/browsetask.html -->

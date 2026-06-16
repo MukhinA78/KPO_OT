@@ -1,0 +1,161 @@
+<script src="`.Img()`kpodocextension/js/combo_autocomplete.js"></script>
+<script src="`.Img()`kpodocextension/js/jsBulkForm.js"></script>
+<script src="`.Img()`kpodocextension/js/jsBulkForm.css"></script>
+
+
+<meta name="referrer" content="origin">
+<form action="`.Url()`" name="PackagesForm" method="get" enctype="multipart/form-data">
+	<input type="hidden" name="func" value="kpodocex.importDocumentPackages">
+	<input type="hidden" id="action" name="action" value="listPackages">
+	<input type="hidden" id="nextUrl" name="nextUrl" value="`.fArgs.nextUrl`">
+	<input type="hidden" id="packageId" name="packageId" value="-1">
+	<input type="hidden" id="documentCount" name="documentCount" value="-1">
+	<input type="hidden" id="setCount" name="setCount" value="-1">
+
+	;dynamic data = .fPageData
+	;dynamic args = .fArgs
+	;string vR = data.regResult.headerForm.ContractNumber
+	;String	urlPrefix = .Url()
+	
+	
+	;if .fArgs.action == 'reserveDocument' || .fArgs.action == 'checkPackage'
+		
+	
+		//**********************************************************************************
+		//* Start button panel
+		//**********************************************************************************
+		<div class="panel">
+			<input type="hidden" id="sourceType" name="sourceType" value="`.fArgs.sourceType`">
+			<input type="hidden" id="packageFolderId" name="packageFolderId" value="`.fArgs.packageFolderId`">
+			<div>
+			</div>
+			
+			;if .fPageData.ok && .fArgs.action == 'checkPackage'
+				<div style="display:inline-block">
+					
+					<table  class="pkd_details" border="0" cellpadding=0 cellspacing=0 >
+						<tr>
+							<td width="30%" style="font-weight:bold1">`[KPODOCEXTENSION.Package]`:</td>
+							<td width="70%">
+								
+								<a href="`.Url()`?func=ll&objid=`.fPageData.regResult.pkgNode.pId`&objAction=browse&sort=name&viewType=1" target="_blank">
+								//<img class="objectIcon" src="`.Img()`folder_icons/folder9.gif" alt="Folder" title="Folder">
+								;Dynamic status
+								;status=$LLIAPI.NodeUtil.GetPath(.fPageData.regResult.pkgNode)
+								;if status.ok
+									`Str.replaceAll(status.path,'EDMS:','')`
+								;else
+								`.fPageData.regResult.pkgNode.pName`
+								;end
+								</a>
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">Status:</td>
+							<td class="msg_`.fPageData.Status`_text">
+								
+								;if .fPageData.status=='NOT_IN_QUEUE'
+									;if .fPageData.regResult.errorCount==0
+										Ready for processing
+									;else
+										Waiting for error resolving
+									;end
+								;elseif .fPageData.status=='WAITING'
+									Waiting for processing
+								;elseif .fPageData.status=='PROCESSING'
+									;if isUnDefined(.fPageData.bulkData)
+										Is in process
+									;else
+										`Str.format([KPODOCEXTENSION.Process_started_at_],isDefined(.fPageData.bulkData.Start_date)?Date.DateToString(.fPageData.bulkData.Start_date,"%d-%m-%Y %H:%M"):'')`
+									;end
+								;elseif .fPageData.status=='PROCESSED'
+									Successfully processed
+								;elseif .fPageData.status=='ERROR'
+									Package contains errors
+								;end
+								
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">Contract Number:</td>
+							<td class="msg_NOT_IN_QUEUE_text">
+								`data.regResult.headerForm.ContractNumber`
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">Contractor:</td>
+							<td class="msg_NOT_IN_QUEUE_text">
+								`data.regResult.headerForm.Contractor`
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">Project Name:</td>
+							<td class="msg_NOT_IN_QUEUE_text">
+								`data.regResult.headerForm.ProjectName`
+							</td>
+						</tr>
+						<tr>
+							<td style="font-weight:bold1">Action:</td>
+							<td class="msg_NOT_IN_QUEUE_text">
+								<select onchange="updateRows(this.value)" id="actionSelect"  style="width:100%;">
+									<option selected value="creation" >Create</option>
+									<option value="updateRev" >Update Rev</option>
+								</select>
+							</td>
+						</tr>
+					</table>
+				</div>
+			;end
+			<button class="saveButton" style="padding:5px;float: right;" type="button" onclick="document.location.href='`%L.fArgs.nextUrl`'">
+				`[KPODOCEXTENSION.Go_back]`
+			</button>
+			;if .fPageData.ok && .fArgs.action == 'checkPackage'
+				;if false && .fPageData.ok && .fArgs.sourceType != 'local' && (.fPageData.status != 'WAITING' && .fPageData.status != 'PROCESSING')
+					<button class="saveButton" style="padding:5px;float: right;" type="button" onclick="processPackage(`.fArgs.packageId`,true)">
+						`[KPODOCEXTENSION.Reject_package]`
+					</button>
+				;end
+				;if (.fArgs.action == 'checkPackage' && .fPageData.regResult.errorCount == 0\
+				;	&& (.fPageData.status != 'WAITING' && .fPageData.status != 'PROCESSING' && .fPageData.status != 'PROCESSED')) || .fPageData.status == 'ERROR'
+					<button class="saveButton" style="padding:5px;float: right;" type="button" onclick="processPackage(`.fArgs.packageId`, `.fPageData.regResult.documentCount`, `.fPageData.regResult.setCount`, false)">
+						`[KPODOCEXTENSION.Process_package]`
+					</button>
+				;end
+			;end
+			
+		</div>
+		//***********************************************************************************************
+		// END button pannel
+		//***********************************************************************************************
+		
+		;if !.fPageData.ok || isDefined(.fPageData.errMsg)
+			<div class="msg_ERROR_text" style="text-align:center;padding:50px 0;font-size: 12pt;background-color: white;border-bottom: 1px solid lightgrey;">
+				`.fPageData.status`: `.fPageData.ErrMsg`
+			</div>
+		;else
+			<table class="detailTable" style="width:2300px;background-color:white;" border="0" cellpadding=0 cellspacing=0>
+				<thead>
+					<tr id="headerdetail">
+						<th>#</th>
+						<th >`[KPODOCEXTENSION.Status]`
+							<div style="color:red;font-weight:100"></div>
+						</th>
+					</tr>
+				</thead>
+				<tbody id="gridPanel">
+				</tbody>
+			</table>
+		;end
+	;end
+</form>
+<script>
+
+	const alldata = {
+		PageData: `%LWeb.ToJSON(.fPageData)`, 
+		Args: `%LWeb.ToJSON(.fArgs)`
+	};
+
+Headerreset(`%LWeb.ToJSON(.fPageData.regResult.attrs)`, true);
+gridPanelReset (`%LWeb.ToJSON(.fPageData.regResult.attrs)`,`%LWeb.ToJSON(.fPageData.regResult.processStatus)`, true)
+
+</script>

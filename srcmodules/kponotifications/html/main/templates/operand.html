@@ -1,0 +1,14 @@
+;;webscript role( string c, string g )
+	<table cellspacing="0" cellpadding="0" style="width:100%; border-bottom: 1px solid lightblue;border-top: 1px solid lightblue; background-color:#81D4FA;">		
+		<tr>
+			<td align="center">
+				<select ng-model='`c`.operand'
+						id="Type_{{`c`.$$hashKey}}"
+						ng-options='t.value as t.name for t in operands'
+						style='width:80px;margin: 0px 0px 0px 0px;background-color:#81D4FA;color:#2E7D32;font-weight: bold;'>
+						<option value=''>...</option>
+				</select>
+			</td>
+		</tr>
+	</table>
+;;end

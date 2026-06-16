@@ -1,0 +1,188 @@
+	<!-- File:  kpofin/mergeDocuments.html -->
+
+	;Record		nodeRec
+	;Assoc		displayParams
+	;RecArray	items = .fItems
+	;String		newName = .fNewName
+	;Integer	size = Length( items )
+	;Integer	docType = $ApplTypeDocument
+	;Object		webNodes = $WebNode.WebNodes
+	;Object		webNode
+	;String		htmlPrefix = .HtmlPrefix()
+	;String		img = .Img()
+	;Integer	rowfactor = 1
+	
+	<style>
+	.loader {
+		position: fixed;
+		left: 0px;
+		top: 0px;
+		width: 100%;
+		height: 100%;
+		z-index: 9999;
+		background: url("`.ModStylesPrefix() + '/img/big_loader.gif'`") 50% 50%   no-repeat rgb(249,249,249); 
+		opacity: .5;
+		}
+	</style>
+	<script>
+		$( function() {
+			$( ".sortable" ).sortable();
+		} );
+		
+		function AJAXSubmit(){
+			var formData = new FormData();
+			formData.append("func", "kpofin.mergeDocuments2");
+			formData.append("parentID", "`.fParentID`");
+			var newName = $("#NewName").val();
+			formData.append("newName", newName);
+			
+			var nodesList = [];
+			$('input[name="nodeId"]').each(function(i){
+				nodesList.push($(this).val());
+			});
+			formData.append("nodesList", "{" + nodesList + "}");
+			formData.append("nexturl", "`%LRecArray.IsColumn( .fArgs, 'nextURL' ) ? .fArgs.nextURL : ( .Url() + '?func=ll&objId=2001&objAction=browse' )`");
+			$('.loader').show();
+			$.ajax	({
+				type: "POST",
+				url: "`.Url()`",
+				data: formData,
+				processData: false,
+				contentType: false,
+				success: function(response, status, xhr){ 
+					var ct = xhr.getResponseHeader("content-type") || "";
+					if (ct.indexOf('html') > -1) {
+						alert("Error dispatching request. You maybe need to log in...");
+					}
+					if (ct.indexOf('json') > -1) {
+						$("#initial").hide();
+						$("#message").html(response.message);
+						$("#result").show();
+					}
+					$('.loader').hide();
+				},
+				error: function (jqXHR, exception) {
+					var msg = '';
+					if (jqXHR.status === 0) {
+						msg = 'Not connect.\n Verify Network.';
+					} else if (jqXHR.status == 404) {
+						msg = 'Requested page not found. [404]';
+					} else if (jqXHR.status == 500) {
+						msg = 'Internal Server Error [500].';
+					} else if (exception === 'parsererror') {
+						msg = 'Requested JSON parse failed.';
+					} else if (exception === 'timeout') {
+						msg = 'Time out error.';
+					} else if (exception === 'abort') {
+						msg = 'Ajax request aborted.';
+					} else {
+						msg = 'Uncaught Error.\n' + jqXHR.responseText;
+					}
+					$('.loader').hide();
+					alert(msg);
+				}
+			}); 
+		}
+	</script>
+	<div id="initial">
+		<FORM NAME="mergeDocuments" METHOD="post" ACTION="`.url()`" onsubmit="AJAXSubmit(this); return false;">
+			<P>
+			
+			;;call <htmlPrefix + "box.html">( "BEGIN" )
+			;displayParams.class = 'tblForeground'
+			;;call <htmlPrefix + "box.html">( "BEGIN_SECTION", displayParams )
+			
+			<TABLE CLASS="tightTable" ID="cdreorder_table">
+				<TR>
+					<TD CLASS="label cs-valign-top">`[WebNode_Label.Items_]`
+						<br>
+					`[KPOFIN.YouCanMoveTheItemsForCorrectSequence]`</TD>
+					
+					<TD CLASS="labelVerticalDividerRight"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+					<TD STYLE="width: 100%;" CLASS="listTable cs-valign-top" COLSPAN="2">
+					
+					<TABLE CLASS="tightTable">
+							<TR CLASS="browseListHeader">
+								<TD CLASS="browseListHeaderType nowrap" SCOPE="colgroup">`[WebNode_HTMLLabel.Type]`</TD>
+								<TD STYLE="width: 1%;"></TD>
+								<TD CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`[WebNode_HTMLLabel.Name]`</TD>
+								<TD STYLE="width: 1%;"></TD>
+								<TD CLASS="browseListHeaderName nowrap" SCOPE="colgroup">`[WEBDOC_HTMLLABEL.Status]`</TD>
+							</TR>
+							
+							;;call <htmlPrefix + "list.html">( "Thick_Line" )
+							<tbody class="sortable">
+							;dynamic item
+							;integer cnt = 0
+							;for item in items
+								
+								;rowfactor ^= 1
+								
+								<TR CLASS="`Str.Format( 'browseRow%1', rowfactor + 1 )`" style="cursor: move;">
+									
+									<TD COLSPAN="2" CLASS="browseItemType nowrap">`%Litem.subtypeImage`</TD>
+									<TD COLSPAN="2" SCOPE="rowgroup" >`item.node.Name`</TD>
+									<TD COLSPAN="2" CLASS="browseItemName nowrap">
+										;if ( item.processable )
+											`[LLIAPI_LABEL.Ready]`
+											<INPUT TYPE="hidden" NAME="nodename" VALUE="`item.node.Name`">
+											<INPUT TYPE="hidden" name="nodeId" SIZE="40" VALUE="`item.node.DataID`">
+										;else
+											<span style="color: red;">`[KPOFIN.ThisItemCannotBeMerged]`</span>
+										;end
+									</TD>
+									
+								</TR>
+								
+								;cnt += 1;
+								
+								;if ( cnt < size )
+									
+									;;call <htmlPrefix + "list.html">( "Thin_Line" )
+									
+								;end
+							;end
+							</tbody>
+						</TABLE>
+					</TD>
+				</TR>
+				
+				;;call <htmlPrefix + "list.html">( "Horizontal_Divider" )
+				
+				<TR>
+					<TD CLASS="label">`[WebDoc_HTMLLabel.Name]`:</TD>
+					<TD CLASS="labelVerticalDividerRight"><IMG HEIGHT="1" ALT="" SRC="`img`spacer.gif" WIDTH="2" BORDER="0"></TD>
+					<TD CLASS="valueStatic">
+						<INPUT TYPE="text" class="valueEditable" ID="NewName" NAME="NewName" value="`newName`" style="width: 99%;">
+					</TD>
+				</TR>
+			</TABLE>
+			
+			;;call <htmlPrefix + "box.html">( "END_SECTION" )
+			<TR>
+				<TD CLASS="cs-fon-table-header-divider" STYLE="background-repeat: repeat-x; height: 28px;" ALIGN="CENTER">
+					<INPUT CLASS="saveButton" TYPE="BUTTON" VALUE="`[KPOFIN.Merge]`" ONCLICK="AJAXSubmit()">
+					<INPUT CLASS="cancelButton" NAME="cancelButton" TYPE="BUTTON" VALUE="`[WebNode_HTMLLabel.CancelButtonLabel]`" ONCLICK="location.href=`Str.JString( .fArgs.nextURL )`;" />
+				</TD>
+			</TR>
+			;;call <htmlPrefix + "box.html">( "END" )
+		</FORM>
+		<div id="loader" class="loader" hidden></div>
+	</div>
+	<div id="result" hidden>
+		<table class="tightTableBackground tblBackground">
+			<tr>
+				<TD ALIGN="CENTER">
+					<div id="message">
+						Unknown error
+					</div>
+				</td>
+			</tr>
+			<TR>
+				<TD CLASS="cs-fon-table-header-divider" STYLE="background-repeat: repeat-x; height: 28px;" ALIGN="CENTER">
+					<INPUT CLASS="cancelButton" NAME="cancelButton" TYPE="BUTTON" VALUE="`[WEBNODE_LABEL.OK]`" ONCLICK="location.href=`Str.JString( .fArgs.nextURL )`;" />
+				</TD>
+			</TR>
+		</table>
+	</div>
+	<!-- End File: kpofin/mergeDocuments.html -->
